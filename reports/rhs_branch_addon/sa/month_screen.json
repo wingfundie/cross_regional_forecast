@@ -1,0 +1,16 @@
+{
+  "source": "data\\constraint_pilot\\raw\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202602010000.zip",
+  "sha256": "f50581aea07ec6eae49cea0cab8b7199adff207802da26a9efa15923dd4765b2",
+  "rows": 8064,
+  "first": "2026-02-01 00:05:00",
+  "last": "2026-03-01 00:00:00",
+  "effective_versions": [
+    {
+      "effective": "2025/12/08 00:00:00",
+      "version": 1
+    }
+  ],
+  "equation_rows_at_10000": 192,
+  "adjacent_rhs_10000_switches": 4,
+  "nonzero_marginal_rows": 31
+}

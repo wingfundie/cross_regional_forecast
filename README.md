@@ -14,6 +14,8 @@ Read `BUILD_PLAN.md` for the agreed specification and `BACKTEST_REPORT.md` for e
 
 ## Documentation
 
+- [Dispatch RHS input coverage and branch switches](reports/rhs_branch_addon/report.md) extends the 8 to 56 day study with a versioned input register, South Australian MAXG replays and Basslink scenario validation. [Offline HTML and evidence](reports/rhs_branch_addon/).
+
 - [EnergyConnect directional-limit study](execution/pec_limits_v1/README.md) covers the separate `NSW1-SA1` dispatch record, constraint and outage evidence, issue-time evaluation, and an offline scenario tool.
 
 - [Rebid Mistress - 10 October 2026](rebid_mistress/README.md): isolated NSW/QLD/VIC coal, gas and battery energy-rebid forensics, accepted/effective offer reconciliation, observed response, physical portfolio comparisons and an offline evidence explorer. Generated data and reports remain local.

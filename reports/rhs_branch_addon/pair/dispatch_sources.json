@@ -1,0 +1,332 @@
+[
+  {
+    "month": "202409",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202409010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202409010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202409010000.CSV",
+    "archive_sha256": "e18535edbf7269d028daee6cea93c85925a002613b2b169617d413d72412582d",
+    "archive_bytes": 168822804,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8640,
+      "F_MAIN+NIL_MG_R60": 8640
+    }
+  },
+  {
+    "month": "202410",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202410010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202410010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202410010000.CSV",
+    "archive_sha256": "deb4648019b3f4a35465688c0a87ba91788bd82547f4eb55e27b00f8895ddfc5",
+    "archive_bytes": 194488394,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928
+    }
+  },
+  {
+    "month": "202411",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202411010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202411010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202411010000.CSV",
+    "archive_sha256": "8fbd32363cad1e1bf4c77156c0ee6b5f97d09e3109f7f14f8733c2e80ef31d7a",
+    "archive_bytes": 181348199,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8640,
+      "F_MAIN+NIL_MG_R60": 8640,
+      "DSNAP_BL_FUNC1O": 450,
+      "DSNAP_BL_FUNC2O": 450
+    }
+  },
+  {
+    "month": "202412",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202412010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202412010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202412010000.CSV",
+    "archive_sha256": "fdcd3c10609b049fef3e3f095b3e821ba0d63a3ae5c860ba9b592022c6d62827",
+    "archive_bytes": 178029854,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202501",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202501010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202501010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202501010000.CSV",
+    "archive_sha256": "ad030a2ce620e9b031d1083f8cdd73ef9c247d3ccf06011368c1c4da6369b5ad",
+    "archive_bytes": 174287732,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202502",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202502010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202502010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202502010000.CSV",
+    "archive_sha256": "99676259dda904107656f9eca6871c4fba7a693368885be9ee4d5a37de7a6cc6",
+    "archive_bytes": 150019832,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8064,
+      "F_MAIN+NIL_MG_R60": 8064,
+      "DSNAP_BL_FUNC1O": 8064,
+      "DSNAP_BL_FUNC2O": 8064
+    }
+  },
+  {
+    "month": "202503",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202503010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202503010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202503010000.CSV",
+    "archive_sha256": "55cf577e8e789b7fa75531201105a6faf3287035d2cd63bc7214ed6a729077fb",
+    "archive_bytes": 169894864,
+    "retained_run_1_nonintervention_rows": {
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928,
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928
+    }
+  },
+  {
+    "month": "202504",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202504010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202504010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202504010000.CSV",
+    "archive_sha256": "205ce960d7981e6d0f1bba6f533cecb3291280e8979fd0b3db280a61b7fb8674",
+    "archive_bytes": 164617792,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8640,
+      "F_MAIN+NIL_MG_R60": 8640,
+      "DSNAP_BL_FUNC1O": 8640,
+      "DSNAP_BL_FUNC2O": 8640
+    }
+  },
+  {
+    "month": "202505",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202505010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202505010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202505010000.CSV",
+    "archive_sha256": "3afa39112eeb5f6abcccdadb292499a69b1f6fd8108120a0e452bdf6290d313e",
+    "archive_bytes": 174104519,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202506",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202506010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202506010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202506010000.CSV",
+    "archive_sha256": "7f298cdfc46687f4ca2b80bbbf5363c0df38de6302d2f0d0165893d41b3376f3",
+    "archive_bytes": 169609693,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8640,
+      "F_MAIN+NIL_MG_R60": 8640,
+      "DSNAP_BL_FUNC1O": 8640,
+      "DSNAP_BL_FUNC2O": 8640
+    }
+  },
+  {
+    "month": "202507",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202507010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202507010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202507010000.CSV",
+    "archive_sha256": "ca07e7ade1af03fe8bb0d0e95fa95210fe84fdfa894ee8afbdd91a11add66323",
+    "archive_bytes": 182028200,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202508",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202508010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202508010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202508010000.CSV",
+    "archive_sha256": "d36b693b09a1292a930be23a34cf0bcf5e2b81037111c96e8a3ec2aa48aac687",
+    "archive_bytes": 175903828,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202509",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202509010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202509010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202509010000.CSV",
+    "archive_sha256": "05190bc90f4c692da56fb4c13ac924f523dc93d1a53c58e95962c9fc1a9a4c12",
+    "archive_bytes": 174250809,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8640,
+      "F_MAIN+NIL_MG_R60": 8640,
+      "DSNAP_BL_FUNC1O": 8400,
+      "DSNAP_BL_FUNC2O": 8400
+    }
+  },
+  {
+    "month": "202510",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202510010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202510010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202510010000.CSV",
+    "archive_sha256": "167081759abe5050ba4ba8bec739ffd3c3bbe0c2750349f4d073a62006d9fc57",
+    "archive_bytes": 177908939,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202511",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202511010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202511010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202511010000.CSV",
+    "archive_sha256": "55b90367a856334a6c737bc0afd09d721d9e80dfa1fed6080b2feb331e36fd77",
+    "archive_bytes": 170226921,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8640,
+      "F_MAIN+NIL_MG_R60": 8640,
+      "DSNAP_BL_FUNC1O": 8640,
+      "DSNAP_BL_FUNC2O": 8640
+    }
+  },
+  {
+    "month": "202512",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202512010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202512010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202512010000.CSV",
+    "archive_sha256": "c19b9951bede1072a5d170854174cbf5d7a0746d5470089c92ba5ca7ca8cc0c8",
+    "archive_bytes": 166047937,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202601",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202601010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202601010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202601010000.CSV",
+    "archive_sha256": "e9b7759e3620cda930cb181f6dfe9de9fdfdd5a4286a2af7561dbabab3c231bf",
+    "archive_bytes": 171098295,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202602",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202602010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202602010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202602010000.CSV",
+    "archive_sha256": "f50581aea07ec6eae49cea0cab8b7199adff207802da26a9efa15923dd4765b2",
+    "archive_bytes": 155592627,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8064,
+      "F_MAIN+NIL_MG_R60": 8064,
+      "DSNAP_BL_FUNC1O": 8064,
+      "DSNAP_BL_FUNC2O": 8064
+    }
+  },
+  {
+    "month": "202603",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202603010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202603010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202603010000.CSV",
+    "archive_sha256": "652bb6943cfd1c444cd3011a26255981996fe368eaa7f74336fcff59884ddd6f",
+    "archive_bytes": 179640902,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202604",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202604010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202604010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202604010000.CSV",
+    "archive_sha256": "cd9ca2d30ec1f59cc61ca41cf50ac1128a45933227f73d06079a7925bdeeda98",
+    "archive_bytes": 177050501,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8640,
+      "F_MAIN+NIL_MG_R60": 8640,
+      "DSNAP_BL_FUNC1O": 8640,
+      "DSNAP_BL_FUNC2O": 8640
+    }
+  },
+  {
+    "month": "202605",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202605010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202605010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202605010000.CSV",
+    "archive_sha256": "258567ede82f831c14028d547e534dfbc49caa67845b4e62b40bfb13def9ac42",
+    "archive_bytes": 193030046,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 8928,
+      "DSNAP_BL_FUNC2O": 8928
+    }
+  },
+  {
+    "month": "202606",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202606010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202606010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202606010000.CSV",
+    "archive_sha256": "e51c9536544d581dfcc724913273b9fd1816b70d6e3df96a183831f405e62f91",
+    "archive_bytes": 181343287,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8640,
+      "F_MAIN+NIL_MG_R60": 8640,
+      "DSNAP_BL_FUNC1O": 8640,
+      "DSNAP_BL_FUNC2O": 8640
+    }
+  },
+  {
+    "month": "202607",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202607010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202607010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202607010000.CSV",
+    "archive_sha256": "4623aff7115a31e9e21a2d489ba5155c8ef6add56f3e2d71fead9b38951c04db",
+    "archive_bytes": 182604201,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928,
+      "DSNAP_BL_FUNC1O": 146,
+      "DSNAP_BL_FUNC2O": 146
+    }
+  },
+  {
+    "month": "202608",
+    "file": "data/line_outage_risk_v1/raw/supplements/PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202608010000.zip",
+    "source_url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202608010000.zip",
+    "member": "PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202608010000.CSV",
+    "archive_sha256": "bf1a2fa2a340c423a626b5288ddf6d21757862f799702219bdf2a4e988dd9a2f",
+    "archive_bytes": 179203252,
+    "retained_run_1_nonintervention_rows": {
+      "F_MAIN++NIL_MG_R60": 8928,
+      "F_MAIN+NIL_MG_R60": 8928
+    }
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "case_interval": "2026-02-04T04:05:00+10:00",
+  "case_cutoff": "2026-02-04T04:00:00+10:00",
+  "evidence_scope": "One loaded dispatch case. Exact issue coverage measured only as verification in this audit.",
+  "source_sha256": {
+    "reports/rhs_replay/inventory/terms.csv": "8caefb54031915c174ae710cd7ee8328f30be7f7ed300220d56b085e9279f4f3",
+    "reports/rhs_replay/inventory/inputs.csv": "9992a45549abb9ebd1b82c00a429ca200251be997d877fbef55869f51f5e5caf",
+    "reports/rhs_replay/inventory/equations.csv": "5a7f5df9a892f1617cd674438894c27605bd983aa0e11be1c289127f3775e937",
+    "reports/rhs_replay/inventory/dependencies.csv": "b2f516b5e6c9c1c2f68080163cefa30dc49debb0e081a02017f0f32088097c5a",
+    "reports/rhs_replay/inventory/sources.json": "6ed1ec601b72da8758d6ec792885b72dd2bc1c8e3e4375eaac42b4ed535dcee5",
+    "reports/rhs_replay/inventory/summary.json": "c3de48ee16b6802d351ec654bb4a29cc8249e8470152565fcfb767bb938da713",
+    "reports/rhs_replay/inventory/region_components.csv": "879ebbe1a48e3b6f450b988c06ea036dce2f97e10392663322a02e68aa6ded84",
+    "reports/rhs_replay/inventory/region_validation.csv": "8b324790cefd1d57eabaf1fb6b5d752bce985392f9d6b49362779f4142b60114",
+    "reports/rhs_replay/inventory/datasnap.csv": "9cda725c51c68eeade60403c1cb15d1b45d5ba2578e6ca86a3e686c495e2bca5",
+    "data/constraint_basslink_2y/raw/PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202602010000.zip": "ba10a7d7350502f10c41755a56dec5af1939db2e950e80cf67471cfef9bb5bdf",
+    "data/rhs_replay/inventory/dispatchis.zip": "80fbde6d4208eeded383acf162b19d353a75d980e4b9561da845880155e2d375"
+  },
+  "output_sha256": {
+    "equation_program.csv": "d74d7209e26473aa250f74d6df29b441f5ddb3af9fe5d11dddf3b6928039197e",
+    "equation_leaves.csv": "9fae37aeb500af509cfce44082530da35d08adbee9d14c090bd01f1530cafa38",
+    "equation_coverage.csv": "22a87183f5249fac9f6c02fc7f16663a493f408f9031cb04f45d21b004c4f4aa",
+    "snapshot_input_routes.csv": "c57d7f90aaa3e3799f107c349c1e8c2d96ebcef62f7baa124a6e64f3307b4c28",
+    "snapshot_input_coverage.csv": "5ce016b4601aa7c151221810246e0708d1b78cf2f418356a8c2d74ddba3583df",
+    "qni_regional_components.csv": "7d1d83c9d1ec3bdffa959fcb1553d79144d17537f9454e23fb2aa59e76d40d90",
+    "snapshot_equation_coverage.csv": "b16f383694df6f9d61ea0713e7a27a1b60a7cb59605837d32e180010be36a985",
+    "monitor_inverse_checks.csv": "373edab9852a5f550b7085d4249500a0880567756230e4c4d97629751cfcef6d"
+  }
+}

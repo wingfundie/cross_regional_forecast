@@ -1,0 +1,3 @@
+monitor,effective_date,version,spd_type,spd_id,interval_end_nem,constant_offset,multiplier,case_input,published_rhs,implied_input,absolute_difference,missing_default,dispatchis_generated_nem,source_member,release_scope
+DATASNAP_TE_967_1,2024/07/11 00:00:00,1,A,TERRANORA_LOAD,2026/02/04 04:05:00,10000,1,10.3000001907349,10010.3,10.3,1.907349E-7,25,2026/02/04 04:00:11,PUBLIC_DISPATCHIS_202602040405_0000000501819405.zip,Generated after this run cutoff. Lag requires measured receipt
+DATA_MMS_ALERT1,2013/08/21 00:00:00,1,E,DATA_MMS_ALERT1,2026/02/04 04:05:00,10000,1,274,10274,274,0,1400,2026/02/04 04:00:11,PUBLIC_DISPATCHIS_202602040405_0000000501819405.zip,Generated after this run cutoff. Lag requires measured receipt

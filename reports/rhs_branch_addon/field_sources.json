@@ -1,0 +1,38 @@
+{
+  "standing_ratings": {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Network/PUBLIC_NETWORK_20251219.zip",
+    "member": "PUBLIC_NETWORK_20251219100008_0000000494693095.zip",
+    "member_sha256": "2f1c8ce6113d6d099c7fdea9b993fdaa03f82f0ec85dfbf29852b462a78b6e8e",
+    "member_modified": "2025-12-19T10:02:36",
+    "csv_sha256": "cf349204e8302d72a68d7b1bb87172e18b13acb7897ec6be35411d4fd358fa5f",
+    "generated": "2025/12/19 10:00:08"
+  },
+  "202602": {
+    "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202602010000.zip",
+    "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202602010000.zip",
+    "sha256": "f50581aea07ec6eae49cea0cab8b7199adff207802da26a9efa15923dd4765b2",
+    "generated": "2026/03/09 09:23:20"
+  },
+  "202509": {
+    "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202509010000.zip",
+    "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202509010000.zip",
+    "sha256": "05190bc90f4c692da56fb4c13ac924f523dc93d1a53c58e95962c9fc1a9a4c12",
+    "generated": "2025/10/08 08:56:29"
+  },
+  "region_202509": {
+    "path": "data\\raw\\PUBLIC_ARCHIVE#DISPATCHREGIONSUM#FILE01#202509010000.zip",
+    "sha256": "b71143fd2cc7167eb2059f25407f1520832ec9fd8f88ee20144118cd402ba8f9",
+    "generated": "2025/10/08 09:02:33"
+  },
+  "202502": {
+    "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202502010000.zip",
+    "url": "https://www.nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHCONSTRAINT%23FILE01%23202502010000.zip",
+    "sha256": "99676259dda904107656f9eca6871c4fba7a693368885be9ee4d5a37de7a6cc6",
+    "generated": "2025/03/14 22:41:55"
+  },
+  "region_202502": {
+    "path": "data\\raw\\PUBLIC_ARCHIVE#DISPATCHREGIONSUM#FILE01#202502010000.zip",
+    "sha256": "d41d5a2eac0934304b2c5d849600dc5c940766db15b400b47d3c8c1c418edd63",
+    "generated": "2025/03/14 22:46:07"
+  }
+}
