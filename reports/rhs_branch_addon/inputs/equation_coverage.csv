@@ -1,0 +1,6 @@
+equation,effective_date,version,sense,registered_program_rows,external_occurrences,distinct_external_inputs,located_or_jointly_reconciled,qualified_or_unresolved,input_type_counts,invocation_set_ids,issue_valid_exact_delivery_inputs_verified
+V::S_NIL_MAXG_1,2025-12-08T00:00:00+10:00,1,LE,144,95,70,70,0,"{""A"": 12, ""E"": 2, ""I"": 1, ""T"": 55}",S-NIL,0
+N::Q_NIL_KC,2023-05-01T00:00:00+10:00,1,LE,10,5,4,4,0,"{""A"": 1, ""I"": 1, ""R"": 2}",N-NIL,0
+DATASNAP_TE_967_1,2024-07-11T00:00:00+10:00,1,LE,2,1,1,1,0,"{""A"": 1}",I*DATASNAP,0
+F_MAIN+NIL_MG_R60,2013-08-21T00:00:00+10:00,1,GE,166,127,122,119,3,"{""A"": 4, ""E"": 6, ""I"": 1, ""N"": 1, ""R"": 4, ""S"": 2, ""T"": 103, ""W"": 1}",F-I_NIL,0
+F_MAIN++NIL_MG_R60,2013-08-21T00:00:00+10:00,1,GE,161,127,122,119,3,"{""A"": 4, ""E"": 6, ""I"": 1, ""N"": 1, ""R"": 4, ""S"": 2, ""T"": 103, ""W"": 1}",F-I_NIL,0

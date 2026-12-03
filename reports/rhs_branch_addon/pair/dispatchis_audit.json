@@ -1,0 +1,54 @@
+[
+  {
+    "day": "20260204",
+    "local_archive": "data/rhs_replay/inventory/dispatchis.zip",
+    "source_url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20260204.zip",
+    "archive_sha256": "80fbde6d4208eeded383acf162b19d353a75d980e4b9561da845880155e2d375",
+    "archive_bytes": 5313594,
+    "original_pair_rows": 576,
+    "both_equations_present_intervals": 288,
+    "max_rhs_difference_mw": 0.0,
+    "matching_versions": 576,
+    "min_report_header_lag_seconds": 9.0,
+    "max_report_header_lag_seconds": 32.0
+  },
+  {
+    "day": "20260801",
+    "local_archive": "data/raw/PUBLIC_DISPATCHIS_20260801.zip",
+    "source_url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20260801.zip",
+    "archive_sha256": "7066bcbe7bafc2572c5f0995dfaedf0454e69ee3bce3a7d55ffcd33e1b61f21d",
+    "archive_bytes": 5644723,
+    "original_pair_rows": 576,
+    "both_equations_present_intervals": 288,
+    "max_rhs_difference_mw": 0.0,
+    "matching_versions": 576,
+    "min_report_header_lag_seconds": 5.0,
+    "max_report_header_lag_seconds": 21.0
+  },
+  {
+    "day": "20260816",
+    "local_archive": "data/raw/PUBLIC_DISPATCHIS_20260816.zip",
+    "source_url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20260816.zip",
+    "archive_sha256": "985e8e1dab61a85cae2d1bb8adc018908cc3d25bb4e24e3c431378fbc1345d1e",
+    "archive_bytes": 5576500,
+    "original_pair_rows": 576,
+    "both_equations_present_intervals": 288,
+    "max_rhs_difference_mw": 0.0,
+    "matching_versions": 576,
+    "min_report_header_lag_seconds": 4.0,
+    "max_report_header_lag_seconds": 33.0
+  },
+  {
+    "day": "20260830",
+    "local_archive": "data/raw/PUBLIC_DISPATCHIS_20260830.zip",
+    "source_url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20260830.zip",
+    "archive_sha256": "49e0ef65d025e94dd6dbbf1c6bff13d731e28f59c7fff584eb0309ccbc00a84d",
+    "archive_bytes": 5573433,
+    "original_pair_rows": 576,
+    "both_equations_present_intervals": 288,
+    "max_rhs_difference_mw": 0.0,
+    "matching_versions": 576,
+    "min_report_header_lag_seconds": 4.0,
+    "max_report_header_lag_seconds": 21.0
+  }
+]

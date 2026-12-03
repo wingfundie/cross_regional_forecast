@@ -1,0 +1,20 @@
+[
+  {
+    "day": "20260901",
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20260901.zip",
+    "sha256": "3bcd2fead19f1611ac9b81a4100194330a2e9b1cb02bdc304b6edd4c19b9f30c",
+    "records": 576
+  },
+  {
+    "day": "20260905",
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20260905.zip",
+    "sha256": "c454fca82273666ce16a35daddfe4c340c65a2270785c598fc49c718d7a17c37",
+    "records": 576
+  },
+  {
+    "day": "20260908",
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20260908.zip",
+    "sha256": "f924a283a7960e28725e1f403b93a06043f81b12b1531462930d2e1889d4a8fb",
+    "records": 576
+  }
+]

@@ -1,0 +1,7 @@
+window,start,count,screen_rule
+ordinary_dusk,2026-02-20 17:35:00,12,Top late-February ordinary RHS jump in evening clock screen
+ordinary_sunset,2026-02-28 18:35:00,12,Late-month weak-PV stress delivery sunset
+late_bypass_on,2026-02-27 18:35:00,12,Later observed 10000 MW entry
+late_bypass_off,2026-02-27 23:35:00,12,Later observed 10000 MW exit
+early_bypass_on,2026-02-06 18:35:00,2,Earlier observed 10000 MW entry endpoints
+early_bypass_off,2026-02-07 05:25:00,2,Earlier observed 10000 MW exit endpoints

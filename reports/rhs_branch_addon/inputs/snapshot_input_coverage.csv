@@ -1,0 +1,10 @@
+spd_type,distinct_keys,located_or_jointly_reconciled,qualified_or_unresolved,distinct_equations_in_snapshot,equation_input_pairs,ems_rating_candidates,issue_valid_exact_delivery_inputs_verified,route_keys
+A,731,731,0,880,3045,0,0,analog|analog_availability|analog_unit_output|branch_loading|controlled_pv|equipment_count|hand_dress|inertia_proxy|local_electrical_state|local_load|serial_previous_target|site_irradiance
+E,397,397,0,620,1381,362,0,entered|equipment_rating|equipment_rating_unconfirmed|period_flag|rooftop_pv
+I,6,6,0,522,675,0,0,metered_flow
+M,1,1,0,69,69,0,0,from_region_offer
+N,1,1,0,63,63,0,0,to_region_offer
+R,4,2,2,114,433,0,0,regional_demand
+S,641,641,0,507,2910,0,0,status
+T,424,418,6,566,15568,0,0,unit_output
+W,1,0,1,138,138,0,0,switch_run

@@ -1,0 +1,8 @@
+ts	phase	decision	why	evidence	result
+2026-12-03T01:14:20Z	start	Extend the original SA replay with historical transition windows	The original 72 intervals had no tested bypass or ordinary change	../../../local_exports/rhs_8_56/solar/report.md	transition sample needed
+2026-12-03T01:14:20Z	screen	Screen the complete February dispatch solution table before taking XML members	The 10,000 MW value identifies candidate bypass edges cheaply	month_screen.json	4 candidate edges
+2026-12-03T01:14:20Z	replay	Recover effective-version inputs and validate each replay against published RHS	The monthly number alone does not identify which gate changed	transition_replays.csv	52 cases matched
+2026-12-03T01:14:20Z	forecast	Compare same-clock carry and PV on identical rows at five leads	Control for case composition and keep published input clocks	pooled_scores.csv	both missed all bypass labels
+2026-12-03T01:14:20Z	outage	Check both sampled outage elements in retained NOS snapshots	A later complete record cannot be treated as known at origin	outage_audit.csv	both submitted after latest evaluated origin
+2026-12-03T01:14:20Z	diagnostic	Supply delivery gates and independently shift the observed capacitor edge	Separate the cost of a state error from the continuous RHS input error	switch_timing_scores.csv	5 minute miss generated 740 to 880 MW half-hour MAE
+2026-12-03T01:14:20Z	mechanics	Evaluate each forced path before averaging outputs	Discrete status and the inner and outer selection rules make averages of inputs misleading	forced_scores.csv	ordinary and discrete branch effects quantified

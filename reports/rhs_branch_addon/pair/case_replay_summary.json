@@ -1,0 +1,32 @@
+{
+  "cases": 85,
+  "windows": {
+    "W1": 24,
+    "Existing inventory case": 1,
+    "Positive-flow transition": 12,
+    "W2": 24,
+    "W3": 24
+  },
+  "able_cases": 72,
+  "unable_cases": 13,
+  "within_window_observed_branch_changes": 13,
+  "raw_controller_substitution_wrong_branch": 1,
+  "independently_checked_statuses": "Metered flow, previous target, offered availability, SCADA and selected switch input.",
+  "new_positive_window_range_cache": [
+    {
+      "file": "data/rhs_replay/cases/20260204/range_89768455_96514680.bin",
+      "bytes": 6746226,
+      "sha256": "5ddfcf48ee6d32b32779e185ceb6b8875a3970a7c229d7b4b71a1cb73f77c0b7"
+    },
+    {
+      "file": "data/rhs_replay/cases/20260204/zip_tail.bin",
+      "bytes": 131072,
+      "sha256": "5e34b44de1c4bca6cfb96f43fd2f11648b8942ba1aff9ed52f07ba0c362daafb"
+    }
+  ],
+  "off_offset_max_error_mw": 1.1117663186550539e-12,
+  "on_offset_max_error_mw": 0.0,
+  "pair_difference_max_error_mw": 9.999999747378752e-06,
+  "off_native_mms_max_difference_mw": 4.999999873689376e-06,
+  "on_native_mms_max_difference_mw": 4.9999999873762135e-06
+}
