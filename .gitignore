@@ -74,3 +74,6 @@ node_modules/
 # Local task inputs and line outage reports.
 .codex-attachments/
 reports/line_outage_risk_v1/
+
+# Local browser captures from the valuation study.
+reports/interregional_valuation_research_v3/qa/

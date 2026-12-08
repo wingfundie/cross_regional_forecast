@@ -23,3 +23,7 @@ local_exports/rhs_8_56_virtual_barrels/** -text
 # Preserve the RHS branch study's evidence hashes and offline report.
 reports/rhs_branch_addon/** -text whitespace=cr-at-eol
 reports/rhs_branch_addon/*.html -diff
+
+# Preserve the exact bytes recorded by the congestion study manifest.
+nemic/congestion/** -text whitespace=cr-at-eol
+reports/congestion_drivers/** -text whitespace=cr-at-eol

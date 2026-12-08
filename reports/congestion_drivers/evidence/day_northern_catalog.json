@@ -1,0 +1,872 @@
+{
+  "first_day": "2023-09-01",
+  "last_day": "2026-11-22",
+  "states": [
+    {
+      "id": "I-NQ_630+I-NQ_950_TEST+I-QN_1400_TEST+I-QN_590",
+      "label": "North I-NQ_630 / North I-NQ_950_TEST / South I-QN_1400_TEST / South I-QN_590",
+      "days": 28,
+      "first": "2026-05-13",
+      "last": "2026-06-26",
+      "coverage_class": "active_equation_census"
+    },
+    {
+      "id": "I-NQ_850_TEST+I-QN_1400_TEST",
+      "label": "North I-NQ_850_TEST / South I-QN_1400_TEST",
+      "days": 239,
+      "first": "2024-09-01",
+      "last": "2025-04-28",
+      "coverage_class": "active_equation_census"
+    },
+    {
+      "id": "I-NQ_950_TEST+I-QN_1400_TEST",
+      "label": "North I-NQ_950_TEST / South I-QN_1400_TEST",
+      "days": 350,
+      "first": "2025-10-03",
+      "last": "2026-11-22",
+      "coverage_class": "active_equation_census, invocation_register"
+    },
+    {
+      "id": "I-NQ_950_TEST+I-QN_1400_TEST+I-QN_550",
+      "label": "North I-NQ_950_TEST / South I-QN_1400_TEST / South I-QN_550",
+      "days": 2,
+      "first": "2026-04-30",
+      "last": "2026-05-01",
+      "coverage_class": "active_equation_census"
+    },
+    {
+      "id": "I-QN_1400_TEST",
+      "label": "South I-QN_1400_TEST",
+      "days": 155,
+      "first": "2025-04-30",
+      "last": "2025-10-01",
+      "coverage_class": "active_equation_census"
+    },
+    {
+      "id": "mixed",
+      "label": "Multiple northern operating configurations within the day",
+      "days": 39,
+      "first": "2024-11-28",
+      "last": "2026-11-14",
+      "coverage_class": "active_equation_census, invocation_register"
+    },
+    {
+      "id": "unknown",
+      "label": "Northern operating coverage unavailable",
+      "days": 366,
+      "first": "2023-09-01",
+      "last": "2024-08-31",
+      "coverage_class": "unknown"
+    }
+  ],
+  "source_notes": [
+    "This is a historical operating-family classification, never a numeric transfer capability. Directional SRA unit-count changes are independent.",
+    "Families include explicit QNI numeric directional and summated QNI/Terranora transfer operating or test equations. Other outages, generic constraints and Directlink-only controls remain separate.",
+    "Dispatch coverage is verified using a physical-solution heartbeat. Active includes equations with zero marginal value. Reported limit setters and realised flows do not determine the state.",
+    "Named invocation versions are reconciled by ID and last change, then applied on inclusive interval-ending start/end times. Open ends are used only in covered register months.",
+    "The eq_ prefix means a native numeric equation was observed without both a verified dated set membership and matching equation coefficient. No named-set invocation is inferred for it.",
+    "Mixed dates and unknown dates are ineligible for homogeneous donor transfer. Values are retrospective; original receipt times are unverified."
+  ],
+  "source_hashes": [
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202409010000.zip",
+      "sha256": "e18535edbf7269d028daee6cea93c85925a002613b2b169617d413d72412582d",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202410010000.zip",
+      "sha256": "deb4648019b3f4a35465688c0a87ba91788bd82547f4eb55e27b00f8895ddfc5",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202411010000.zip",
+      "sha256": "8fbd32363cad1e1bf4c77156c0ee6b5f97d09e3109f7f14f8733c2e80ef31d7a",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202412010000.zip",
+      "sha256": "fdcd3c10609b049fef3e3f095b3e821ba0d63a3ae5c860ba9b592022c6d62827",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202501010000.zip",
+      "sha256": "ad030a2ce620e9b031d1083f8cdd73ef9c247d3ccf06011368c1c4da6369b5ad",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202502010000.zip",
+      "sha256": "99676259dda904107656f9eca6871c4fba7a693368885be9ee4d5a37de7a6cc6",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202503010000.zip",
+      "sha256": "55cf577e8e789b7fa75531201105a6faf3287035d2cd63bc7214ed6a729077fb",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202504010000.zip",
+      "sha256": "205ce960d7981e6d0f1bba6f533cecb3291280e8979fd0b3db280a61b7fb8674",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202505010000.zip",
+      "sha256": "3afa39112eeb5f6abcccdadb292499a69b1f6fd8108120a0e452bdf6290d313e",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202506010000.zip",
+      "sha256": "7f298cdfc46687f4ca2b80bbbf5363c0df38de6302d2f0d0165893d41b3376f3",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202507010000.zip",
+      "sha256": "ca07e7ade1af03fe8bb0d0e95fa95210fe84fdfa894ee8afbdd91a11add66323",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202508010000.zip",
+      "sha256": "d36b693b09a1292a930be23a34cf0bcf5e2b81037111c96e8a3ec2aa48aac687",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202509010000.zip",
+      "sha256": "05190bc90f4c692da56fb4c13ac924f523dc93d1a53c58e95962c9fc1a9a4c12",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202510010000.zip",
+      "sha256": "167081759abe5050ba4ba8bec739ffd3c3bbe0c2750349f4d073a62006d9fc57",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202511010000.zip",
+      "sha256": "55b90367a856334a6c737bc0afd09d721d9e80dfa1fed6080b2feb331e36fd77",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202512010000.zip",
+      "sha256": "c19b9951bede1072a5d170854174cbf5d7a0746d5470089c92ba5ca7ca8cc0c8",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202601010000.zip",
+      "sha256": "e9b7759e3620cda930cb181f6dfe9de9fdfdd5a4286a2af7561dbabab3c231bf",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202602010000.zip",
+      "sha256": "f50581aea07ec6eae49cea0cab8b7199adff207802da26a9efa15923dd4765b2",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202603010000.zip",
+      "sha256": "652bb6943cfd1c444cd3011a26255981996fe368eaa7f74336fcff59884ddd6f",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202604010000.zip",
+      "sha256": "cd9ca2d30ec1f59cc61ca41cf50ac1128a45933227f73d06079a7925bdeeda98",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202605010000.zip",
+      "sha256": "258567ede82f831c14028d547e534dfbc49caa67845b4e62b40bfb13def9ac42",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202606010000.zip",
+      "sha256": "e51c9536544d581dfcc724913273b9fd1816b70d6e3df96a183831f405e62f91",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202607010000.zip",
+      "sha256": "4623aff7115a31e9e21a2d489ba5155c8ef6add56f3e2d71fead9b38951c04db",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_ARCHIVE#DISPATCHCONSTRAINT#FILE01#202608010000.zip",
+      "sha256": "bf1a2fa2a340c423a626b5288ddf6d21757862f799702219bdf2a4e988dd9a2f",
+      "role": "complete monthly dispatch equations"
+    },
+    {
+      "path": "data\\pec_limits_v1\\dispatch_sources.csv",
+      "sha256": "4b651c365392c05a5f4c81f487d34a4b6520717f6173cf4bd8330126c1fce623",
+      "role": "manifest of selected native dispatch archives"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202409010000.zip",
+      "sha256": "a2e78e22f92973c56f26e567e8a2857472aa566dad9cdf113b32b85839c7fb77",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202410010000.zip",
+      "sha256": "2d9ddc6b20ece18cae6ee4fac914e4d51508034c0d76edad615e5626bc7730f9",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202411010000.zip",
+      "sha256": "6104f233e4a76dd7a610b940000733ae09abc14ec23f7cf71ff80e96d100f07d",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202412010000.zip",
+      "sha256": "73e330aa6ce6d1aacaaa00724179666d89ae810b78559e8992ef45bc6ec39a11",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202501010000.zip",
+      "sha256": "8399cba4f77bc14b8cb36031e1d5ffdcdc62cb6f6c044c90c0b1d9ecb9385a3f",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202502010000.zip",
+      "sha256": "81b7ab0478059a449fd8d087ae05c8b64127a77a63976fe322f5a35b884d6c63",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202503010000.zip",
+      "sha256": "1434368108a4b72915ba84956e6b7e093a4e5ecfab277f827402a30f9046770f",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202504010000.zip",
+      "sha256": "89049cc47b2a645d2482b35800c76011776b2736d3ed1c7b4258106e4e635417",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202505010000.zip",
+      "sha256": "8aa4b3e3514fc17bf7bfcca579b2958e02bb3b55b2e6289a119f5ad970c66181",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202506010000.zip",
+      "sha256": "da867744bf33ec0223cba388a11edefaedc3ce64a295ccdd2c898538c161937a",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202507010000.zip",
+      "sha256": "c27c82c7fdd56e463975f836e387710f4f46e60231c36f604d74eb9be18ddf44",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202508010000.zip",
+      "sha256": "7169e74806fda66be1ab31b933563a32c69f3261daa34c8f6a281848a288e35b",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202509010000.zip",
+      "sha256": "46db5d9226526e1a91ff17d668aa34da74ce53239114808db2fe059c69daaaeb",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202510010000.zip",
+      "sha256": "a6fa274275c1cf4e7afd2218402c4665ed1c358f224e21eb23e6a9879bfe295e",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202511010000.zip",
+      "sha256": "140eab33be7149c6a2350723d988e91a416368346085314fa90b2e2d3cc628fc",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202512010000.zip",
+      "sha256": "669051ff0cdfc57bf6ef5ce8f9c792507df4d3f0093c5be23b03390f5744bdcb",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202601010000.zip",
+      "sha256": "ee0ad4119a96d74ccb98823a087ede6d60424f31c0a01728daee9005943a8fdb",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202602010000.zip",
+      "sha256": "53eee3ae00baf6962cf5ffd0bae69e36e5dea5f244efe68b84a9c4d4b45ac4e9",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202603010000.zip",
+      "sha256": "6ef5b75703c5920e3da6c0fb47db535d468e791745e93463bf33690063a1739d",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202604010000.zip",
+      "sha256": "18b3f1359d5e85aea64b8ecc0ad8293dbe07ad705097434fe86f5473d52b4b8b",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202605010000.zip",
+      "sha256": "6cb8f67b7603fc69788b9e8ae01a9ea09beeac9cd35704f3f69291ed571a3418",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202606010000.zip",
+      "sha256": "15698169432f8a4d150764419924f33174adccca177cc8e080f4d06ed5913164",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202607010000.zip",
+      "sha256": "8833fd8b004b147b4bb473d515bd64e1aa18da60a8b03f9cbec3e819d1f788de",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\raw\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202608010000.zip",
+      "sha256": "2f317c8711926fa60f2c498f15da5bc07412f0ea38dc38be93a480d1458e8584",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\forecast_experiments\\conditional_regimes_v1\\extension\\GENCONSETINVOKE\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202609010000.parquet",
+      "sha256": "13cfee7a5a3c600c17c493fd1488f729ff4ca41a59382ae6fcb1e05d68ee3598",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202608010000.zip",
+      "sha256": "1f1e25610bbe4ff5ee7188e380a7d9496713d651d4d0d210327f9725e89f9df5",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#GENCONSETINVOKE#FILE01#202610010000.zip",
+      "sha256": "e0ef652ff9212ee648e90170d6397832a129097256525160a4d27948979a676a",
+      "role": "versioned invocation records"
+    },
+    {
+      "path": "data\\nos_regime_v1\\invocation_spells.parquet",
+      "sha256": "1f32e5ea85fe9d8312b573216eb6354980c8074dd67be7259d25ec4edb70a1dd",
+      "role": "comparison with derived two-year clipped spells"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\standing\\GENCONSET.parquet",
+      "sha256": "80528722d59cb59abf3842ef47443a67f0325d6c675d384f667b6fe1a9be4289",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\forecast_experiments\\conditional_regimes_v1\\extension\\GENCONSET\\PUBLIC_ARCHIVE#GENCONSET#FILE01#202609010000.parquet",
+      "sha256": "7878500988ca12ffd5f49ec10f07a5cd53ce55c4a97ccad5029807af5f043c8a",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202209010000.zip",
+      "sha256": "1af62f00c04c10b12b4dff038c2bb0b6cab56eb60af796c05966423945fbf7da",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202210010000.zip",
+      "sha256": "c6ef0cd7551b2c855d306d2192c7c920261efb699ffbf63b8a759248b3065de3",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202211010000.zip",
+      "sha256": "259e499cb4e51de33de88002f38b6e444bc45e1792ffc2a2d068ad866a6ced58",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202212010000.zip",
+      "sha256": "1293facd4bc1e055d224658fcb4eccfbeef4064b641119ec6401225ac040e619",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202301010000.zip",
+      "sha256": "e25e93f20629b503b173e7b51eb9b9b8a27c6f3f8ed12ed582d95e60ebf16a96",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202302010000.zip",
+      "sha256": "c01ea3fad45fe24374386bf406388bf5a01a375a3a98b6fe4754411b464d9ffa",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202303010000.zip",
+      "sha256": "a1ed1c3834f2de1fa8b6b2a515b45e2db29d33a4063a27a6a79dbaa5bdfe2880",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202304010000.zip",
+      "sha256": "cb1b3eccc7deeb505527306bc89d8a5bfd6cc0b685ba564a818f27c6ae75d317",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202305010000.zip",
+      "sha256": "f5e27962d21b8937bc5ea5e9d60044d7e677d6166bd89a757c606de7ca8e49e8",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202306010000.zip",
+      "sha256": "bd1c7e36a93a3e0e204149589cc22628d311396dc8f3424abaa3f3b7ed40b73c",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202307010000.zip",
+      "sha256": "0686b41bbc9765ea4cfff2babdfcd6cc41179663b750b6833c8630e52d2dee9f",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202308010000.zip",
+      "sha256": "6fcdab60c5af28e671db76d236b12c4d4b46fc8dcb60f56da0d702663abee280",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202309010000.zip",
+      "sha256": "b94f148f36bf5521d18f25db6fc0d55ec04b5a3ba5564bd163cf979e9a11a9e2",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202310010000.zip",
+      "sha256": "b62eaf4b22a89efead4e48b662ffc94b58500ed08439a852917dfc664331c5bb",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202311010000.zip",
+      "sha256": "26ba338e9a5afa19134b7dbe317fd676c666a7d7832c704791ebf126850cc4ef",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202312010000.zip",
+      "sha256": "e9614c5fa8630feaa5a867347e22d2e25d4477aa36b5bc0f5562906a0dd34e84",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202401010000.zip",
+      "sha256": "f1d4924cf3f6fd95e9f5292836f2b1c1548f4ad6b6b518640010c0527ca48959",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202402010000.zip",
+      "sha256": "5bd5702d48ea117c172f3c65e57cc499e4a2baf1dd92796df2f367b63b148388",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202403010000.zip",
+      "sha256": "a70e349538e91e68af156556abd3931447f2ed2c0803824448aecd24a236390d",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202404010000.zip",
+      "sha256": "87fd87c024fdce6f468f87a0df5402e6995fd925f8e2f5103c14df3f9c08b19e",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202405010000.zip",
+      "sha256": "150557070974cae4adc5db8b10f8d582c9a97a6830fc0c065c62479c65ee6fdc",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202406010000.zip",
+      "sha256": "6463881a533660d9b38ea60cea981dc842d65de4b11e6a9f542ede54466015e8",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONSET_202407010000.zip",
+      "sha256": "24d53609c0cd4f90340994b4e1b193de953f1433deae7b47425b302c3a487f19",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#GENCONSET#FILE01#202608010000.zip",
+      "sha256": "bb712765c3adc9240557bb9b907422a1c0486c56541a16b72e7783d1a7eddba7",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#GENCONSET#FILE01#202610010000.zip",
+      "sha256": "b4341694182c552157079df283017993d23cc157f70c2b36bc1a12354effffed",
+      "role": "GENCONSET"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\standing\\SPDINTERCONNECTORCONSTRAINT.parquet",
+      "sha256": "bef25d4565820c5d1f41744065c53e040cb6181d89e20a3247767acf91e0252e",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\forecast_experiments\\conditional_regimes_v1\\extension\\SPDINTERCONNECTORCONSTRAINT\\PUBLIC_ARCHIVE#SPDINTERCONNECTORCONSTRAINT#FILE01#202609010000.parquet",
+      "sha256": "ea3922739fb58ac3d2e1cfd34e84e5785df6786ad75836a9ab227ac2e2b9e8b4",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_201504010000.zip",
+      "sha256": "73aa6f82cc61904a930043bc627baf666a9e4919504ad52963355e6efe18fc36",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_201707010000.zip",
+      "sha256": "a44e7816152e0ca17180a57f7de8b27ed6438a0d6bec28cd154367b590ec2c9d",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_201804010000.zip",
+      "sha256": "e41cda99b8b55e46a091c392e26045961278b1d73685e993d63cfd459e500283",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_201808010000.zip",
+      "sha256": "d7e263e60a6a00b7e3d29ffd9b2fe8424b0e3cef9f0a8c4babaded80c732790f",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_201907010000.zip",
+      "sha256": "0681efdf8a99d6046f889fb65652a7daece19eb66636ae17d91d5933ed1d93d5",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_201908010000.zip",
+      "sha256": "96b55b37bd7875be7836652b6da4498c5cf1bb6c98b7e9ba148a60055a3f6d94",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202002010000.zip",
+      "sha256": "1f3be42fdd028e4040eeb74baa6f0be399b49d00e4fd236d4091d442a7c07bc7",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202004010000.zip",
+      "sha256": "1304932d4d154bc64b56be6bb5c78cc23d1958fa8e9229baba49152d5ac3b111",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202010010000.zip",
+      "sha256": "dfc870f6610060ff88abdbf4081983115449522671325fed6c35df1c21108ac3",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202102010000.zip",
+      "sha256": "522bf7c1453aaeeea5f837c6bf85d517756134007efe91fb6ce241b68fcc301e",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202104010000.zip",
+      "sha256": "fb9c70cf269a524a5d54eea812a12f460bbcdb1cad1d39154c556a4c9ad0307d",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202105010000.zip",
+      "sha256": "b006b3bfe5c0b11cbd078695b82baf625bfae6cf87f56fa5bfb29396eadedd09",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202109010000.zip",
+      "sha256": "04f989dee4350e5a49b28f93fa7007d7270ff366b58960ba6d07b40382389a7b",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202201010000.zip",
+      "sha256": "4304462859526f52407b1f35625827b7a048c758cc8057aaeb422c79e9e8b5b9",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202202010000.zip",
+      "sha256": "f7722e58ad448065241db8d659c95ca54469aff4ee5441ede9ec9436877f726b",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202203010000.zip",
+      "sha256": "fb0863944159e129209d4bcdfd2242a92a1c38c27b03db4639c468198d5a5178",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202205010000.zip",
+      "sha256": "d3796ab3dfbd05e7f3ad38977d28a0619bd71fb489c0b6c5806097a4223a1ed3",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202208010000.zip",
+      "sha256": "25f973277b46df7f34fd5bed7929f4b9e69ff27c07818ec06e69a1b9dd866b29",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202209010000.zip",
+      "sha256": "da547f7a06b8b4ccb1f892c0bacb7e3a2b1e800290c598b33c4329865965c679",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202210010000.zip",
+      "sha256": "e7abfeb9eed093ae4358c314fd7ddb2ad1d40d070c80038bbc4de04000d5d85b",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202211010000.zip",
+      "sha256": "f8c650845c5d041410fde7d1eb84c78a9ceebc3dbfae3800eeec6c5bdce91e8c",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202212010000.zip",
+      "sha256": "3123691b1c475460c02b96da0d2002f86355b4ef8ec0d150750c48edb21a7f03",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202301010000.zip",
+      "sha256": "1153049ee2002d2357167ae433361d9d4c375a22e5658d8dfc8de01d8d506abb",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202303010000.zip",
+      "sha256": "8fc8f421b42e9fc7822b14ba8ff3bb08dcb1a2f4bdf1d8f2a37f50d7b19484fc",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202304010000.zip",
+      "sha256": "0f94ace3fdc43bfdc431a95f532540ccc78c2560ca62878ed8962fa92c041740",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202305010000.zip",
+      "sha256": "b5cd87ca28bb90d4f1d9818e12fa32617e097a352875117d9debc368f19480bc",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202308010000.zip",
+      "sha256": "f8609eae5f73a264ff39d56de83b83cb7f366b269afebca949df9edccfb614ce",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202310010000.zip",
+      "sha256": "eed09a137e3f0b32483e1edd8ea09b0e0cabc9fe2e54f701e4725700ecd03e02",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202311010000.zip",
+      "sha256": "9669fcd715bb3bca8a974492aedea02337358dc637794d7a52f688b9e989b565",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202401010000.zip",
+      "sha256": "83c27c35697b211067df68304a43e6d0017f684d9acaccc8086d8a92cc5c9ddc",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202402010000.zip",
+      "sha256": "feaf7abb8a50409bbb3724236af0a3f70538ebc50f0c78521adf35976db98790",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202403010000.zip",
+      "sha256": "526985cbcd80877e3efb2fab52707e725a63998c75b6ec4fe43c800bcc936f4f",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202404010000.zip",
+      "sha256": "1498c76409dc9cde29c4bd797fc299b3364547b2b6d322db2ac13ef1fe0999cd",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202405010000.zip",
+      "sha256": "3ac03df35ae0ebc296aa39f08ccaec76b6d127655b231da6afbc0a54c589b8ec",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202406010000.zip",
+      "sha256": "4fa273297dd1ebd72d7db9f2bf76b88b68e5d18522cb976b7a3573e97e8f6b94",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_SPDINTERCONNECTORCONSTRAINT_202407010000.zip",
+      "sha256": "2e8fc6106549556f5c7baabc5b854656e8c10871a93c96e30a4cc2b7535912e2",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#SPDINTERCONNECTORCONSTRAINT#FILE01#202608010000.zip",
+      "sha256": "202de5638760dae1509efb2d1ad6d0e4e2dfdadb75d0c9b76ee8b3c2d2d896cc",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#SPDINTERCONNECTORCONSTRAINT#FILE01#202610010000.zip",
+      "sha256": "7157063639256587aff88b5a8ca9314bdf1811d16bf34b8def19bf298511a187",
+      "role": "SPDINTERCONNECTORCONSTRAINT"
+    },
+    {
+      "path": "data\\constraint_qni_2y\\standing\\GENCONDATA.parquet",
+      "sha256": "bcdb6f02efb2ed921661dade28ed667f7482572f02432224a45bd993f4bb6d22",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_201504010000.zip",
+      "sha256": "f102463fbc61e7b40bd21e8955c548b41f1643381a0dfcbc8abf1d7f27171d88",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_201707010000.zip",
+      "sha256": "14c0a699e2e4956c3ccd43ac3581e1f613d675b7ea67f05f2fc651eda0ff06d3",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_201804010000.zip",
+      "sha256": "3055f9f6709e208e76da298f5ec59c92f9d1c386524ea69491533e85f2c33c2d",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_201808010000.zip",
+      "sha256": "5aedb1147bd75a723d16c0def3c17e73bbf2b95aec49339656eb3fcd55cee529",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_201907010000.zip",
+      "sha256": "50b2ed7be92ecb617157a9218cb88b82ba5823aed110a60b67679973a5827c0c",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_201908010000.zip",
+      "sha256": "207f1fe8dc13fabedba00ae4b1444b263bca5a59d127e89a9539feeb3bffe3d7",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202002010000.zip",
+      "sha256": "134e9d29b5237d8cd4ed2a636d4887d6f2d2ce2fc050999bddd0d1bb905ea76d",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202004010000.zip",
+      "sha256": "956c81903e81ab2f55dce71a5ef4c642c0f3256882e9725d4af96027cb115cb6",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202010010000.zip",
+      "sha256": "fc58a1a765457c944de8e00bfb76872500a7b0e5174cd0b6473050cfbe4e9a54",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202102010000.zip",
+      "sha256": "cc6625315d51676b3c2880b315e604b010db87f1dca82082eff11317b96fcbf6",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202104010000.zip",
+      "sha256": "f05cbe2ae970fc5f6d3992db524b68ec94c8f03fd33c896586c7b56051549552",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202105010000.zip",
+      "sha256": "e60cabae730f99eefc878ecf56d60b1cfde228285566e173c09c1c1301d067bc",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202109010000.zip",
+      "sha256": "e02e8c20f40bfbab33ba258f7398a5d4c36acbe504d75ffbe29258ba838ac78f",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202201010000.zip",
+      "sha256": "ac838f0f944a77e5c26feb67e522a02e30d6ba0b524ddba25258faa01e0f3fd3",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202202010000.zip",
+      "sha256": "a0e39f6ef01064635b43c66b7972ef96eb30ad4ab2f4a268f7b27ebdae91acdb",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202203010000.zip",
+      "sha256": "daefb9d2991297a293cff28af7681851dab7ae8e8343dc2ac27b7475a1446038",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202205010000.zip",
+      "sha256": "d71799e6c0174c8255c88063c4ae9f67a7a6b6d69c5038c6f5d6e6565752cf2f",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202208010000.zip",
+      "sha256": "6479b39b55373564a97b8f813f1296842182ff0aa550956a3e4bb3bda410a668",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202209010000.zip",
+      "sha256": "cb45fac2568ab8af59f11760667c28fae69ea2d78e9cabf566e5d50ce72c2848",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202210010000.zip",
+      "sha256": "0777782bf7dbe56f798dc5c880dfd0ca02249e8fa2f06214daca4e7f4e020709",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202211010000.zip",
+      "sha256": "6698c5c22d983501f788185c9ef9721678f082174cf9bfd8560e69c08e1919ee",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202212010000.zip",
+      "sha256": "feb5f11b4f17da6a47f4a168195aa241586d5f1d4ffdb4e938dc7b15b4ccf645",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202301010000.zip",
+      "sha256": "df82841cd54e0b8b1b543bb25debff43b132f2980a65876769dceca18e99b768",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202303010000.zip",
+      "sha256": "01fc5609ffbc1aab8fbdc1a33e5439e38fb9d59000f0b67c00109459b766eb0e",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202304010000.zip",
+      "sha256": "d274295b7c20336d5825dae7da49ebaccc2787320f8272a3561cdeeee30924e9",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202305010000.zip",
+      "sha256": "79d97cf9883c06a7d6f149fa959fa6b507a1c13acb75a04383bdb6b71c2f555a",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202308010000.zip",
+      "sha256": "73044ed212a994dd804171b681b310b94cf9574323857e612bbef7ea5bbf72cd",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202310010000.zip",
+      "sha256": "fe68d28d9431674e05e6eefc7e50187955dd325e80b4b0de57a2741ef361d5a7",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202311010000.zip",
+      "sha256": "1d369448f06f7b1591252e3b49bcac009fbd5b3fc9080cd842eb09230e4186cc",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202401010000.zip",
+      "sha256": "a9a09cc1250169e7360ae5a3ce1ba9a9fabfb19186514231dbc2a08444e5a2d1",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202402010000.zip",
+      "sha256": "655399c1f48d1aba9a0b0b3a58a46065cf8090023cc4af4262beacf52e346e88",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202403010000.zip",
+      "sha256": "f3fb3ee28cfa549c912e66bfa2eadb9b2e73d3478374b8c248feb234068bf320",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202404010000.zip",
+      "sha256": "4010227c0fce444b132409ea69c14868b8c8f725bf790028a8f4ba7c98b58fdc",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202405010000.zip",
+      "sha256": "069447bca2c3ed1fc8601fbb53d357489e47ebf4e4c945444641cef5ddfff6d3",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202406010000.zip",
+      "sha256": "f1e48fb044ab611578325a8d60ece8660604d7f09c55e19f46ffa921e3b16c11",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\line_outage_risk_v1\\raw\\supplements\\PUBLIC_DVD_GENCONDATA_202407010000.zip",
+      "sha256": "1c1816934ff5b9fcafe5eeb80237f79ec1a2718b2bfbe0148c872b0c3b371da9",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#GENCONDATA#FILE01#202608010000.zip",
+      "sha256": "92226c28b0e04953404f09955b30fbfcb050e6d3c0605dcaa7f83aa6d4092877",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#GENCONDATA#FILE01#202609010000.zip",
+      "sha256": "d9c474215596afb53bfcdc61d4bc9b5d906bb710e7e50f50038ceefbe21d9617",
+      "role": "GENCONDATA"
+    },
+    {
+      "path": "data\\pec_limits_v1\\raw\\standing\\PUBLIC_ARCHIVE#GENCONDATA#FILE01#202610010000.zip",
+      "sha256": "9a91dfadaeffa1f0743bd63e3f0fc44656849a65e5751010bf0968851f72fbe5",
+      "role": "GENCONDATA"
+    }
+  ]
+}
