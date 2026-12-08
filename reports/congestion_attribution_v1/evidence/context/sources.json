@@ -1,0 +1,30 @@
+[
+  {
+    "canonical_url": "https://www.aemo.com.au/-/media/files/gas/sttm/data/sttm-price-and-withdrawals.xlsx",
+    "read_url": "https://web.archive.org/web/20261208154945id_/https://www.aemo.com.au/-/media/files/gas/sttm/data/sttm-price-and-withdrawals.xlsx",
+    "bytes": 1699764,
+    "sha256": "d239b47789f938412a2748a4ff65c5d5b237c4aadf124a82d9361bd7edd5ef3e",
+    "retrieved": "2026-12-08"
+  },
+  {
+    "canonical_url": "https://www.aemo.com.au/-/media/files/gas/dwgm/dwgm-prices-and-demand.xlsx",
+    "read_url": "https://web.archive.org/web/20261208155329id_/https://www.aemo.com.au/-/media/files/gas/dwgm/dwgm-prices-and-demand.xlsx",
+    "bytes": 940388,
+    "sha256": "d99624b916c5a8c5d170af8d0aad88cb5c3401bfc497f0f86e1ddd898d497b4b",
+    "retrieved": "2026-12-08"
+  },
+  {
+    "canonical_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+    "read_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+    "bytes": 588632,
+    "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+    "retrieved": "2026-12-08"
+  },
+  {
+    "canonical_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXUSAL",
+    "read_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXUSAL",
+    "bytes": 12102,
+    "sha256": "28f4c340f8e7375943ae91122ba82dfecb1e7907c5146fb05395c5d4ce63b101",
+    "retrieved": "2026-12-08"
+  }
+]

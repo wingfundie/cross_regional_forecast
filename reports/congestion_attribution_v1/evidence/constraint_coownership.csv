@@ -1,0 +1,102 @@
+level,link,direction,band,rank,constraint,atlas_family,weighting,portfolio,share,residue_aud,band_residue_aud,residue_share,window,weight
+constraint,VNI,VICNSW,energy,1,V^^N_NIL_1,Voltage Stability,|coefficient| x registered MW,AGL,0.1267904796,68893627.08,207273818.5,0.3323797843,2024-09-01 to 2026-07-01,375.826
+constraint,VNI,VICNSW,energy,1,V^^N_NIL_1,Voltage Stability,|coefficient| x registered MW,Alinta,0.006308722568,68893627.08,207273818.5,0.3323797843,2024-09-01 to 2026-07-01,18.7
+constraint,VNI,VICNSW,energy,1,V^^N_NIL_1,Voltage Stability,|coefficient| x registered MW,EnergyAustralia,0.00189261677,68893627.08,207273818.5,0.3323797843,2024-09-01 to 2026-07-01,5.61
+constraint,VNI,VICNSW,energy,1,V^^N_NIL_1,Voltage Stability,|coefficient| x registered MW,Origin,0.1057328408,68893627.08,207273818.5,0.3323797843,2024-09-01 to 2026-07-01,313.408
+constraint,VNI,VICNSW,energy,1,V^^N_NIL_1,Voltage Stability,|coefficient| x registered MW,Other,0.4643914782,68893627.08,207273818.5,0.3323797843,2024-09-01 to 2026-07-01,1376.526
+constraint,VNI,VICNSW,energy,1,V^^N_NIL_1,Voltage Stability,|coefficient| x registered MW,Snowy Hydro,0.2948838622,68893627.08,207273818.5,0.3323797843,2024-09-01 to 2026-07-01,874.08
+constraint,VNI,VICNSW,cap,1,N>>NIL_1_7,not in atlas top list,|coefficient| x registered MW,AGL,0.008491791759,5966860.639,20107132.91,0.2967534291,2024-09-01 to 2026-07-01,63.80408705
+constraint,VNI,VICNSW,cap,1,N>>NIL_1_7,not in atlas top list,|coefficient| x registered MW,EnergyAustralia,0.01051644301,5966860.639,20107132.91,0.2967534291,2024-09-01 to 2026-07-01,79.01654494
+constraint,VNI,VICNSW,cap,1,N>>NIL_1_7,not in atlas top list,|coefficient| x registered MW,Origin,0.07989793752,5966860.639,20107132.91,0.2967534291,2024-09-01 to 2026-07-01,600.3226534
+constraint,VNI,VICNSW,cap,1,N>>NIL_1_7,not in atlas top list,|coefficient| x registered MW,Other,0.5309609585,5966860.639,20107132.91,0.2967534291,2024-09-01 to 2026-07-01,3989.438292
+constraint,VNI,VICNSW,cap,1,N>>NIL_1_7,not in atlas top list,|coefficient| x registered MW,Snowy Hydro,0.3701328692,5966860.639,20107132.91,0.2967534291,2024-09-01 to 2026-07-01,2781.037321
+constraint,VNI,NSWVIC,energy,1,N^^V_NIL_1,Voltage Stability,|coefficient| x registered MW,AGL,0.03779417784,13946984.38,29324498.59,0.4756086225,2024-09-01 to 2026-07-01,120.69
+constraint,VNI,NSWVIC,energy,1,N^^V_NIL_1,Voltage Stability,|coefficient| x registered MW,EnergyAustralia,0.01070975957,13946984.38,29324498.59,0.4756086225,2024-09-01 to 2026-07-01,34.2
+constraint,VNI,NSWVIC,energy,1,N^^V_NIL_1,Voltage Stability,|coefficient| x registered MW,Origin,0.1020946974,13946984.38,29324498.59,0.4756086225,2024-09-01 to 2026-07-01,326.024
+constraint,VNI,NSWVIC,energy,1,N^^V_NIL_1,Voltage Stability,|coefficient| x registered MW,Other,0.2506982481,13946984.38,29324498.59,0.4756086225,2024-09-01 to 2026-07-01,800.567
+constraint,VNI,NSWVIC,energy,1,N^^V_NIL_1,Voltage Stability,|coefficient| x registered MW,Snowy Hydro,0.598703117,13946984.38,29324498.59,0.4756086225,2024-09-01 to 2026-07-01,1911.868
+constraint,VNI,NSWVIC,cap,1,N^^V_CTMN_1,Voltage Stability,|coefficient| x registered MW,AGL,0.03779417784,2095095.7,5078950.007,0.4125056748,2024-09-01 to 2026-07-01,120.69
+constraint,VNI,NSWVIC,cap,1,N^^V_CTMN_1,Voltage Stability,|coefficient| x registered MW,EnergyAustralia,0.01070975957,2095095.7,5078950.007,0.4125056748,2024-09-01 to 2026-07-01,34.2
+constraint,VNI,NSWVIC,cap,1,N^^V_CTMN_1,Voltage Stability,|coefficient| x registered MW,Origin,0.1020946974,2095095.7,5078950.007,0.4125056748,2024-09-01 to 2026-07-01,326.024
+constraint,VNI,NSWVIC,cap,1,N^^V_CTMN_1,Voltage Stability,|coefficient| x registered MW,Other,0.2506982481,2095095.7,5078950.007,0.4125056748,2024-09-01 to 2026-07-01,800.567
+constraint,VNI,NSWVIC,cap,1,N^^V_CTMN_1,Voltage Stability,|coefficient| x registered MW,Snowy Hydro,0.598703117,2095095.7,5078950.007,0.4125056748,2024-09-01 to 2026-07-01,1911.868
+link,VNI,VICNSW,,,,,atlas rent-weighted MW,AGL,0.008732248624,,,,,4312120.531
+link,VNI,VICNSW,,,,,atlas rent-weighted MW,EnergyAustralia,0.02969428939,,,,,14663503.12
+link,VNI,VICNSW,,,,,atlas rent-weighted MW,Origin,0.05233917556,,,,,25845901.01
+link,VNI,VICNSW,,,,,atlas rent-weighted MW,Other,0.600831273,,,,,296699851.3
+link,VNI,VICNSW,,,,,atlas rent-weighted MW,Snowy Hydro,0.3084030134,,,,,152294216.9
+link,VNI,NSWVIC,,,,,atlas rent-weighted MW,AGL,0.008732248624,,,,,4312120.531
+link,VNI,NSWVIC,,,,,atlas rent-weighted MW,EnergyAustralia,0.02969428939,,,,,14663503.12
+link,VNI,NSWVIC,,,,,atlas rent-weighted MW,Origin,0.05233917556,,,,,25845901.01
+link,VNI,NSWVIC,,,,,atlas rent-weighted MW,Other,0.600831273,,,,,296699851.3
+link,VNI,NSWVIC,,,,,atlas rent-weighted MW,Snowy Hydro,0.3084030134,,,,,152294216.9
+constraint,QNI,NSWQLD,energy,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,AGL,0.2720750475,13594647.95,23565434.54,0.5768893388,2024-09-01 to 2026-07-01,2101.63362
+constraint,QNI,NSWQLD,energy,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,EnergyAustralia,0.03725796754,13594647.95,23565434.54,0.5768893388,2024-09-01 to 2026-07-01,287.7977894
+constraint,QNI,NSWQLD,energy,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,Origin,0.1307938462,13594647.95,23565434.54,0.5768893388,2024-09-01 to 2026-07-01,1010.312217
+constraint,QNI,NSWQLD,energy,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,Other,0.4598215294,13594647.95,23565434.54,0.5768893388,2024-09-01 to 2026-07-01,3551.874362
+constraint,QNI,NSWQLD,energy,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,Snowy Hydro,0.1000516094,13594647.95,23565434.54,0.5768893388,2024-09-01 to 2026-07-01,772.8449487
+constraint,QNI,NSWQLD,cap,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,AGL,0.2720750475,7205596.61,8027333.231,0.8976326761,2024-09-01 to 2026-07-01,2101.63362
+constraint,QNI,NSWQLD,cap,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,EnergyAustralia,0.03725796754,7205596.61,8027333.231,0.8976326761,2024-09-01 to 2026-07-01,287.7977894
+constraint,QNI,NSWQLD,cap,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,Origin,0.1307938462,7205596.61,8027333.231,0.8976326761,2024-09-01 to 2026-07-01,1010.312217
+constraint,QNI,NSWQLD,cap,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,Other,0.4598215294,7205596.61,8027333.231,0.8976326761,2024-09-01 to 2026-07-01,3551.874362
+constraint,QNI,NSWQLD,cap,1,N>>NIL_33_34,Thermal,|coefficient| x registered MW,Snowy Hydro,0.1000516094,7205596.61,8027333.231,0.8976326761,2024-09-01 to 2026-07-01,772.8449487
+constraint,QNI,QLDNSW,energy,1,QN+RAISE_NIL,FCAS / Frequency,no generator terms on the left-hand side,none,,27531852.4,112876142.5,0.2439120596,2024-09-01 to 2026-07-01,0
+constraint,QNI,QLDNSW,energy,2,N>>NIL_964_84_S,Thermal,|coefficient| x registered MW,Other,0.9978087915,23508299.57,112876142.5,0.2082663267,2024-09-01 to 2026-07-01,1522.86193
+constraint,QNI,QLDNSW,energy,2,N>>NIL_964_84_S,Thermal,|coefficient| x registered MW,Snowy Hydro,0.0021912085,23508299.57,112876142.5,0.2082663267,2024-09-01 to 2026-07-01,3.344235925
+constraint,QNI,QLDNSW,cap,1,QN+RAISE_NIL,FCAS / Frequency,no generator terms on the left-hand side,none,,81492494.99,177834324.3,0.4582495271,2024-09-01 to 2026-07-01,0
+constraint,QNI,QLDNSW,cap,2,N>>NIL_85_86_S,Thermal,|coefficient| x registered MW,Other,1,29907241.17,177834324.3,0.1681747396,2024-09-01 to 2026-07-01,1326.118661
+link,QNI,NSWQLD,,,,,atlas rent-weighted MW,EnergyAustralia,0.0655223196,,,,,22314979.74
+link,QNI,NSWQLD,,,,,atlas rent-weighted MW,Origin,0.04981194285,,,,,16964486.33
+link,QNI,NSWQLD,,,,,atlas rent-weighted MW,Other,0.5774590131,,,,,196665598.2
+link,QNI,NSWQLD,,,,,atlas rent-weighted MW,Snowy Hydro,0.3072067244,,,,,104625597.4
+link,QNI,QLDNSW,,,,,atlas rent-weighted MW,EnergyAustralia,0.0655223196,,,,,22314979.74
+link,QNI,QLDNSW,,,,,atlas rent-weighted MW,Origin,0.04981194285,,,,,16964486.33
+link,QNI,QLDNSW,,,,,atlas rent-weighted MW,Other,0.5774590131,,,,,196665598.2
+link,QNI,QLDNSW,,,,,atlas rent-weighted MW,Snowy Hydro,0.3072067244,,,,,104625597.4
+constraint,Heywood,VICSA,energy,1,VS_600_TEST,Other,|coefficient| x registered MW,AGL,0.02974026004,23110718.51,74541736.94,0.3100372953,2024-09-01 to 2026-07-01,21.06442105
+constraint,Heywood,VICSA,energy,1,VS_600_TEST,Other,|coefficient| x registered MW,Alinta,0.04153132081,23110718.51,74541736.94,0.3100372953,2024-09-01 to 2026-07-01,29.41578947
+constraint,Heywood,VICSA,energy,1,VS_600_TEST,Other,|coefficient| x registered MW,EnergyAustralia,0.007267423823,23110718.51,74541736.94,0.3100372953,2024-09-01 to 2026-07-01,5.147368421
+constraint,Heywood,VICSA,energy,1,VS_600_TEST,Other,|coefficient| x registered MW,Other,0.9214609953,23110718.51,74541736.94,0.3100372953,2024-09-01 to 2026-07-01,652.6520737
+constraint,Heywood,VICSA,cap,1,VS_600_TEST,Other,|coefficient| x registered MW,AGL,0.02974026004,40679013.89,92438672.24,0.4400648874,2024-09-01 to 2026-07-01,21.06442105
+constraint,Heywood,VICSA,cap,1,VS_600_TEST,Other,|coefficient| x registered MW,Alinta,0.04153132081,40679013.89,92438672.24,0.4400648874,2024-09-01 to 2026-07-01,29.41578947
+constraint,Heywood,VICSA,cap,1,VS_600_TEST,Other,|coefficient| x registered MW,EnergyAustralia,0.007267423823,40679013.89,92438672.24,0.4400648874,2024-09-01 to 2026-07-01,5.147368421
+constraint,Heywood,VICSA,cap,1,VS_600_TEST,Other,|coefficient| x registered MW,Other,0.9214609953,40679013.89,92438672.24,0.4400648874,2024-09-01 to 2026-07-01,652.6520737
+constraint,Heywood,SAVIC,energy,1,S>>BDBU_TUTB_TUTB_1,not in atlas top list,|coefficient| x registered MW,Origin,0.08742760898,2457861.877,19648936,0.1250888026,2024-09-01 to 2026-07-01,76.72
+constraint,Heywood,SAVIC,energy,1,S>>BDBU_TUTB_TUTB_1,not in atlas top list,|coefficient| x registered MW,Other,0.912572391,2457861.877,19648936,0.1250888026,2024-09-01 to 2026-07-01,800.806
+constraint,Heywood,SAVIC,cap,1,SV_550_TEST,not in atlas top list,|coefficient| x registered MW,Origin,0.1509355401,545960.6029,1506915.931,0.3623032921,2024-09-01 to 2026-07-01,11.6
+constraint,Heywood,SAVIC,cap,1,SV_550_TEST,not in atlas top list,|coefficient| x registered MW,Other,0.8490644599,545960.6029,1506915.931,0.3623032921,2024-09-01 to 2026-07-01,65.254
+link,Heywood,VICSA,,,,,atlas rent-weighted MW,AGL,0.03107026331,,,,,2844039.637
+link,Heywood,VICSA,,,,,atlas rent-weighted MW,Alinta,0.04545138387,,,,,4160426.193
+link,Heywood,VICSA,,,,,atlas rent-weighted MW,EnergyAustralia,0.01190374517,,,,,1089618.159
+link,Heywood,VICSA,,,,,atlas rent-weighted MW,Other,0.8869926463,,,,,81191530.91
+link,Heywood,VICSA,,,,,atlas rent-weighted MW,Snowy Hydro,0.02458196138,,,,,2250128.1
+link,Heywood,SAVIC,,,,,atlas rent-weighted MW,AGL,0.03107026331,,,,,2844039.637
+link,Heywood,SAVIC,,,,,atlas rent-weighted MW,Alinta,0.04545138387,,,,,4160426.193
+link,Heywood,SAVIC,,,,,atlas rent-weighted MW,EnergyAustralia,0.01190374517,,,,,1089618.159
+link,Heywood,SAVIC,,,,,atlas rent-weighted MW,Other,0.8869926463,,,,,81191530.91
+link,Heywood,SAVIC,,,,,atlas rent-weighted MW,Snowy Hydro,0.02458196138,,,,,2250128.1
+constraint,Basslink,TASVIC,energy,1,F_MAIN++GFT_TG_R1,not in atlas top list,no generator terms on the left-hand side,none,,12706841.46,20829500.1,0.6100406344,2024-09-01 to 2026-07-01,0
+constraint,Basslink,TASVIC,energy,2,F_MAIN++APD_TL_L1,not in atlas top list,no generator terms on the left-hand side,none,,3184798.737,20829500.1,0.152898472,2024-09-01 to 2026-07-01,0
+constraint,Basslink,TASVIC,energy,3,F_MAIN++MREH_TL_L6,not in atlas top list,|coefficient| x registered MW,Other,1,1514087.181,20829500.1,0.07268955925,2024-09-01 to 2026-07-01,645
+constraint,Basslink,TASVIC,cap,1,F_MAIN++GFT_TG_R1,not in atlas top list,no generator terms on the left-hand side,none,,23790971.06,24344721.76,0.9772537677,2024-09-01 to 2026-07-01,0
+constraint,Basslink,TASVIC,cap,2,F_MAIN++MREH_TL_L6,not in atlas top list,|coefficient| x registered MW,Other,1,239574.7974,24344721.76,0.009840933889,2024-09-01 to 2026-07-01,645
+constraint,Basslink,VICTAS,energy,1,F_MAIN++NIL_MG_R1,not in atlas top list,no generator terms on the left-hand side,none,,61522560.36,142777588.2,0.4308978822,2024-09-01 to 2026-07-01,0
+constraint,Basslink,VICTAS,energy,2,F_T++NIL_ML_RECL_L5,not in atlas top list,no generator terms on the left-hand side,none,,39528174.23,142777588.2,0.2768513934,2024-09-01 to 2026-07-01,0
+constraint,Basslink,VICTAS,energy,3,F_MAIN++MREH_TG_R6,not in atlas top list,|coefficient| x registered MW,Other,1,27453364.47,142777588.2,0.1922806291,2024-09-01 to 2026-07-01,645
+constraint,Basslink,VICTAS,cap,1,V::N_NIL_V2,Transient Stability,|coefficient| x registered MW,AGL,0.1344633334,492217.1442,1757849.165,0.2800110237,2024-09-01 to 2026-07-01,1889.753769
+constraint,Basslink,VICTAS,cap,1,V::N_NIL_V2,Transient Stability,|coefficient| x registered MW,Alinta,0.01590986697,492217.1442,1757849.165,0.2800110237,2024-09-01 to 2026-07-01,223.5979899
+constraint,Basslink,VICTAS,cap,1,V::N_NIL_V2,Transient Stability,|coefficient| x registered MW,EnergyAustralia,0.07671748151,492217.1442,1757849.165,0.2800110237,2024-09-01 to 2026-07-01,1078.190955
+constraint,Basslink,VICTAS,cap,1,V::N_NIL_V2,Transient Stability,|coefficient| x registered MW,Other,0.5621293249,492217.1442,1757849.165,0.2800110237,2024-09-01 to 2026-07-01,7900.190955
+constraint,Basslink,VICTAS,cap,1,V::N_NIL_V2,Transient Stability,|coefficient| x registered MW,Snowy Hydro,0.2107799932,492217.1442,1757849.165,0.2800110237,2024-09-01 to 2026-07-01,2962.311558
+link,Basslink,TASVIC,,,,,atlas rent-weighted MW,AGL,0.06318190749,,,,,1583900.986
+link,Basslink,TASVIC,,,,,atlas rent-weighted MW,Alinta,0.03934352687,,,,,986298.9817
+link,Basslink,TASVIC,,,,,atlas rent-weighted MW,EnergyAustralia,0.00782313066,,,,,196117.2883
+link,Basslink,TASVIC,,,,,atlas rent-weighted MW,Origin,0.01452610947,,,,,364153.6009
+link,Basslink,TASVIC,,,,,atlas rent-weighted MW,Other,0.8413773863,,,,,21092406.43
+link,Basslink,TASVIC,,,,,atlas rent-weighted MW,Snowy Hydro,0.03374793921,,,,,846023.7485
+link,Basslink,VICTAS,,,,,atlas rent-weighted MW,AGL,0.06318190749,,,,,1583900.986
+link,Basslink,VICTAS,,,,,atlas rent-weighted MW,Alinta,0.03934352687,,,,,986298.9817
+link,Basslink,VICTAS,,,,,atlas rent-weighted MW,EnergyAustralia,0.00782313066,,,,,196117.2883
+link,Basslink,VICTAS,,,,,atlas rent-weighted MW,Origin,0.01452610947,,,,,364153.6009
+link,Basslink,VICTAS,,,,,atlas rent-weighted MW,Other,0.8413773863,,,,,21092406.43
+link,Basslink,VICTAS,,,,,atlas rent-weighted MW,Snowy Hydro,0.03374793921,,,,,846023.7485
