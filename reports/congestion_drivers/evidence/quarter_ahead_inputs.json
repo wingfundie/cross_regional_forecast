@@ -1,0 +1,7 @@
+{
+  "data/valuation_v2/panel/prices.parquet": "3e32205e7afc925e7ebbe3329609ecbd1717cb21a425ec72b6dd10115b7cd692",
+  "data/valuation_v2/settlement/directional_5min.parquet": "0a0919a4bace10ca8d0639297a0678016962b66983187407ef98351577cf0292",
+  "rebid_mistress/data/results/effective.parquet": "52c1d54129312de372d76190f772b9ecfa07d2f20bde01694e9b909e0b0e70a5",
+  "rebid_mistress/data/results/units.parquet": "ad4b2531f4d82612ebfd072b09a889c1d9c83aff914af840abd7d22645d50cda",
+  "station_modelling/nem_coal_prices_reviewed.csv": "9a66b7475b07857eb34ae00ee6572041616ec804cc07d8827a649195bf381e02"
+}

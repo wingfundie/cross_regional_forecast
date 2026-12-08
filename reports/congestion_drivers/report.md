@@ -1,6 +1,6 @@
 # The conditions behind congestion
 
-Five-region operating days, dated dispatch interventions and the cash flow of a directional settlement residue auction unit.
+How regional fuel costs, offers and transfer conditions shape the cash earned by a quarterly settlement residue unit and its regional cap hedge.
 
 Operating-day panel **1,178** · Replay checks passed **2/12** · Quarterly market panel **1,790** · Simulation length **7 days**
 
@@ -9,6 +9,8 @@ Operating-day panel **1,178** · Replay checks passed **2/12** · Quarterly mark
 - On 261 matched pairs of days, higher NSW evening residual demand coincided with an extra 30 MW flowing from Victoria to NSW and a $54.40/MWh wider evening spread. Forward unit income over the whole day fell by $11.55 on average. [1]
 - On 121 matched days, VNI flow error averaged 238 MW for AEMO predispatch and 310 MW for the five-region analogue. Spread error averaged $20.55/MWh and $19.05/MWh respectively. The analogue had access to realised regional conditions. [2]
 - Across 438 tranche-direction observations in 11 delivery quarters, the block model missed gross payout by $10,123 per unit on average. The preceding tranche price missed by $7,389. [3]
+- NSW-only cap events earned 41.2% of Queensland-to-NSW residue and 11.2% of Victoria-to-NSW residue across 19 pre-loop quarters. [16]
+- Across ten later quarters, the cap-difference hedge reduced mean absolute cash mismatch by A$3,588 per Queensland-to-NSW unit and increased it by A$3,143 per Victoria-to-NSW unit. [16]
 
 ## The interval that earns the residue
 
@@ -618,11 +620,90 @@ Repeated tranches for a delivery quarter ultimately settle against the same dire
 
 Across all directions, the model’s nominal 80% interval contained 34.5% of settled payouts. Drawing more paths from the same weeks would improve numerical precision under those weights. It would leave the historical range of scarcity events and network configurations unchanged. A scenario value can quantify the exposure to a specified operating view even when the probability assigned to that view remains poorly measured. [3, 8]
 
+## Which megawatts set the price of an import?
+
+A quarter-ahead view can start with the cost of replacing one regional megawatt. Apply a delivered fuel price and heat rate to each group of available plants. Place the resulting costs alongside the offers that met residual demand at similar times of day. A fuel differential matters most when one of the affected plants supplies the next increment and the border can carry some of its output.
+
+Across the reviewed active stations, the median base coal assumption was A$5.25/GJ in NSW, A$2.30/GJ in Queensland and A$0.72/GJ in Victoria. At an illustrative common heat rate of 10 GJ/MWh, the NSW premium would add A$29.50/MWh of fuel cost against Queensland. The equal heat rate isolates the fuel assumption. Actual Victorian brown-coal units have their own efficiencies, and each region’s marginal unit depends on outages, mine arrangements and remaining headroom. [13]
+
+![Coal procurement assumptions by region](figures/exhibit-21.png)
+
+*Coal procurement assumptions by region. Real June 2025 A$/GJ · evidence to 19 September 2026. Equal-weight station medians in each scenario. NSW has four active stations, Queensland eight and Victoria three. The cases describe analyst assumptions.*
+
+Gas affects a different part of the stack. The Sydney hub averaged A$12.82/GJ against A$12.02/GJ in Victoria in October–December 2025. By January–March 2026 the spread had narrowed to A$0.15/GJ, or A$1.50/MWh at the illustrative heat rate, down from A$8.00/MWh. For an evening when a gas unit might set price, add transport, contract basis and the cost of calling on limited gas. For an hour covered by renewables and coal, the same hub repricing may have little effect on the regional spread. [14]
+
+## How much supply is actually offered below the cap strike?
+
+On the trading day beginning 10 October 2026, the Queensland coal, gas and battery cohort offered an average of 6,356 MW at or below A$300/MWh in the hour starting at noon. By 18:00 it offered 8,225 MW. The corresponding NSW volumes were 3,306 and 5,297 MW. Both regions added lower-priced supply into the evening. Whether Queensland could cover the next NSW megawatt still depended on regional demand, other technologies, dispatch constraints and transfer headroom. [15]
+
+![The evening offer stack on one trading day](figures/exhibit-22.png)
+
+*The evening offer stack on one trading day. MW · 04:00 on 10 October to 04:00 on 11 October 2026. Generation-side energy offers only. Each unit’s low-priced MW is capped at its declared maximum availability before aggregation. Hourly values average twelve dispatch-effective observations.*
+
+Mount Piper 1 illustrates the distinction between repricing and adding physical supply. Its 07:17:45 rebid cited the price event and moved existing MW into lower bands while declared maximum availability stayed unchanged. A portfolio short NSW caps can benefit from covering local scarcity with NSW generation. Queensland generation owned by the same group may earn a different price when exports bind. A constraint equation identifies which units can tighten or relieve the transfer. It does not disclose who sold the cap or why each unit rebid. Treat bidding rights, regional generation and observed offer changes as evidence, and vary private hedge cover as an assumption. [12] [15]
+
+## When regional scarcity reaches the auction pool
+
+Only 5,148 of the 499,392 five-minute intervals had NSW above A$300/MWh while Queensland remained at or below it. Those intervals supplied 41.2% of the Queensland-to-NSW gross positive pool. Against Victoria, 6,959 NSW-only exceedances supplied 11.2% of the Victorian import pool. The count of expensive intervals alone gives the opposite ranking. Median signed flow towards NSW during the respective events was 845 MW and 403 MW. The counterpart price, flow and settlement allocation determine the dollars that accrue. [16]
+
+![Which side exceeded A$300/MWh when the pool earned cash?](figures/exhibit-23.png)
+
+*Which side exceeded A$300/MWh when the pool earned cash?. Share of positive settled residue · October 2021 to June 2026. Each direction sums to 100%. The Queensland border pools QNI and Directlink. The SA border pools Heywood and Murraylink.*
+
+Timing further distinguishes the two routes into NSW. The five hours from 16:00 to 21:00 accounted for 37.5% of Queensland-to-NSW residue and 21.9% of Victoria-to-NSW residue. Restrict those hours to NSW-only cap events and the shares fall to 21.8% and 5.0% of each route’s full-sample cash. A view on evening demand therefore needs both the probability of NSW-only scarcity and the distribution of import volume when that state occurs. [16]
+
+![The hour in which an import earns its residue](figures/exhibit-24.png)
+
+*The hour in which an import earns its residue. Share of full-period directional pool · October 2021 to June 2026. Dashed lines count NSW-only scarcity within the same hour and use the same denominator as the solid line for their route.*
+
+## What remains after hedging the regional cap difference?
+
+For each five-minute interval, split the destination-minus-origin spread into the difference between the two prices clipped at A$300/MWh and the difference between their excesses above A$300/MWh. These components add back to the base spread. In the first two quarters of 2026, the NSW-minus-Queensland base spread averaged A$8.08 and A$7.97/MWh respectively. The cap component moved from A$7.28/MWh to approximately zero. Gross Queensland-to-NSW unit cash moved from A$25,635 to A$12,667. Nearly identical base spreads concealed different scarcity and transfer outcomes. [16] [17]
+
+![Four quarters of the same regional price spread](figures/exhibit-25.png)
+
+*Four quarters of the same regional price spread. A$/MWh · July 2025 to June 2026. All three legs settle over identical delivery intervals. Hover for the two component values.*
+
+A second test asks how much of one SRA unit’s terminal cash a regional cap position could offset. Each quarter, fit a cash intercept and one hedge size in MW on earlier quarters, then hold both fixed for the test quarter. The destination-cap case uses one regional leg. The cap-difference case adds an equal and opposite origin leg. Each leg settles on realised excess price multiplied by delivery hours. The cash-only reference holds the historical mean payout. All three face the same ten delivery quarters, January 2024 through June 2026. [16] [17]
+
+![How much unit cash was left unexplained?](figures/exhibit-26.png)
+
+*How much unit cash was left unexplained?. Gross A$/unit · January 2024 to June 2026. Ten held-out quarters per direction. Initial fit uses eight quarters. The immediately preceding quarter is excluded at each refit. Smaller values indicate a closer terminal cash offset.*
+
+For Queensland-to-NSW the cap difference reduced the mean absolute residual from A$18,722 to A$15,134 per unit. The destination cap alone reduced it to A$14,543. For Victoria-to-NSW, adding the cap difference increased the residual from A$9,991 to A$13,134. In April–June 2024 the earlier Victorian fit assigned 0.435 MW of cap spread to each unit. Cash plus the realised cap leg came to A$71,988 against A$10,623 of gross unit income. A signed hedge size can amplify the mismatch when high NSW prices coincide with a small pool.
+
+These residuals measure terminal co-movement in a pre-loop sample. The calculation uses revised settlements, gross positive pool cash and the published directional unit proportions, with one equal-weight observation per quarter. It omits hedge entry prices, auction costs, margin, and fees. The fitted cash intercept is a statistical reference. A trade evaluation needs the executable price of each leg and the resulting distribution of net cash. Cap cash uses unrounded interval payoffs. The short history leaves the fitted sizes sensitive to individual scarcity quarters. [5] [17] [18]
+
+## From a regional view to a quarter-ahead valuation
+
+Start with joint regional conditions for solar midday, evening demand and the remaining hours. Estimate their frequencies from comparable seasons. Shift those frequencies for a dated coal or gas cost change, regional availability and the observed depth of the offer stack near residual demand. Use contemporaneous regional conditions in the same draw so a common heat event can lift both cap legs together. Westward and eastward transfers can face different constraints under the same fuel assumptions.
+
+| At the auction date | Change in the calculation | Question for the payout |
+| --- | --- | --- |
+| Higher NSW delivered fuel cost | Reprice exposed available MW at station heat rates | Does the NSW marginal block change, and can imports reach it? |
+| Less southern transfer headroom | Reweight restricted and reversed flow blocks for the dated topology | How much NSW price separation occurs with little qualifying volume? |
+| A portfolio covers NSW exposure from Queensland | Vary assumed contracted load and short caps, then stress the offer bands it can physically move | Does local cover survive an export restriction or shared scarcity? |
+| More common eastern scarcity | Raise the joint exceedance frequency while preserving paired five-minute cash | How much of the long destination cap is offset by the short origin leg? |
+
+Carry the same sampled weeks into the base spread, cap spread and directional SRA. Reconcile the five-minute cash before aggregating to a quarter, then apply the unit entitlement and allocation regime in force for delivery. Compare the resulting range with the prior auction tranche and market quotes archived at the decision time. The pre-loop results favour testing the two NSW import routes separately. EnergyConnect loop allocation and regulated Basslink require their own evidence before transferring a hedge size. [3] [5] [17]
+
 ## Source records, methods and downloadable evidence
 
 The operating-day panel combines retained AEMO regional dispatch solutions, five-minute prices and physical link records with regional weather. Physical intervention records and pricing-run observations follow their respective source conventions. Reported directional limits are dispatch-solution outputs. Negative directional limits can express a required flow in the opposite direction. A complete half-hour retains the six underlying five-minute intervals and fixed NEM clock.
 
 Cross-regional analogues build on the six-link diurnal and conditional-regime studies. Dated equation evidence comes from the two-year constraint studies, NOS outage families and RHS replay work. The SRA ledger, directional unit mapping and cash benchmarks come from interregional valuation v3. The standalone report embeds its charts and tables. The evidence package alongside it contains the underlying machine-readable records.
+
+[[13] Station procurement review, delivered coal cost scenarios and source register, September 2026](../../station_modelling/README.md)
+
+[[14] AEMO, Quarterly Energy Dynamics Q1 2026, east coast wholesale gas prices](https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q1-2026.pdf#page=50)
+
+[[15] Generation offer reconstruction and portfolio case evidence, 10 October 2026](../../rebid_mistress/RESULTS_SUMMARY.md)
+
+[[16] Quarter-ahead attribution, hedge methods and reproduction handoff](../../execution/congestion_drivers/HANDOFF.md)
+
+[[17] ASX Australian electricity contracts and regional cap specifications](https://www.asx.com.au/markets/trade-our-derivatives-market/overview/commodity-derivatives/energy-derivatives/electricity)
+
+[[18] AEMO maximum number of units and proportions, 1 May 2026](https://www.aemo.com.au/-/media/files/electricity/nem/settlements_and_payments/settlements/number-of-units-and-proportions/number-of-units-and-proportions-1-may-2026.pdf)
 
 [[11] Outage Risk Handbook v2, matched constraint-family effects](https://github.com/wingfundie/cross_regional_forecast/blob/0deb81b8fc0c81c313a696713138a341a205fd3e/reports/outage_risk_handbook_v2/evidence/nos_economic_effects.csv)
 
@@ -714,6 +795,18 @@ Valuation ledger, settlement regimes and hedge evidence · [reports/interregiona
 
 - [Pec commissioning windows](evidence/pec_commissioning_windows.csv)
 
+- [Quarter ahead cap attribution](evidence/quarter_ahead_cap_attribution.csv)
+
+- [Quarter ahead cash](evidence/quarter_ahead_cash.csv)
+
+- [Quarter ahead coal](evidence/quarter_ahead_coal.csv)
+
+- [Quarter ahead hedges](evidence/quarter_ahead_hedges.csv)
+
+- [Quarter ahead hourly](evidence/quarter_ahead_hourly.csv)
+
+- [Quarter ahead offers](evidence/quarter_ahead_offers.csv)
+
 - [Quarter commissioning days](evidence/quarter_commissioning_days.csv)
 
 - [Quarter commissioning reconciliation](evidence/quarter_commissioning_reconciliation.csv)
@@ -727,6 +820,8 @@ Valuation ledger, settlement regimes and hedge evidence · [reports/interregiona
 - [Day benchmarks](evidence/day_benchmarks.json)
 
 - [Day northern catalog](evidence/day_northern_catalog.json)
+
+- [Quarter ahead inputs](evidence/quarter_ahead_inputs.json)
 
 - [Quarter commissioning stress](evidence/quarter_commissioning_stress.json)
 
@@ -760,6 +855,12 @@ Valuation ledger, settlement regimes and hedge evidence · [reports/interregiona
 | day_transfer.csv | d44e9b4a8fc88c203c9b893e3f2ab401bee13b29aa5f36aa557b8f67e830cf6f |
 | link_clock_profiles.csv | a40bf6f28e1ae28345186fda383236c8ffab6ad7c17f30475042ffb8372c9331 |
 | pec_commissioning_windows.csv | a7e90836fa2bce5e60af69feb7a016a22e78284ae487707804a3eaaa0ef12295 |
+| quarter_ahead_cap_attribution.csv | 32bd7b3cb885c2e48f4f98f268ce743433db6749ead54ed78f19273e3f19755f |
+| quarter_ahead_cash.csv | 82ac28a4384afb4d8857901d6442f1fecbfe66de33aa6a3f0ccaa13c66ebd658 |
+| quarter_ahead_coal.csv | c3833cd24c41c4a952b1ab79a1be5d7555ce31a0087c9c3af67113bcbaf46e74 |
+| quarter_ahead_hedges.csv | 6e1eb611c617d801af18dec6e78b879204f9a696e3edc45b3832570df96688d4 |
+| quarter_ahead_hourly.csv | 0bd0ecc6817a86b6b23e61239559982d51371babb3107158d7facc27a8113de0 |
+| quarter_ahead_offers.csv | f8fc9827bede1683d47754f7b5782cefdd77892d8a204cc896d83a01ad7a313c |
 | quarter_commissioning_days.csv | ebcf0d1d9a248a05837855f1e1f077e1a044e3d4bfcccce8203f2b13a2bb60b5 |
 | quarter_commissioning_reconciliation.csv | da5d71325466c4175cbb04df48b61227f0c33523ff5de3ca1eb9fc3db41fe9fd |
 | quarter_q3_auction_replay.csv | 8f426c5b39a0698b9a7dde42b4c2a3c0e475aa5739755c74856276f0ede09a68 |
@@ -767,6 +868,7 @@ Valuation ledger, settlement regimes and hedge evidence · [reports/interregiona
 | quarter_regulated_q3_settlement.csv | 6ccd809fa728858610993228d82ca11af9584fae706324befecc7068e5244e17 |
 | day_benchmarks.json | 3e10eca1d7fe18278c458c861b39094c38d07a045ccaf9817465db4d1deeaa7d |
 | day_northern_catalog.json | 44c44840352d75113adf5c57689eb95d3e6e5fb35295829faff885326b2fe306 |
+| quarter_ahead_inputs.json | e4d79ffac0e3f4001478fadb170c45c45f506d86bd994f01539402aef20e1e7a |
 | quarter_commissioning_stress.json | 6c0db3e127a7628c0d8bf19d5ac51c72d7b11299b4c8660209fbb92bbd295611 |
 | quarter_day_shape.json | 382ce3b6ae71eb14d5cca3092df174e7a02787d22744adbe8b03e024acab82de |
 

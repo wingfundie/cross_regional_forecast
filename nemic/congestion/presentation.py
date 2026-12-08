@@ -16,6 +16,7 @@ from matplotlib.ticker import FixedLocator, MaxNLocator
 from reports.interregional_valuation_research_v3 import report_theme as theme
 from plotly.offline import get_plotlyjs
 from .interactive import as_plotly
+from .macro_report import render_macro
 from .common import CLOCK, GRIDS, LINKS, REPORT, ROOT
 
 
@@ -606,7 +607,7 @@ def render_reports(output_dir=REPORT, evidence=None):
     cases = replay.get("cases", [])
     doc = _Document(output_dir)
     title = "The conditions behind congestion"
-    dek = "Five-region operating days, dated dispatch interventions and the cash flow of a directional settlement residue auction unit."
+    dek = "How regional fuel costs, offers and transfer conditions shape the cash earned by a quarterly settlement residue unit and its regional cap hedge."
     doc.html.append(f'<header class="masthead"><div class="brand"><strong>Interflow</strong><span>Electricity market research</span></div><div class="dateline">Australian National Electricity Market<br>8 December 2026</div></header>'
                     f'<header class="hero-band"><h1>{title}</h1><p>{dek}</p></header>')
     doc.md.extend(["# " + title, dek])
@@ -619,6 +620,11 @@ def render_reports(output_dir=REPORT, evidence=None):
             "On 121 matched days, VNI flow error averaged 238 MW for AEMO predispatch and 310 MW for the five-region analogue. Spread error averaged $20.55/MWh and $19.05/MWh respectively. The analogue had access to realised regional conditions. [2]",
             "Across 438 tranche-direction observations in 11 delivery quarters, the block model missed gross payout by $10,123 per unit on average. The preceding tranche price missed by $7,389. [3]",
         ]
+        if (folder/"quarter_ahead_hedges.csv").exists():
+            findings.extend([
+                "NSW-only cap events earned 41.2% of Queensland-to-NSW residue and 11.2% of Victoria-to-NSW residue across 19 pre-loop quarters. [16]",
+                "Across ten later quarters, the cap-difference hedge reduced mean absolute cash mismatch by A$3,588 per Queensland-to-NSW unit and increased it by A$3,143 per Victoria-to-NSW unit. [16]",
+            ])
         doc.html.append('<section class="front"><div><h2>Principal findings</h2><ul>'+''.join('<li>'+escape(v)+'</li>' for v in findings)+'</ul></div><aside class="research-note"><h3>Measurement basis</h3><p>Five-minute dispatch and settlement. Half-hour operating profiles. Fixed UTC+10. All dollar amounts in Australian dollars.</p></aside></section>')
         doc.md.extend(["## Principal findings", "\n".join("- "+v for v in findings)])
     body_start=len(doc.html)
@@ -636,12 +642,20 @@ def render_reports(output_dir=REPORT, evidence=None):
     _diurnal(doc)
     _valuation(doc, quarter, folder)
     _quarter_reading(doc, folder)
+    if (folder/"quarter_ahead_hedges.csv").exists():
+        render_macro(doc, folder)
     doc.section("sources", "Source records, methods and downloadable evidence")
     doc.paragraph("The operating-day panel combines retained AEMO regional dispatch solutions, five-minute prices and physical link records with regional weather. Physical intervention records and pricing-run observations follow their respective source conventions. Reported directional limits are dispatch-solution outputs. Negative directional limits can express a required flow in the opposite direction. A complete half-hour retains the six underlying five-minute intervals and fixed NEM clock.")
     doc.paragraph("Cross-regional analogues build on the six-link diurnal and conditional-regime studies. Dated equation evidence comes from the two-year constraint studies, NOS outage families and RHS replay work. The SRA ledger, directional unit mapping and cash benchmarks come from interregional valuation v3. The standalone report embeds its charts and tables. The evidence package alongside it contains the underlying machine-readable records.")
     official="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/market-operations/settlements-and-payments/settlements/settlements-residue-auction"
     published="https://github.com/wingfundie/cross_regional_forecast/blob/0deb81b8fc0c81c313a696713138a341a205fd3e/reports/"
     for label,href in [
+        ("[13] Station procurement review, delivered coal cost scenarios and source register, September 2026", "../../station_modelling/README.md"),
+        ("[14] AEMO, Quarterly Energy Dynamics Q1 2026, east coast wholesale gas prices", "https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q1-2026.pdf#page=50"),
+        ("[15] Generation offer reconstruction and portfolio case evidence, 10 October 2026", "../../rebid_mistress/RESULTS_SUMMARY.md"),
+        ("[16] Quarter-ahead attribution, hedge methods and reproduction handoff", "../../execution/congestion_drivers/HANDOFF.md"),
+        ("[17] ASX Australian electricity contracts and regional cap specifications", "https://www.asx.com.au/markets/trade-our-derivatives-market/overview/commodity-derivatives/energy-derivatives/electricity"),
+        ("[18] AEMO maximum number of units and proportions, 1 May 2026", "https://www.aemo.com.au/-/media/files/electricity/nem/settlements_and_payments/settlements/number-of-units-and-proportions/number-of-units-and-proportions-1-may-2026.pdf"),
         ("[11] Outage Risk Handbook v2, matched constraint-family effects",published+"outage_risk_handbook_v2/evidence/nos_economic_effects.csv"),
         ("[12] Constraint Pressure Atlas v2, unit-level economic influence",published+"constraint_pressure_atlas_v2/evidence/duid_economic_influence.csv"),
         ("[1] Matched high and low operating days, September 2023 to November 2026", "evidence/day_driver_comparisons.csv"),
@@ -693,13 +707,14 @@ def render_reports(output_dir=REPORT, evidence=None):
     css=(PRIOR.parent/"institutional.css").read_text("utf-8")
     css+="figure img{display:block;width:100%;height:auto}.table-wrap{max-width:100%;overflow:auto}.research-body{min-width:0}.research-body figure{margin:24px 0}.figure-note{font-size:13px;color:#526373}.research-rail a{display:block}.research-body figcaption{color:#073c64;font-weight:600}.research-body table{font-variant-numeric:tabular-nums}.sources{overflow-wrap:anywhere}.research-body details{overflow-wrap:anywhere}"
     css+=".interactive-exhibit{width:100%;min-width:0}.interactive-exhibit:empty{display:none}.interactive-exhibit.ready+picture{display:none}.interactive-exhibit .modebar{touch-action:manipulation}"
+    css+="@media(max-width:600px){.interactive-exhibit.ready{padding-top:28px}.interactive-exhibit .modebar-container{top:-26px!important}}"
     runtime=""
     if doc.figure_number:
         runtime="<script>"+get_plotlyjs()+"</script><script>"+(ASSETS/"report_charts.js").read_text("utf-8")+"</script>"
         body='<p>Hover or tap for values. Drag to zoom, use the toolbar to pan or fit the chart, and double-click to reset. Click a legend item to toggle its series.</p>'+body
     front="\n".join(doc.html[:body_start])
     page=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><style>{css}</style></head><body><main>{front}<div class="reading-layout"><article class="research-body">{body}</article>{rail}</div></main>{runtime}</body></html>'
-    for number in range(1,13):
+    for number in range(1,19):
         if f'id="source-{number}"' in page:
             marker=f"[{number}]"
             front,register=page.split('<h2 id="sources">',1)

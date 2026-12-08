@@ -1,5 +1,7 @@
 # Cross-regional congestion and SRA research
 
+Start with the [interactive quarter-ahead chapters](../../reports/congestion_drivers/report.html#regional-costs) for regional fuel and offered supply, diurnal scarcity cash and the held-out cap hedge comparison. The [valuation note](QUARTER_AHEAD_VALUATION.md) explains the model design. The [research handoff](HANDOFF.md) records the studies, inputs, reproduction commands and next valuation test.
+
 Open the [offline report](../../reports/congestion_drivers/report.html) or its [Markdown companion](../../reports/congestion_drivers/report.md). For the interactive explorer, open [the Windows launcher](../../start_congestion_explorer.cmd) or run `python -m nemic.congestion serve --open`. The explorer calculates from local data at [127.0.0.1:8064](http://127.0.0.1:8064/).
 
 ## Compare two operating days
