@@ -91,3 +91,21 @@ def contrasts(lib):
                 f=lib.flow["PEC"][ix,win]
                 recent.append(dict(era=era,window=label,days=int(ix.sum()),first=str(lib.days[ix].min().date()),last=str(lib.days[ix].max().date()),median_flow=float(np.median(f)),median_spread=float(np.median(lib.spread["PEC"][ix,win])),reverse_share=float((f<0).mean())))
     pd.DataFrame(recent).to_csv(EVIDENCE/"pec_commissioning_windows.csv",index=False)
+
+    # Clock percentiles compare like half-hours across complete observed days.
+    profiles=[]
+    for link in LINKS:
+        valid=np.isfinite(lib.flow[link]).all(axis=1)&np.isfinite(lib.spread[link]).all(axis=1)
+        groups={"all":valid}
+        if link=="PEC":
+            groups.update({era:valid&(lib.grids==era) for era in ("pec_oct","pec_testing")})
+        for group,mask in groups.items():
+            if not mask.any():
+                continue
+            clock=pd.DataFrame({"period":np.arange(1,49),"link":link,"group":group,"days":int(mask.sum()),
+                                "first":str(lib.days[mask].min().date()),"last":str(lib.days[mask].max().date())})
+            for name,values in (("flow",lib.flow[link]),("spread",lib.spread[link])):
+                for label,q in (("p10",.1),("median",.5),("p90",.9)):
+                    clock[name+"_"+label]=np.quantile(values[mask],q,axis=0)
+            profiles.append(clock)
+    pd.concat(profiles,ignore_index=True).to_csv(EVIDENCE/"link_clock_profiles.csv",index=False)
