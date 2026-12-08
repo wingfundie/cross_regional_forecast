@@ -1,0 +1,41 @@
+check,direction,published,recomputed,difference,difference_unit,flag,published_source,note
+"v3 residue share, sub-A$300 band",VICNSW,80,85.80280573,5.802805733,percentage points,True,SPEC (v3 ch03),This study's energy band keeps price-coupled intervals (residue that is only loss rent); v3 moved them to a separate loss state. Compare with the v3-definition row.
+"v3 residue share, scarcity band",VICNSW,13,14.19719427,1.197194267,percentage points,True,SPEC (v3 ch03),This study's energy band keeps price-coupled intervals (residue that is only loss rent); v3 moved them to a separate loss state. Compare with the v3-definition row.
+"v3 residue share, sub-A$300 band, v3 definition",VICNSW,80,80.27624076,0.2762407628,percentage points,False,SPEC (v3 ch03),Coupled intervals excluded as in v3; published figure is rounded to 1 pp.
+"v3 residue share, scarcity band, v3 definition",VICNSW,13,12.95115917,-0.04884082637,percentage points,False,SPEC (v3 ch03),Coupled intervals excluded as in v3; published figure is rounded to 1 pp.
+"v3 residue share, sub-A$300 band",QLDNSW,40,45.87384488,5.873844879,percentage points,True,SPEC (v3 ch03),This study's energy band keeps price-coupled intervals (residue that is only loss rent); v3 moved them to a separate loss state. Compare with the v3-definition row.
+"v3 residue share, scarcity band",QLDNSW,51,54.12615512,3.126155121,percentage points,True,SPEC (v3 ch03),This study's energy band keeps price-coupled intervals (residue that is only loss rent); v3 moved them to a separate loss state. Compare with the v3-definition row.
+"v3 residue share, sub-A$300 band, v3 definition",QLDNSW,40,39.64629488,-0.3537051249,percentage points,False,SPEC (v3 ch03),Coupled intervals excluded as in v3; published figure is rounded to 1 pp.
+"v3 residue share, scarcity band, v3 definition",QLDNSW,51,50.98591641,-0.01408359104,percentage points,False,SPEC (v3 ch03),Coupled intervals excluded as in v3; published figure is rounded to 1 pp.
+"v3 residue share, sub-A$300 band",VICSA,35,40.86601421,5.866014206,percentage points,True,SPEC (v3 ch03),This study's energy band keeps price-coupled intervals (residue that is only loss rent); v3 moved them to a separate loss state. Compare with the v3-definition row.
+"v3 residue share, scarcity band",VICSA,58,59.13398579,1.133985794,percentage points,True,SPEC (v3 ch03),This study's energy band keeps price-coupled intervals (residue that is only loss rent); v3 moved them to a separate loss state. Compare with the v3-definition row.
+"v3 residue share, sub-A$300 band, v3 definition",VICSA,35,34.82780219,-0.1721978098,percentage points,False,SPEC (v3 ch03),Coupled intervals excluded as in v3; published figure is rounded to 1 pp.
+"v3 residue share, scarcity band, v3 definition",VICSA,58,57.82633053,-0.1736694727,percentage points,False,SPEC (v3 ch03),Coupled intervals excluded as in v3; published figure is rounded to 1 pp.
+congestion-drivers destination-only cap share,QLDNSW,41.2,41.19928379,-0.0007162142463,percentage points,False,reports/congestion_drivers/report.md [16],
+congestion-drivers destination-only cap share,VICNSW,11.2,11.21171057,0.01171057134,percentage points,False,reports/congestion_drivers/report.md [16],
+mean quarterly unit cash (A$/unit),VICNSW,25642,25641.64395,-1.388545201e-05,relative,False,v3 headline_numbers.json pu_mean,
+mean quarterly unit cash (A$/unit),NSWVIC,3787,3787.181593,4.795176449e-05,relative,False,v3 headline_numbers.json pu_mean,
+mean quarterly unit cash (A$/unit),QLDNSW,28222,28221.99601,-1.415018823e-07,relative,False,v3 headline_numbers.json pu_mean,
+mean quarterly unit cash (A$/unit),NSWQLD,12201,12200.48669,-4.207121044e-05,relative,False,v3 headline_numbers.json pu_mean,
+mean quarterly unit cash (A$/unit),VICSA,22418,22417.90598,-4.193876577e-06,relative,False,v3 headline_numbers.json pu_mean,
+mean quarterly unit cash (A$/unit),SAVIC,6263,6262.911514,-1.41284081e-05,relative,False,v3 headline_numbers.json pu_mean,
+mean quarterly notional unit cash (A$/unit),TASVIC,20576.99242,20576.99242,1.448130504e-11,relative,False,v3 basslink_proforma_backcast.csv metered,"Notional: metered flow, 500 units."
+mean quarterly notional unit cash (A$/unit),VICTAS,35300.78005,35300.78005,-3.764000223e-11,relative,False,v3 basslink_proforma_backcast.csv metered,"Notional: metered flow, 500 units."
+realised / clearing ratio,NSWQLD,1.036375776,1.036373686,-2.016596081e-06,relative,False,reports/congestion_drivers/evidence/quarter_benchmark.csv,150 tranche rows; unit proportions from nemic.congestion.quarter.unit_terms.
+realised / clearing ratio,NSWVIC,1.774286821,1.774286415,-2.289130312e-07,relative,False,reports/congestion_drivers/evidence/quarter_benchmark.csv,150 tranche rows; unit proportions from nemic.congestion.quarter.unit_terms.
+realised / clearing ratio,QLDNSW,1.541432866,1.541432321,-3.534732251e-07,relative,False,reports/congestion_drivers/evidence/quarter_benchmark.csv,150 tranche rows; unit proportions from nemic.congestion.quarter.unit_terms.
+realised / clearing ratio,SAVIC,1.042480377,1.042480344,-3.153903827e-08,relative,False,reports/congestion_drivers/evidence/quarter_benchmark.csv,150 tranche rows; unit proportions from nemic.congestion.quarter.unit_terms.
+realised / clearing ratio,VICNSW,1.041438411,1.041434112,-4.127919205e-06,relative,False,reports/congestion_drivers/evidence/quarter_benchmark.csv,150 tranche rows; unit proportions from nemic.congestion.quarter.unit_terms.
+realised / clearing ratio,VICSA,1.397644464,1.397642976,-1.065131088e-06,relative,False,reports/congestion_drivers/evidence/quarter_benchmark.csv,150 tranche rows; unit proportions from nemic.congestion.quarter.unit_terms.
+"quarterly r-squared, unit cash vs capped energy spread",VICNSW,36.44939539,36.44992277,0.0005273761132,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.604; r-squared shown x100.
+"quarterly r-squared, unit cash vs scarcity cap spread",VICNSW,1.729373143,1.728937106,-0.0004360365333,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.131; r-squared shown x100.
+"quarterly r-squared, unit cash vs capped energy spread",NSWVIC,18.09373251,18.09379827,6.576212268e-05,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.425; r-squared shown x100.
+"quarterly r-squared, unit cash vs scarcity cap spread",NSWVIC,0.4252386336,0.4252288701,-9.763512795e-06,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = -0.065; r-squared shown x100.
+"quarterly r-squared, unit cash vs capped energy spread",QLDNSW,37.62954482,37.62942189,-0.0001229307916,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.613; r-squared shown x100.
+"quarterly r-squared, unit cash vs scarcity cap spread",QLDNSW,64.6340354,64.63446917,0.0004337735845,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.804; r-squared shown x100.
+"quarterly r-squared, unit cash vs capped energy spread",NSWQLD,71.87241459,71.87277418,0.0003595924704,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.848; r-squared shown x100.
+"quarterly r-squared, unit cash vs scarcity cap spread",NSWQLD,45.36836778,45.36724197,-0.00112581039,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.674; r-squared shown x100.
+"quarterly r-squared, unit cash vs capped energy spread",VICSA,5.775522278,5.775694595,0.0001723168188,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.240; r-squared shown x100.
+"quarterly r-squared, unit cash vs scarcity cap spread",VICSA,66.89099476,66.89043307,-0.0005616907414,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.818; r-squared shown x100.
+"quarterly r-squared, unit cash vs capped energy spread",SAVIC,25.06498081,25.06497841,-2.400190553e-06,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = 0.501; r-squared shown x100.
+"quarterly r-squared, unit cash vs scarcity cap spread",SAVIC,22.12719429,22.12719258,-1.705401562e-06,percentage points,False,v3 hedge_quarterly_and_components.csv,Correlation r = -0.470; r-squared shown x100.

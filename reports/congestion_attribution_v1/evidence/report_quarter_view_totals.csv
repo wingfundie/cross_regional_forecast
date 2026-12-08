@@ -1,0 +1,9 @@
+direction,season,view,quarters,days_in_quarter,realised_mean_quarter_per_unit_aud,historical_energy_unit_aud,historical_cap_unit_aud,historical_unit_aud,historical_swap_spread,historical_clipped_spread,historical_capcap_spread,shifted_energy_unit_aud,shifted_cap_unit_aud,shifted_unit_aud,shifted_swap_spread,shifted_clipped_spread,shifted_capcap_spread
+QLDNSW,Q1 summer,NSW evening gas or cap frequency +50%,5,90.2,16588.2,6606.18,9982.04,16588.2,-18.1758,-6.19526,-11.9805,6808.41,13756.7,20565.1,-15.8303,-5.80871,-10.0216
+QLDNSW,Q2 autumn,NSW evening gas or cap frequency +50%,5,91,44067.3,17711.3,26356,44067.3,22.1313,12.8433,9.28807,18187.4,36560.7,54748.2,28.4076,13.4848,14.9229
+QLDNSW,Q3 winter,NSW evening gas or cap frequency +50%,4,92,33183.7,19946.9,13327.3,33274.1,12.7939,14.1944,-1.40054,20604.3,14957.8,35562.1,15.3612,14.9959,0.36532
+QLDNSW,Q4 spring,NSW evening gas or cap frequency +50%,5,92,20006.2,8930.23,11076,20006.2,-1.41346,-0.786849,-0.626608,9216.64,12221.8,21438.4,-0.759883,-0.153441,-0.606442
+VICNSW,Q1 summer,NSW evening gas or cap frequency +50%,5,90.2,16932.3,15424.3,1507.94,16932.3,33.9675,29.5252,4.44226,15524,2055.29,17579.3,37.6131,30.0755,7.53763
+VICNSW,Q2 autumn,NSW evening gas or cap frequency +50%,5,91,29245.4,21872.9,7372.43,29245.4,42.7376,21.3917,21.3459,21407.8,8334.29,29742.1,50.4484,21.3857,29.0628
+VICNSW,Q3 winter,NSW evening gas or cap frequency +50%,4,92,30828.7,28286.3,2626.37,30912.7,23.6209,23.0185,0.602423,27802,3032.33,30834.3,24.0389,22.7413,1.29757
+VICNSW,Q4 spring,NSW evening gas or cap frequency +50%,5,92,26574.7,23716.9,2857.73,26574.7,52.6491,39.3707,13.2784,23791.2,3637.19,27428.4,54.4593,40.0548,14.4044

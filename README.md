@@ -16,6 +16,8 @@ Read `BUILD_PLAN.md` for the agreed specification and `BACKTEST_REPORT.md` for e
 
 - [Cross-regional congestion and SRA explorer](execution/congestion_drivers/README.md) connects explicit five-region operating-day scenarios to joint spread and physical flow paths, dated dispatch replays, structural-change tests and quarterly directional SRA distributions. Launch with `python -m nemic.congestion serve --open` or read the [offline research report](reports/congestion_drivers/report.html).
 
+- [Congestion attribution v1](execution/congestion_attribution_v1/README.md) explains interregional flow, price separation and SRA residue from regional stacks, NEMDE price setters, coal, gas and LGC costs and gentailer positions, October 2021 to June 2026. It splits residue and swap spreads at A$300/MWh to separate the cap-cap leg. Historical comparables only. Read the [offline report](reports/congestion_attribution_v1/report.html).
+
 - [Dispatch RHS input coverage and branch switches](reports/rhs_branch_addon/report.md) extends the 8 to 56 day study with a versioned input register, South Australian MAXG replays and Basslink scenario validation. [Offline HTML and evidence](reports/rhs_branch_addon/).
 
 - [EnergyConnect directional-limit study](execution/pec_limits_v1/README.md) covers the separate `NSW1-SA1` dispatch record, constraint and outage evidence, issue-time evaluation, and an offline scenario tool.
