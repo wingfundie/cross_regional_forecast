@@ -119,6 +119,13 @@ def render():
     for p in sorted(Path(__file__).parent.iterdir()):
         if p.suffix in {".py",".html",".css",".js"}:
             manifest[p.relative_to(ROOT).as_posix()]=sha(p)
+    macro = ROOT / "execution/congestion_drivers"
+    for name in ("build_quarter_ahead_evidence.py", "HANDOFF.md", "QUARTER_AHEAD_VALUATION.md",
+                 "quarter_ahead_cap_attribution.png"):
+        p = macro / name
+        manifest[p.relative_to(ROOT).as_posix()] = sha(p)
+    for rel, expected in json.loads((EVIDENCE / "quarter_ahead_inputs.json").read_text("utf-8")).items():
+        manifest[rel] = expected
     inputs=json.loads((DATA/"day_inputs.json").read_text("utf-8"))
     native=[DATA/"native"/name for name in inputs["native_partitions"]]
     compiled=[DATA/f"replay_{case['case_id']}_{case['model_sha256']}.json" for case in evidence["replay"]["cases"]]

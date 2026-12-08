@@ -26,6 +26,8 @@ def _hover(x, y, xticks, yticks, ylabel):
                     hovertemplate="%{customdata}: %{x:,.2f}<extra>%{fullData.name}</extra>")
     if list(labels.values()) == ["00:30", "06:00", "12:00", "18:00", "24:00"]:
         labels = {period: f"{period//2:02d}:{(period%2)*30:02d}" for period in range(1,49)}
+    if labels.get(24) == "00:00":
+        labels = {hour: f"{hour%24:02d}:00" for hour in range(4,28)}
     return dict(customdata=[labels.get(value, str(value)) for value in x],
                 hovertemplate="%{customdata} · "+ylabel+": %{y:,.2f}<extra>%{fullData.name}</extra>")
 

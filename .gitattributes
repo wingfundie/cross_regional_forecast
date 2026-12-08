@@ -27,3 +27,7 @@ reports/rhs_branch_addon/*.html -diff
 # Preserve the exact bytes recorded by the congestion study manifest.
 nemic/congestion/** -text whitespace=cr-at-eol
 reports/congestion_drivers/** -text whitespace=cr-at-eol
+execution/congestion_drivers/HANDOFF.md -text whitespace=cr-at-eol
+execution/congestion_drivers/QUARTER_AHEAD_VALUATION.md -text whitespace=cr-at-eol
+execution/congestion_drivers/build_quarter_ahead_evidence.py -text whitespace=cr-at-eol
+station_modelling/nem_coal_prices_reviewed.csv text eol=lf
