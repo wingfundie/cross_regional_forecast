@@ -35,3 +35,7 @@ The data under `data/` stays out of Git. Two zips on the GitHub release [`conges
 ## Offer data
 
 [`BID_DATA_PLAN.md`](BID_DATA_PLAN.md) describes the bid and offer download that would replace assumed fuel costs with offered prices. It includes a decision gate before the 100 to 150 GB backfill.
+
+## Extend the study
+
+[`DATA_EXTENSIONS.md`](DATA_EXTENSIONS.md) ranks the datasets that would most improve the study, such as ASX futures, offers, issue-time forecasts and longer history. For each it says what new analysis the data allows, which report exhibits it improves and how to add it to the pipeline.
