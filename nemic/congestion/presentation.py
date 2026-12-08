@@ -48,7 +48,10 @@ def _csv(path):
 class _Document:
     """One body of findings and tables for both output formats."""
 
-    def __init__(self):
+    def __init__(self, output_dir):
+        self.figure_dir = output_dir / "figures"
+        self.figure_dir.mkdir(parents=True, exist_ok=True)
+        self.figure_number = 0
         self.html, self.md = [], []
 
     def section(self, anchor, title):
@@ -94,7 +97,11 @@ class _Document:
         mobile = source()
         self.html.append(theme.figure_html(
             f'<picture><source media="(max-width:600px)" srcset="{mobile}"><img alt="{escape(caption, quote=True)}" src="{desktop}" style="border-top:2px solid #4c94df"></picture>', caption, note))
-        self.md.append(f"*{caption}. {note} The illustrated edition includes the chart.*")
+        self.figure_number += 1
+        path=self.figure_dir/f"exhibit-{self.figure_number:02d}.png"
+        path.write_bytes(base64.b64decode(desktop.split(",",1)[1]))
+        self.md.append(f"![{caption}](figures/{path.name})\n\n*{caption}. {note}*")
+
 
 
 def _daily(doc, day, example):
@@ -178,6 +185,61 @@ def _driver_contrasts(doc, folder):
                    f"Means across {selected[0]['pairs']} matched day-pairs. Shading marks 16:00–21:00 NEM time. The two curves describe groups of observed days.")
 
 
+def _clock_exhibits(doc, link, profiles, matched):
+    rows=[r for r in profiles if r["link"]==link and r["group"]=="all"]
+    if len(rows)!=48:
+        return
+    a,b=LINKS[link]
+    x=[int(r["period"]) for r in rows]
+    def chart():
+        fig=Figure(figsize=(9,5),dpi=110,layout="constrained")
+        axes=fig.subplots(2,1,sharex=True)
+        for ax,label in zip(axes,("Flow (MW)","Spread (AUD/MWh)")):
+            ax.set_ylabel(label)
+            ax.axhline(0,color="#586772",lw=.8)
+        axes[1].set_xticks([1,12,24,36,48],["00:30","06:00","12:00","18:00","24:00"])
+        axes[1].set_xlabel("Half-hour ending · NEM time (UTC+10)")
+        return fig,axes
+    fig,axes=chart()
+    for ax,key in zip(axes,("flow","spread")):
+        ax.fill_between(x,[float(r[key+"_p10"]) for r in rows],[float(r[key+"_p90"]) for r in rows],color="#cbdfe9")
+        ax.plot(x,[float(r[key+"_median"]) for r in rows],color="#164c71",lw=2)
+    doc.figure(fig,f"{link} through the day · {a} to {b}",
+               f"The blue line is the median and the shading spans the middle 80% of observations at each clock time. Positive flow runs towards {b}; positive spread means {b} is dearer. {rows[0]['days']} complete days, {rows[0]['first']} to {rows[0]['last']}. The bands describe history and pool the observed grid states.")
+    midday,evening=rows[23],rows[37]
+    def flow_words(row):
+        value=float(row["flow_median"])
+        if abs(value)<.5:
+            return "less than 1 MW in either direction"
+        direction=f"{a} to {b}" if value>0 else f"{b} to {a}"
+        return f"{abs(value):,.0f} MW from {direction}"
+    doc.paragraph(f"At the half-hour ending 12:00, median {link} transfer was {flow_words(midday)}. At 19:00 it was {flow_words(evening)}. The corresponding median {b} less {a} price spreads were {_num(midday['spread_median'],2)} and {_num(evening['spread_median'],2)} AUD/MWh. These are separate clock medians; multiplying them would discard the interval-level relationship that determines settlement income.")
+    if link=="PEC":
+        series=[("October · 31 days",[r for r in profiles if r["link"]==link and r["group"]=="pec_oct"]),
+                ("November tests · 18 days",[r for r in profiles if r["link"]==link and r["group"]=="pec_testing"])]
+        keys=["median","median"]
+        caption="EnergyConnect across two commissioning periods"
+        note="Clock medians for 1–31 October and 5–22 November 2026. Weather, offers and network state also changed between periods."
+    else:
+        kind={"QNI":"source_midday_vre","Directlink":"source_midday_vre","VNI":"third_region_evening_wind","Heywood":"sink_evening_residual","Murraylink":"sink_evening_residual","Basslink":"sink_evening_residual"}[link]
+        group=[r for r in matched if r["link"]==link and r["driver"]==kind]
+        if len(group)!=48:
+            return
+        driver={"source_midday_vre":f"{a} midday wind and solar","sink_evening_residual":f"{b} evening residual demand","third_region_evening_wind":"SA evening wind"}[kind]
+        caption=f"{link} on high and low {driver} days"
+        series=[("High group",group),("Low group",group)]
+        keys=["high","low"]
+        note=f"Means across {group[0]['pairs']} matched pairs from the operating-day panel. The vertical shading marks the driver measurement window. Differences outside it show how the two groups traded during the rest of the day."
+    fig,axes=chart()
+    for ax,metric in zip(axes,("flow","spread")):
+        if link!="PEC":
+            ax.axvspan(*( (20,30) if kind=="source_midday_vre" else (32,42)),color="#eeeeee")
+        for (label,data),key,color,style in zip(series,keys,("#164c71","#ae6726"),("-","--")):
+            ax.plot(x,[float(r[metric+"_"+key]) for r in data],color=color,ls=style,lw=2,label=label)
+    axes[0].legend(loc="lower center",bbox_to_anchor=(.5,1),ncol=2,frameon=False)
+    doc.figure(fig,caption,note)
+
+
 def _link_chapters(doc, folder):
     rows=_csv(folder/"day_individual_drivers.csv")
     if not rows:
@@ -203,6 +265,8 @@ def _link_chapters(doc, folder):
     labels={"temperature":"Destination temperature","demand":"Destination operational demand","generation":"Source generation availability","wind":"Source wind availability","solar":"Source solar availability"}
     outages=_csv(ROOT/"reports/outage_risk_handbook_v2/evidence/nos_economic_effects.csv")
     units=_csv(ROOT/"reports/constraint_pressure_atlas_v2/evidence/duid_economic_influence.csv")
+    profiles=_csv(folder/"link_clock_profiles.csv")
+    matched=_csv(folder/"day_driver_shapes.csv")
     for link,(a,b) in LINKS.items():
         doc.section("link-"+link.lower(),f"{link} | {a} to {b}")
         doc.paragraph(text[link][0])
@@ -214,6 +278,7 @@ def _link_chapters(doc, folder):
             doc.table(["Driver (high less low)","Window","Pairs","Driver change","Flow change (MW)","Spread change ($/MWh)","95% range for spread ($/MWh)"],
                       [[labels[r["driver"]],r["clock_window"],r["pairs"],_num(r["driver_difference"],1)+" "+r["driver_unit"] if int(r["pairs"]) else "n/a",_num(r["flow_delta_mw"],1),_num(r["spread_delta_aud_mwh"],2),(_num(r["spread_ci_lo"],2)+" to "+_num(r["spread_ci_hi"],2)) if int(r["pairs"]) else "n/a"] for r in rows if r["link"]==link])
         doc.paragraph(text[link][1])
+        _clock_exhibits(doc,link,profiles,matched)
         families=[r for r in outages if r["link"]==link and r["direction"]=="forward" and r["tier"]=="supported"]
         if families:
             obs=max(families,key=lambda r:int(r["matched_hh"]))
@@ -248,11 +313,26 @@ def _regional_reading(doc, folder, example):
 def _quarter_reading(doc, folder):
     bridge=folder/"quarter_day_shape.json"
     if bridge.exists():
+        bridge_values=json.loads(bridge.read_text("utf-8"))
         doc.section("quarter-bridge","From a conditional day to a quarter of unit income")
         doc.paragraph("A recurrent shape within a narrow set of operating conditions can still be rare across an entire quarter. For the first quarter of 2027, a separate QNI example identifies 24 historical member dates. Under neutral seasonal sampling they account for 5.70% of eligible days. Raising their assumed quarterly frequency to 11.40% changes which complete weeks enter the simulated quarter. The reweighting carries through the prices and flows in adjacent intervals and across the other regions. [8]")
         doc.paragraph("With the same eligible history and unit entitlements, estimated Queensland-to-NSW income rises from $17,296 to $20,608 per unit. The reverse direction falls from $23,326 to $22,239. The two changes have different magnitudes because the costly intervals, transferred volumes and directional entitlements differ. These are sensitivities to an assumed frequency. The historical auction test below measures how closely the model recovered realised payouts when that frequency was unknown. [3, 8]")
 
 
+        supported=[r for r in bridge_values.get("directions",[]) if r.get("expected_aud_per_unit") is not None and r.get("same_support_neutral_aud_per_unit") is not None]
+        if supported:
+            fig=Figure(figsize=(8,3),dpi=110,layout="constrained")
+            ax=fig.subplots()
+            for j,row in enumerate(supported):
+                for offset,key,color,label in [(-.18,"same_support_neutral_aud_per_unit","#a2bbc8","Historical weights"),(.18,"expected_aud_per_unit","#194f73","Higher QNI shape frequency")]:
+                    value=float(row[key])
+                    ax.barh(j+offset,value,height=.32,color=color,label=label if j==0 else None)
+                    ax.text(value+350,j+offset,f"{value:,.0f}",va="center",fontsize=9)
+            ax.set_yticks(range(len(supported)),[r["direction"][:3]+" to "+r["direction"][3:] for r in supported])
+            ax.set_xlabel("Expected gross payout (AUD/unit)")
+            ax.set_xlim(0,max(max(r["expected_aud_per_unit"],r["same_support_neutral_aud_per_unit"]) for r in supported)*1.22)
+            ax.legend(loc="lower center",bbox_to_anchor=(.5,1),ncol=2,frameon=False)
+            doc.figure(fig,"One QNI operating view changes the two unit values in opposite directions","First quarter of 2027 · same eligible historical blocks · assumed day-group frequency rises from 5.70% to 11.40%.")
     directions=[r for r in _csv(folder/"quarter_benchmark_scores.csv") if r["direction"]!="all" and r["baseline"]=="prior_tranche_clearing" and r["horizon"]=="all"]
     if directions:
         doc.section("unit-risk","Where the historical valuation missed")
@@ -337,6 +417,16 @@ def _benchmarks(doc, folder):
                     " / ".join(_num(v,1) for v in [a["model_flow_mae_mw"],p["benchmark_flow_mae_mw"],a["benchmark_flow_mae_mw"]]),
                     " / ".join(_num(v,2) for v in [a["model_spread_mae_aud_mwh"],p["benchmark_spread_mae_aud_mwh"],a["benchmark_spread_mae_aud_mwh"]])]
                    for link,p,a in paired])
+        fig=Figure(figsize=(9,5),dpi=110,layout="constrained")
+        axes=fig.subplots(2,1)
+        for ax,key,unit in zip(axes,("flow_mae_mw","spread_mae_aud_mwh"),("Flow error (MW)","Spread error (AUD/MWh)")):
+            x=list(range(len(paired)))
+            for offset,prefix,label,color in [(-.19,"model_","Conditional analogue","#164c71"),(.19,"benchmark_","AEMO predispatch","#ae6726")]:
+                ax.bar([v+offset for v in x],[float(a[prefix+key]) for link,p,a in paired],width=.36,label=label,color=color)
+            ax.set_xticks(x,[link for link,p,a in paired],rotation=25,ha="right")
+            ax.set_ylabel(unit)
+        axes[0].legend(loc="lower center",bbox_to_anchor=(.5,1),ncol=2,frameon=False)
+        doc.figure(fig,"Which method had the smaller flow and spread errors?","121 matched delivery days · 2 March to 30 June 2026. Shorter bars indicate smaller mean absolute error. The analogue conditions on realised regional inputs.")
         example = next((r for r in paired if r[0]=="VNI"), paired[0])
         link,p,a = example
         doc.paragraph(f"On {a['days']} common {link} days, the five-region model had {_num(a['model_flow_mae_mw'],1)} MW flow MAE against {_num(a['benchmark_flow_mae_mw'],1)} MW for AEMO and {_num(p['benchmark_flow_mae_mw'],1)} MW for persistence. Its spread error was AUD {_num(a['model_spread_mae_aud_mwh'],2)}/MWh, compared with AUD {_num(a['benchmark_spread_mae_aud_mwh'],2)}/MWh for the same predispatch runs. These are matched historical delivery dates. Archived run availability limits seasonal generalisation.")
@@ -510,7 +600,7 @@ def render_reports(output_dir=REPORT, evidence=None):
     if not example and (folder / "day_example.json").is_file():
         example = json.loads((folder / "day_example.json").read_text("utf-8"))
     cases = replay.get("cases", [])
-    doc = _Document()
+    doc = _Document(output_dir)
     title = "The conditions behind congestion"
     dek = "Five-region operating days, dated dispatch interventions and the cash flow of a directional settlement residue auction unit."
     doc.html.append(f'<header class="masthead"><div class="brand"><strong>Interflow</strong><span>Electricity market research</span></div><div class="dateline">Australian National Electricity Market<br>8 December 2026</div></header>'
