@@ -1,12 +1,20 @@
 # The conditions behind congestion
 
-## From dispatch to SRA value
-
 Five-region operating days, dated dispatch interventions and the cash flow of a directional settlement residue auction unit.
 
 Operating-day panel **1,178** · Replay checks passed **2/12** · Quarterly market panel **1,790** · Simulation length **7 days**
 
-The physical question is how much clears across a particular link when one region needs power and another can supply it. The valuation question is how much eligible flow survives in the five-minute intervals when regional prices separate. A high spread can carry little residue if a binding equation cuts transfer at the same time. Regional demand, available generation and congestion therefore enter the same market trajectory.
+## Principal findings
+
+- On 261 matched pairs of days, higher NSW evening residual demand coincided with an extra 30 MW flowing from Victoria to NSW and a $54.40/MWh wider evening spread. Forward unit income over the whole day fell by $11.55 on average. [1]
+- On 121 matched days, VNI flow error averaged 238 MW for AEMO predispatch and 310 MW for the five-region analogue. Spread error averaged $20.55/MWh and $19.05/MWh respectively. The analogue had access to realised regional conditions. [2]
+- Across 438 tranche-direction observations in 11 delivery quarters, the block model missed gross payout by $10,123 per unit on average. The preceding tranche price missed by $7,389. [3]
+
+## The interval that earns the residue
+
+An SRA unit gives its holder a share of settlement residue in a specified direction and delivery quarter. When NSW demand rises, Victorian generation can supply some of the increase if offers, losses and the active network equations permit it. The Victorian and NSW reference prices can separate as additional transfer becomes more costly or a constraint binds. The cash attached to that separation depends on how much energy crosses during those same five minutes. [4]
+
+Consider a lossless illustration. In one five-minute interval, 600 MW flows towards the higher-priced region across a $10/MWh spread. In the next interval the spread rises to $100/MWh and transfer falls to 60 MW. Each interval contributes $500, for a total of $1,000. Multiplying the average transfer of 330 MW by the average spread of $55/MWh over ten minutes gives $3,025. The averaging discards the coincidence of restricted volume and high prices. In the historical analysis the settlement ledger supplies the actual directional cash, including the applicable loss and allocation treatment. [3, 4]
 
 ## From regional conditions to an operating day
 
@@ -39,7 +47,7 @@ This date was selected retrospectively to illustrate two recurring network shape
 
 For the 2025-02-24 VNI input day, 82 other days met the seasonal, configuration and numerical conditions. The representative trajectory comes from 2025-01-30. Its largest absolute VIC to NSW spread occurred at 09:30 NEM time. The signed spread was AUD 114.92/MWh and signed transfer was -440 MW in the same half-hour. Its reported forward and reverse setters were Export N>>NIL_990_051 / import N>>NIL_060_051.
 
-*VNI flow and spread on matched day 2025-01-30. Each point uses the same six five-minute observations. Positive flow follows the displayed link orientation. The chart preserves the sign of both outcomes. The illustrated edition includes the chart.*
+*VNI flow and spread across the matched operating shapes. Each point uses the same six five-minute observations. Positive flow follows the displayed link orientation. The chart preserves the sign of both outcomes. The illustrated edition includes the chart.*
 
 ## What moves when conditions change across a border?
 
@@ -71,11 +79,170 @@ Across 269 matched day-pairs on Heywood, third-region evening wind availability 
 | Basslink | Destination evening residual demand | VIC | 262 | 352.5 | 111.89 | 81.72 | 17 |
 | Basslink | Source midday available wind and solar | TAS | 264 | 13.5 | 14.74 | -10.64 | 16 |
 | Basslink | Third-region evening wind availability | SA | 269 | -285.7 | -94.98 | -77.60 | 17 |
-| PEC | Destination evening residual demand | SA | 0 | — | — | — | — |
-| PEC | Source midday available wind and solar | NSW | 0 | — | — | — | — |
-| PEC | Third-region evening wind availability | VIC | 0 | — | — | — | — |
+| PEC | Destination evening residual demand | SA | 0 | n/a | n/a | n/a | n/a |
+| PEC | Source midday available wind and solar | NSW | 0 | n/a | n/a | n/a | n/a |
+| PEC | Third-region evening wind availability | VIC | 0 | n/a | n/a | n/a | n/a |
 
 *How VNI’s diurnal flow and spread differ on high and low NSW evening residual-demand days. Means across 261 matched day-pairs. Shading marks 16:00–21:00 NEM time. The two curves describe groups of observed days. The illustrated edition includes the chart.*
+
+## Reading the seven physical interconnectors
+
+The following chapters compare high and low operating days within the same grid era, calendar quarter and weekday class. For each driver, the other 24 regional paths enter the match in three-hour blocks. An evening contrast covers 16:00 to 21:00 NEM time and a midday contrast covers 10:00 to 15:00. The study requires at least 40 eligible days in a stratum and at least 25 MW between quartile thresholds, or 1°C for temperature. No pair means the effect is unestimated. [9]
+
+Temperature is measured at the destination capital. Matching on regional demand removes part of the pathway through which heat affects the market, so the temperature row cannot estimate the total effect of a hot day. Available generation measures regional supply capability. It does not establish how much a specific unit offered at a competitive price. Wind and solar measure available grid-scale output. Operational demand already includes the effect of rooftop generation. Each row has its own matched sample. Adding rows would count overlapping conditions more than once. [9]
+
+## QNI | NSW to QLD
+
+QNI carries much of the observed change in transfer between NSW and Queensland. On evenings of high Queensland residual demand, northbound QNI flow averaged 161 MW more than in the matched low group. With higher NSW midday wind and solar availability, northbound flow averaged 299 MW more. The first comparison starts from Queensland’s requirement for imports; the second starts from supply available on the NSW side. Both can increase northbound transfer. [1]
+
+| Driver (high less low) | Window | Pairs | Driver change | Flow change (MW) | Spread change ($/MWh) | 95% range for spread ($/MWh) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Destination temperature | 16:00–21:00 | 264 | 6.2 deg C | 335.0 | 128.97 | 60.08 to 211.34 |
+| Destination operational demand | 16:00–21:00 | 266 | 1,141.4 MW | 56.4 | 47.85 | -42.17 to 124.52 |
+| Source generation availability | 16:00–21:00 | 254 | 2,755.3 MW | 225.5 | 101.63 | 30.46 to 214.23 |
+| Source wind availability | 10:00–15:00 | 267 | 1,247.3 MW | 177.9 | -6.67 | -30.58 to 10.64 |
+| Source solar availability | 10:00–15:00 | 266 | 1,909.5 MW | 284.0 | 38.06 | 19.48 to 61.76 |
+
+The individual supply contrasts separate volume from price. Higher NSW wind coincided with 178 MW more northbound flow and a slightly narrower spread. Higher NSW solar coincided with 284 MW more and a wider spread. Victorian evening wind also distinguished high-transfer days on QNI. That association can include Victorian supply moving into NSW and common weather patterns. The documented northern operating families and the actual five-minute setters provide a check on which route was available. [1, 9]
+
+The earlier outage study supplies an independent network check. Its supported forward constraint family with the most matched half-hours was N-ARDM_8C, covering 10,901 half-hours across 21 episodes. The matched change in reported forward limit was -446.9 MW and the spread difference was -23.94 AUD/MWh. The limit measures the dispatch solution under the prevailing network conditions. The comparison includes other concurrent changes and cannot establish the price effect of removing the outage. [11]
+
+At unit level, TUMUT3 (Hydro) ranked first on this link in the constraint atlas when observed unit contributions were weighted by interregional rent. Its rank by total absolute MW contribution was 6. A unit can matter disproportionately when a network equation tightens during a valuable interval. This ranking identifies a generator to inspect in the dated equation and offer stack. It does not assign the unit a share of SRA income. [12]
+
+## Directlink | NSW to QLD
+
+Directlink faces the same NSW and Queensland reference prices as QNI, but its transfer changes by a different amount. High Queensland evening residual demand coincided with 7 MW more northbound Directlink flow, alongside 161 MW more on QNI. Higher NSW midday renewable availability added 27 MW on Directlink, alongside 299 MW on QNI. Multiplying the common spread by an assumed fixed split between the two links would miss both responses. [1]
+
+| Driver (high less low) | Window | Pairs | Driver change | Flow change (MW) | Spread change ($/MWh) | 95% range for spread ($/MWh) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Destination temperature | 16:00–21:00 | 264 | 6.2 deg C | 9.2 | 128.97 | 60.08 to 211.34 |
+| Destination operational demand | 16:00–21:00 | 266 | 1,141.4 MW | 2.4 | 47.85 | -42.17 to 124.52 |
+| Source generation availability | 16:00–21:00 | 254 | 2,755.3 MW | 13.2 | 101.63 | 30.46 to 214.23 |
+| Source wind availability | 10:00–15:00 | 267 | 1,247.3 MW | 12.9 | -6.67 | -30.58 to 10.64 |
+| Source solar availability | 10:00–15:00 | 266 | 1,909.5 MW | 20.9 | 38.06 | 19.48 to 61.76 |
+
+The hotter Queensland evening group makes the distinction especially clear. The spread widened by about $129/MWh on both links. Directlink transferred 9 MW more northward and QNI transferred 335 MW more. Higher Victorian evening wind likewise coincided with a 31 MW increase on Directlink and 383 MW on QNI. The forward settlement amount is a single NSW-to-Queensland pool. Its repetition beside each physical link must be counted once when valuing a unit. [1, 9]
+
+The earlier outage study supplies an independent network check. Its supported forward constraint family with the most matched half-hours was Q-GBMU_835_836, covering 13,885 half-hours across 17 episodes. The matched change in reported forward limit was 1.1 MW and the spread difference was -0.04 AUD/MWh. The limit measures the dispatch solution under the prevailing network conditions. The comparison includes other concurrent changes and cannot establish the price effect of removing the outage. [11]
+
+At unit level, TUMUT3 (Hydro) ranked first on this link in the constraint atlas when observed unit contributions were weighted by interregional rent. Its rank by total absolute MW contribution was 2. A unit can matter disproportionately when a network equation tightens during a valuable interval. This ranking identifies a generator to inspect in the dated equation and offer stack. It does not assign the unit a share of SRA income. [12]
+
+## VNI | VIC to NSW
+
+Victorian export availability and NSW import requirements leave different signatures on VNI. On days with higher Victorian evening generation availability, signed transfer towards NSW rose by 389 MW while the NSW premium narrowed by about $18/MWh. Higher NSW operational demand alone coincided with a wider premium and 47 MW less northbound flow. Operational demand and residual demand select different days because the latter subtracts available grid wind and solar. [1, 9]
+
+| Driver (high less low) | Window | Pairs | Driver change | Flow change (MW) | Spread change ($/MWh) | 95% range for spread ($/MWh) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Destination temperature | 16:00–21:00 | 260 | 8.3 deg C | 145.6 | 93.48 | 55.58 to 129.08 |
+| Destination operational demand | 16:00–21:00 | 264 | 2,472.8 MW | -47.3 | 60.33 | 21.38 to 110.25 |
+| Source generation availability | 16:00–21:00 | 261 | 2,851.7 MW | 389.2 | -18.22 | -119.84 to 48.06 |
+| Source wind availability | 10:00–15:00 | 267 | 2,783.2 MW | 332.7 | 17.30 | -30.40 to 55.77 |
+| Source solar availability | 10:00–15:00 | 262 | 597.8 MW | -130.1 | 43.25 | 6.84 to 97.65 |
+
+The renewable mix also matters. Higher Victorian midday wind coincided with 333 MW more northbound flow, whereas higher Victorian solar coincided with 130 MW less. Pooling wind and solar conceals that difference. Across the SA evening wind comparison, VNI carried 442 MW more northward. Victorian availability, SA conditions, NSW demand and the dated network equations all bear on whether the NSW premium can be earned on substantial transfer. [1, 9]
+
+The earlier outage study supplies an independent network check. Its supported forward constraint family with the most matched half-hours was N-MNYS_5_WG_CLOSE, covering 9,345 half-hours across 15 episodes. The matched change in reported forward limit was -45.1 MW and the spread difference was -72.06 AUD/MWh. The limit measures the dispatch solution under the prevailing network conditions. The comparison includes other concurrent changes and cannot establish the price effect of removing the outage. [11]
+
+At unit level, TUMUT3 (Hydro) ranked first on this link in the constraint atlas when observed unit contributions were weighted by interregional rent. Its rank by total absolute MW contribution was 3. A unit can matter disproportionately when a network equation tightens during a valuable interval. This ranking identifies a generator to inspect in the dated equation and offer stack. It does not assign the unit a share of SRA income. [12]
+
+## Heywood | VIC to SA
+
+The largest measured Heywood response to the three combined drivers came during SA evening residual demand. With a 1,563 MW difference between high and low groups, westbound flow rose 362 MW and the SA premium rose $184.51/MWh. Forward pool income averaged $562 more per unit over the full day. These are means across 257 pairs and the payout covers the entire Victoria-to-SA settlement direction. [1]
+
+| Driver (high less low) | Window | Pairs | Driver change | Flow change (MW) | Spread change ($/MWh) | 95% range for spread ($/MWh) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Destination temperature | 16:00–21:00 | 259 | 7.9 deg C | 126.9 | 84.48 | -11.18 to 202.35 |
+| Destination operational demand | 16:00–21:00 | 261 | 661.3 MW | 82.9 | 131.24 | 58.89 to 216.48 |
+| Source generation availability | 16:00–21:00 | 261 | 2,851.7 MW | -10.0 | -28.17 | -81.75 to 20.53 |
+| Source wind availability | 10:00–15:00 | 267 | 2,783.2 MW | 4.9 | -30.89 | -80.92 to 5.12 |
+| Source solar availability | 10:00–15:00 | 262 | 597.8 MW | 119.6 | 14.75 | -19.09 to 69.10 |
+
+More available Victorian generation alone did little to raise evening westbound flow. The signed change was minus 10 MW. At midday, higher Victorian solar coincided with 120 MW more westbound flow, while higher Victorian wind coincided with only 5 MW more. On higher NSW evening wind days the SA premium widened despite a small decline in Heywood flow. Price separation provides limited evidence about Heywood utilisation without the simultaneous Victorian and NSW supply conditions. [1, 9]
+
+The earlier outage study supplies an independent network check. Its supported forward constraint family with the most matched half-hours was S-SECB6611_10, covering 7,861 half-hours across 38 episodes. The matched change in reported forward limit was 0.6 MW and the spread difference was -9.14 AUD/MWh. The limit measures the dispatch solution under the prevailing network conditions. The comparison includes other concurrent changes and cannot establish the price effect of removing the outage. [11]
+
+At unit level, KESSB1 (BESS) ranked first on this link in the constraint atlas when observed unit contributions were weighted by interregional rent. Its rank by total absolute MW contribution was 5. A unit can matter disproportionately when a network equation tightens during a valuable interval. This ranking identifies a generator to inspect in the dated equation and offer stack. It does not assign the unit a share of SRA income. [12]
+
+## Murraylink | VIC to SA
+
+Murraylink provides a second physical observation of the Victoria to SA border. Higher SA evening residual demand coincided with 48 MW more westbound Murraylink flow against 362 MW more on Heywood. For SA operational demand alone the links even moved in different directions, with Murraylink down about 5 MW and Heywood up 83 MW. The same two regional prices can accompany materially different dispatch decisions on parallel routes. [1, 9]
+
+| Driver (high less low) | Window | Pairs | Driver change | Flow change (MW) | Spread change ($/MWh) | 95% range for spread ($/MWh) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Destination temperature | 16:00–21:00 | 259 | 7.9 deg C | 15.6 | 84.48 | -11.18 to 202.35 |
+| Destination operational demand | 16:00–21:00 | 261 | 661.3 MW | -4.7 | 131.24 | 58.89 to 216.48 |
+| Source generation availability | 16:00–21:00 | 261 | 2,851.7 MW | -7.6 | -28.17 | -81.75 to 20.53 |
+| Source wind availability | 10:00–15:00 | 267 | 2,783.2 MW | 8.3 | -30.89 | -80.92 to 5.12 |
+| Source solar availability | 10:00–15:00 | 262 | 597.8 MW | 64.5 | 14.75 | -19.09 to 69.10 |
+
+Murraylink’s midday change was larger in the Victorian solar comparison than in the wind comparison, at 64 MW and 8 MW respectively. Higher evening wind in NSW coincided with a modest 7 MW rise on Murraylink while Heywood moved slightly eastward. A unit holder receives the published share of pooled directional cash. Inferring an additional Murraylink entitlement from its distinct utilisation would overstate exposure. [1, 9]
+
+The earlier outage study supplies an independent network check. Its supported forward constraint family with the most matched half-hours was N-CTMN_4_WG_CLOSE, covering 7,268 half-hours across 12 episodes. The matched change in reported forward limit was -1.9 MW and the spread difference was -7.83 AUD/MWh. The limit measures the dispatch solution under the prevailing network conditions. The comparison includes other concurrent changes and cannot establish the price effect of removing the outage. [11]
+
+At unit level, LIMOSF11 (Solar) ranked first on this link in the constraint atlas when observed unit contributions were weighted by interregional rent. Its rank by total absolute MW contribution was 3. A unit can matter disproportionately when a network equation tightens during a valuable interval. This ranking identifies a generator to inspect in the dated equation and offer stack. It does not assign the unit a share of SRA income. [12]
+
+## Basslink | TAS to VIC
+
+Basslink links Tasmanian supply to the Victorian market. High Victorian evening residual demand coincided with 352 MW more flow towards Victoria and a $111.89/MWh wider Victorian premium. Higher SA wind produced the opposite association, with 286 MW less northbound flow and a roughly $95/MWh narrower premium. Mainland supply conditions can therefore distinguish Tasmanian export days even at the same season and southern grid configuration. [1]
+
+| Driver (high less low) | Window | Pairs | Driver change | Flow change (MW) | Spread change ($/MWh) | 95% range for spread ($/MWh) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Destination temperature | 16:00–21:00 | 263 | 9.4 deg C | 31.9 | -35.46 | -96.26 to 7.95 |
+| Destination operational demand | 16:00–21:00 | 265 | 1,840.0 MW | 219.4 | 71.92 | 39.26 to 118.76 |
+| Source generation availability | 16:00–21:00 | 273 | 446.7 MW | -48.8 | 28.59 | 4.54 to 66.45 |
+| Source wind availability | 10:00–15:00 | 268 | 283.7 MW | 17.0 | 15.62 | 2.20 to 32.85 |
+| Source solar availability | 10:00–15:00 | 0 | n/a | n/a | n/a | n/a |
+
+Available Tasmanian generation includes resources whose dispatch depends on offers and the value of stored energy. Higher aggregate availability coincided with 49 MW less northbound evening flow. The study cannot infer hydro release decisions from that association. The Tasmanian grid-solar comparison yielded no eligible pairs. Regulation also changes the meaning of cash observations. Only 17 of the 262 residual-demand pairs had matched forward settlement cash, so applying that cash difference to the merchant years would extend it beyond its evidence. [1, 9]
+
+The earlier outage study supplies an independent network check. Its supported forward constraint family with the most matched half-hours was S-TBSE, covering 8,561 half-hours across 48 episodes. The matched change in reported forward limit was 0.0 MW and the spread difference was -22.80 AUD/MWh. The limit measures the dispatch solution under the prevailing network conditions. The comparison includes other concurrent changes and cannot establish the price effect of removing the outage. [11]
+
+At unit level, MREHA3 (BESS) ranked first on this link in the constraint atlas when observed unit contributions were weighted by interregional rent. Its rank by total absolute MW contribution was 1. A unit can matter disproportionately when a network equation tightens during a valuable interval. This ranking identifies a generator to inspect in the dated equation and offer stack. It does not assign the unit a share of SRA income. [12]
+
+## PEC | NSW to SA
+
+Project EnergyConnect introduces a third path around NSW, Victoria and SA. NSW midday renewable availability can alter the incentive for westbound transfer, SA evening residual demand can draw on imports, and Victorian generation can change how the loop carries both. Commissioning limits changed over the 53 observed days. None of the eight driver comparisons produced eligible within-era pairs, including temperature and NSW generation availability. No empirical sensitivity per MW or degree can be inferred here. [1, 9]
+
+| Operating window | Dates | Days | Median flow (MW) | Median SA less NSW ($/MWh) | Eastbound half-hours (%) |
+| --- | --- | --- | --- | --- | --- |
+| Midday | 2026-10-01 to 2026-10-31 | 31 | 15.3 | -93.12 | 26.8 |
+| Evening | 2026-10-01 to 2026-10-31 | 31 | -55.6 | -14.40 | 68.1 |
+| Midday | 2026-11-01 to 2026-11-03 | 3 | 0.0 | -106.60 | 0.0 |
+| Evening | 2026-11-01 to 2026-11-03 | 3 | -73.2 | -17.71 | 76.7 |
+| Midday | 2026-11-04 to 2026-11-04 | 1 | 28.0 | -153.73 | 20.0 |
+| Evening | 2026-11-04 to 2026-11-04 | 1 | -254.9 | -96.37 | 90.0 |
+| Midday | 2026-11-05 to 2026-11-22 | 18 | 231.8 | -71.89 | 12.2 |
+| Evening | 2026-11-05 to 2026-11-22 | 18 | -79.8 | -10.62 | 55.6 |
+
+The observed clock profile still distinguishes operating states. In October, median midday NSW-to-SA flow was 15 MW and median evening flow was 56 MW in the reverse direction. Across the 18 testing days from 5 to 22 November, the corresponding medians were 232 MW westbound and 80 MW eastbound. These samples differ in dates, weather and commissioning state. Their difference cannot isolate a release of transfer capability. October settled income and the November loop-rule sensitivity retain separate accounting treatments. [5, 10]
+
+## Two ways the same Victorian border can clear
+
+The operating assumptions for 24 February 2025 admitted 82 historical matches. Of the 24 closest days, 16 formed the first group and eight the second. The table compares their representative days at identical clock times. Comparing the hours directly distinguishes a change in direction from a change in the timing of price separation. The example was selected after examining the historical groups. [7]
+
+| Representative day | Interval ending (UTC+10) | VIC price ($/MWh) | NSW price ($/MWh) | NSW less VIC ($/MWh) | VIC to NSW flow (MW) |
+| --- | --- | --- | --- | --- | --- |
+| 2025-01-30 | 07:30 | 42.58 | 51.92 | 9.34 | 287 |
+| 2025-02-27 | 07:30 | 200.83 | 63.85 | -136.98 | -453 |
+| 2025-01-30 | 09:30 | -39.53 | 75.38 | 114.92 | -440 |
+| 2025-02-27 | 09:30 | 50.91 | 40.95 | -9.96 | -519 |
+
+At their respective peak absolute spreads, both representative days had southbound flow. The higher-priced region nevertheless changed sides between the two peaks. A signed half-hour flow and a signed half-hour spread are useful diagnostics, but the pair alone cannot identify a binding equation or establish which directional pool received cash. For that attribution, inspect the six native dispatch intervals, their setters and their settlement entries. [7]
+
+The matched driver comparisons separate two commercially different Victorian export conditions. Higher NSW evening residual demand coincided with a wider evening spread and little extra transfer. Higher Victorian midday wind and solar availability coincided with about 318 MW more northbound transfer and $304 more forward cash per unit across the day. The estimated midday spread change was $20.45/MWh, with a paired 95% range from minus $38.78 to plus $58.89/MWh. In the second comparison the price response is uncertain even though the observed volume difference is large. Neither comparison holds offers and commitment fixed. [1]
+
+## The seasonal cost of getting the border wrong
+
+A seasonal average can hide a change in which quantity is hardest to estimate. The table uses held-out VNI days and gives each day equal weight. The date bounds span the available observations for each season. Some seasons contain parts of two calendar years. [6]
+
+| Australian season | Days | First evaluated | Last evaluated | Spread error ($/MWh) | Flow error (MW) | 80% spread coverage (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Autumn | 96 | 2025-05-28 | 2026-05-31 | 21.12 | 318 | 82.5 |
+| Winter | 122 | 2025-06-01 | 2026-06-30 | 25.95 | 326 | 87.2 |
+| Spring | 91 | 2025-09-01 | 2025-11-30 | 37.43 | 348 | 72.2 |
+| Summer | 90 | 2025-12-01 | 2026-02-28 | 40.61 | 308 | 88.1 |
+
+Summer had the largest spread error at $40.61/MWh, against $21.12/MWh in Autumn. Spring had the largest flow error at 348 MW, against 308 MW in Summer. The ranking depends on whether the decision requires the regional price difference or the volume available to earn it. The unequal counts and limited number of seasons prevent attributing the ranking to temperature alone. [6]
 
 ## How well do regional conditions explain later days?
 
@@ -342,11 +509,58 @@ The separate commissioning stress repeats complete observed weeks from 2026-11-0
 | NSWSA | 1,291 | 999 – 1,591 |
 | SANSW | 5,610 | 5,278 – 5,937 |
 
+## From a conditional day to a quarter of unit income
+
+A recurrent shape within a narrow set of operating conditions can still be rare across an entire quarter. For the first quarter of 2027, a separate QNI example identifies 24 historical member dates. Under neutral seasonal sampling they account for 5.70% of eligible days. Raising their assumed quarterly frequency to 11.40% changes which complete weeks enter the simulated quarter. The reweighting carries through the prices and flows in adjacent intervals and across the other regions. [8]
+
+With the same eligible history and unit entitlements, estimated Queensland-to-NSW income rises from $17,296 to $20,608 per unit. The reverse direction falls from $23,326 to $22,239. The two changes have different magnitudes because the costly intervals, transferred volumes and directional entitlements differ. These are sensitivities to an assumed frequency. The historical auction test below measures how closely the model recovered realised payouts when that frequency was unknown. [3, 8]
+
+## Where the historical valuation missed
+
+Repeated tranches for a delivery quarter ultimately settle against the same directional payout. The 438 observations therefore contain fewer independent outcomes than their count suggests. The scorecard below compares each direction with its own preceding tranche on the same observations. Mean signed error retains the direction of the miss. Mean absolute error measures its size. [3]
+
+| Direction | Tranche observations | Model absolute error ($/unit) | Prior clearing absolute error ($/unit) | Model signed error ($/unit) | P10 to P90 coverage (%) |
+| --- | --- | --- | --- | --- | --- |
+| NSW to QLD | 73 | 7,322 | 4,045 | 6,950 | 41.1 |
+| NSW to VIC | 73 | 2,962 | 2,629 | -1,515 | 34.2 |
+| QLD to NSW | 73 | 22,386 | 16,773 | -13,087 | 26.0 |
+| SA to VIC | 73 | 4,117 | 2,681 | 3,005 | 9.6 |
+| VIC to NSW | 73 | 11,933 | 5,685 | 11,658 | 42.5 |
+| VIC to SA | 73 | 12,020 | 12,523 | -3,533 | 53.4 |
+
+*Valuation error by settlement direction. AUD per unit · 11 delivery quarters · matched tranche observations [3] The illustrated edition includes the chart.*
+
+Across all directions, the model’s nominal 80% interval contained 34.5% of settled payouts. Drawing more paths from the same weeks would improve numerical precision under those weights. It would leave the historical range of scarcity events and network configurations unchanged. A scenario value can quantify the exposure to a specified operating view even when the probability assigned to that view remains poorly measured. [3, 8]
+
 ## Source records, methods and downloadable evidence
 
 The operating-day panel combines retained AEMO regional dispatch solutions, five-minute prices and physical link records with regional weather. Physical intervention records and pricing-run observations follow their respective source conventions. Reported directional limits are dispatch-solution outputs. Negative directional limits can express a required flow in the opposite direction. A complete half-hour retains the six underlying five-minute intervals and fixed NEM clock.
 
 Cross-regional analogues build on the six-link diurnal and conditional-regime studies. Dated equation evidence comes from the two-year constraint studies, NOS outage families and RHS replay work. The SRA ledger, directional unit mapping and cash benchmarks come from interregional valuation v3. The standalone report embeds its charts and tables. The evidence package alongside it contains the underlying machine-readable records.
+
+[[11] Outage Risk Handbook v2, matched constraint-family effects](https://github.com/wingfundie/cross_regional_forecast/blob/0deb81b8fc0c81c313a696713138a341a205fd3e/reports/outage_risk_handbook_v2/evidence/nos_economic_effects.csv)
+
+[[12] Constraint Pressure Atlas v2, unit-level economic influence](https://github.com/wingfundie/cross_regional_forecast/blob/0deb81b8fc0c81c313a696713138a341a205fd3e/reports/constraint_pressure_atlas_v2/evidence/duid_economic_influence.csv)
+
+[[1] Matched high and low operating days, September 2023 to November 2026](evidence/day_driver_comparisons.csv)
+
+[[2] AEMO original predispatch vintages and matched errors, March to June 2026](evidence/day_benchmarks.csv)
+
+[[3] Directional auction payout benchmarks, 11 matched delivery quarters](evidence/quarter_benchmark_scores.csv)
+
+[[4] AEMO, Guide to settlements residue auction, accessed 8 December 2026](https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/market-operations/settlements-and-payments/settlements/settlements-residue-auction/guide-to-settlements-residue-auction)
+
+[[5] AEMO, Settlements residue auction rules, effective 7 August 2026](https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/market-operations/settlements-and-payments/settlements/settlements-residue-auction/settlements-residue-auction-rules)
+
+[[6] Held-out performance by season and physical link](evidence/day_seasons.csv)
+
+[[7] Observed paths and neighbours for the February 2025 VNI case](evidence/day_example.json)
+
+[[9] Individual driver contrasts and matched settlement coverage](evidence/day_individual_drivers.csv)
+
+[[10] EnergyConnect commissioning clock windows](evidence/pec_commissioning_windows.csv)
+
+[[8] First-quarter 2027 valuation under a change in operating-day frequency](evidence/quarter_day_shape.json)
 
 Six-link joint-condition results · [reports/conditional_regimes_v1/limits.md](../../reports/conditional_regimes_v1/limits.md)
 
@@ -386,6 +600,8 @@ Valuation ledger, settlement regimes and hedge evidence · [reports/interregiona
 
 - [Day folds](evidence/day_folds.csv)
 
+- [Day individual drivers](evidence/day_individual_drivers.csv)
+
 - [Day method selection](evidence/day_method_selection.csv)
 
 - [Day northern donors](evidence/day_northern_donors.csv)
@@ -407,6 +623,8 @@ Valuation ledger, settlement regimes and hedge evidence · [reports/interregiona
 - [Day seasons](evidence/day_seasons.csv)
 
 - [Day transfer](evidence/day_transfer.csv)
+
+- [Pec commissioning windows](evidence/pec_commissioning_windows.csv)
 
 - [Quarter commissioning days](evidence/quarter_commissioning_days.csv)
 
@@ -440,6 +658,7 @@ Valuation ledger, settlement regimes and hedge evidence · [reports/interregiona
 | day_driver_comparisons.csv | 797f0de3e21b247512776005f7836b59a3d245a894e224f1bf5a91fa5609e879 |
 | day_driver_shapes.csv | e67071dafdd6c2bbb8c3c4d2788298aafa7a6e036a12bd5faecc5bd7cecaf909 |
 | day_folds.csv | 67ce942af89189a5a776deb637f43ed08f04933a4a3247df7895d91ce8d7619b |
+| day_individual_drivers.csv | d968927a81fb8de092190a78ae2ff9cb548c5b2543a18112a014c7cbac82d3cb |
 | day_method_selection.csv | 1b1f7274ed7be40859090a9a6819ddb6fb4ba6e27182a91bcc23f0cca5168899 |
 | day_northern_donors.csv | 2794cc5cb3261795d9930833c35a5cc4f698c2f3132dcee35d1a5be10f8d86f3 |
 | day_northern_equations.csv | 89c9b877df356c357d847e06aed7cc28b0924b6febc9ff41b7d41ba3f3d8b074 |
@@ -451,6 +670,7 @@ Valuation ledger, settlement regimes and hedge evidence · [reports/interregiona
 | day_scores.csv | 9fca7c51ec3b8ced5e9e8727541d220533b1bb70b05badf084ae33cf9e703afe |
 | day_seasons.csv | 51b0781a7f0cde4c7da4372917caae38c3a2e82914067022daffa25d8d90cd6f |
 | day_transfer.csv | d44e9b4a8fc88c203c9b893e3f2ab401bee13b29aa5f36aa557b8f67e830cf6f |
+| pec_commissioning_windows.csv | a7e90836fa2bce5e60af69feb7a016a22e78284ae487707804a3eaaa0ef12295 |
 | quarter_commissioning_days.csv | ebcf0d1d9a248a05837855f1e1f077e1a044e3d4bfcccce8203f2b13a2bb60b5 |
 | quarter_commissioning_reconciliation.csv | da5d71325466c4175cbb04df48b61227f0c33523ff5de3ca1eb9fc3db41fe9fd |
 | quarter_q3_auction_replay.csv | 8f426c5b39a0698b9a7dde42b4c2a3c0e475aa5739755c74856276f0ede09a68 |
