@@ -14,6 +14,8 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.ticker import FixedLocator, MaxNLocator
 from reports.interregional_valuation_research_v3 import report_theme as theme
+from plotly.offline import get_plotlyjs
+from .interactive import as_plotly
 from .common import CLOCK, GRIDS, LINKS, REPORT, ROOT
 
 
@@ -88,6 +90,7 @@ class _Document:
             FigureCanvasAgg(fig).print_png(img)
             return "data:image/png;base64," + base64.b64encode(img.getvalue()).decode("ascii")
 
+        spec = as_plotly(fig).to_json().replace(chr(60), r'\u003c')
         desktop = source()
         fig.set_size_inches(4.6, 4.4 if len(fig.axes) > 1 else 3.6)
         for ax in fig.axes:
@@ -96,6 +99,7 @@ class _Document:
             ax.tick_params(labelsize=8)
         mobile = source()
         self.html.append(theme.figure_html(
+            f'<div class="interactive-exhibit" role="group" aria-label="{escape(caption, quote=True)}"><script type="application/json">{spec}</script></div>'
             f'<picture><source media="(max-width:600px)" srcset="{mobile}"><img alt="{escape(caption, quote=True)}" src="{desktop}" style="border-top:2px solid #4c94df"></picture>', caption, note))
         self.figure_number += 1
         path=self.figure_dir/f"exhibit-{self.figure_number:02d}.png"
@@ -688,8 +692,13 @@ def render_reports(output_dir=REPORT, evidence=None):
     rail='<aside class="research-rail"><h3>Contents</h3><nav class="toc">'+''.join(f'<a href="#{key}">{heading}</a>' for key,heading in headings)+'</nav></aside>'
     css=(PRIOR.parent/"institutional.css").read_text("utf-8")
     css+="figure img{display:block;width:100%;height:auto}.table-wrap{max-width:100%;overflow:auto}.research-body{min-width:0}.research-body figure{margin:24px 0}.figure-note{font-size:13px;color:#526373}.research-rail a{display:block}.research-body figcaption{color:#073c64;font-weight:600}.research-body table{font-variant-numeric:tabular-nums}.sources{overflow-wrap:anywhere}.research-body details{overflow-wrap:anywhere}"
+    css+=".interactive-exhibit{width:100%;min-width:0}.interactive-exhibit:empty{display:none}.interactive-exhibit.ready+picture{display:none}.interactive-exhibit .modebar{touch-action:manipulation}"
+    runtime=""
+    if doc.figure_number:
+        runtime="<script>"+get_plotlyjs()+"</script><script>"+(ASSETS/"report_charts.js").read_text("utf-8")+"</script>"
+        body='<p>Hover or tap for values. Drag to zoom, use the toolbar to pan or fit the chart, and double-click to reset. Click a legend item to toggle its series.</p>'+body
     front="\n".join(doc.html[:body_start])
-    page=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><style>{css}</style></head><body><main>{front}<div class="reading-layout"><article class="research-body">{body}</article>{rail}</div></main></body></html>'
+    page=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><style>{css}</style></head><body><main>{front}<div class="reading-layout"><article class="research-body">{body}</article>{rail}</div></main>{runtime}</body></html>'
     for number in range(1,13):
         if f'id="source-{number}"' in page:
             marker=f"[{number}]"
