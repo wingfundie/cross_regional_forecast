@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import base64
 import csv
-from datetime import date
 from hashlib import sha256
 from html import escape
 import io
@@ -13,7 +12,7 @@ from pathlib import Path
 
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
-from matplotlib.ticker import MaxNLocator
+from matplotlib.ticker import FixedLocator, MaxNLocator
 from reports.interregional_valuation_research_v3 import report_theme as theme
 from .common import CLOCK, GRIDS, LINKS, REPORT, ROOT
 
@@ -35,8 +34,8 @@ def _num(value, digits=0):
     try:
         number = float(value)
     except (TypeError, ValueError):
-        return "—"
-    return f"{number:,.{digits}f}" if math.isfinite(number) else "—"
+        return "n/a"
+    return f"{number:,.{digits}f}" if math.isfinite(number) else "n/a"
 
 
 def _csv(path):
@@ -74,12 +73,13 @@ class _Document:
     def figure(self, fig, caption, note):
         for ax in fig.axes:
             ax.set_axisbelow(True)
-            ax.grid(axis="y", color="white", linewidth=1.1)
-            ax.set_facecolor("#ececf3")
+            ax.grid(axis="y", color="#dce4e9", linewidth=.7)
+            ax.set_facecolor("#ffffff")
             ax.spines[["top", "right", "left"]].set_visible(False)
             ax.spines["bottom"].set_color("#a3a9b3")
             ax.tick_params(length=0, pad=5, labelsize=9, colors="#394952")
-            ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
+            if not isinstance(ax.yaxis.get_major_locator(), FixedLocator):
+                ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
         def source():
             img = io.BytesIO()
             FigureCanvasAgg(fig).print_png(img)
@@ -136,7 +136,13 @@ def _daily(doc, day, example):
         ax.plot(range(1, 49), [float("nan") if v is None else v for v in series], color=colour, lw=2)
         ax.set_ylabel(name, fontsize=9)
     axes[-1].set_xticks([1, 12, 24, 36, 48], ["00:30", "06:00", "12:00", "18:00", "24:00"])
-    doc.figure(fig, f"{link} flow and spread on matched day {first.get('date', '')}",
+    if len(paths)>1:
+        other=paths[1]
+        for ax,values in zip(axes,[other["flows"][link],other["spread"]]):
+            ax.lines[0].set_label(first["date"])
+            ax.plot(range(1,49),values,color="#7658c9",lw=1.5,linestyle="--",label=other["date"])
+        axes[0].legend(loc="lower center",bbox_to_anchor=(.5,1),ncol=2,frameon=False)
+    doc.figure(fig, f"{link} flow and spread across the matched operating shapes",
                "Each point uses the same six five-minute observations. Positive flow follows the displayed link orientation. The chart preserves the sign of both outcomes.")
 
 
@@ -172,6 +178,104 @@ def _driver_contrasts(doc, folder):
                    f"Means across {selected[0]['pairs']} matched day-pairs. Shading marks 16:00–21:00 NEM time. The two curves describe groups of observed days.")
 
 
+def _link_chapters(doc, folder):
+    rows=_csv(folder/"day_individual_drivers.csv")
+    if not rows:
+        return
+    doc.section("border-method","Reading the seven physical interconnectors")
+    doc.paragraph("The following chapters compare high and low operating days within the same grid era, calendar quarter and weekday class. For each driver, the other 24 regional paths enter the match in three-hour blocks. An evening contrast covers 16:00 to 21:00 NEM time and a midday contrast covers 10:00 to 15:00. The study requires at least 40 eligible days in a stratum and at least 25 MW between quartile thresholds, or 1°C for temperature. No pair means the effect is unestimated. [9]")
+    doc.paragraph("Temperature is measured at the destination capital. Matching on regional demand removes part of the pathway through which heat affects the market, so the temperature row cannot estimate the total effect of a hot day. Available generation measures regional supply capability. It does not establish how much a specific unit offered at a competitive price. Wind and solar measure available grid-scale output. Operational demand already includes the effect of rooftop generation. Each row has its own matched sample. Adding rows would count overlapping conditions more than once. [9]")
+    text={
+      "QNI":("QNI carries much of the observed change in transfer between NSW and Queensland. On evenings of high Queensland residual demand, northbound QNI flow averaged 161 MW more than in the matched low group. With higher NSW midday wind and solar availability, northbound flow averaged 299 MW more. The first comparison starts from Queensland’s requirement for imports; the second starts from supply available on the NSW side. Both can increase northbound transfer. [1]",
+             "The individual supply contrasts separate volume from price. Higher NSW wind coincided with 178 MW more northbound flow and a slightly narrower spread. Higher NSW solar coincided with 284 MW more and a wider spread. Victorian evening wind also distinguished high-transfer days on QNI. That association can include Victorian supply moving into NSW and common weather patterns. The documented northern operating families and the actual five-minute setters provide a check on which route was available. [1, 9]"),
+      "Directlink":("Directlink faces the same NSW and Queensland reference prices as QNI, but its transfer changes by a different amount. High Queensland evening residual demand coincided with 7 MW more northbound Directlink flow, alongside 161 MW more on QNI. Higher NSW midday renewable availability added 27 MW on Directlink, alongside 299 MW on QNI. Multiplying the common spread by an assumed fixed split between the two links would miss both responses. [1]",
+             "The hotter Queensland evening group makes the distinction especially clear. The spread widened by about $129/MWh on both links. Directlink transferred 9 MW more northward and QNI transferred 335 MW more. Higher Victorian evening wind likewise coincided with a 31 MW increase on Directlink and 383 MW on QNI. The forward settlement amount is a single NSW-to-Queensland pool. Its repetition beside each physical link must be counted once when valuing a unit. [1, 9]"),
+      "VNI":("Victorian export availability and NSW import requirements leave different signatures on VNI. On days with higher Victorian evening generation availability, signed transfer towards NSW rose by 389 MW while the NSW premium narrowed by about $18/MWh. Higher NSW operational demand alone coincided with a wider premium and 47 MW less northbound flow. Operational demand and residual demand select different days because the latter subtracts available grid wind and solar. [1, 9]",
+             "The renewable mix also matters. Higher Victorian midday wind coincided with 333 MW more northbound flow, whereas higher Victorian solar coincided with 130 MW less. Pooling wind and solar conceals that difference. Across the SA evening wind comparison, VNI carried 442 MW more northward. Victorian availability, SA conditions, NSW demand and the dated network equations all bear on whether the NSW premium can be earned on substantial transfer. [1, 9]"),
+      "Heywood":("The largest measured Heywood response to the three combined drivers came during SA evening residual demand. With a 1,563 MW difference between high and low groups, westbound flow rose 362 MW and the SA premium rose $184.51/MWh. Forward pool income averaged $562 more per unit over the full day. These are means across 257 pairs and the payout covers the entire Victoria-to-SA settlement direction. [1]",
+             "More available Victorian generation alone did little to raise evening westbound flow. The signed change was minus 10 MW. At midday, higher Victorian solar coincided with 120 MW more westbound flow, while higher Victorian wind coincided with only 5 MW more. On higher NSW evening wind days the SA premium widened despite a small decline in Heywood flow. Price separation provides limited evidence about Heywood utilisation without the simultaneous Victorian and NSW supply conditions. [1, 9]"),
+      "Murraylink":("Murraylink provides a second physical observation of the Victoria to SA border. Higher SA evening residual demand coincided with 48 MW more westbound Murraylink flow against 362 MW more on Heywood. For SA operational demand alone the links even moved in different directions, with Murraylink down about 5 MW and Heywood up 83 MW. The same two regional prices can accompany materially different dispatch decisions on parallel routes. [1, 9]",
+             "Murraylink’s midday change was larger in the Victorian solar comparison than in the wind comparison, at 64 MW and 8 MW respectively. Higher evening wind in NSW coincided with a modest 7 MW rise on Murraylink while Heywood moved slightly eastward. A unit holder receives the published share of pooled directional cash. Inferring an additional Murraylink entitlement from its distinct utilisation would overstate exposure. [1, 9]"),
+      "Basslink":("Basslink links Tasmanian supply to the Victorian market. High Victorian evening residual demand coincided with 352 MW more flow towards Victoria and a $111.89/MWh wider Victorian premium. Higher SA wind produced the opposite association, with 286 MW less northbound flow and a roughly $95/MWh narrower premium. Mainland supply conditions can therefore distinguish Tasmanian export days even at the same season and southern grid configuration. [1]",
+             "Available Tasmanian generation includes resources whose dispatch depends on offers and the value of stored energy. Higher aggregate availability coincided with 49 MW less northbound evening flow. The study cannot infer hydro release decisions from that association. The Tasmanian grid-solar comparison yielded no eligible pairs. Regulation also changes the meaning of cash observations. Only 17 of the 262 residual-demand pairs had matched forward settlement cash, so applying that cash difference to the merchant years would extend it beyond its evidence. [1, 9]"),
+      "PEC":("Project EnergyConnect introduces a third path around NSW, Victoria and SA. NSW midday renewable availability can alter the incentive for westbound transfer, SA evening residual demand can draw on imports, and Victorian generation can change how the loop carries both. Commissioning limits changed over the 53 observed days. None of the eight driver comparisons produced eligible within-era pairs, including temperature and NSW generation availability. No empirical sensitivity per MW or degree can be inferred here. [1, 9]",
+             "The observed clock profile still distinguishes operating states. In October, median midday NSW-to-SA flow was 15 MW and median evening flow was 56 MW in the reverse direction. Across the 18 testing days from 5 to 22 November, the corresponding medians were 232 MW westbound and 80 MW eastbound. These samples differ in dates, weather and commissioning state. Their difference cannot isolate a release of transfer capability. October settled income and the November loop-rule sensitivity retain separate accounting treatments. [5, 10]")}
+    labels={"temperature":"Destination temperature","demand":"Destination operational demand","generation":"Source generation availability","wind":"Source wind availability","solar":"Source solar availability"}
+    outages=_csv(ROOT/"reports/outage_risk_handbook_v2/evidence/nos_economic_effects.csv")
+    units=_csv(ROOT/"reports/constraint_pressure_atlas_v2/evidence/duid_economic_influence.csv")
+    for link,(a,b) in LINKS.items():
+        doc.section("link-"+link.lower(),f"{link} | {a} to {b}")
+        doc.paragraph(text[link][0])
+        if link=="PEC":
+            windows=sorted(_csv(folder/"pec_commissioning_windows.csv"),key=lambda r:(r["first"],r["window"]!="Midday"))
+            doc.table(["Operating window","Dates","Days","Median flow (MW)","Median SA less NSW ($/MWh)","Eastbound half-hours (%)"],
+                      [[r["window"],r["first"]+" to "+r["last"],r["days"],_num(r["median_flow"],1),_num(r["median_spread"],2),_num(float(r["reverse_share"])*100,1)] for r in windows])
+        else:
+            doc.table(["Driver (high less low)","Window","Pairs","Driver change","Flow change (MW)","Spread change ($/MWh)","95% range for spread ($/MWh)"],
+                      [[labels[r["driver"]],r["clock_window"],r["pairs"],_num(r["driver_difference"],1)+" "+r["driver_unit"] if int(r["pairs"]) else "n/a",_num(r["flow_delta_mw"],1),_num(r["spread_delta_aud_mwh"],2),(_num(r["spread_ci_lo"],2)+" to "+_num(r["spread_ci_hi"],2)) if int(r["pairs"]) else "n/a"] for r in rows if r["link"]==link])
+        doc.paragraph(text[link][1])
+        families=[r for r in outages if r["link"]==link and r["direction"]=="forward" and r["tier"]=="supported"]
+        if families:
+            obs=max(families,key=lambda r:int(r["matched_hh"]))
+            doc.paragraph(f"The earlier outage study supplies an independent network check. Its supported forward constraint family with the most matched half-hours was {obs['GENCONSETID']}, covering {_num(obs['matched_hh'])} half-hours across {obs['episodes']} episodes. The matched change in reported forward limit was {_num(obs['effect_capacity'],1)} MW and the spread difference was {_num(obs['spread_effect_aud'],2)} AUD/MWh. The limit measures the dispatch solution under the prevailing network conditions. The comparison includes other concurrent changes and cannot establish the price effect of removing the outage. [11]")
+        ranked=[r for r in units if r["link"]==link and r["rank_rent_aud"]=="1"]
+        if ranked:
+            u=ranked[0]
+            doc.paragraph(f"At unit level, {u['DUID']} ({u['tech']}) ranked first on this link in the constraint atlas when observed unit contributions were weighted by interregional rent. Its rank by total absolute MW contribution was {_num(u['rank_all_mw'])}. A unit can matter disproportionately when a network equation tightens during a valuable interval. This ranking identifies a generator to inspect in the dated equation and offer stack. It does not assign the unit a share of SRA income. [12]")
+
+
+def _regional_reading(doc, folder, example):
+    if not example or len(example.get("paths", [])) < 2:
+        return
+    doc.section("vni-case", "Two ways the same Victorian border can clear")
+    paths=example["paths"][:2]
+    doc.paragraph("The operating assumptions for 24 February 2025 admitted 82 historical matches. Of the 24 closest days, 16 formed the first group and eight the second. The table compares their representative days at identical clock times. Comparing the hours directly distinguishes a change in direction from a change in the timing of price separation. The example was selected after examining the historical groups. [7]")
+    peaks=sorted({max(range(48),key=lambda k:abs(path["spread"][k])) for path in paths})
+    doc.table(["Representative day","Interval ending (UTC+10)","VIC price ($/MWh)","NSW price ($/MWh)","NSW less VIC ($/MWh)","VIC to NSW flow (MW)"],
+              [[path["date"],CLOCK[k],_num(path["prices"]["VIC"][k],2),_num(path["prices"]["NSW"][k],2),_num(path["spread"][k],2),_num(path["flows"]["VNI"][k])] for k in peaks for path in paths])
+    doc.paragraph("At their respective peak absolute spreads, both representative days had southbound flow. The higher-priced region nevertheless changed sides between the two peaks. A signed half-hour flow and a signed half-hour spread are useful diagnostics, but the pair alone cannot identify a binding equation or establish which directional pool received cash. For that attribution, inspect the six native dispatch intervals, their setters and their settlement entries. [7]")
+    doc.paragraph("The matched driver comparisons separate two commercially different Victorian export conditions. Higher NSW evening residual demand coincided with a wider evening spread and little extra transfer. Higher Victorian midday wind and solar availability coincided with about 318 MW more northbound transfer and $304 more forward cash per unit across the day. The estimated midday spread change was $20.45/MWh, with a paired 95% range from minus $38.78 to plus $58.89/MWh. In the second comparison the price response is uncertain even though the observed volume difference is large. Neither comparison holds offers and commitment fixed. [1]")
+    rows={r["season"]:r for r in _csv(folder/"day_seasons.csv") if r["link"]=="VNI" and r["method"]=="network"}
+    if rows:
+        doc.section("seasons","The seasonal cost of getting the border wrong")
+        doc.paragraph("A seasonal average can hide a change in which quantity is hardest to estimate. The table uses held-out VNI days and gives each day equal weight. The date bounds span the available observations for each season. Some seasons contain parts of two calendar years. [6]")
+        order=[("MAM","Autumn"),("JJA","Winter"),("SON","Spring"),("DJF","Summer")]
+        doc.table(["Australian season","Days","First evaluated","Last evaluated","Spread error ($/MWh)","Flow error (MW)","80% spread coverage (%)"],
+                  [[name,r["days"],r["first_evaluation_day"],r["last_evaluation_day"],_num(r["spread_mae"],2),_num(r["flow_mae"]),_num(100*float(r["coverage"]),1)] for key,name in order if (r:=rows.get(key))])
+        doc.paragraph("Summer had the largest spread error at $40.61/MWh, against $21.12/MWh in Autumn. Spring had the largest flow error at 348 MW, against 308 MW in Summer. The ranking depends on whether the decision requires the regional price difference or the volume available to earn it. The unequal counts and limited number of seasons prevent attributing the ranking to temperature alone. [6]")
+
+
+def _quarter_reading(doc, folder):
+    bridge=folder/"quarter_day_shape.json"
+    if bridge.exists():
+        doc.section("quarter-bridge","From a conditional day to a quarter of unit income")
+        doc.paragraph("A recurrent shape within a narrow set of operating conditions can still be rare across an entire quarter. For the first quarter of 2027, a separate QNI example identifies 24 historical member dates. Under neutral seasonal sampling they account for 5.70% of eligible days. Raising their assumed quarterly frequency to 11.40% changes which complete weeks enter the simulated quarter. The reweighting carries through the prices and flows in adjacent intervals and across the other regions. [8]")
+        doc.paragraph("With the same eligible history and unit entitlements, estimated Queensland-to-NSW income rises from $17,296 to $20,608 per unit. The reverse direction falls from $23,326 to $22,239. The two changes have different magnitudes because the costly intervals, transferred volumes and directional entitlements differ. These are sensitivities to an assumed frequency. The historical auction test below measures how closely the model recovered realised payouts when that frequency was unknown. [3, 8]")
+
+
+    directions=[r for r in _csv(folder/"quarter_benchmark_scores.csv") if r["direction"]!="all" and r["baseline"]=="prior_tranche_clearing" and r["horizon"]=="all"]
+    if directions:
+        doc.section("unit-risk","Where the historical valuation missed")
+        doc.paragraph("Repeated tranches for a delivery quarter ultimately settle against the same directional payout. The 438 observations therefore contain fewer independent outcomes than their count suggests. The scorecard below compares each direction with its own preceding tranche on the same observations. Mean signed error retains the direction of the miss. Mean absolute error measures its size. [3]")
+        pair_names={a+b:f"{a} to {b}" for source,sink in LINKS.values() for a,b in ((source,sink),(sink,source))}
+        doc.table(["Direction","Tranche observations","Model absolute error ($/unit)","Prior clearing absolute error ($/unit)","Model signed error ($/unit)","P10 to P90 coverage (%)"],
+                  [[pair_names[r["direction"]],r["auctions"],_num(r["model_mae"]),_num(r["baseline_mae"]),_num(r["mean_error"]),_num(100*float(r["p10_p90_coverage"]),1)] for r in directions])
+        fig=Figure(figsize=(9,3.8),dpi=110,layout="constrained")
+        ax=fig.subplots()
+        labels=[pair_names[r["direction"]] for r in directions]
+        for j,r in enumerate(directions):
+            values=[float(r["baseline_mae"]),float(r["model_mae"])]
+            ax.plot(values,[j,j],color="#aebfc9",lw=2)
+            for k,(value,color) in enumerate(zip(values,["#b38339","#244e78"])):
+                ax.scatter(value,j,color=color,s=30,label=["Prior clearing","Historical model"][k] if j==0 else None)
+        ax.set_yticks(range(len(labels)),labels)
+        ax.set_xlabel("Mean absolute error (AUD/unit)")
+        ax.legend(loc="lower center",bbox_to_anchor=(.5,1),ncol=2,frameon=False)
+        ax.set_xlim(left=0)
+        doc.figure(fig,"Valuation error by settlement direction","AUD per unit · 11 delivery quarters · matched tranche observations [3]")
+        doc.paragraph("Across all directions, the model’s nominal 80% interval contained 34.5% of settled payouts. Drawing more paths from the same weeks would improve numerical precision under those weights. It would leave the historical range of scarcity events and network configurations unchanged. A scenario value can quantify the exposure to a specified operating view even when the probability assigned to that view remains poorly measured. [3, 8]")
+
+
 def _daily_scores(doc, day):
     doc.section("validation", "How well do regional conditions explain later days?")
     doc.paragraph("Evaluate an operating day against earlier eligible history. The seasonal clock profile establishes how much the delivery period alone explains. A condition match earns its place when it improves on that reference on identical days, especially during separation or scarce supply. Accuracy on an ordinary afternoon carries little information about whether NSW can import through a high-price event.")
@@ -181,7 +285,7 @@ def _daily_scores(doc, day):
         doc.paragraph(f"The daily panel covers {day.get('first_day', '')} through {day.get('last_day', '')}. The primary scorecard covers {_num(day.get('test_days'))} later evaluation days{interval}. It compares a seasonal clock reference, both border regions, all five regions and the five-region model with outage-set overlap. Candidate counts, interval adjustments and scarcity thresholds are fitted before evaluation. Boundary-crossing outage episodes are purged. The table scores pointwise summaries of each donor set. The explorer displays complete representative trajectories. The later-era transfer test is reported separately.")
         doc.table(["Physical link", "Method", "Days", "Spread MAE ($/MWh)", "Flow MAE (MW)", "Flow MAE in high spreads (MW)", "80% spread coverage (%)"],
                   [[r.get("link", ""), r.get("method", "").replace("_", " "), _num(r.get("days")), _num(r.get("spread_mae"), 2), _num(r.get("flow_mae"), 1), _num(r.get("flow_mae_high_spread"), 1),
-                    _num(100 * r["coverage"], 1) if isinstance(r.get("coverage"), (int, float)) else "—"] for r in rows])
+                    _num(100 * r["coverage"], 1) if isinstance(r.get("coverage"), (int, float)) else "n/a"] for r in rows])
     comparisons = day.get("comparisons", [])
     if comparisons:
         clear_wins = [r["link"] for r in comparisons if r["p975"] < 0]
@@ -409,26 +513,58 @@ def render_reports(output_dir=REPORT, evidence=None):
     doc = _Document()
     title = "The conditions behind congestion"
     dek = "Five-region operating days, dated dispatch interventions and the cash flow of a directional settlement residue auction unit."
-    doc.html.append(theme.hero("INTERFLOW  /  NEM TRANSMISSION RESEARCH", title, "From dispatch to SRA value", dek,
-                               ["Fixed NEM time · UTC+10", "Conditional research", "Rendered " + date.today().isoformat()]))
-    doc.md.extend(["# " + title, "## From dispatch to SRA value", dek])
-    nav = [("day", "Operating conditions"), ("validation", "Daily performance"), ("mechanics", "Dispatch replay"), ("valuation", "Quarterly valuation"), ("sources", "Sources and data")]
-    doc.html.append("<nav>" + "".join(f'<a href="#{k}">{v}</a>' for k, v in nav) + "</nav>")
+    doc.html.append(f'<header class="masthead"><div class="brand"><strong>Interflow</strong><span>Electricity market research</span></div><div class="dateline">Australian National Electricity Market<br>8 December 2026</div></header>'
+                    f'<header class="hero-band"><h1>{title}</h1><p>{dek}</p></header>')
+    doc.md.extend(["# " + title, dek])
     metrics = [("Operating-day panel", _num(day.get("days")), "Complete five-region paths"), ("Replay checks passed", f"{sum(bool(c.get('gate_pass')) for c in cases)}/{len(cases)}", "Historical five-minute cases"), ("Quarterly market panel", _num(quarter.get("source_panel", {}).get("complete_days")), "Complete historical days"), ("Simulation length", _num(quarter.get("block_days")) + " days", "Joint historical blocks")]
     doc.html.append('<div class="metrics">' + "".join(theme.metric(*m) for m in metrics) + "</div>")
     doc.md.append(" · ".join(f"{m[0]} **{m[1]}**" for m in metrics))
-    doc.paragraph("The physical question is how much clears across a particular link when one region needs power and another can supply it. The valuation question is how much eligible flow survives in the five-minute intervals when regional prices separate. A high spread can carry little residue if a binding equation cuts transfer at the same time. Regional demand, available generation and congestion therefore enter the same market trajectory.")
+    if example and folder.joinpath("quarter_benchmark_scores.csv").exists():
+        findings = [
+            "On 261 matched pairs of days, higher NSW evening residual demand coincided with an extra 30 MW flowing from Victoria to NSW and a $54.40/MWh wider evening spread. Forward unit income over the whole day fell by $11.55 on average. [1]",
+            "On 121 matched days, VNI flow error averaged 238 MW for AEMO predispatch and 310 MW for the five-region analogue. Spread error averaged $20.55/MWh and $19.05/MWh respectively. The analogue had access to realised regional conditions. [2]",
+            "Across 438 tranche-direction observations in 11 delivery quarters, the block model missed gross payout by $10,123 per unit on average. The preceding tranche price missed by $7,389. [3]",
+        ]
+        doc.html.append('<section class="front"><div><h2>Principal findings</h2><ul>'+''.join('<li>'+escape(v)+'</li>' for v in findings)+'</ul></div><aside class="research-note"><h3>Measurement basis</h3><p>Five-minute dispatch and settlement. Half-hour operating profiles. Fixed UTC+10. All dollar amounts in Australian dollars.</p></aside></section>')
+        doc.md.extend(["## Principal findings", "\n".join("- "+v for v in findings)])
+    body_start=len(doc.html)
+    doc.section("settlement-chain","The interval that earns the residue")
+    doc.paragraph("An SRA unit gives its holder a share of settlement residue in a specified direction and delivery quarter. When NSW demand rises, Victorian generation can supply some of the increase if offers, losses and the active network equations permit it. The Victorian and NSW reference prices can separate as additional transfer becomes more costly or a constraint binds. The cash attached to that separation depends on how much energy crosses during those same five minutes. [4]")
+    doc.paragraph("Consider a lossless illustration. In one five-minute interval, 600 MW flows towards the higher-priced region across a $10/MWh spread. In the next interval the spread rises to $100/MWh and transfer falls to 60 MW. Each interval contributes $500, for a total of $1,000. Multiplying the average transfer of 330 MW by the average spread of $55/MWh over ten minutes gives $3,025. The averaging discards the coincidence of restricted volume and high prices. In the historical analysis the settlement ledger supplies the actual directional cash, including the applicable loss and allocation treatment. [3, 4]")
     _daily(doc, day, example)
     _driver_contrasts(doc, folder)
+    _link_chapters(doc, folder)
+    _regional_reading(doc, folder, example)
     _daily_scores(doc, day)
     _benchmarks(doc, folder)
     _northern(doc, folder)
     _mechanics(doc, replay)
     _diurnal(doc)
     _valuation(doc, quarter, folder)
+    _quarter_reading(doc, folder)
     doc.section("sources", "Source records, methods and downloadable evidence")
     doc.paragraph("The operating-day panel combines retained AEMO regional dispatch solutions, five-minute prices and physical link records with regional weather. Physical intervention records and pricing-run observations follow their respective source conventions. Reported directional limits are dispatch-solution outputs. Negative directional limits can express a required flow in the opposite direction. A complete half-hour retains the six underlying five-minute intervals and fixed NEM clock.")
     doc.paragraph("Cross-regional analogues build on the six-link diurnal and conditional-regime studies. Dated equation evidence comes from the two-year constraint studies, NOS outage families and RHS replay work. The SRA ledger, directional unit mapping and cash benchmarks come from interregional valuation v3. The standalone report embeds its charts and tables. The evidence package alongside it contains the underlying machine-readable records.")
+    official="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/market-operations/settlements-and-payments/settlements/settlements-residue-auction"
+    published="https://github.com/wingfundie/cross_regional_forecast/blob/0deb81b8fc0c81c313a696713138a341a205fd3e/reports/"
+    for label,href in [
+        ("[11] Outage Risk Handbook v2, matched constraint-family effects",published+"outage_risk_handbook_v2/evidence/nos_economic_effects.csv"),
+        ("[12] Constraint Pressure Atlas v2, unit-level economic influence",published+"constraint_pressure_atlas_v2/evidence/duid_economic_influence.csv"),
+        ("[1] Matched high and low operating days, September 2023 to November 2026", "evidence/day_driver_comparisons.csv"),
+        ("[2] AEMO original predispatch vintages and matched errors, March to June 2026", "evidence/day_benchmarks.csv"),
+        ("[3] Directional auction payout benchmarks, 11 matched delivery quarters", "evidence/quarter_benchmark_scores.csv"),
+        ("[4] AEMO, Guide to settlements residue auction, accessed 8 December 2026", official+"/guide-to-settlements-residue-auction"),
+        ("[5] AEMO, Settlements residue auction rules, effective 7 August 2026", official+"/settlements-residue-auction-rules"),
+        ("[6] Held-out performance by season and physical link", "evidence/day_seasons.csv"),
+        ("[7] Observed paths and neighbours for the February 2025 VNI case", "evidence/day_example.json"),
+        ("[9] Individual driver contrasts and matched settlement coverage", "evidence/day_individual_drivers.csv"),
+        ("[10] EnergyConnect commissioning clock windows", "evidence/pec_commissioning_windows.csv"),
+        ("[8] First-quarter 2027 valuation under a change in operating-day frequency", "evidence/quarter_day_shape.json"),
+    ]:
+        if href.startswith("https:") or (output_dir/href).exists():
+            reference=label.split("]",1)[0][1:]
+            doc.html.append(f'<p id="source-{reference}"><a href="{href}">{escape(label)}</a></p>')
+            doc.md.append(f"[{label}]({href})")
     for label, path in [("Six-link joint-condition results", "reports/conditional_regimes_v1/limits.md"),
                         ("Named outage families and constraint mechanics", "execution/nos_constraint_binding_v1/RESULTS_SUMMARY.md"),
                         ("RHS and switch-state studies", "reports/rhs_branch_addon/report.md"),
@@ -456,4 +592,18 @@ def render_reports(output_dir=REPORT, evidence=None):
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "index.html").write_text(render_explorer(), "utf-8")
     (output_dir / "report.md").write_text("\n\n".join(doc.md) + "\n", "utf-8")
-    (output_dir / "report.html").write_text(theme.render_page(title, "\n".join(doc.html), plotly=False), "utf-8")
+    import re
+    body="\n".join(doc.html[body_start:])
+    headings=re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>',body)
+    rail='<aside class="research-rail"><h3>Contents</h3><nav class="toc">'+''.join(f'<a href="#{key}">{heading}</a>' for key,heading in headings)+'</nav></aside>'
+    css=(PRIOR.parent/"institutional.css").read_text("utf-8")
+    css+="figure img{display:block;width:100%;height:auto}.table-wrap{max-width:100%;overflow:auto}.research-body{min-width:0}.research-body figure{margin:24px 0}.figure-note{font-size:13px;color:#526373}.research-rail a{display:block}.research-body figcaption{color:#073c64;font-weight:600}.research-body table{font-variant-numeric:tabular-nums}.sources{overflow-wrap:anywhere}.research-body details{overflow-wrap:anywhere}"
+    front="\n".join(doc.html[:body_start])
+    page=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><style>{css}</style></head><body><main>{front}<div class="reading-layout"><article class="research-body">{body}</article>{rail}</div></main></body></html>'
+    for number in range(1,13):
+        if f'id="source-{number}"' in page:
+            marker=f"[{number}]"
+            front,register=page.split('<h2 id="sources">',1)
+            front=front.replace(marker,f'<a href="#source-{number}">{marker}</a>')
+            page=front+'<h2 id="sources">'+register
+    (output_dir/"report.html").write_text(page,"utf-8")

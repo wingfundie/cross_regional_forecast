@@ -12,12 +12,21 @@ def contrasts(lib):
     rows,curves=[],[]
     daytypes=lib.days.dayofweek>=5
     for link,(a,b) in LINKS.items():
-        for kind,region,window in [("sink_evening_residual",b,slice(32,42)),("source_midday_vre",a,slice(20,30)),
-                                   ("third_region_evening_wind",THIRD[link],slice(32,42))]:
-            skip={"wind","solar","demand"} if kind=="sink_evening_residual" else ({"wind","solar"} if kind=="source_midday_vre" else {"wind"})
-            metrics=[lib.x[:,:,FEATURES.index(region+"."+v)] for v in ("demand","wind","solar")]
-            treatment={"sink_evening_residual":metrics[0]-metrics[1]-metrics[2],"source_midday_vre":metrics[1]+metrics[2],
-                       "third_region_evening_wind":metrics[1]}[kind][:,window].mean(axis=1)
+        evening,midday=slice(32,42),slice(20,30)
+        specs=[("sink_evening_residual",b,evening,{"demand","wind","solar"}),
+               ("source_midday_vre",a,midday,{"wind","solar"}),
+               ("third_region_evening_wind",THIRD[link],evening,{"wind"}),
+               ("temperature",b,evening,{"temperature"}),("demand",b,evening,{"demand"}),
+               ("generation",a,evening,{"generation"}),("wind",a,midday,{"wind"}),("solar",a,midday,{"solar"})]
+        for kind,region,window,skip in specs:
+            component={m:lib.x[:,:,FEATURES.index(region+"."+m)] for m in skip}
+            if kind=="sink_evening_residual":
+                path=component["demand"]-component["wind"]-component["solar"]
+            elif kind=="source_midday_vre":
+                path=component["wind"]+component["solar"]
+            else:
+                path=component[next(iter(skip))]
+            treatment=path[:,window].mean(axis=1)
             selected=[j for j,k in enumerate(FEATURES) if k not in {region+"."+m for m in skip}]
             controls=(lib.x/lib.scale)[:,:,selected].reshape(len(lib.days),8,6,len(selected)).mean(axis=2).reshape(len(lib.days),-1)
             high,low=[],[]
@@ -28,7 +37,7 @@ def contrasts(lib):
                 if len(idx)<40:
                     continue
                 lo,hi=np.quantile(treatment[idx],[.25,.75])
-                if hi-lo<25:
+                if hi-lo<(1.0 if kind=="temperature" else 25.0):
                     continue
                 h,l=idx[treatment[idx]>=hi], idx[treatment[idx]<=lo]
                 dist=cdist(controls[h],controls[l])/np.sqrt(controls.shape[1])
@@ -64,8 +73,21 @@ def contrasts(lib):
                 cash=daily[h]-daily[l];valid=np.isfinite(cash)
                 row.update(settled_pairs=int(valid.sum()),payout_delta_aud_per_unit=cash[valid].mean() if valid.any() else np.nan)
             rows.append(row)
+            if kind in {"temperature","demand","generation","wind","solar"}:
+                continue
             for k in range(48):
                 curves.append(dict(link=link,driver=kind,period=k+1,pairs=len(h),spread_high=s[h,k].mean(),
                     spread_low=s[l,k].mean(),flow_high=f[h,k].mean(),flow_low=f[l,k].mean()))
-    pd.DataFrame(rows).to_csv(EVIDENCE/"day_driver_comparisons.csv",index=False)
+    rows=pd.DataFrame(rows)
+    separate=rows.driver.isin(["temperature","demand","generation","wind","solar"])
+    rows.loc[separate].rename(columns={"difference_mw":"driver_difference"}).assign(driver_unit=lambda f:np.where(f.driver.eq("temperature"),"deg C","MW")).to_csv(EVIDENCE/"day_individual_drivers.csv",index=False)
+    rows.loc[~separate].to_csv(EVIDENCE/"day_driver_comparisons.csv",index=False)
     pd.DataFrame(curves).to_csv(EVIDENCE/"day_driver_shapes.csv",index=False)
+    recent=[]
+    for era in np.unique(lib.grids):
+        ix=(lib.grids==era)&np.isfinite(lib.flow["PEC"]).all(axis=1)
+        if ix.any():
+            for label,win in [("Midday",slice(20,30)),("Evening",slice(32,42))]:
+                f=lib.flow["PEC"][ix,win]
+                recent.append(dict(era=era,window=label,days=int(ix.sum()),first=str(lib.days[ix].min().date()),last=str(lib.days[ix].max().date()),median_flow=float(np.median(f)),median_spread=float(np.median(lib.spread["PEC"][ix,win])),reverse_share=float((f<0).mean())))
+    pd.DataFrame(recent).to_csv(EVIDENCE/"pec_commissioning_windows.csv",index=False)
