@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <link rel="icon" href="data:,">
+  <title>Congestion explorer · Interflow</title>
+  <style>/*INLINE_CSS*/</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="mast"><div class="wrap brandbar"><a class="brand" href="#main" aria-label="Interflow home">INTERFLOW</a><span>NEM transmission research</span><a class="report-link" href="report.html">Read the research ↗</a></div></header>
+  <main class="wrap" id="main">
+    <div class="intro"><h1>Congestion explorer</h1><p>Trace a change in regional demand or generation through cross-border flows, price separation and quarterly settlement residues.</p></div>
+    <aside id="connection" role="status" hidden></aside>
+    <nav aria-label="Workspace"><button type="button" class="tab active" id="tab-day" aria-pressed="true" data-view="day">Operating day</button><button type="button" class="tab" id="tab-replay" aria-pressed="false" data-view="replay">Dispatch replay</button><button type="button" class="tab" id="tab-quarter" aria-pressed="false" data-view="quarter">Quarterly SRA</button></nav>
+    <section id="view-day" aria-labelledby="tab-day">
+      <div class="section-intro"><div><h2>Compare two operating days</h2><p>Start from observed five-region profiles or upload a path. Change one input at a time to trace its association with flow and spread.</p></div><button id="help-path" type="button" class="text">Input format</button></div>
+      <details id="input-format"><summary>Regional path units and conventions</summary><p>Download a historical profile as a CSV template. Each NEM region needs 48 values for operational demand, available wind, available grid solar, available generation and capital-city air temperature. JSON accepts the same driver paths. Low, base and high profiles are the clock-specific 20th, 50th and 80th percentiles within the historical grid configuration and seasonal window. All times use fixed NEM time (UTC+10). Operational demand already reflects rooftop PV.</p></details>
+      <div class="filters"><label>Physical interconnector<select id="flow-link"></select></label></div>
+      <div class="pair" id="scenario-pair"></div>
+      <div class="toolbar"><button type="button" id="run-day" class="primary requires-api">Compare paths</button><span id="day-status" class="status" role="status" aria-live="polite"></span></div>
+      <section class="results" id="day-results" hidden>
+        <div class="section-intro"><div><h2>Conditional outcomes</h2><p id="day-meta"></p></div><button id="day-download" class="secondary" type="button">Download both results</button></div>
+        <div id="day-alternatives" class="pair"></div><div id="day-comparison"></div><div class="chart-grid" id="day-charts"></div>
+        <div id="day-support"></div>
+      </section>
+    </section>
+    <section id="view-replay" aria-labelledby="tab-replay" hidden>
+      <div class="section-intro"><div><h2>Replay an observed dispatch interval</h2><p>Choose a dated dispatch case and a solved change in generation or availability. Compare the change in each regional price and interconnector flow at the same five-minute interval.</p></div></div>
+      <div class="card"><div class="filters"><label>Historical case<select id="replay-case"></select></label><label>Operating change<select id="replay-scenario"></select></label></div><div id="replay-controls"></div><div class="toolbar"><button id="run-replay" type="button" class="primary requires-api">Show replay</button><span id="replay-status" class="status" role="status"></span></div></div>
+      <div id="replay-result" class="results" hidden></div>
+    </section>
+    <section id="view-quarter" aria-labelledby="tab-quarter" hidden>
+      <div class="section-intro"><div><h2>Value a delivery quarter</h2><p>Resample coherent historical days under a stated physical view. Directional pool proceeds and dollars per SRA unit use the settlement and unit assumptions available for the selected quarter.</p></div></div>
+      <div class="card"><div class="filters"><label>Delivery quarter<input id="quarter-target" placeholder="2026Q3" pattern="[0-9]{4}Q[1-4]"></label><label>Valuation as of<input type="date" id="quarter-asof"></label><label>Operating view<select id="quarter-preset"></select></label><label>Simulated paths<input type="number" min="1" step="1" value="500" id="quarter-paths"></label></div>
+      <div id="commissioning-options" class="filters" hidden><label>First commissioning day<input id="commissioning-start" type="date" value="2026-11-05"></label><label>Last commissioning day<input id="commissioning-end" type="date" value="2026-11-22"></label></div>
+      <details><summary>Adjust historical driver weights</summary><p>Zero retains seasonal sampling. A positive tilt gives more weight to historical blocks with higher values of that driver. Negative tilts favour lower values.</p><div id="quarter-drivers" class="filters"></div></details>
+      <details id="quarter-shape"><summary>Weight a matched operating-day shape</summary><p>Select a supported shape in the operating-day results to use its member dates here. The target specifies the fraction of simulated quarter days drawn from that shape.</p><div id="quarter-group" class="filters"></div></details>
+      <details><summary>Weight a historical period</summary><div class="filters"><label>First source day<input id="period-start" type="date"></label><label>Last source day<input id="period-end" type="date"></label><label>Frequency multiplier<input id="period-multiplier" type="number" min="0" step="any" value="1"></label></div></details>
+      <div class="toolbar"><button id="run-quarter" type="button" class="primary requires-api">Value quarter</button><span id="quarter-status" class="status" role="status"></span></div></div>
+      <div id="quarter-result" class="results" hidden></div>
+    </section>
+    <footer>Fixed NEM time (UTC+10) · Conditional research <a href="report.html">Methods and evidence ↗</a></footer>
+  </main>
+  <template id="scenario-card">
+    <article class="card scenario">
+      <header><h3></h3></header>
+      <div class="fields">
+        <label>Historical input profile<select class="profile-date"></select></label>
+        <label>Modelled delivery date<input type="date" class="target-date"></label>
+        <label>Grid configuration<select class="profile-grid"></select></label>
+        <label>QNI operating or test configuration<select class="profile-qni"></select></label>
+        <label>Outage family invoked during the day<select class="profile-outage"></select></label>
+        <label>Upload regional path<input type="file" class="path-upload" accept=".csv,.json,text/csv,application/json"></label>
+      </div>
+      <div class="file-controls"><button class="profile-download text" type="button">Download input path</button></div>
+      <details><summary>Edit regional input paths</summary><div class="regional-inputs"></div></details>
+      <span class="path-status status" role="status"></span>
+    </article>
+  </template>
+  <script>/*INLINE_JS*/</script>
+</body>
+</html>

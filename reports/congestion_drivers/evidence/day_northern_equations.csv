@@ -1,0 +1,36 @@
+family,equation,equation_effective,equation_version,standing_set,qni_factor,directlink_factor,effective_description,evidence
+I-NQ_330,NQ_330,2026-05-15,1,I-NQ_330,1.0,,NSW to Qld on QNI upper transfer limit of 330 MW,exact_equation_and_set
+eq_NQ_600,NQ_600,2014-01-08,1,,,,,observed_equation_only
+I-NQ_630,NQ_630,2026-05-11,1,I-NQ_630,1.0,,NSW to Qld on QNI upper transfer limit of 630 MW,exact_equation_and_set
+I-NQ_850_TEST,NQ_850_DYN_TEST,2023-10-10,1,I-NQ_850_TEST,1.0,,"NSW to QLD on QNI upper transfer limit of 850 MW, dynamic headroom with Max calc on the QNI, DS formulation only, limit for testing of QNI minor interconnection upgrade.",exact_equation_and_set
+eq_NQ_850_TEST,NQ_850_TEST,2023-06-27,1,I-NQ_850_TEST,,,,observed_equation_only
+I-NQ_950_TEST,NQ_950_DYN_TEST,2025-10-02,1,I-NQ_950_TEST,1.0,,"NSW to QLD on QNI upper transfer limit of 950 MW, dynamic headroom with Max calc on the QNI, DS formulation only, limit for testing of QNI minor interconnection upgrade.",exact_equation_and_set
+I-NQ_950_TEST,NQ_950_TEST,2025-10-02,1,I-NQ_950_TEST,1.0,,"NSW to Qld on QNI upper transfer limit of 950 MW, limit for testing of QNI minor interconnection upgrade.",exact_equation_and_set
+I-NQ_330,QNI_NORTH_330_DYN,2026-05-15,1,I-NQ_330,1.0,,"NSW to QLD on QNI upper transfer limit of 330 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",exact_equation_and_set
+eq_NQ_600,QNI_NORTH_600_DYN,2023-10-10,1,,1.0,,"NSW to QLD on QNI upper transfer limit of 600 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",observed_equation_only
+I-NQ_630,QNI_NORTH_630_DYN,2026-05-11,1,I-NQ_630,1.0,,"NSW to QLD on QNI upper transfer limit of 630 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",exact_equation_and_set
+eq_QN_1000,QNI_SOUTH_1000_DYN,2023-10-10,1,,-1.0,,"QLD to NSW on QNI upper transfer limit of 1000 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",observed_equation_only
+I-QN_1350,QNI_SOUTH_1350_DYN,2026-01-08,1,I-QN_1350,-1.0,,"QLD to NSW on QNI upper transfer limit of 1350 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",exact_equation_and_set
+eq_QN_400,QNI_SOUTH_400_DYN,2023-10-10,1,,-1.0,,"QLD to NSW on QNI upper transfer limit of 400 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",observed_equation_only
+eq_QN_500,QNI_SOUTH_500_DYN,2023-10-10,1,,-1.0,,"QLD to NSW on QNI upper transfer limit of 500 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",observed_equation_only
+eq_QN_500,QNI_SOUTH_500_DYN,2026-11-09,1,,,,,observed_equation_only
+eq_QN_550,QNI_SOUTH_550_DYN,2023-10-10,1,,-1.0,,"QLD to NSW on QNI upper transfer limit of 550 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",observed_equation_only
+I-QN_590,QNI_SOUTH_590_DYN,2026-05-11,1,I-QN_590,-1.0,,"QLD to NSW on QNI upper transfer limit of 590 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",exact_equation_and_set
+eq_QN_600,QNI_SOUTH_600_DYN,2023-10-10,1,,-1.0,,"QLD to NSW on QNI upper transfer limit of 600 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",observed_equation_only
+eq_QN_600,QNI_SOUTH_600_DYN,2026-11-09,1,,,,,observed_equation_only
+eq_QN_750,QNI_SOUTH_750_DYN,2023-10-10,1,,-1.0,,"QLD to NSW on QNI upper transfer limit of 750 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",observed_equation_only
+I-QN_890,QNI_SOUTH_890_DYN,2026-05-15,1,I-QN_890,-1.0,,"QLD to NSW on QNI upper transfer limit of 890 MW, dynamic headroom with Max calc on the QNI, DS formulation only.",exact_equation_and_set
+eq_QN_890,QNI_SOUTH_890_DYN,2026-11-09,1,I-QN_890,,,,observed_equation_only
+eq_QNS_0400,QNS_0400,2014-01-08,1,,,,,observed_equation_only
+eq_QNS_0600,QNS_0600,2014-01-08,1,,,,,observed_equation_only
+eq_QN_1000,QN_1000,2014-01-08,1,,,,,observed_equation_only
+I-QN_1350,QN_1350,2026-01-08,1,I-QN_1350,-1.0,,Qld to NSW on QNI upper transfer limit of 1350 MW,exact_equation_and_set
+I-QN_1400_TEST,QN_1400_DYN_TEST,2024-07-26,1,I-QN_1400_TEST,-1.0,,"QLD to NSW on QNI upper transfer limit of 1400 MW, dynamic headroom with Max calc on the QNI, DS formulation only, limit for testing of QNI minor interconnection upgrade.",exact_equation_and_set
+I-QN_1400_TEST,QN_1400_TEST,2024-07-26,1,I-QN_1400_TEST,-1.0,,"Qld to NSW on QNI upper transfer limit of 1400 MW, limit for testing of QNI minor interconnection upgrade.",exact_equation_and_set
+eq_QN_400,QN_400,2014-01-08,1,,,,,observed_equation_only
+eq_QN_500,QN_500,2014-01-08,1,,,,,observed_equation_only
+eq_QN_550,QN_550,2014-01-08,1,,,,,observed_equation_only
+I-QN_590,QN_590,2026-05-11,1,I-QN_590,-1.0,,Qld to NSW on QNI upper transfer limit of 590 MW,exact_equation_and_set
+eq_QN_600,QN_600,2014-01-08,1,,,,,observed_equation_only
+eq_QN_750,QN_750,2014-01-08,1,,,,,observed_equation_only
+I-QN_890,QN_890,2026-05-15,1,I-QN_890,-1.0,,Qld to NSW on QNI upper transfer limit of 890 MW,exact_equation_and_set
