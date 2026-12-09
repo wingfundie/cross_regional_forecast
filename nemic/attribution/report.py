@@ -6,6 +6,7 @@ number in the text traces to a committed file. Nothing here fits a model or down
 import argparse
 import base64
 import functools
+import hashlib
 import importlib
 import io
 import json
@@ -152,15 +153,23 @@ class Report:
         frame.to_csv(path, index=False, float_format="%.9g", lineterminator="\n")
         return frame
 
-    def table(self, caption, note, headings, rows, *keys):
+    def table(self, caption, note, headings, rows, *keys, supporting=False):
         self.exhibits += 1
         title = f"Exhibit {self.exhibits}. {caption}"
         note = note + " " + self.cite(*keys)
-        self.doc.html.append(f'<p class="exhibit-title" id="exhibit-{self.exhibits}"><strong>{escape(title)}</strong></p>')
-        self.doc.md.append(f"**{title}**")
+        if supporting:
+            opening = f'<details class="supporting-evidence" id="exhibit-{self.exhibits}"><summary>{escape(title)}</summary>'
+            self.doc.html.append(opening)
+            self.doc.md.append(f'<details><summary>{escape(title)}</summary>')
+        else:
+            self.doc.html.append(f'<p class="exhibit-title" id="exhibit-{self.exhibits}"><strong>{escape(title)}</strong></p>')
+            self.doc.md.append(f"**{title}**")
         self.doc.table(headings, rows)
         self.doc.html.append(f'<p class="figure-note">{escape(note)}</p>')
         self.doc.md.append(f"*{note}*")
+        if supporting:
+            self.doc.html.append('</details>')
+            self.doc.md.append('</details>')
 
     def figure(self, fig, caption, note, *keys, hover=None):
         """Interactive Plotly chart with a PNG fallback; charts Plotly cannot convert (heatmaps, images) stay static."""
@@ -276,8 +285,14 @@ def load():
         path = ROOT / name
         if not path.is_file() or manifest_sha(path) != expected:
             raise ValueError(f"Corridor evidence does not match the completed comparison: {name}")
+    # The route essays interpret specific cases and cohorts. Do not silently publish
+    # them beside revised measurements. Acquisition metadata alone is not a finding.
+    evidence = "\n".join(f"{k} {v}" for k,v in sorted(outputs.items())
+                         if not k.endswith(("provenance.csv", "sources.csv", "evidence_hashes.csv")))
+    if hashlib.sha256(evidence.encode()).hexdigest() != "d9fc5690110e6cb2a758010478821d10fb2ed16bd05cb4f46e03a2c2dde6b0bc":
+        raise ValueError("Analytical evidence changed. Review the authored corridor interpretations against the new measurements before publication.")
     # Large download-only provenance and trace registers need a checksum, not a second in-memory copy.
-    display = required - {"evidence_hashes", "provenance", "sources", "supplement_sources", "discovery_days", "discovery_trace",
+    display = required - {"evidence_hashes", "provenance", "sources", "supplement_sources",
                           "offer_cases", "balance", "thresholds", "cash_tracking", "episode_day_concentration",
                           "pool_monthly", "asset_cash_quarterly", "pool_reconciliation"}
     ev = {p.stem: pd.read_csv(p) for p in EVIDENCE.glob("*.csv") if not p.stem.startswith(("report_", "corridor_"))}
@@ -524,7 +539,7 @@ def render(output_dir=REPORT):
     front = "\n".join(link_citations(h) for h in front_html)
     css = (PRIOR.parent / "institutional.css").read_text("utf-8") + EXTRA_CSS
     runtime = "<script>" + get_plotlyjs() + "</script><script>" + (ASSETS / "report_charts.js").read_text("utf-8") + "</script>"
-    intro = "<p>On interactive charts, tap or hover for values; select a legend item to hide or restore a series. A static figure preserves the layout where the labels or scales need it.</p>"
+    intro = '<p class="reader-key">The charts sit alongside the analysis. Open a numbered supporting table for the underlying comparisons; the evidence downloads retain the individual observations.</p>'
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, '
             f'initial-scale=1"><title>{escape(title)}</title><style>{css}</style></head><body><main>{front}'
             f'<div class="reading-layout"><article class="research-body">{intro}{body}</article>{rail}</div></main>{runtime}</body></html>')
@@ -537,6 +552,8 @@ EXTRA_CSS = (
     ".research-body figure{margin:24px 0}.figure-note{font-size:13px;color:#526373}.research-rail a{display:block}"
     ".research-body figcaption{color:#073c64;font-weight:600}.research-body table{font-variant-numeric:tabular-nums}"
     ".sources{overflow-wrap:anywhere}.research-body details{overflow-wrap:anywhere}.exhibit-title{color:#073c64;margin:26px 0 6px}"
+    ".supporting-evidence{margin:10px 0;padding:7px 12px;border-left:2px solid #b8c9d1}"
+    ".supporting-evidence summary{color:#274d62;cursor:pointer}.supporting-evidence[open] summary{margin-bottom:8px}"
     ".research-body pre{overflow:auto;background:#f6f9fb;padding:12px}.front ol{padding-left:20px}.front li{margin:0 0 10px}"
     ".interactive-exhibit{width:100%;min-width:0}.interactive-exhibit:empty{display:none}.interactive-exhibit.ready+picture{display:none}"
     ".interactive-exhibit .modebar{touch-action:manipulation}"

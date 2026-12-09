@@ -47,6 +47,10 @@ def fig_axes(n=1, height=None):
         ax.grid(axis='y', alpha=.17)
     return fig, axes
 
+# Keep the main argument visible while retaining the complete supporting rows in both editions.
+SUPPORTING_TABLES = frozenset({'pathways', 'secondary', 'physical_states', 'flow_causes', 'spell_timing',
+                               'persistence_pressure', 'cases', 'case_plants', 'case_unit_terms', 'falsification'})
+
 
 def table(r, key, title, note, frame, columns, digits=1):
     """columns is an ordered (field, reader-facing label) sequence."""
@@ -56,7 +60,7 @@ def table(r, key, title, note, frame, columns, digits=1):
     names, labels = zip(*columns)
     rows = [[direction(v) if col == 'direction' else fmt(v, 0 if isinstance(v, (int, np.integer)) else digits)
              for col, v in zip(names, row)] for row in frame.loc[:,list(names)].itertuples(index=False, name=None)]
-    r.table(title, note, labels, rows, 'corridor_'+key)
+    r.table(title, note, labels, rows, 'corridor_'+key, supporting=key in SUPPORTING_TABLES)
 
 
 def surface(r, frame, asset, side):
