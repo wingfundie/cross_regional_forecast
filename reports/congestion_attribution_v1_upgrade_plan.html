@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>NEM Congestion Drivers &amp; SRA Attribution (v1 → v2) · Improvement Plan | IC Flow Forecasting</title>
+<style>
+:root{
+  --navy:#244e78;
+  --deep:#073c64;
+  --ink:#30343a;
+  --muted:#616b75;
+  --line:#b9c2ca;
+  --pale:#edf3f7;
+  --soft:#f6f9fb;
+  --blue:#4c94df;
+  --sky:#83b6d9;
+  --gold:#b08b42;
+  --teal:#268a87;
+  --crimson:#b44d5e;
+  --purple:#7658c9;
+  --green:#3d7a4a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#ffffff;color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;font-size:15.5px;line-height:1.65}
+main{max-width:1340px;margin:0 auto;padding:0 48px 64px}
+a{color:var(--deep);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#3a7fae}
+code{font-family:Consolas,'Courier New',monospace;background:#eef3f7;padding:2px 5px;border-radius:2px;font-size:12.5px;color:#173d5d;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer;background:#fff;border:1px solid #9caebe;color:var(--deep);padding:7px 14px;border-radius:2px;font-size:12.5px}
+button:hover{background:#edf4f9}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.primary:hover{background:var(--deep)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c18a30;outline-offset:3px}
+
+/* Masthead & Hero */
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:88px;color:var(--deep)}
+.brand{display:flex;gap:14px;align-items:center}
+.brand strong{font-size:24px;line-height:1.05;letter-spacing:-0.8px;font-family:Georgia,serif;font-weight:400;color:#678eb0}
+.brand span{border-left:1px solid #7d99b3;padding-left:14px;line-height:1.2;font-size:16px}
+.dateline{text-align:right;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+.hero-band{background:var(--navy);color:#fff;margin:0 -48px;padding:34px 48px 32px}
+.hero-band .eyebrow{font-size:14px;font-weight:700;letter-spacing:.03em;margin:0 0 8px;color:#d6e6f4}
+.hero-band h1{font-family:'Arial Narrow','Aptos Narrow','Segoe UI',sans-serif;font-weight:350;font-size:39px;line-height:1.13;letter-spacing:-.6px;margin:0 0 12px;max-width:1120px}
+.hero-band p{margin:0;max-width:990px;font-size:15px;color:#e4eff7;line-height:1.58}
+
+/* Top Nav */
+.topnav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:11.2px;text-transform:uppercase;letter-spacing:.05em}
+.topnav a{text-decoration:none;font-weight:600;color:var(--deep)}
+.topnav a:hover{text-decoration:underline}
+.topnav .nav-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.topnav button{font-size:11px;padding:5px 10px;text-transform:none;letter-spacing:0}
+
+/* Front Matter */
+.front{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:48px;margin:28px 0 30px}
+.summary-points{list-style-type:square;padding-left:20px;margin:0}
+.summary-points li{padding-left:6px;margin-bottom:13px}
+.summary-points li::marker{color:#6d7175;font-size:14px}
+.summary-points strong{font-weight:650;color:#1b2c3b}
+.research-note{font-size:12px;line-height:1.58;border-left:1px solid #c7d1d9;padding-left:20px;color:#5a6570}
+.research-note h3{font-size:15px;margin:0 0 10px;color:var(--deep)}
+.research-note p{margin:0 0 13px}
+.research-note strong{color:var(--deep);font-weight:650}
+
+/* KPI Strip */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 30px}
+.kpi{padding:17px 18px;border-right:1px solid #d5dce2;min-width:0}
+.kpi:first-child{padding-left:0}
+.kpi:last-child{border-right:0}
+.kpi span{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.kpi strong{display:block;font-size:28px;font-weight:500;color:var(--deep);font-variant-numeric:tabular-nums;margin:4px 0}
+.kpi strong.bad{color:var(--crimson)}
+.kpi strong.good{color:var(--teal)}
+.kpi small{display:block;font-size:11.5px;color:#66717b;line-height:1.45}
+
+/* Reading Layout with Sticky Rail */
+.plan-layout{display:grid;grid-template-columns:minmax(0,1fr) 238px;gap:44px;align-items:start}
+.plan-body{min-width:0}
+.plan-rail{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding:0 4px 20px 0;scrollbar-width:thin}
+.rail-label{font-size:11px;font-weight:700;color:var(--deep);text-transform:uppercase;letter-spacing:.09em;margin:4px 0 11px}
+.toc{display:grid;gap:0}
+.toc a{font-size:11.5px;line-height:1.45;padding:7px 0 7px 11px;border-left:2px solid #e2e8ed;text-decoration:none;color:#597086}
+.toc a:hover,.toc a.active{border-color:var(--navy);background:#eff4f8;color:var(--deep);font-weight:600}
+.rail-box{margin-top:16px;padding:13px 14px;background:var(--soft);border-top:2px solid var(--navy);font-size:11.5px;line-height:1.5;color:#4a5864}
+.rail-box.teal{border-top-color:var(--teal);background:#f3f9f9}
+.rail-box strong{display:block;color:var(--deep);margin-bottom:5px;font-size:12px}
+
+/* Sections */
+section{margin:0 0 38px;padding-top:24px;border-top:2px solid var(--navy);scroll-margin-top:20px}
+section.first-sec{border-top:0;padding-top:0}
+.sec-kicker{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:#497194;margin-bottom:4px}
+h2{font-family:'Arial Narrow','Segoe UI',sans-serif;font-size:27px;font-weight:650;color:var(--deep);margin:0 0 10px;letter-spacing:-.3px;line-height:1.2}
+h3{font-size:16.5px;font-weight:650;color:#234057;margin:22px 0 8px}
+.section-dek{font-size:14.5px;color:#55616b;margin:0 0 16px;line-height:1.58}
+p{margin:0 0 13px}
+ul,ol{padding-left:22px;margin:8px 0 16px}
+li{margin:5px 0}
+
+/* Callouts */
+.callout{margin:18px 0 22px;padding:14px 18px;background:var(--soft);border-left:3px solid var(--navy);font-size:14px;line-height:1.6}
+.callout.teal{border-left-color:var(--teal);background:#f3f9f9}
+.callout.gold{border-left-color:var(--gold);background:#fbf8f1}
+.callout.crimson{border-left-color:var(--crimson);background:#fcf5f6}
+.callout-title{display:block;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--deep);margin-bottom:5px}
+.callout.teal .callout-title{color:var(--teal)}
+.callout.gold .callout-title{color:#8a6a28}
+.callout.crimson .callout-title{color:var(--crimson)}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+
+/* Tables */
+.table-wrap{max-width:100%;overflow-x:auto;margin:14px 0 20px;border-top:1px solid #b2c1ce}
+table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.5}
+th,td{padding:8px 10px;border-bottom:1px solid #d4dce2;text-align:left;vertical-align:top}
+thead th{background:var(--pale);color:#274f6e;font-weight:650;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:#fafcfe}
+
+/* Pills & Bars */
+.pill{display:inline-block;padding:2px 7px;border-radius:2px;font-size:10.5px;font-weight:650;white-space:nowrap;letter-spacing:.02em}
+.pill.crit{background:#fbe9ec;color:#93293a}
+.pill.high{background:#fbf2df;color:#7e5c15}
+.pill.med{background:#e6f0f8;color:#184a77}
+.pill.ok{background:#e6f4ea;color:#266335}
+.pill.tierA{background:#e3f3f2;color:#1b6663}
+.pill.tierB{background:#f0edf7;color:#523a97}
+.pill.fix{background:#fbe9ec;color:#8c2f3e}
+.pill.ux{background:#eef1f6;color:#2f4c68}
+
+.bar-wrap{display:flex;align-items:center;gap:7px;min-width:105px}
+.bar-track{flex:1;height:9px;background:#e8edf1;border-radius:1px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy)}
+.bar-fill.bad{background:var(--crimson)}
+.bar-fill.warn{background:var(--gold)}
+.bar-fill.ok{background:var(--teal)}
+
+/* Cards & Grids */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+.card{border:1px solid #cfd9e2;border-top:3px solid var(--navy);padding:15px 17px;background:#fff}
+.card.crimson{border-top-color:var(--crimson)}
+.card.gold{border-top-color:var(--gold)}
+.card.teal{border-top-color:var(--teal)}
+.card.purple{border-top-color:var(--purple)}
+.card h4{margin:0 0 8px;font-size:15px;color:var(--deep);line-height:1.3}
+.card p{font-size:13.2px;margin:0 0 8px;line-height:1.55}
+.card ul{font-size:12.8px;padding-left:18px;margin:6px 0 8px}
+.card li{margin:4px 0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+
+/* Code snippet callout */
+.code-evidence{background:#f4f7fa;border:1px solid #ccd7e0;border-left:3px solid var(--crimson);padding:11px 14px;margin:10px 0 14px;font-family:Consolas,'Courier New',monospace;font-size:12px;line-height:1.52;color:#1d3549;overflow-x:auto;white-space:pre}
+
+/* Causal Chain Flow */
+.mechanism-panel{margin:20px 0;border-top:1px solid #798f9f;border-bottom:1px solid #c3cbd2;padding:0 0 11px}
+.diagram-caption{padding:10px 0 8px;font-size:14px;font-weight:650;color:#2a3742}
+.mechanism-flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr;gap:6px;align-items:stretch;background:#f4f7f9;padding:15px}
+.mechanism-col{background:#fff;border-top:3px solid var(--sky);padding:12px;min-width:0}
+.mechanism-col.c2{border-top-color:var(--teal)}
+.mechanism-col.c3{border-top-color:var(--gold)}
+.mechanism-col.c4{border-top-color:var(--deep)}
+.mechanism-col h4{font-size:13px;color:var(--deep);margin:0 0 7px}
+.mechanism-col span{display:block;font-size:11.5px;line-height:1.42;padding:5px 0;border-top:1px solid #e5eaee;color:#4a5964}
+.flow-arrow{align-self:center;text-align:center;color:#5c7a93;font-size:20px;font-weight:700}
+.figure-note{font-size:11.5px;line-height:1.48;color:#64707a;margin:0;padding:8px 0 0;border-top:1px solid #c3cbd2}
+
+/* 5-Step Explanation Ladder */
+.ladder-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:#f4f7f9;padding:15px;margin:16px 0}
+.ladder-step{background:#fff;border-top:3px solid var(--navy);padding:12px;min-width:0}
+.ladder-step:nth-child(2){border-top-color:var(--teal)}
+.ladder-step:nth-child(3){border-top-color:var(--gold)}
+.ladder-step:nth-child(4){border-top-color:var(--purple)}
+.ladder-step:nth-child(5){border-top-color:var(--deep)}
+.ladder-step b{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#4a7aa5;margin-bottom:4px}
+.ladder-step h4{margin:0 0 6px;font-size:13px;color:var(--deep);line-height:1.3}
+.ladder-step p{margin:0;font-size:11.5px;line-height:1.46;color:#4e5c67}
+
+/* Architecture Grid */
+.arch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#f4f7f9;padding:16px;margin:16px 0}
+.arch-card{background:#fff;border-top:3px solid var(--navy);padding:13px;min-width:0}
+.arch-card.p2{border-top-color:var(--teal)}
+.arch-card.p3{border-top-color:var(--gold)}
+.arch-card.p4{border-top-color:var(--purple)}
+.arch-card b{font-size:10.5px;color:#4a7aa5;letter-spacing:.09em;text-transform:uppercase}
+.arch-card h4{font-size:14px;color:var(--deep);margin:5px 0 7px;line-height:1.3}
+.arch-card p{font-size:11.8px;line-height:1.48;color:#55626c;margin:0 0 8px}
+.arch-card .ch-list{font-size:11.2px;color:#2f4455;border-top:1px solid #e6ecf0;padding-top:7px;line-height:1.52}
+
+/* Filterable Upgrade Cards */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--soft);padding:10px 14px;margin:14px 0 16px;border:1px solid #d5dfe7}
+.filter-bar span{font-size:12px;color:#415667;font-weight:600;margin-right:4px}
+.filter-btn{padding:5px 11px;font-size:11.5px;border:1px solid #b5c3ce;background:#fff;color:var(--deep)}
+.filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filter-count{margin-left:auto;font-size:12px;color:var(--deep);font-weight:600}
+
+.upgrade-card{border:1px solid #cfd9e2;border-left:4px solid var(--navy);padding:15px 18px;margin:0 0 14px;background:#fff}
+.upgrade-card[data-tier="B"]{border-left-color:var(--purple)}
+.upgrade-card[data-cat~="pipeline"]{border-left-color:var(--crimson)}
+.upgrade-card[data-cat~="ux"]{border-left-color:var(--teal)}
+.upgrade-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:5px}
+.upgrade-head h4{margin:0;font-size:15px;color:var(--deep)}
+.upgrade-meta{font-size:12px;color:var(--muted);margin-bottom:9px}
+.upgrade-grid{display:grid;grid-template-columns:1.1fr 1.2fr 0.9fr;gap:14px;font-size:12.8px;line-height:1.5;border-top:1px solid #e7edf2;padding-top:10px}
+.upgrade-grid b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#4c6d89;margin-bottom:3px}
+
+/* Before / After Specimen */
+.specimen-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 22px}
+.specimen-card{border:1px solid #cbd5dd;background:#fff;padding:16px 18px}
+.specimen-card.before{border-top:3px solid var(--crimson);background:#fdfafa}
+.specimen-card.after{border-top:3px solid var(--teal);background:#f9fcfc}
+.specimen-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.specimen-card.before .specimen-label{color:var(--crimson)}
+.specimen-card.after .specimen-label{color:var(--teal)}
+.specimen-card p{font-size:13.2px;line-height:1.6;margin:0 0 9px}
+.specimen-card p:last-child{margin-bottom:0}
+.specimen-meta{font-size:11px;color:#64707a;border-top:1px solid #e1e7ec;padding-top:8px;margin-top:10px}
+
+/* Roadmap Stepper */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:stage;list-style:none;margin:14px 0 18px;padding:20px 0 8px}
+.roadmap li{position:relative;margin:0;padding:22px 14px 0;border-top:3px solid var(--sky);min-width:0}
+.roadmap li::before{counter-increment:stage;content:counter(stage);position:absolute;top:-14px;left:12px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-size:11px;font-weight:700}
+.roadmap li:not(:last-child)::after{content:'→';position:absolute;right:-7px;top:-18px;color:#6d879a;font-size:17px;z-index:1}
+.roadmap b{display:block;color:var(--deep);font-size:13px;margin-bottom:6px}
+.roadmap span{display:block;font-size:11.8px;line-height:1.45;color:#55636e}
+
+/* Scoping Checklist */
+.decision-box{border:1px solid #c6d2dc;background:#fafcfe;padding:16px 18px;margin:0 0 14px}
+.decision-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px;flex-wrap:wrap}
+.decision-top h4{margin:0;font-size:15px;color:var(--deep)}
+.rec-tag{font-size:11px;background:#e6f0f8;color:var(--deep);padding:2px 8px;font-weight:650}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.opt-grid.three{grid-template-columns:1fr 1fr 1fr}
+.opt-card{display:flex;gap:9px;align-items:flex-start;border:1px solid #cfd9e2;background:#fff;padding:11px 13px;cursor:pointer}
+.opt-card.selected{border-color:var(--navy);background:#f1f6fb;box-shadow:inset 0 0 0 1px var(--navy)}
+.opt-card input{margin-top:3px;flex-shrink:0}
+.opt-card strong{display:block;font-size:13px;color:var(--deep);margin-bottom:3px}
+.opt-card span{display:block;font-size:12px;color:#4f5d69;line-height:1.45}
+
+.summary-box{background:#f3f7fa;border:1px solid #b8c7d4;border-top:3px solid var(--navy);padding:16px 18px;margin-top:18px}
+.summary-box pre{margin:10px 0 12px;background:#fff;border:1px solid #cfd9e2;padding:13px;font-size:12px;line-height:1.55;white-space:pre-wrap;font-family:Consolas,monospace;color:#1d3549}
+.copy-status{font-size:12px;color:var(--teal);margin-left:10px;font-weight:600}
+
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.back-top{position:fixed;right:18px;bottom:18px;background:#fff;border:1px solid #b9c7d2;border-radius:2px;padding:6px 10px;font-size:12px;text-decoration:none;z-index:2}
+
+@media(max-width:1040px){
+  main{padding:0 26px 48px}
+  .hero-band{margin:0 -26px;padding:26px}
+  .plan-layout{grid-template-columns:1fr}
+  .plan-rail{position:static;max-height:none;order:-1;background:#f7f9fb;border:1px solid #cfdae2;padding:14px;margin-bottom:18px}
+  .toc{grid-template-columns:repeat(3,1fr);gap:0 12px}
+  .arch-grid,.ladder-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  main{padding:0 18px 34px}
+  .hero-band{margin:0 -18px;padding:24px 18px}
+  .hero-band h1{font-size:30px}
+  .front,.grid-2,.grid-3,.upgrade-grid,.specimen-grid,.opt-grid,.opt-grid.three,.arch-grid,.ladder-grid{grid-template-columns:1fr}
+  .research-note{border-left:0;border-top:1px solid #c7d1d9;padding:14px 0 0}
+  .kpi-strip{grid-template-columns:1fr 1fr}
+  .kpi{padding:12px;border-bottom:1px solid #d5dce2}
+  .kpi:nth-child(2){border-right:0}
+  .kpi:nth-child(3),.kpi:nth-child(4){border-bottom:0}
+  .mechanism-flow{grid-template-columns:1fr}
+  .flow-arrow{transform:rotate(90deg);padding:2px 0}
+  .roadmap{grid-template-columns:1fr;padding-left:10px}
+  .roadmap li{border-top:0;border-left:3px solid var(--sky);padding:8px 10px 18px 28px}
+  .roadmap li::before{top:4px;left:-14px}
+  .roadmap li:not(:last-child)::after{content:'↓';left:-7px;right:auto;top:auto;bottom:-5px}
+  .toc{grid-template-columns:1fr 1fr}
+}
+@media print{
+  body{font-size:10pt}
+  main{max-width:none;padding:0}
+  .hero-band{margin:0;padding:18px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .topnav,.plan-rail,.back-top,.filter-bar,button{display:none!important}
+  .plan-layout{display:block}
+  section,.upgrade-card,.specimen-card,.decision-box,.mechanism-panel,.ladder-grid{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main id="top">
+
+  <div class="masthead">
+    <div class="brand">
+      <strong>IC Flow<br>Forecasting</strong>
+      <span>Congestion Attribution<br>Forensic Audit</span>
+    </div>
+    <div class="dateline">
+      Improvement Plan · v1 → Flagship v2 Redesign<br>
+      Audit Date: 9 December 2026 · Baseline Commit <code>4684eaf</code>
+    </div>
+  </div>
+
+  <div class="hero-band">
+    <div class="eyebrow">Forensic Report Audit &amp; Redesign Blueprint · Upgrading reports/congestion_attribution_v1/report.html</div>
+    <h1>Rebuilding Congestion Drivers &amp; Attribution: cross-regional mechanics, data-backed explanations, fixed pipelines, and proper flagship naming</h1>
+    <p>An evidence-backed audit of the latest congestion report (<code>reports/congestion_attribution_v1/report.html</code>, commit <code>4684eaf</code>, 13.55 MB) explaining why 0 of 12 driver tests replicated, why 57.9% of intervals are marked unknown despite 100% MMS coverage, why cross-regional spillovers and deep data-backed explanations are missing, and how to ship a properly named flagship edition — <strong><code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code></strong> — using audited local datasets already stored in this repository.</p>
+  </div>
+
+  <nav class="topnav" aria-label="Plan navigation">
+    <a href="#sec-audit">1. Audit</a>
+    <a href="#sec-rootcause">2. Root Causes</a>
+    <a href="#sec-charts">3. Visual Audit</a>
+    <a href="#sec-synergy">4. Repo Assets</a>
+    <a href="#sec-crossregional">5. Cross-Regional Framework</a>
+    <a href="#sec-upgrades">6. Upgrades (U1–U11)</a>
+    <a href="#sec-arch">7. Naming &amp; Structure</a>
+    <a href="#sec-roadmap">8. Waves</a>
+    <a href="#sec-checklist">9. Scoping</a>
+    <div class="nav-actions">
+      <button type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="front">
+    <div>
+      <ul class="summary-points">
+        <li><strong>A silent data-pipeline bug in <code>corridor_equations.py</code> poisons 57.9% of all five-minute intervals as "unknown".</strong> Every month has 100% complete MMS <code>DISPATCHCONSTRAINT</code> coverage (8,064–8,928 intervals/month), yet reading only <code>data/nos_regime_v1/standing/</code>, letting any single unmatched active constraint poison <em>both</em> directions, and requiring <code>setter_observed</code> to classify slack intervals as non-binding wipes out <strong>90.8%</strong> of Directlink, <strong>85.2%</strong> of Basslink, <strong>73.2%</strong> of QNI, and <strong>67.8%</strong> of Murraylink. That single defect discards 99.999% of VIC–SA and 100% of NSW–QLD border cash spells and leaves 84.4% of QLD–NSW pool cash in a grey "unknown" bar.</li>
+        <li><strong>Univariate single-link testing misses real cross-regional congestion drivers and provides no in-depth data-backed explanation.</strong> Testing one narrow hypothesis per link on binary onset transitions fails <strong>0 of 12</strong> times (match rates <strong>0.0%–7.9%</strong> on 10/12 routes; <code>max |SMD|</code> up to 2.72) while ignoring the NEM's coupled 5-region spine and southern ring: third-region wind cascades (VIC evening wind adding <strong>+383 MW / +$133/MWh</strong> on QNI; SA evening wind adding <strong>+442 MW</strong> on VNI and cutting Basslink by <strong>−286 MW</strong>), northern-vs-southern NSW import substitution, EnergyConnect 4-meter redistribution, NOS outages, and local DUID LHS terms.</li>
+        <li><strong>The HTML document has generic naming (<code>report.html</code>) and staples two incompatible reports together (28 chapters, 235 exhibits, 13.55 MB).</strong> Unlike the repository's named flagship editions (<code>Interregional_Valuation_Research_v3.html</code>, <code>Constraint_Pressure_Atlas_v2.html</code>, <code>Outage_Risk_Handbook_v2.html</code>), the current file is anonymously titled <code>report.html</code>, hides 107 tables inside <code>&lt;details&gt;</code>, prints "not observed" 234 times, uses 0 KaTeX formulas, and duplicates Basslink, EnergyConnect, scarcity, and methods across two bolted-together halves.</li>
+        <li><strong>Proposed Flagship v2 Deliverable:</strong> Ship a properly named, standalone Virtual Barrels flagship — <strong><code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code></strong> (with <code>.md</code> companion) — built around a rigorous <strong>4-Layer Cross-Regional Driver Framework</strong> and a mandatory <strong>5-Step Data-Backed Explanation Protocol</strong> that traces every major driver from regional/third-region physical shock → binding equation/DUID/outage shift → price separation → settled SRA dollars, enriched by audited local outputs from all four sibling flagship pipelines.</li>
+      </ul>
+    </div>
+    <aside class="research-note">
+      <h3>Audit Scope</h3>
+      <p><strong>Audited Baseline</strong><br><code>reports/congestion_attribution_v1/report.html</code> (13.55 MB, 314 KB MD, 81 figures, 235 exhibits, commit <code>4684eaf</code>).</p>
+      <p><strong>Proposed v2 Identity</strong><br><code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code><br>(replaces generic <code>report.html</code> naming).</p>
+      <p><strong>Code &amp; Data Inspected</strong><br><code>corridor_equations.py</code>, <code>corridor_states.py</code>, <code>corridor_exposures.py</code>, <code>corridor_inference.py</code>, <code>report.py</code>, <code>corridor_routes.py</code>, <code>corridor_exhibits.py</code>, plus 10+ CSVs and rendered PNGs.</p>
+      <p><strong>Baseline Protection</strong><br>Zero edits made to <code>v1</code> or repository code pending your scoping approval in Section 9.</p>
+    </aside>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <span>Primary driver tests replicated</span>
+      <strong class="bad">0 / 12</strong>
+      <small>8 not replicated, 4 untestable (0 matched h); match rate &lt;8% on 10/12 routes</small>
+    </div>
+    <div class="kpi">
+      <span>Intervals marked "unknown"</span>
+      <strong class="bad">57.9%</strong>
+      <small>1.34M / 2.31M intervals poisoned (up to 90.8% Directlink) despite 100% MMS runs</small>
+    </div>
+    <div class="kpi">
+      <span>Current sprawl &amp; naming</span>
+      <strong>235 exhibits</strong>
+      <small>Generic <code>report.html</code> (13.55 MB) · 28 chapters · 154 tables · 0 KaTeX · 234 "not observed"</small>
+    </div>
+    <div class="kpi">
+      <span>Local-data upgrade scope</span>
+      <strong class="good">11 Tier A</strong>
+      <small>2 bug fixes + 5 cross-regional driver engines + 4 naming/narrative/interactive overhauls</small>
+    </div>
+  </div>
+
+  <div class="plan-layout">
+    <div class="plan-body">
+
+      <!-- SECTION 1: QUANTITATIVE AUDIT -->
+      <section id="sec-audit" class="first-sec">
+        <div class="sec-kicker">Section 01 · Quantitative Audit of the Latest Report</div>
+        <h2>What the current report actually delivers — and why it breaks down</h2>
+        <p class="section-dek">The latest edition (<em>"The binding link is not always the paying link"</em>) was built with admirable accounting discipline: exact reconciliation of 152 quarterly cash cells to within A$0.01, clean UTC+10 alignment, and chronological discovery/replication splits. Yet inspecting the rendered HTML, Markdown, and underlying CSV outputs reveals that severe pipeline attrition, univariate single-link tunnel vision, generic naming, and bolt-on document assembly undermine its usefulness for analyzing congestion drivers.</p>
+
+        <h3>1.1 Structural comparison: Main Corridor Body vs. Stapled v1 Appendices vs. Target Flagship v2</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Measured dimension</th>
+                <th class="num">Main Corridor Body<br><small>(Lines 1–2,515)</small></th>
+                <th class="num">Stapled v1 Appendices<br><small>(Lines 2,518–3,675)</small></th>
+                <th class="num">Combined v1 Total<br><small>(Current <code>report.html</code>)</small></th>
+                <th class="num">Proposed Flagship v2<br><small>(Properly Named)</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Deliverable filename</strong></td>
+                <td class="num" colspan="3" style="text-align:center"><code>reports/congestion_attribution_v1/report.html</code> &amp; <code>report.md</code> (generic)</td>
+                <td class="num"><code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code></td>
+              </tr>
+              <tr>
+                <td><strong>HTML payload size</strong></td>
+                <td class="num">5.41 MiB</td>
+                <td class="num">7.51 MiB</td>
+                <td class="num"><strong>12.92 MiB (13.55 MB)</strong></td>
+                <td class="num"><strong>~5.5–7.5 MB</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Narrative + table word count (MD)</strong></td>
+                <td class="num">38,677</td>
+                <td class="num">16,359</td>
+                <td class="num"><strong>55,036 words</strong></td>
+                <td class="num"><strong>16,000–22,000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Chapters (H2) / Subsections (H3)</strong></td>
+                <td class="num">14 / 23</td>
+                <td class="num">14 / 34</td>
+                <td class="num"><strong>28 H2 / 57 H3</strong></td>
+                <td class="num"><strong>10 H2 + 3 App.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Numbered Exhibits / HTML Tables</strong></td>
+                <td class="num">168 / 130 (107 hidden)</td>
+                <td class="num">67 / 24 (0 hidden)</td>
+                <td class="num"><strong>235 / 154</strong></td>
+                <td class="num"><strong>~32–38 / ~26</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Interactive Plotly vs. Static PNG imgs</strong></td>
+                <td class="num"><strong>6 Plotly</strong> / 38 PNG</td>
+                <td class="num">41 Plotly / 84 PNG*</td>
+                <td class="num">47 Plotly / <strong>122 PNG</strong></td>
+                <td class="num"><strong>100% Plotly / 0 bloat</strong></td>
+              </tr>
+              <tr>
+                <td><strong>KaTeX-typeset equations</strong></td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num"><strong>0</strong> (CSS loaded unused)</td>
+                <td class="num"><strong>22–30 KaTeX blocks</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Occurrences of "not observed"</strong></td>
+                <td class="num"><strong>233</strong></td>
+                <td class="num">1</td>
+                <td class="num"><strong>234</strong></td>
+                <td class="num"><strong>&lt;15 (true gaps only)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Interactive client-side explorers</strong></td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num"><strong>0</strong></td>
+                <td class="num"><strong>2 (Cross-Regional + Replay)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--muted)">*Even interactive Plotly charts in v1 embed full static base64 PNG fallbacks in <code>&lt;picture&gt;</code> tags, doubling HTML payload weight to 13.55 MB while 32 of 38 main-body Corridor figures remain purely static PNGs.</p>
+
+        <h3>1.2 Complete 12-direction replication audit (from <code>evidence/corridor_primary.csv</code> &amp; <code>corridor_coverage.csv</code>)</h3>
+        <p>Every one of the twelve directional driver hypotheses failed its own replication gates. Inspecting the raw numbers proves the failure was <em>not</em> an absence of physical congestion drivers in the NEM, but catastrophic pipeline attrition and covariate imbalance.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Link &amp; Direction</th>
+                <th>Sole Tested Driver</th>
+                <th>Unknown Status %</th>
+                <th class="num">Exposed h<br><small>(Rep.)</small></th>
+                <th class="num">Matched h<br><small>(Rep.)</small></th>
+                <th class="num">Match %</th>
+                <th class="num">Max |SMD|<br><small>(Gate ≤0.20)</small></th>
+                <th class="num">Onset Diff<br><small>(pp)</small></th>
+                <th>Reported Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>QNI · QLD → NSW</strong></td>
+                <td>Brisbane &lt; Sydney gas (eve)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill bad" style="width:67%"></div></div><span>67.4%</span></div></td>
+                <td class="num">645</td>
+                <td class="num">51</td>
+                <td class="num">7.9%</td>
+                <td class="num">0.57</td>
+                <td class="num">+0.68</td>
+                <td><span class="pill high">Not replicated</span></td>
+              </tr>
+              <tr>
+                <td><strong>QNI · NSW → QLD</strong></td>
+                <td>NSW available solar (midday)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill bad" style="width:79%"></div></div><span>79.0%</span></div></td>
+                <td class="num">873</td>
+                <td class="num">7</td>
+                <td class="num">0.8%</td>
+                <td class="num">2.72</td>
+                <td class="num">+3.81</td>
+                <td><span class="pill high">Not replicated</span></td>
+              </tr>
+              <tr>
+                <td><strong>Directlink · QLD → NSW</strong></td>
+                <td>Brisbane &lt; Sydney gas (eve)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill bad" style="width:88%"></div></div><span>87.6%</span></div></td>
+                <td class="num">645</td>
+                <td class="num">8</td>
+                <td class="num">1.2%</td>
+                <td class="num">1.63</td>
+                <td class="num">+6.25</td>
+                <td><span class="pill high">Not replicated</span></td>
+              </tr>
+              <tr>
+                <td><strong>Directlink · NSW → QLD</strong></td>
+                <td>NSW available solar (midday)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill bad" style="width:94%"></div></div><span>93.9%</span></div></td>
+                <td class="num">873</td>
+                <td class="num"><strong>0</strong></td>
+                <td class="num">0.0%</td>
+                <td class="num">n/a</td>
+                <td class="num">n/a</td>
+                <td><span class="pill crit">Untestable</span></td>
+              </tr>
+              <tr>
+                <td><strong>VNI · VIC → NSW</strong></td>
+                <td>NSW residual-demand ramp</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill ok" style="width:5%"></div></div><span>4.9%</span></div></td>
+                <td class="num">1,459</td>
+                <td class="num">66</td>
+                <td class="num">4.5%</td>
+                <td class="num">0.69</td>
+                <td class="num">+2.86</td>
+                <td><span class="pill high">Not replicated</span></td>
+              </tr>
+              <tr>
+                <td><strong>VNI · NSW → VIC</strong></td>
+                <td>NSW available solar (midday)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill warn" style="width:15%"></div></div><span>15.1%</span></div></td>
+                <td class="num">873</td>
+                <td class="num">26</td>
+                <td class="num">3.0%</td>
+                <td class="num">1.52</td>
+                <td class="num">+4.10</td>
+                <td><span class="pill high">Not replicated</span></td>
+              </tr>
+              <tr>
+                <td><strong>Heywood · SA → VIC</strong></td>
+                <td>SA available wind (all h)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill warn" style="width:18%"></div></div><span>18.2%</span></div></td>
+                <td class="num">2,101</td>
+                <td class="num">905</td>
+                <td class="num">43.1%</td>
+                <td class="num">1.52</td>
+                <td class="num">+1.97</td>
+                <td><span class="pill high">Not replicated</span></td>
+              </tr>
+              <tr>
+                <td><strong>Heywood · VIC → SA</strong></td>
+                <td>SA residual-demand ramp</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill warn" style="width:23%"></div></div><span>22.7%</span></div></td>
+                <td class="num">1,549</td>
+                <td class="num">451</td>
+                <td class="num">29.1%</td>
+                <td class="num">0.43</td>
+                <td class="num">−0.27</td>
+                <td><span class="pill high">Not replicated</span></td>
+              </tr>
+              <tr>
+                <td><strong>Murraylink · VIC → SA</strong></td>
+                <td>Inland VIC solar (3 DUIDs)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill bad" style="width:70%"></div></div><span>70.1%</span></div></td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num"><strong>0</strong></td>
+                <td class="num">0.0%</td>
+                <td class="num">n/a</td>
+                <td class="num">n/a</td>
+                <td><span class="pill crit">Untestable</span></td>
+              </tr>
+              <tr>
+                <td><strong>Murraylink · SA → VIC</strong></td>
+                <td>SA available wind (all h)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill bad" style="width:65%"></div></div><span>65.4%</span></div></td>
+                <td class="num">2,101</td>
+                <td class="num"><strong>0</strong></td>
+                <td class="num">0.0%</td>
+                <td class="num">n/a</td>
+                <td class="num">n/a</td>
+                <td><span class="pill crit">Untestable</span></td>
+              </tr>
+              <tr>
+                <td><strong>Basslink · TAS → VIC</strong></td>
+                <td>VIC residual-demand ramp</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill bad" style="width:85%"></div></div><span>84.9%</span></div></td>
+                <td class="num">1,412</td>
+                <td class="num">7</td>
+                <td class="num">0.5%</td>
+                <td class="num">0.87</td>
+                <td class="num">−12.86</td>
+                <td><span class="pill high">Not replicated</span></td>
+              </tr>
+              <tr>
+                <td><strong>Basslink · VIC → TAS</strong></td>
+                <td>VIC available solar (midday)</td>
+                <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill bad" style="width:86%"></div></div><span>85.5%</span></div></td>
+                <td class="num">876</td>
+                <td class="num"><strong>0</strong></td>
+                <td class="num">0.0%</td>
+                <td class="num">n/a</td>
+                <td class="num">n/a</td>
+                <td><span class="pill crit">Untestable</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout crimson">
+          <span class="callout-title">The Core Paradox Exposed by Exhibits 160–163</span>
+          Because of the unknown-binding cascade, the report's border-level episode-to-cash bridge (Exhibits 162–163) finds <strong>0 complete spells</strong> on NSW–QLD and just <strong>2 complete spells totaling A$89.70</strong> on VIC–SA across 22 months — a border that actually settled <strong>A$21.90 million in 2025Q3 alone</strong>. Meanwhile, Exhibit 160 dumps <strong>A$543.41M (84.4%)</strong> of QLD→NSW pool cash and <strong>A$294.34M (78.5%)</strong> of VIC→SA pool cash into an uninformative grey <em>"unknown"</em> bucket.
+        </div>
+      </section>
+
+      <!-- SECTION 2: ROOT-CAUSE DEFECTS -->
+      <section id="sec-rootcause">
+        <div class="sec-kicker">Section 02 · Forensic Code &amp; Methodology Diagnosis</div>
+        <h2>Eight root-cause defects holding back driver analysis and readability</h2>
+        <p class="section-dek">Tracing the report's weak findings directly into <code>nemic/attribution/*.py</code> separates genuine empirical limits from self-inflicted code bugs, missing cross-regional modeling, and poor document engineering.</p>
+
+        <div class="grid-2">
+          <div class="card crimson">
+            <h4>Defect 1 · The "Unknown Binding" Poisoning Bug</h4>
+            <p><strong>Location:</strong> <code>nemic/attribution/corridor_equations.py</code> (lines 36–44, 188–235).</p>
+            <p>In <code>corridor_coverage.csv</code>, <strong>100%</strong> of MMS <code>DISPATCHCONSTRAINT</code> pricing-run intervals are present in every single month (8,064–8,928/month). Yet <code>corridor_equations.py</code> wipes out 57.9% of intervals via three compounding bugs:</p>
+            <ul>
+              <li><strong>Single standing snapshot:</strong> Line 37 reads only <code>data/nos_regime_v1/standing/</code> instead of merging all six standing folders under <code>data/constraint_*_2y/standing/</code>.</li>
+              <li><strong>Cross-direction poisoning:</strong> Line 211 sets <code>version_missing = True</code> on <em>both</em> directions whenever <em>any</em> active constraint in <code>known[asset]</code> lacks a matching version/factor — wiping out 3,250 intervals in VNI 2025-12 despite 99.9% exact setters, and 8,599/8,640 in QNI 2024-09 NSW→QLD.</li>
+              <li><strong>Impossible slack requirement:</strong> Line 232 requires <code>setter_observed == True</code> (appearing in <code>DISPATCHCONSTRAINT</code>) to label an interval non-binding (<code>binding = 0</code>), even though AEMO omits unconstrained slack equations from <code>DISPATCHCONSTRAINT</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card crimson">
+            <h4>Defect 2 · Broken Murraylink <code>inland_solar()</code> Filter</h4>
+            <p><strong>Location:</strong> <code>nemic/attribution/corridor_exposures.py</code> (lines 141–155).</p>
+            <p>Murraylink VIC→SA lists only <strong>4 observed midday hours</strong> in discovery and <strong>14</strong> in replication out of 1,515 midday hours — leaving <strong>1 exposed hour</strong> and 0 matches.</p>
+            <div class="code-evidence">z = x[x.setter_exact].copy()
+z = z.merge(sensitivity[sensitivity.FACTOR.ne(0)], on='version_key')
+total = grouped.mw.sum().where(grouped.n.min().eq(12) ...)</div>
+            <p>The code inner-joins pre-event solar availability at <code>KARSF1/WEMENSF1/YATSF1</code> onto <code>x[x.setter_exact]</code> and requires all 12 five-minute intervals to share a matched active setter naming those DUIDs. Conditioning an <em>ex-ante exposure</em> on the <em>ex-post active equation</em> destroys 99.3% of midday observations.</p>
+          </div>
+
+          <div class="card gold">
+            <h4>Defect 3 · Single-Driver Tunnel Vision &amp; Missing Cross-Regional Mechanics</h4>
+            <p><strong>Location:</strong> <code>nemic/attribution/corridor_inference.py</code> (lines 27–37, 206–250).</p>
+            <ul>
+              <li><strong>One isolated scalar per route:</strong> Testing only evening Brisbane–Sydney gas basis on QNI QLD→NSW ignores NSW demand spikes, coal outages, northern NSW thermal limits, NOS outages, and third-region spillovers.</li>
+              <li><strong>Blind to 5-region NEM coupling:</strong> Treats each border as a 2-region island — completely missing how VIC/SA wind cascades north through VNI onto QNI, how QNI and VNI substitute for each other into NSW, and how SA wind/rooftop/demand shocks redistribute across the 4-path southern ring (Heywood, Murraylink, VNI, EnergyConnect).</li>
+              <li><strong>Onset-only endpoint &amp; uncalipered matching:</strong> Excludes already-binding peak hours (where SRA cash concentrates), exact-matches on concatenated NOS topology strings + exact hour + ±35d, and grabs 5 nearest controls without a caliper (<code>max |SMD|</code> 0.43–2.72).</li>
+            </ul>
+          </div>
+
+          <div class="card gold">
+            <h4>Defect 4 · Shallow Explanations &amp; Broken Physical-to-Cash Chain</h4>
+            <p><strong>Location:</strong> <code>corridor_states.py</code>, <code>corridor_routes.py</code>, and Appendices <code>ch04–ch09</code>.</p>
+            <ul>
+              <li><strong>Numbers without causal explanation:</strong> Headroom consumption (3,000 flow-led vs. 1,604 limit-led) sits in 12 collapsed tables without explaining <em>what</em> drove flow growth or limit contraction, which constraint family bound, which DUIDs moved the LHS, or how many dollars settled.</li>
+              <li><strong>Unreconciled DUID residuals &amp; missing rankings:</strong> Local unit allocation runs on only 47% of onsets (2,449/5,214) with 1–2 case rows and huge residuals (+106.7 MW on QNI; −51.6 MW on Murraylink), omitting corridor-wide DUID rent rankings.</li>
+              <li><strong>Legacy Appendix stack misses modern NEM price-setting:</strong> Fixed coal costs (A$80/70/50) and no battery tier yield just <strong>20.3%–31.1%</strong> evening agreement while batteries rose to <strong>50.4%</strong> of NSW setter weight and hydro sets <strong>41.3%</strong> of "gas" evenings.</li>
+            </ul>
+          </div>
+
+          <div class="card purple">
+            <h4>Defect 5 · "Frankenstein" Two-Reports-in-One Sprawl</h4>
+            <p><strong>Location:</strong> <code>nemic/attribution/report.py</code> &amp; <code>chapters/</code>.</p>
+            <ul>
+              <li><strong>Four major duplications:</strong> Stapling the 12-chapter v1 study onto the back of the Corridor study analyzes Basslink, EnergyConnect, cash concentration/scarcity, and Methods twice under incompatible windows and demand definitions.</li>
+              <li><strong>12× copy-paste corridor grind:</strong> Repeating the same 15-exhibit boilerplate across 6 individual links × 2 directions hides 107 tables in accordions and splits parallel links sharing the exact same border prices and SRA pool (QNI/Directlink; Heywood/Murraylink).</li>
+            </ul>
+          </div>
+
+          <div class="card purple">
+            <h4>Defect 6 · Generic Naming (<code>report.html</code>) &amp; Defensive Prose</h4>
+            <p><strong>Location:</strong> <code>reports/congestion_attribution_v1/report.html</code> &amp; <code>chapters/front.py</code>.</p>
+            <ul>
+              <li><strong>Anonymous filename:</strong> Named generically <code>report.html</code> / <code>report.md</code> — indistinguishable in browser tabs, downloads, and folders from <code>congestion_drivers/report.html</code> or <code>rhs_branch_addon/report.md</code> (unlike sibling flagships <code>Constraint_Pressure_Atlas_v2.html</code> or <code>Interregional_Valuation_Research_v3.html</code>).</li>
+              <li><strong>Defensive null-result framing:</strong> 234 occurrences of "not observed", zero KaTeX formulas, and headlines emphasizing failed tests rather than calmly explaining how congestion actually forms and settles.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout gold">
+          <span class="callout-title">Defects 7 &amp; 8 · Static PNG Trap in <code>report.py:180</code> &amp; Zero Interactive Exploration</span>
+          Line 180 of <code>nemic/attribution/report.py</code> triggers a static PNG fallback whenever <code>ax.get_title()</code> is non-empty or a chart uses step lines, heatmaps, or horizontal bars — forcing <strong>32 of 38 main-body Corridor figures into static PNGs</strong> while also embedding base64 PNG fallbacks under every Plotly div (122 PNGs → 13.55 MB HTML). Readers get <strong>zero interactive controls</strong> to compare cross-regional drivers, switch borders/directions, or inspect 5-minute congestion replays.
+        </div>
+      </section>
+
+      <!-- SECTION 3: VISUAL & CHART AUDIT -->
+      <section id="sec-charts">
+        <div class="sec-kicker">Section 03 · Direct Visual Inspection of Rendered Figures</div>
+        <h2>Chart-by-chart diagnosis of readability failures in v1</h2>
+        <p class="section-dek">Direct visual inspection of the rendered PNG exhibits in <code>reports/congestion_attribution_v1/figures/</code> confirms six recurring visual defects that actively obscure cross-regional congestion mechanics.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exhibit Group (Inspected)</th>
+                <th>Current Rendering</th>
+                <th>Observed Visual &amp; Analytical Defect</th>
+                <th>Concrete v2 Redesign</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Exhibit 1</strong><br><code>exhibit-01.png</code><br><small>NEM Route Schematic</small></td>
+                <td>Static PNG</td>
+                <td>Detached floating labels (<code>QNI</code>, <code>Directlink</code>, <code>Basslink</code> sit in open white space); <code>EnergyConnect</code> text collides directly with the dashed arc; zero MW ratings or shared SRA pool boundaries.</td>
+                <td>Clean custom SVG schematic with directional MW envelopes, dashed SRA pool boxes around parallel pairs (QNI+Directlink; Heywood+Murraylink), and PEC loop arrows.</td>
+              </tr>
+              <tr>
+                <td><strong>Exhibits 7, 9, 21, 46, 59…</strong><br><code>exhibit-02.png</code> (15 traces)<br><small>5-Panel Event Traces</small></td>
+                <td>Static PNG<br><small>(5 stacked axes)</small></td>
+                <td>Panel 4 plots coal (4,500–5,500 MW) and gas (0–200 MW) on one y-axis, squashing gas flat along zero; coarse 1-hour generation steps overlaid on 5-min traces; missing solar, wind, demand &amp; BESS; no legend explaining dashed analogue lines; no −30..0 min onset shading.</td>
+                <td>Interactive Plotly <strong>5-Minute Event Replay Lab</strong> with synchronized crosshair hover, shaded −30..0 min onset band, dual-axis/selectable fuel+VRE+BESS+demand+third-region flow overlay, inline constraint equation badge, and LHS/RHS/DUID waterfall bar.</td>
+              </tr>
+              <tr>
+                <td><strong>Exhibits 13, 24, 40, 62…</strong><br><code>exhibit-04.png</code> (12 heatmaps)<br><small>Pressure × Headroom</small></td>
+                <td>Static PNG</td>
+                <td>25% of chart width wasted on an empty white <code>unobserved</code> column; Y/X labels say only <code>low / middle / high</code> with zero numerical cutoffs or units; shows pre-event headroom drives a 9× jump (4.6% vs. 0.5%) while gas basis moves 0.2 pp, yet never diagnoses what compressed headroom.</td>
+                <td>Interactive Plotly 2D regime heatmaps with exact numerical bin cutoffs and units, zero empty columns, and outcome toggles across <em>Binding %</em>, <em>Mean Spread ($/MWh)</em>, and <em>Mean SRA $/hr</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Exhibit 157</strong><br><code>exhibit-37.png</code><br><small>Primary Contrast Forest Plot</small></td>
+                <td>Static PNG</td>
+                <td>Single tiny-sample outlier (<code>Basslink TAS→VIC</code>, n=7 h, CI −64 to +7 pp) crushes all other 7 routes into the rightmost 12% of the x-axis; 4 rows blank <code>not estimable</code>; Directlink dot has no CI; row labels omit which driver is tested!</td>
+                <td>Replace with a <strong>Cross-Regional Driver Impact Matrix</strong> (heatmap + faceted lollipop/CI panels) showing own-border + third-region + network drivers across all 12 directions on balanced scales, with hover n-counts, SMD badges, and 4 outcome toggles.</td>
+              </tr>
+              <tr>
+                <td><strong>Exhibit 160</strong><br><code>exhibit-38.png</code><br><small>Shared-Border Cash Partition</small></td>
+                <td>Static PNG</td>
+                <td><strong>80%–92% of every bar is solid grey "unknown"</strong> because 35 months of pre-Sep-2024 cash are merged with Sep 2024–Jun 2026 pipeline unknowns. Visually communicates almost nothing.</td>
+                <td>Scope strictly to the matched Sep 2024–Jun 2026 equation window (showing Oct 2021–Aug 2024 separately), fix <code>corridor_equations.py</code> so unknown drops &lt;5%, and split positive cash by physical mechanism (Thermal / Voltage / Stability / Outage / Coupled Loss).</td>
+              </tr>
+              <tr>
+                <td><strong>Exhibit 156</strong><br><code>exhibit-36.png</code><br><small>EnergyConnect Commissioning</small></td>
+                <td>Static PNG</td>
+                <td>5 overlapping daily spaghetti lines with zero vertical milestone markers (1 Oct, 1 Nov, 4 Nov, 9 Nov); daily averaging erases the dramatic midday-westbound vs. evening-eastbound reversal.</td>
+                <td>Interactive Plotly diurnal-block (Midday vs. Evening) stage chart with annotated commissioning lines, paired with the observed-telemetry ERC0386 loop settlement bridge from Flagship Edition C.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CROSS-REPORT SYNERGY -->
+      <section id="sec-synergy">
+        <div class="sec-kicker">Section 04 · Leveraging Existing Repository Reports</div>
+        <h2>What other reports in this repo already solved (and feed v2 immediately)</h2>
+        <p class="section-dek">Four already-built, test-verified flagship pipelines in this repository directly supply the exact cross-regional, constraint-level, outage, and valuation analytics that <code>congestion_attribution_v1</code> currently lacks.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sibling Report &amp; Module</th>
+                <th>Verified Local Capabilities Already Built</th>
+                <th>Exact Gap It Closes in Flagship v2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Congestion Drivers</strong><br><code>reports/congestion_drivers/</code><br><code>nemic/congestion/</code></td>
+                <td><strong>257–269 matched day-pairs per link</strong> across 7 regional &amp; third-region drivers (destination temp, operational demand, residual demand, source thermal availability, wind, solar, 3rd-region evening wind) measuring flow (MW), spread ($/MWh), and forward SRA cash ($/unit/day).</td>
+                <td>Supplies proven cross-regional spillover signatures (VIC wind → QNI +383 MW / +$133/MWh; SA wind → VNI +442 MW; SA wind → Basslink −286 MW / −$95/MWh) and demonstrates balanced day-pair matching at 250+ pair power.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Constraint Pressure Atlas v2</strong><br><code>Constraint_Pressure_Atlas_v2.html</code><br><code>nemic/experiments/constraint_pressure_v2.py</code></td>
+                <td>Full 24-month <strong>6-link parity</strong> across <strong>1,284,417</strong> binding eq-intervals &amp; <strong>44,185</strong> contractions; full-population <strong>Switch (43.5%) vs. RHS (32.3%) vs. Local DUID LHS (24.3%)</strong> decomposition; <strong>446 congestion-rent DUID rankings</strong> (TUMUT3 $103.7m VNI / $82.4m QNI / $85.8m Directlink, KESSB1 $6.0m Heywood, LIMOSF11 $5.8m Murraylink, MREHA3 $3.0m Basslink); <strong>BESS 5-min impulses</strong>; <strong>6×6 cascades</strong> (QNI→Directlink 53.1% / 1.86×, VNI→Heywood 46.8% / 1.60×); <strong>NRM clamping</strong> (−$98.5m VNI).</td>
+                <td>Eliminates the 6-link standing coverage gap, replaces v1's 1-row case DUID tables with complete economic DUID &amp; constraint-family attribution, quantifies BESS and cascade mechanics, and explains negative-offset asymmetry on VNI and Murraylink.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Outage Risk Handbook v2</strong><br><code>Outage_Risk_Handbook_v2.html</code><br><code>nemic/experiments/outage_risk_v2.py</code></td>
+                <td>Matched-pair <strong>$/MWh spread &amp; $/day SRA</strong> attribution across <strong>697 NOS outage family-directions</strong> (384 spread-significant, 367 SRA-significant); <strong>109 compounding N-1-1 concurrent outage pairs</strong> (−776 MW super-additive drop on VNI); Empirical-Bayes + isotonic calibrated binding outlooks (55/96 skilful cells, 7×–8× ECE reduction).</td>
+                <td>Replaces v1's broken single-row "different documented network state" diagnostic (0–22 matched h on QNI/Directlink/Murraylink) with rigorous outage-family and N-1-1 economic attribution.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Valuation Research v3 &amp; PEC v2</strong><br><code>Interregional_Valuation_Research_v3.html</code><br><code>IC_Forecasting_and_PEC_v2.html</code></td>
+                <td>Clean 3-way SRA dollar decomposition (<strong>Coupled Loss vs. Sub-$300 Energy Congestion vs. &gt;$300 Scarcity</strong>); AEMC <code>ERC0386</code> 6-bucket loop settlement engine driven by observed PEC telemetry (22.9%–58.2% PEC share, up to 85% negative net-loop reduction); <strong>42 unused SRA auction bid-stack parquets</strong> (<code>RESIDUE_PRICE_FUNDS_BID/</code>); Virtual Barrels CSS, server-side KaTeX, and client-side Plotly explorers.</td>
+                <td>Unifies the two halves of v1 into one cash-accounting framework, connects observed PEC commissioning directly to loop settlement dollars, unlocks auction-implied valuation from local bid stacks, and sets the exact flagship naming &amp; HTML standard.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: DEDICATED CROSS-REGIONAL DRIVER ANALYTICS & EXPLANATION FRAMEWORK -->
+      <section id="sec-crossregional">
+        <div class="sec-kicker">Section 05 · Core Analytical Engine — Cross-Regional Congestion Drivers</div>
+        <h2>Comprehensive 5-region cross-regional driver taxonomy &amp; in-depth explanation protocol</h2>
+        <p class="section-dek">The NEM does not operate as six isolated point-to-point wires. It operates as an interconnected five-region spine and southern ring where a thermal outage, wind surge, solar ramp, battery cycle, or line outage in one state propagates across multiple borders simultaneously. Flagship v2 will rebuild the driver analytics around a <strong>four-layer cross-regional taxonomy</strong> backed by a mandatory <strong>five-step data-and-observation explanation standard</strong>.</p>
+
+        <h3>5.1 The 4-layer cross-regional congestion driver taxonomy (measured on all 12 directions)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Driver Layer</th>
+                <th>Specific Measured Drivers &amp; Cross-Regional Variables</th>
+                <th>Observed NEM Transmission Mechanism (Backed by Local Data)</th>
+                <th>Local Data Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Layer 1 · Own-Border Regional Balance</strong><br><span class="pill med">Direct Fundamentals</span></td>
+                <td>Destination residual demand level &amp; 1h/3h ramp; destination &amp; origin coal/thermal availability loss; origin wind &amp; grid solar availability; rooftop PV suppression; daily gas hub basis (<code>Brisbane−Sydney</code>, <code>Adelaide−VIC</code>, <code>Sydney−VIC</code>); Tasmanian hydro storage.</td>
+                <td>Establishes the baseline economic incentive to transfer power — e.g., high SA evening residual demand drives +362 MW westbound Heywood flow, +$184.51/MWh spread, and +$562/unit/day SRA cash (257 pairs), whereas high QLD gas basis raises local QLD gas without adding NSW exports when NSW coal/VNI absorb the load.</td>
+                <td><code>data/congestion_attribution_v1/panel/</code><br><code>data/processed/drivers.parquet</code><br><code>evidence/context/gas_daily.csv</code></td>
+              </tr>
+              <tr>
+                <td><strong>Layer 2 · Third-Region &amp; Multi-Border Spillovers</strong><br><span class="pill tierA">True Cross-Regional</span></td>
+                <td><strong>Third-region wind &amp; solar availability</strong> (VIC/SA wind → QNI &amp; VNI; NSW wind → Heywood; SA wind → Basslink); <strong>competing-border flow &amp; headroom</strong> (QNI vs. VNI into NSW; Heywood vs. Murraylink vs. PEC into SA); <strong>joint regional weather / heatwave coincidence</strong> (simultaneous NSW+QLD or VIC+SA peak load); <strong>6×6 interconnector cascade triggers</strong>.</td>
+                <td>Captures why single-border tests miss half the story: high VIC evening wind cascades north through NSW onto QNI (<strong>+382.5 MW</strong> flow, <strong>+$133.34/MWh</strong> spread across 267 pairs); high SA evening wind pushes VNI <strong>+441.8 MW</strong> north while displacing Basslink exports by <strong>−285.7 MW / −$94.98/MWh</strong>; QNI binding triggers Directlink binding at <strong>53.1% (1.86× lift)</strong> and VNI cascades onto Heywood at <strong>46.8% (1.60× lift)</strong>.</td>
+                <td><code>reports/congestion_drivers/evidence/</code><br><code>constraint_pressure_atlas_v2/evidence/</code><br>5-region joint 5-min panel</td>
+              </tr>
+              <tr>
+                <td><strong>Layer 3 · Network Physics, Outages &amp; Equation Mechanics</strong><br><span class="pill high">Grid &amp; Boundary</span></td>
+                <td><strong>Constraint family</strong> (Thermal, Voltage Stability, Transient Stability, ROCOF/UFLS/FCAS, NRM Clamp); <strong>boundary-shift decomposition</strong> (Constraint Switch 43.5% vs. RHS 32.3% vs. Local DUID LHS 24.3%); <strong>NOS planned &amp; forced line outages</strong> (697 family-directions); <strong>N-1-1 concurrent outages</strong> (109 compounding pairs); <strong>loop/parallel route controls</strong> (Directlink converter, Murraylink VFRB runback, PEC commissioning stages).</td>
+                <td>Separates demand-driven flow growth from supply-of-transmission drops: e.g., <code>N-ARDM_8C</code> cuts QNI forward limits by −446.9 MW; N-1-1 overlap <code>N-BABU + N-X_03+4_WG_CLOSE</code> causes a −776 MW super-additive drop on VNI; local generation inside the constraint LHS (<code>TUMUT3</code>, <code>KESSB1</code>, <code>LIMOSF11</code>, <code>NEWENSF2</code>) actively shifts available transfer MW on an unchanged equation.</td>
+                <td>Fixed <code>corridor_equations.py</code><br><code>data/constraint_*_2y/</code><br><code>outage_risk_handbook_v2/evidence/</code></td>
+              </tr>
+              <tr>
+                <td><strong>Layer 4 · Storage, Price-Setters &amp; Settlement Mechanics</strong><br><span class="pill ux">Economic Translation</span></td>
+                <td><strong>NEMDE actual price-setters</strong> (BESS 50.4% NSW weight, Hydro 41.3% of "gas" evenings, remote vs. local setter weight); <strong>5-min BESS charge/discharge impulse</strong> (26%–33% evening onset share); <strong>negative-price loss inversion</strong>; <strong>NRM negative-residue clamping</strong> (−$98.5m VNI); <strong>parallel-pool pre-clipping offsets</strong> &amp; <strong>ERC0386 loop pass-through reallocation</strong>.</td>
+                <td>Explains why identical MW restrictions yield vastly different SRA cash: 2.0% of ex-2022 intervals (&gt;$300/MWh) generate 37.3% of pool cash; counter-price flow on VNI produces −$169.8M in southbound negative offsets vs. +$93.6M gross gains; and EnergyConnect loop rules reallocate A$164.7M of VIC→NSW pass-through trade to SA→NSW even at fixed dispatch.</td>
+                <td><code>evidence/report_setter_quarterly.csv</code><br><code>interregional_valuation_research_v3/</code><br><code>ic_forecasting_and_pec_v2/</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5.2 Four major cross-regional NEM coupling systems analyzed in depth</h3>
+        <div class="grid-2">
+          <div class="card teal">
+            <h4>1. East-Coast Spine Substitution (QLD ↔ NSW ↔ VIC)</h4>
+            <p>NSW sits at the centre of two competing import corridors (QNI/Directlink from the north; VNI from the south) plus Snowy Hydro in between. Flagship v2 will explicitly quantify <strong>northern vs. southern import substitution</strong>: showing when NSW evening ramps pull from VNI vs. QNI, how Victorian wind and coal availability shift QNI's clearing margin, and why joint NSW+QLD heatwaves collapse the QLD→NSW cap spread while widening VNI→NSW.</p>
+          </div>
+          <div class="card teal">
+            <h4>2. The Southern Ring &amp; Loop (VIC ↔ SA ↔ NSW via PEC)</h4>
+            <p>South Australia connects to the NEM via Heywood, Murraylink, and (from Oct 2026) EnergyConnect — forming a closed loop with VNI. Flagship v2 will analyze <strong>4-meter joint flow and limit coupling</strong>: showing how SA wind/rooftop/demand shocks simultaneously drive VNI (+442 MW), Heywood, and Murraylink, how UFLS/ROCOF and inland-VIC voltage equations split Heywood from Murraylink, and how PEC commissioning redistributes flows across all four meters and alters ERC0386 loop settlement.</p>
+          </div>
+          <div class="card">
+            <h4>3. Mainland–Tasmania Coupling (SA &amp; VIC → Basslink)</h4>
+            <p>Basslink is driven by mainland wind and evening ramps as much as by Tasmanian hydro: high SA evening wind drops Basslink northbound flow by <strong>−286 MW</strong> and narrows the VIC–TAS spread by <strong>−$95/MWh</strong>. Flagship v2 will explain how Basslink's diurnal polarity flip (southbound midday solar imports vs. northbound evening peaks), FCAS raise/lower reserve constraints, and the July 2026 regulated SRA transition interact.</p>
+          </div>
+          <div class="card">
+            <h4>4. Parallel-Path Divergence on Shared Border Pools</h4>
+            <p>QNI + Directlink (QLD–NSW) and Heywood + Murraylink (VIC–SA) face identical regional prices yet frequently carry power in <em>opposite directions</em> (e.g., 27 Nov 2024 14:35: QNI 897 MW south earning A$945k while Directlink bound at 57 MW north earning A$0). Flagship v2 will explain both physical mechanics (local thermal/converter/VFRB limits) and financial pool netting (pre-clipping offsets) side-by-side within unified border chapters.</p>
+          </div>
+        </div>
+
+        <h3>5.3 Mandatory 5-step data-backed explanation protocol (applied to every driver &amp; border)</h3>
+        <p>To ensure the report never regresses into bare tables or cryptic statistical verdicts, every major congestion driver and every border deep dive must walk the reader cleanly through five consecutive, observation-backed layers:</p>
+
+        <div class="ladder-grid">
+          <div class="ladder-step">
+            <b>Step 1 · Plumbing</b>
+            <h4>Physical &amp; Economic Mechanism</h4>
+            <p>Explain in plain English + KaTeX <em>why</em> the driver shifts scheduled flow, tightens an LHS/RHS constraint term, or separates regional prices inside NEMDE.</p>
+          </div>
+          <div class="ladder-step">
+            <b>Step 2 · Effect Size</b>
+            <h4>Balanced Multi-Outcome Impact</h4>
+            <p>Quantify matched own-border &amp; third-region effects across all 4 outcomes (<strong>Binding %, Headroom/Flow MW, Spread $/MWh, SRA $/hr</strong>) with N, |SMD| &le; 0.15, and 95% block-bootstrap CIs.</p>
+          </div>
+          <div class="ladder-step">
+            <b>Step 3 · Joint Regimes</b>
+            <h4>Multivariate &amp; Interaction Share</h4>
+            <p>Show each driver's Shapley / variance dominance controlling for all other regions, plus 2D regime interactions (e.g., <em>Coal Outage × NOS Line Outage × Evening Ramp</em>).</p>
+          </div>
+          <div class="ladder-step">
+            <b>Step 4 · Observations</b>
+            <h4>Dated 5-Min Case Anatomy</h4>
+            <p>Ground every mechanism in concrete dated NEM episodes (median bind, top cash spike, cross-regional spillover day, NRM reversal) naming the exact equation, DUIDs, price-setters, and settled dollars.</p>
+          </div>
+          <div class="ladder-step">
+            <b>Step 5 · Boundaries</b>
+            <h4>Rivals &amp; Why Non-Effects Happen</h4>
+            <p>Explain calmly when a plausible driver fails to bind or pay (e.g., local gas displacing coal; wide spread at zero/reverse flow) with empirical proof rather than defensive disclaimers.</p>
+          </div>
+        </div>
+
+        <div class="mechanism-panel">
+          <div class="diagram-caption">Target v2 End-to-End Causal Chain: From 5-Region Drivers to Settled SRA Cash</div>
+          <div class="mechanism-flow">
+            <div class="mechanism-col">
+              <h4>1. Cross-Regional Drivers</h4>
+              <span>Own-border load, coal loss, VRE, gas basis</span>
+              <span>3rd-region wind/solar &amp; competing-border flows</span>
+              <span>Joint regional heatwaves &amp; weather fronts</span>
+              <span>NOS outages &amp; 109 N-1-1 concurrent pairs</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="mechanism-col c2">
+              <h4>2. Dispatch Boundary Mechanics</h4>
+              <span>Flow-led vs. limit-led headroom loss</span>
+              <span>Constraint Switch (43.5%) vs. RHS (32.3%) vs. Local DUID LHS (24.3%)</span>
+              <span>Thermal / Voltage / Stability / FCAS / NRM family attribution</span>
+              <span>6×6 cross-corridor cascade probabilities</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="mechanism-col c3">
+              <h4>3. Price &amp; Marginal Setters</h4>
+              <span>Destination vs. origin RRP separation</span>
+              <span>Coupled Loss vs. Energy (&le;$300) vs. Scarcity (&gt;$300)</span>
+              <span>Actual NEMDE setters (50% BESS, 41% Hydro) vs. local deliverability</span>
+              <span>Parallel-link divergence (QNI/DLK; HEY/MRL)</span>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="mechanism-col c4">
+              <h4>4. Settled Cash &amp; Hedging</h4>
+              <span>Signed asset pool netting before clipping</span>
+              <span>Positive pool vs. negative NRM offsets</span>
+              <span>SRA unit vs. Swap vs. Cap-Cap basis risk</span>
+              <span>Auction bid-stack expectations &amp; ERC0386 PEC loop / regulated Basslink</span>
+            </div>
+          </div>
+          <p class="figure-note">Every stage is backed by reconciled five-minute local datasets already stored in this repository (Sep 2024–Jun 2026 physical equation window; Oct 2021–Jun 2026 financial context; Jul–Nov 2026 regulated Basslink &amp; PEC commissioning windows).</p>
+        </div>
+      </section>
+
+      <!-- SECTION 6: FILTERABLE UPGRADE CATALOG -->
+      <section id="sec-upgrades">
+        <div class="sec-kicker">Section 06 · Concrete Improvement Catalog (U1–U11 &amp; E1–E4)</div>
+        <h2>Eleven local-data upgrades (Tier A) plus four external extensions (Tier B)</h2>
+        <p class="section-dek">Filter the improvement work packages below by tier or workstream. All eleven Tier A upgrades require <strong>zero paid data and zero bulk NEMWEB downloads</strong> — they fix existing code bugs, build the cross-regional driver engine, establish proper flagship naming, and unlock local datasets already on disk.</p>
+
+        <div class="filter-bar" role="region" aria-label="Filter upgrades">
+          <span>Filter:</span>
+          <button type="button" class="filter-btn active" data-filter="all">All (15)</button>
+          <button type="button" class="filter-btn" data-filter="A">Tier A · Local Data (11)</button>
+          <button type="button" class="filter-btn" data-filter="B">Tier B · External / Forward (4)</button>
+          <button type="button" class="filter-btn" data-filter="pipeline">Pipeline Bug Fixes (2)</button>
+          <button type="button" class="filter-btn" data-filter="analytics">Cross-Regional &amp; Driver Analytics (5)</button>
+          <button type="button" class="filter-btn" data-filter="ux">Naming, Prose, Charts &amp; UX (4)</button>
+          <span class="filter-count" id="filterCount">Showing 15 of 15</span>
+        </div>
+
+        <!-- U1 -->
+        <div class="upgrade-card" data-tier="A" data-cat="pipeline">
+          <div class="upgrade-head">
+            <h4>U1 · Fix the "Unknown Binding" Poisoning Bug in <code>corridor_equations.py</code></h4>
+            <div><span class="pill fix">Critical Pipeline Fix</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Modules: <code>nemic/attribution/corridor_equations.py</code>, <code>corridor_states.py</code>, <code>corridor_accounting.py</code></div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>57.9% of intervals marked <code>unknown</code> (Directlink 90.8%, Basslink 85.2%, QNI 73.2%, Murraylink 67.8%) due to single-folder standing lookup, cross-direction <code>version_missing</code> poisoning, and requiring <code>setter_observed</code> for slack intervals.</div>
+            <div><b>Exact Fix</b>Union standing tables across all 6 <code>data/constraint_*_2y/standing/</code> folders with effective-date fallback; scope <code>version_missing</code> strictly to directional equations (never cross-poisoning opposite directions); classify slack intervals as verified non-binding when <code>source_rows &gt; 0</code>, zero directional binding equations exist, and directional headroom exceeds <code>max(50 MW, 10% limit)</code>; separate pre-Sep-2024 cash from Sep 2024–Jun 2026 unknowns.</div>
+            <div><b>Expected Impact</b>Drops coverage-window unknowns from <strong>57.9% → &lt;5%</strong>; restores complete NSW–QLD &amp; VIC–SA border spells (from 0 and 2 spells to hundreds); turns Exhibit 160 from 84% grey into an actionable physical-state cash breakdown.</div>
+          </div>
+        </div>
+
+        <!-- U2 -->
+        <div class="upgrade-card" data-tier="A" data-cat="pipeline">
+          <div class="upgrade-head">
+            <h4>U2 · Repair <code>inland_solar()</code> &amp; Over-Fragmented Matching in <code>corridor_inference.py</code></h4>
+            <div><span class="pill fix">Critical Pipeline Fix</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Modules: <code>nemic/attribution/corridor_exposures.py</code>, <code>corridor_inference.py</code></div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>Murraylink <code>inland_solar()</code> conditions exposure on active setters (leaving 1 exposed hour); exact string-matching on concatenated NOS topology IDs + exact hour + ±35d + P80/P20 without caliper yields 0%–7.9% match rates and <code>|SMD|</code> up to 2.72.</div>
+            <div><b>Exact Fix</b>Compute inland NW Victoria / Murray River solar availability directly from the regional DUID list (unconditional on active setter); replace exact topology-string matching with structured outage-family indicators (no linked outage vs. thermal/stability outage); apply calipered Mahalanobis / coarsened-exact matching across operating blocks (aligning with <code>congestion_drivers</code> 250+ pair power) with strict balance verification (<code>|SMD| &le; 0.15</code>).</div>
+            <div><b>Expected Impact</b>Restores full midday coverage on Murraylink; lifts match rates from &lt;8% to <strong>60%–85%+</strong> with balanced controls; eliminates artificial <code>untestable</code> blank rows across Directlink, Murraylink, and Basslink.</div>
+          </div>
+        </div>
+
+        <!-- U3 -->
+        <div class="upgrade-card" data-tier="A" data-cat="analytics">
+          <div class="upgrade-head">
+            <h4>U3 · Full 5-Region Cross-Regional Driver Matrix (Own-End + Third-Region + Competing Borders × 4 Outcomes)</h4>
+            <div><span class="pill med">Core Cross-Regional Engine</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Modules: New <code>nemic/attribution/cross_regional_drivers.py</code> + <code>reports/congestion_drivers/evidence/</code></div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>Each direction tests only 1 isolated scalar driver on binary onset transitions — missing persistent binding peaks and ignoring third-region spillovers &amp; competing-border substitution.</div>
+            <div><b>Exact Fix</b>Evaluate a consistent <strong>10-driver cross-regional panel</strong> on all 12 directions: (1) Destination residual demand &amp; ramp, (2) Origin &amp; destination coal loss, (3) Origin wind, (4) Origin grid/inland solar, (5) Regional gas basis, (6) Linked NOS outages, (7) BESS 5-min net ramp, (8) <strong>Third-region wind/solar availability</strong> (e.g. VIC/SA wind → QNI/VNI; SA wind → Basslink), (9) <strong>Competing-border flow &amp; headroom</strong> (QNI vs. VNI into NSW; Heywood/Murraylink/PEC into SA), and (10) <strong>Joint multi-region heat/load coincidence</strong> — all measured across <strong>Binding %, Headroom/Flow MW, Spread $/MWh, and Settled SRA $/hr</strong>.</div>
+            <div><b>Expected Impact</b>Delivers a genuinely comprehensive, cross-regional understanding of what drives congestion on every NEM border, backed by balanced matched pairs, block-bootstrap CIs, and discovery/replication stability checks.</div>
+          </div>
+        </div>
+
+        <!-- U4 -->
+        <div class="upgrade-card" data-tier="A" data-cat="analytics">
+          <div class="upgrade-head">
+            <h4>U4 · End-to-End Physical-to-Cash Attribution Waterfall (Constraint Families, Outages &amp; DUIDs)</h4>
+            <div><span class="pill med">Core Driver Attribution</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Inputs: <code>constraint_pressure_atlas_v2</code> + <code>outage_risk_handbook_v2</code> + <code>corridor_accounting.py</code></div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>Flow-led vs. limit-led onset counts never connect to constraint families, NOS outages, DUID LHS terms, or settled dollars; DUID attribution stops at 1–2 single-interval case rows.</div>
+            <div><b>Exact Fix</b>Link every settled five-minute positive and negative pool dollar (Sep 2024–Jun 2026) directly to its active physical mechanism: <strong>Constraint Family</strong> (Thermal, Voltage Stability, Transient Stability, ROCOF/UFLS/FCAS, NRM Clamp, Coupled Loss), <strong>Outage State</strong> (System Normal vs. Planned/Forced NOS Outage vs. N-1-1 Concurrent), <strong>Boundary Shift Driver</strong> (Constraint Switch 43.5% vs. RHS 32.3% vs. Local DUID LHS 24.3%), and <strong>Top Congestion-Rent DUIDs</strong> (from Atlas v2).</div>
+            <div><b>Expected Impact</b>Turns abstract binding counts into a reconciled dollar waterfall showing exactly how much residue came from system-normal load growth vs. specific transmission outages vs. local solar/hydro/BESS LHS terms.</div>
+          </div>
+        </div>
+
+        <!-- U5 -->
+        <div class="upgrade-card" data-tier="A" data-cat="analytics">
+          <div class="upgrade-head">
+            <h4>U5 · Multivariate Shapley Dominance, Substitution Decomposition &amp; Joint-Regime Surfaces</h4>
+            <div><span class="pill med">Multivariate &amp; Interaction</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Modules: New <code>nemic/attribution/multivariate_attribution.py</code> (strictly chronological train/eval splits)</div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>Univariate tests hide interaction effects (e.g., QNI Exhibit 13 shows headroom drives a 9× binding jump while gas basis adds 0.2 pp, yet never explains what compressed headroom or how multi-region drivers interact).</div>
+            <div><b>Exact Fix</b>Fit interpretable regularized models (gradient-boosted &amp; L1-penalized models evaluated chronologically on replication year) with <strong>Shapley / variance-dominance attribution</strong> across binding probability, tight headroom, regional spread, and hourly SRA cash; compute <strong>cross-regional path decompositions</strong> (own-end vs. opposite-end vs. third-region vs. outage share) and 2D interaction surfaces (<em>Coal Outage × NOS Outage</em>, <em>Demand Ramp × Pre-Event Headroom</em>, <em>Midday Solar × Negative-Price Loss Inversion</em>).</div>
+            <div><b>Expected Impact</b>Explains <em>why</em> univariate driver tests understate real mechanisms and identifies the exact joint multi-region states responsible for 75%–90% of interregional congestion cash.</div>
+          </div>
+        </div>
+
+        <!-- U6 -->
+        <div class="upgrade-card" data-tier="A" data-cat="analytics">
+          <div class="upgrade-head">
+            <h4>U6 · Integrate Modern Price-Setters (BESS &amp; Hydro), 6×6 Cascades &amp; NRM Clamping</h4>
+            <div><span class="pill med">Driver Mechanics</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Inputs: <code>report_setter_quarterly.csv</code> + <code>constraint_pressure_atlas_v2/evidence/</code></div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>Main Corridor body ignores battery/hydro price setting (50.4% BESS NSW setter weight; 41.3% hydro on "gas" evenings) and ignores cross-link cascades &amp; NRM clamping (−$98.5m VNI negative residue).</div>
+            <div><b>Exact Fix</b>Weave NEMDE price-setter structure, 5-minute BESS impulse effects on binding equations, 6×6 interconnector cascade probabilities (<code>QNI→Directlink 53.1% / 1.86×</code>, <code>VNI→Heywood 46.8% / 1.60×</code>), and NRM counter-price clamping attribution directly into the core mechanics and border chapters, separating <em>deliverability bottlenecks</em> from <em>storage/hydro offer separation</em>.</div>
+            <div><b>Expected Impact</b>Reconciles the two halves of the study into a modern 2025–2026 NEM reality rather than a legacy coal-vs-gas framework that misses 70%+ of evening price setters.</div>
+          </div>
+        </div>
+
+        <!-- U7 -->
+        <div class="upgrade-card" data-tier="A" data-cat="analytics">
+          <div class="upgrade-head">
+            <h4>U7 · Unlock Local SRA Auction Bid Curves (42 Unused Parquet Files)</h4>
+            <div><span class="pill med">Market Valuation</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Source already on disk: <code>data/valuation_v2/tables/RESIDUE_PRICE_FUNDS_BID/</code> (Rank #7 in <code>DATA_EXTENSIONS.md</code>)</div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>Appendix ch02 notes realized/clearing ratios of 1.04–1.77 without measuring auction bid depth, dispersion, or market-implied expectations across corridors.</div>
+            <div><b>Exact Fix</b>Aggregate the 42 local SRA bid-stack files by tranche × direction (clearing price, bid count, MW-weighted bid P25/P50/P75/P90, top-to-clearing spread) and compare market-implied corridor valuation against realized physical congestion-driver cash (ex-2022 vs. 2022, and pre- vs. post-PEC/Basslink regime).</div>
+            <div><b>Expected Impact</b>Bridges physical driver attribution directly to market pricing without needing paid ASX futures — showing where auction buyers systematically under- or over-priced specific congestion regimes.</div>
+          </div>
+        </div>
+
+        <!-- U8 -->
+        <div class="upgrade-card" data-tier="A" data-cat="ux">
+          <div class="upgrade-head">
+            <h4>U8 · Establish Proper Flagship Report Naming &amp; Deliverable Identity (No More Generic <code>report.html</code>)</h4>
+            <div><span class="pill ux">Naming &amp; Identity</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Deliverables: <code>reports/nem_congestion_drivers_and_attribution_v2/NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code> &amp; <code>.md</code></div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>Both <code>congestion_attribution_v1</code> and <code>congestion_drivers</code> output generic <code>report.html</code> / <code>report.md</code> filenames that collide in browser tabs and download folders and break the repository's named-flagship convention.</div>
+            <div><b>Exact Fix</b>Adopt a clear, permanent institutional name across the directory, HTML <code>&lt;title&gt;</code>, masthead, hero band, filenames, and manifest: <strong><code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code></strong> and <strong><code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.md</code></strong> (matching <code>Interregional_Valuation_Research_v3.html</code>, <code>Constraint_Pressure_Atlas_v2.html</code>, and <code>Outage_Risk_Handbook_v2.html</code>).</div>
+            <div><b>Expected Impact</b>Immediately identifiable in browsers, file explorers, README indexes, and manifests, with clean separation from the frozen v1 baseline.</div>
+          </div>
+        </div>
+
+        <!-- U9 -->
+        <div class="upgrade-card" data-tier="A" data-cat="ux">
+          <div class="upgrade-head">
+            <h4>U9 · Dissolve the "Frankenstein" Split &amp; Rewrite in Deep, Data-Backed Virtual Barrels Prose</h4>
+            <div><span class="pill ux">Structure &amp; Narrative</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Modules: Refactor <code>nemic/attribution/chapters/</code> + run <code>lint_virtual_barrels.py --strict-emdash</code></div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>28 H2 chapters, 235 exhibits, 154 tables (107 hidden accordions), 4 duplicated subjects, and defensive null-result prose lacking thorough causal explanations of cross-regional drivers.</div>
+            <div><b>Exact Fix</b>Consolidate into <strong>4 Parts, 10 Chapters, and 3 Appendices</strong>; group corridor deep dives by <strong>4 Shared Borders</strong> (Northern: QNI+Directlink; Central: VNI; Southern Ring: Heywood+Murraylink+PEC; Bass Strait: Basslink); enforce the <strong>5-Step Data-Backed Explanation Protocol</strong> (Section 5.3) on every driver and border so every claim is backed by exact numbers, cross-regional mechanics, and dated 5-minute observations; cut inline exhibits from 235 → ~34 high-signal visuals.</div>
+            <div><b>Expected Impact</b>Transforms a 55,000-word encyclopedic dump into a deeply analytical, genuinely readable institutional handbook with dual Desk / Quant reading paths.</div>
+          </div>
+        </div>
+
+        <!-- U10 -->
+        <div class="upgrade-card" data-tier="A" data-cat="ux">
+          <div class="upgrade-head">
+            <h4>U10 · Remove <code>report.py:180</code> Static-PNG Trap &amp; Rebuild Charts in Pure Plotly + Server-Side KaTeX</h4>
+            <div><span class="pill ux">Visual &amp; Math Overhaul</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Modules: <code>nemic/attribution/report.py</code>, <code>corridor_exhibits.py</code>, KaTeX builder (from Valuation v3)</div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>32 of 38 Corridor exhibits forced to static PNGs; 122 base64 PNGs bloat HTML to 13.55 MB; 0 KaTeX formulas; squashed gas/coal axes, crushed forest plot, colliding schematic labels, unmarked PEC stages.</div>
+            <div><b>Exact Fix</b>Build charts directly as native Plotly JSON specs (zero duplicate base64 PNG fallbacks); render all core physical, cross-regional &amp; settlement identities in server-side KaTeX with inlined WOFF2 fonts; fix every visual defect logged in Section 3 (custom SVG route map, normalized/dual-axis event traces, balanced faceted cross-regional driver charts, annotated PEC stage timelines).</div>
+            <div><b>Expected Impact</b>Cuts HTML file size by <strong>~45%–55%</strong> (13.55 MB → ~6 MB) while upgrading from 16% to <strong>100% interactive charts</strong> and crisp typeset mathematics.</div>
+          </div>
+        </div>
+
+        <!-- U11 -->
+        <div class="upgrade-card" data-tier="A" data-cat="ux">
+          <div class="upgrade-head">
+            <h4>U11 · Embed Two Interactive Client-Side Explorers (Replacing 107 Collapsed Tables)</h4>
+            <div><span class="pill ux">Interactive UX</span> <span class="pill tierA">Tier A · Local</span></div>
+          </div>
+          <div class="upgrade-meta">Pattern: Same offline columnar-JSON explorer architecture used in <code>Valuation v3</code> &amp; <code>Constraint Atlas v2</code></div>
+          <div class="upgrade-grid">
+            <div><b>Current Defect</b>Readers must manually open 107 separate <code>&lt;details&gt;</code> tables across 6 disconnected route chapters just to compare cross-regional drivers, seasons, or event traces across links.</div>
+            <div><b>Exact Fix</b>Embed two zero-dependency offline explorers inline: (1) <strong>Cross-Regional Driver &amp; Border Explorer</strong> (filter by Border / Link / Direction / Driver Layer / Season / Block / Outcome metric; compare parallel siblings, third-region spillovers, top constraint families, NOS outages, and rent-weighted DUIDs); (2) <strong>5-Minute Event Replay Lab</strong> (inspect curated Median Bind, Highest Cash, Cross-Regional Spillover, Discordant Spread, and NRM Reversal episodes with synchronized flow, limit, binding equation, LHS/RHS/DUID breakdown, price, VRE/BESS/thermal generation, third-region flows, and settled cash).</div>
+            <div><b>Expected Impact</b>Makes analyzing cross-regional congestion drivers and their exact 5-minute effects fast, transparent, and genuinely exploratory — with full CSVs one click away.</div>
+          </div>
+        </div>
+
+        <!-- TIER B EXTENSIONS -->
+        <div class="upgrade-card" data-tier="B" data-cat="external">
+          <div class="upgrade-head">
+            <h4>E1 · Actual Generator Offer Stacks (<code>BIDDAYOFFER</code> / <code>BIDPEROFFER</code>)</h4>
+            <div><span class="pill tierB">Tier B · Large Free Download</span></div>
+          </div>
+          <div class="upgrade-meta">Reference: <code>execution/congestion_attribution_v1/BID_DATA_PLAN.md</code> &amp; <code>DATA_EXTENSIONS.md</code> (Rank #2)</div>
+          <div class="upgrade-grid">
+            <div><b>Current Limitation</b>Stylized stack assumes flat coal costs (A$80/70/50), hydro = 0.9× gas, and zero battery offer tier — driving 20%–31% evening setter agreement.</div>
+            <div><b>Extension Plan</b>Execute Phase 1 compact bid backfill (Aug 2024 onward, ~3.5 GB streamed) to measure actual sub-$300 deliverable offer depth, battery/hydro bid bands, and rebidding around binding constraints (linking to <code>rebid_mistress</code>).</div>
+            <div><b>Decision Gate</b>Keep strictly outside Tier A v2 core so v2 ships fast on local data; design v2 schema with side-by-side <code>assumed_stack</code> vs. <code>offer_stack</code> columns.</div>
+          </div>
+        </div>
+
+        <div class="upgrade-card" data-tier="B" data-cat="external">
+          <div class="upgrade-head">
+            <h4>E2 · Dated ASX Quarterly Base &amp; A$300 Cap Futures Marks</h4>
+            <div><span class="pill tierB">Tier B · Paid / External Data</span></div>
+          </div>
+          <div class="upgrade-meta">Reference: <code>docs/VALUATION_DATA_REQUEST.md</code> &amp; <code>DATA_EXTENSIONS.md</code> (Rank #1)</div>
+          <div class="upgrade-grid">
+            <div><b>Current Limitation</b>Cap-cap and swap hedge comparisons measure realized spot tracking error only, with no market entry prices or risk premia.</div>
+            <div><b>Extension Plan</b>Once daily ASX regional base and $300 cap settlement marks are supplied, compute market-implied scarcity frequencies, cap risk premia, and executable SRA + Cap relative-value signals at 90/180/365-day horizons.</div>
+            <div><b>Decision Gate</b>In Tier A v2, use local SRA auction bid stacks (U7) as the market-implied benchmark; leave an explicit drop-in hook for ASX marks.</div>
+          </div>
+        </div>
+
+        <div class="upgrade-card" data-tier="B" data-cat="external">
+          <div class="upgrade-head">
+            <h4>E3 · Issue-Time Pre-Delivery Forecast Vintages (MT PASA / ST PASA / Predispatch)</h4>
+            <div><span class="pill tierB">Tier B · Prospective / Partial Local</span></div>
+          </div>
+          <div class="upgrade-meta">Reference: <code>DATA_EXTENSIONS.md</code> (Rank #3) &amp; <code>AGENTS.md</code> as-of receipt rules</div>
+          <div class="upgrade-grid">
+            <div><b>Current Limitation</b>Quarter-view tilts (+50% scarcity evenings) are ex-post sensitivities on realized states, not forecastable ex-ante regime probabilities.</div>
+            <div><b>Extension Plan</b>Join dated MT PASA unit availability and NOS booking vintages with verified pre-delivery receipt clocks (respecting <code>AGENTS.md</code> vintage isolation) to test whether congestion-regime frequencies beat seasonal baselines ex-ante.</div>
+            <div><b>Decision Gate</b>Label all v2 driver attributions clearly as retrospective historical mechanics; separate any issue-time forecast test into a dedicated prospective module.</div>
+          </div>
+        </div>
+
+        <div class="upgrade-card" data-tier="B" data-cat="external">
+          <div class="upgrade-head">
+            <h4>E4 · Pre-2021 History &amp; Full Settled Post-Loop EnergyConnect Quarters</h4>
+            <div><span class="pill tierB">Tier B · Future / Backfill</span></div>
+          </div>
+          <div class="upgrade-meta">Reference: <code>DATA_EXTENSIONS.md</code> (Ranks #4, #5, #13)</div>
+          <div class="upgrade-grid">
+            <div><b>Current Limitation</b>19 quarters means several seasonal scarcity findings rest on 2 quarters (2024Q2 &amp; 2025Q2); EnergyConnect loop settlement only commenced Nov 2026.</div>
+            <div><b>Extension Plan</b>Backfill 2017–2021 dispatch/setters (~6.5 GB streamed) for longer regime testing, and append full settled post-Nov-2026 ERC0386 loop quarters + Q2 2027 QNI dilution once settled.</div>
+            <div><b>Decision Gate</b>Ensure v2's pipeline config accepts an open-ended quarter list so new settled loop quarters drop in cleanly with a single rebuild command.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: NAMING, TARGET V2 ARCHITECTURE & BEFORE/AFTER -->
+      <section id="sec-arch">
+        <div class="sec-kicker">Section 07 · Flagship Naming &amp; Target v2 Architecture</div>
+        <h2>Proper deliverable identity and 4-part / 10-chapter structure</h2>
+        <p class="section-dek">The v2 release replaces anonymous <code>report.html</code> naming with a clear flagship title aligned with the rest of the repository, organizes all corridor deep dives by <strong>four shared borders</strong>, and weaves the strongest Appendix chapters natively into one cohesive narrative.</p>
+
+        <h3>7.1 Deliverable naming alignment with the repository's flagship suite</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Repository Flagship Edition</th>
+                <th>Directory</th>
+                <th>Primary HTML Artifact Filename</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Interregional Valuation Research v3</td>
+                <td><code>reports/interregional_valuation_research_v3/</code></td>
+                <td><code>Interregional_Valuation_Research_v3.html</code></td>
+                <td><span class="pill ok">Named Flagship</span></td>
+              </tr>
+              <tr>
+                <td>Constraint Pressure &amp; Contraction Atlas v2</td>
+                <td><code>reports/constraint_pressure_atlas_v2/</code></td>
+                <td><code>Constraint_Pressure_Atlas_v2.html</code></td>
+                <td><span class="pill ok">Named Flagship</span></td>
+              </tr>
+              <tr>
+                <td>Outage Risk &amp; NOS Regime Handbook v2</td>
+                <td><code>reports/outage_risk_handbook_v2/</code></td>
+                <td><code>Outage_Risk_Handbook_v2.html</code></td>
+                <td><span class="pill ok">Named Flagship</span></td>
+              </tr>
+              <tr>
+                <td>IC Forecasting Verdict &amp; EnergyConnect v2</td>
+                <td><code>reports/ic_forecasting_and_pec_v2/</code></td>
+                <td><code>IC_Forecasting_and_PEC_v2.html</code></td>
+                <td><span class="pill ok">Named Flagship</span></td>
+              </tr>
+              <tr>
+                <td><em>Current Congestion Attribution v1</em></td>
+                <td><code>reports/congestion_attribution_v1/</code></td>
+                <td><code>report.html</code> &amp; <code>report.md</code> <small>(generic)</small></td>
+                <td><span class="pill crit">Frozen v1 Baseline</span></td>
+              </tr>
+              <tr style="background:#f3f9f9">
+                <td><strong>Proposed Flagship v2 (Recommended)</strong></td>
+                <td><code>reports/nem_congestion_drivers_and_attribution_v2/</code></td>
+                <td><strong><code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code></strong><br><small>Companion: <code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.md</code></small></td>
+                <td><span class="pill tierA">Target v2 Name</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>7.2 Consolidating 28 fragmented chapters into 4 logical parts &amp; 10 chapters</h3>
+        <div class="arch-grid">
+          <article class="arch-card">
+            <b>Part I · Plumbing</b>
+            <h4>Physical &amp; Settlement Mechanics</h4>
+            <p>Establish the exact rules, math (in KaTeX), and 5-region topology before showing empirical rankings.</p>
+            <div class="ch-list">
+              <strong>Ch 1:</strong> From 5-Region Imbalance to Binding Equation &amp; Settled Pool (clean SVG map, constraint math, signed headroom, parallel-pool clipping, cap stripping)<br>
+              <strong>Ch 2:</strong> Data Coverage, Binding Identification &amp; Reconciliation (audit of fixed &lt;5% unknown coverage vs. v1 pitfalls)
+            </div>
+          </article>
+
+          <article class="arch-card p2">
+            <b>Part II · Cross-Regional Drivers</b>
+            <h4>What Actually Drives NEM Congestion</h4>
+            <p>System-wide cross-regional synthesis following the 5-step data-backed explanation protocol.</p>
+            <div class="ch-list">
+              <strong>Ch 3:</strong> Cross-Regional Driver Impact Matrix (10 own-end, 3rd-region &amp; competing-border drivers × 4 outcomes, multivariate Shapley &amp; joint-regime interactions)<br>
+              <strong>Ch 4:</strong> Anatomy of a Restriction (Flow-led vs. Limit-led, Switch/RHS/DUID LHS split, NOS outages &amp; N-1-1, 6×6 cascades, NRM clamps)<br>
+              <strong>Ch 5:</strong> Price-Setters, Storage &amp; Scarcity (50% BESS &amp; 41% hydro evening setting, deliverability vs. offer separation, top-1% cash concentration)
+            </div>
+          </article>
+
+          <article class="arch-card p3">
+            <b>Part III · Four Shared Borders</b>
+            <h4>In-Depth Border &amp; Ring Analyses</h4>
+            <p>Group parallel &amp; coupled links together, with full cross-regional mechanics and dated 5-min case anatomies.</p>
+            <div class="ch-list">
+              <strong>Ch 6:</strong> Northern Border — QNI &amp; Directlink (QLD–NSW thermal/gas/solar/outage mechanics, VIC wind spillover, NSW substitution &amp; parallel divergence)<br>
+              <strong>Ch 7:</strong> Central Spine — VNI (VIC–NSW voltage/transient stability, SA wind push, TUMUT3, NRM negative offsets &amp; diurnal flip)<br>
+              <strong>Ch 8:</strong> Southern Ring — Heywood, Murraylink &amp; EnergyConnect (SA wind/UFLS/inland solar, KESSB1/LIMOSF11, 4-path PEC loop redistribution)<br>
+              <strong>Ch 9:</strong> Bass Strait — Basslink (mainland SA/VIC wind coupling, FCAS reserve reversal, hydro context &amp; regulated Q3 settlement)
+            </div>
+          </article>
+
+          <article class="arch-card p4">
+            <b>Part IV · Value, Risk &amp; Labs</b>
+            <h4>Cash, Portfolios, Hedges &amp; Explorers</h4>
+            <p>Translate cross-regional physical drivers into SRA pricing, cap overlays, and live interactive inspection.</p>
+            <div class="ch-list">
+              <strong>Ch 10:</strong> Auction Pricing, Gentailer Exposure &amp; Hedging (42 local SRA bid stacks, portfolio/demand confounding, SRA vs. Swap vs. Cap-Cap &amp; quarter-view sensitivities)<br>
+              <strong>Interactive Labs:</strong> Cross-Regional Driver Explorer + 5-Min Event Replay Lab<br>
+              <strong>App A–C:</strong> Methodological Gates, Full Provenance/Hashes, Downloadable Evidence
+            </div>
+          </article>
+        </div>
+
+        <h3>7.3 Before &amp; After Editorial Specimen (Northern Border · Queensland to New South Wales)</h3>
+        <div class="specimen-grid">
+          <div class="specimen-card before">
+            <div class="specimen-label"><span>Current v1 (Defensive &amp; Isolated)</span><span>report.html · Commit 4684eaf</span></div>
+            <p><em>"QNI: Cheaper Queensland gas did not mean faster southbound flow… QLD to NSW: Brisbane less Sydney gas price, negative versus nonnegative on evening gas days. The replication difference in next-hour onset incidence was +0.68 percentage points (51 matched hours; 27 exposed and 26 control days). Decision: not replicated… Only 51 of 645 exposed hours matched, and the control conditions still differed."</em></p>
+            <p><em>[Followed by 9 collapsed <code>&lt;details&gt;</code> tables, a static PNG squashing gas to 0 beneath 5,000 MW of coal, zero mention of Victorian wind spillovers or VNI substitution, and Directlink separated 400 lines away.]</em></p>
+            <div class="specimen-meta"><strong>Why readers struggle:</strong> Spends 350 lines explaining why 51 imbalanced hours failed a single gas-basis test while omitting the real cross-regional drivers of QLD→NSW congestion and settlement cash.</div>
+          </div>
+          <div class="specimen-card after">
+            <div class="specimen-label"><span>Target Flagship v2 (Cross-Regional &amp; Mechanics-First)</span><span>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</span></div>
+            <p><strong>Northern Border (QNI &amp; Directlink) · Cross-Regional Southbound Drivers:</strong> Southbound Queensland-to-New South Wales settlement cash (A$643.5 million across Oct 2021–Jun 2026; 54.1% in cap-band intervals) is governed by an East-Coast three-region interaction rather than the Brisbane–Sydney gas differential alone. Across the repaired Sep 2024–Jun 2026 equation record (&gt;95% coverage), multivariate Shapley decomposition attributes the dominant share of southbound binding and positive pool cash to <strong>NSW evening residual-demand tightening combined with NSW coal unavailability</strong>, amplified whenever <strong>northern NSW thermal feedback limits</strong> (led by Port Macquarie–Herons Creek <code>N&gt;&gt;NIL_964_84_S</code>) or planned Armidale–Tamworth corridor outages (<code>N-ARDM_8C</code>, cutting forward limits by 447 MW) compress available headroom.</p>
+            <p>Cross-regional coupling runs both ways along the spine: when VNI is already constrained northbound or Victorian evening wind drops, incremental NSW import demand concentrates onto QNI; conversely, high Victorian evening wind cascades north through NSW and shifts QNI clearing margins (+382.5 MW / +$133.34/MWh across 267 matched pairs). On matched Brisbane-below-Sydney gas evenings, Queensland gas generation rises modestly (+79 vs. +67 MW) but displaces local Queensland coal rather than lifting net NSW transfer once NSW load and VNI flows are held constant. Local LHS generation inside northern equations (led by <code>TUMUT3</code> at $82.4m rent weight and <code>NEWENSF2</code>) drives a quarter of limit contractions, while Directlink binds frequently in reverse under local Gold Coast 132 kV thermal controls — leaving QNI to generate over 92% of shared southbound border cash.</p>
+            <div class="specimen-meta"><strong>Why readers benefit:</strong> Walks cleanly through the 5-step explanation ladder: cross-regional mechanism, balanced multi-driver effect sizes, multivariate share, named equations/DUIDs, parallel-link contrast, and why gas basis fails in isolation.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: EXECUTION WAVES -->
+      <section id="sec-roadmap">
+        <div class="sec-kicker">Section 08 · Staged Execution Plan &amp; Verification Gates</div>
+        <h2>Four-wave rollout preserving <code>v1</code> untouched as a frozen baseline</h2>
+        <p class="section-dek">Executing in four verifiable stages guarantees that pipeline bugs are fixed and cross-regional analytics are empirically verified before prose and interactive visuals are built.</p>
+
+        <ol class="roadmap">
+          <li>
+            <b>Wave 1 · Pipeline Repair (U1–U2)</b>
+            <span>Fix <code>corridor_equations.py</code> standing union &amp; directional poisoning; repair <code>inland_solar()</code>; upgrade matching with caliper &amp; structured topology; verify &lt;5% unknown coverage and exact A$0.01 ledger reconciliation.</span>
+          </li>
+          <li>
+            <b>Wave 2 · Cross-Regional Driver Engine (U3–U7)</b>
+            <span>Compute 10-driver cross-regional × 4-outcome matrix, physical-to-cash waterfall, multivariate Shapley &amp; substitution decomposition, BESS/cascade/NOS integration, and unused 42-file SRA bid-stack valuation.</span>
+          </li>
+          <li>
+            <b>Wave 3 · Named Flagship v2 Build (U8–U11)</b>
+            <span>Build <code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code> (&amp; <code>.md</code>) with 4-part / 10-chapter border-grouped deep explanations, pure Plotly JSON exhibits, server-side KaTeX, SVG map, and 2 embedded explorers (&lt;8 MB).</span>
+          </li>
+          <li>
+            <b>Wave 4 · Verification &amp; QA Sign-Off</b>
+            <span>Run <code>lint_virtual_barrels.py --strict-emdash</code>, automated HTML/CSV manifest &amp; hash verification, Playwright desktop/mobile visual layout QA, and full <code>python -m pytest -q</code> suite.</span>
+          </li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gate Category</th>
+                <th>Hard Quantitative Acceptance Criterion for Flagship v2 Release</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Coverage &amp; Accounting</strong></td>
+                <td>Coverage-window (Sep 2024–Jun 2026) unknown binding status <strong>&lt;5%</strong> across all 6 links; complete border cash spells restored on NSW–QLD and VIC–SA; 152 quarterly pool cells reconcile to archival ledger within <strong>A$0.01</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Cross-Regional Balance</strong></td>
+                <td>Matched own-border and third-region driver comparisons achieve <strong>&ge;60% match rate</strong> and post-match covariate balance <strong>max |SMD| &le; 0.15</strong> across all testable directions, with 7-day block bootstrap intervals and chronological discovery/replication discipline preserved.</td>
+              </tr>
+              <tr>
+                <td><strong>Naming &amp; Editorial Depth</strong></td>
+                <td>Output uses proper flagship naming (never generic <code>report.html</code>); every border &amp; major driver satisfies the <strong>5-Step Data-Backed Explanation Protocol</strong>; <code>lint_virtual_barrels.py --strict-emdash</code> exits <code>0</code>; <strong>22+ KaTeX formulas</strong> rendered cleanly; zero duplicate sections.</td>
+              </tr>
+              <tr>
+                <td><strong>Visual &amp; Offline UX</strong></td>
+                <td><strong>100% interactive Plotly charts</strong> (zero static PNG fallbacks bloating HTML); total self-contained offline HTML <strong>&lt;8 MB</strong>; zero overlapping text/legends verified in headless desktop (1440px) and mobile (390px) screenshots; all <code>pytest -q</code> tests passing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 9: INTERACTIVE SCOPING CHECKLIST -->
+      <section id="sec-checklist">
+        <div class="sec-kicker">Section 09 · Scoping Decisions &amp; Approval</div>
+        <h2>Confirm your preferences to generate the execution brief</h2>
+        <p>Adjust any of the seven scoping decisions below. Your selections dynamically update the copyable brief at the bottom so you can reply in one message to kick off execution.</p>
+
+        <div class="decision-box" data-decision="naming">
+          <div class="decision-top">
+            <h4>1. Flagship Report Name &amp; File Naming (Replacing Generic <code>report.html</code>)</h4>
+            <span class="rec-tag">Recommended: Option A</span>
+          </div>
+          <div class="opt-grid three">
+            <label class="opt-card selected">
+              <input type="radio" name="naming" value="Option A: NEM_Congestion_Drivers_and_SRA_Attribution_v2.html / .md inside reports/nem_congestion_drivers_and_attribution_v2/ (leaving v1 untouched)" checked>
+              <div>
+                <strong>Option A · NEM Congestion Drivers &amp; SRA Attribution v2 (Recommended)</strong>
+                <span><code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code> — crystal-clear scope linking physical cross-regional drivers straight to settled SRA cash.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="naming" value="Option B: NEM_Cross_Regional_Congestion_Atlas_v2.html / .md inside reports/nem_cross_regional_congestion_atlas_v2/">
+              <div>
+                <strong>Option B · NEM Cross-Regional Congestion Atlas v2</strong>
+                <span><code>NEM_Cross_Regional_Congestion_Atlas_v2.html</code> — shorter atlas-style name emphasizing the 5-region cross-regional driver &amp; corridor mapping.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="naming" value="Option C: Congestion_Attribution_and_Drivers_v2.html / .md inside reports/congestion_attribution_v2/">
+              <div>
+                <strong>Option C · Congestion Attribution &amp; Drivers v2</strong>
+                <span><code>Congestion_Attribution_and_Drivers_v2.html</code> — keeps close folder continuity with <code>congestion_attribution_v1</code> while replacing generic <code>report.html</code>.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="decision-box" data-decision="scope">
+          <div class="decision-top">
+            <h4>2. Overall Upgrade Scope &amp; Cross-Regional Analytics Depth</h4>
+            <span class="rec-tag">Recommended: Option A</span>
+          </div>
+          <div class="opt-grid three">
+            <label class="opt-card selected">
+              <input type="radio" name="scope" value="Option A: Full Tier A Flagship v2 rebuild (Pipeline fixes U1-U2 + Full 4-Layer Cross-Regional Driver Engine &amp; 5-Step Explanation Protocol U3-U7 + Named Virtual Barrels HTML &amp; 2 Explorers U8-U11)" checked>
+              <div>
+                <strong>Option A · Full Tier A Flagship v2 Rebuild (Recommended)</strong>
+                <span>Fix the pipeline bugs, build the full 5-region cross-regional driver &amp; multivariate cash-waterfall engine, write thorough data-backed explanations, and ship the named interactive HTML.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="scope" value="Option B: Pipeline fixes &amp; cross-regional driver analytics first (U1-U7), review updated evidence CSVs before writing the full HTML report">
+              <div>
+                <strong>Option B · Pipeline &amp; Cross-Regional Analytics First</strong>
+                <span>Run Waves 1–2 first so you can inspect the repaired coverage, balanced match rates, and cross-regional Shapley/cash tables before committing to the full prose/HTML build.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="scope" value="Option C: Full Tier A Flagship v2 rebuild PLUS start Tier B Phase 1 generator bid backfill (E1, ~3.5 GB) immediately">
+              <div>
+                <strong>Option C · Full Tier A + Bid Backfill (E1)</strong>
+                <span>Run all Tier A upgrades and simultaneously stream the compact Aug 2024+ MMSDM offer stacks to replace assumed coal/hydro/battery stack tiers.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="decision-box" data-decision="synergy">
+          <div class="decision-top">
+            <h4>3. Cross-Report Integration (Atlas v2, Outage Handbook v2, Congestion Drivers, Valuation v3)</h4>
+            <span class="rec-tag">Recommended: Option A</span>
+          </div>
+          <div class="opt-grid">
+            <label class="opt-card selected">
+              <input type="radio" name="synergy" value="Option A: Actively integrate audited local evidence from Congestion Drivers, Constraint Pressure Atlas v2, Outage Risk Handbook v2, Valuation v3, and PEC v2 (including 42 unused SRA bid files)" checked>
+              <div>
+                <strong>Option A · Full Cross-Report Integration (Recommended)</strong>
+                <span>Pull third-region spillovers, rent-weighted DUIDs, LHS/RHS/Switch splits, NOS $/day outage effects, 6×6 cascades, NRM clamps, and SRA bid stacks directly into the unified cross-regional narrative.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="synergy" value="Option B: Keep strictly self-contained inside nemic/attribution/ (recompute all cross-regional drivers from attribution local panels only)">
+              <div>
+                <strong>Option B · Strictly Self-Contained Pipeline</strong>
+                <span>Avoid reading outputs from sibling report folders; recompute needed cross-regional &amp; constraint metrics purely inside <code>nemic/attribution/</code>.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="decision-box" data-decision="borders">
+          <div class="decision-top">
+            <h4>4. Corridor Organization Structure</h4>
+            <span class="rec-tag">Recommended: Option A</span>
+          </div>
+          <div class="opt-grid">
+            <label class="opt-card selected">
+              <input type="radio" name="borders" value="Option A: Group by 4 Shared Borders / Rings (Northern: QNI+Directlink; Central: VNI; Southern Ring: Heywood+Murraylink+PEC; Bass Strait: Basslink)" checked>
+              <div>
+                <strong>Option A · 4 Shared Border / Ring Chapters (Recommended)</strong>
+                <span>Analyze coupled &amp; parallel links side-by-side (QNI+Directlink; Heywood+Murraylink+PEC), directly exposing route substitution, parallel divergence, and loop physics.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="borders" value="Option B: Keep 6 separate single-interconnector chapters plus separate EnergyConnect chapter">
+              <div>
+                <strong>Option B · 6 Separate Interconnector Chapters</strong>
+                <span>Keep one chapter per physical interconnector, while applying the full 5-step cross-regional explanation framework to each.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="decision-box" data-decision="appendices">
+          <div class="decision-top">
+            <h4>5. Handling of Legacy v1 Appendices (<code>ch01–ch12</code>)</h4>
+            <span class="rec-tag">Recommended: Option A</span>
+          </div>
+          <div class="opt-grid">
+            <label class="opt-card selected">
+              <input type="radio" name="appendices" value="Option A: Absorb non-duplicate insights (BESS/hydro price setters, scarcity bands, portfolio exposure, cap-strip hedging, ERC0386 loop) natively into Parts II &amp; IV and retire duplicate appendices" checked>
+              <div>
+                <strong>Option A · Absorb &amp; Retire Duplicates (Recommended)</strong>
+                <span>Eliminate the "two reports stapled together" feel by weaving the strongest settlement, setter, portfolio, and hedging evidence cleanly into the main 10-chapter arc.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="appendices" value="Option B: Keep the 12 legacy v1 chapters intact as a separate companion HTML/MD volume linked from v2">
+              <div>
+                <strong>Option B · Split Into Companion Volume</strong>
+                <span>Keep the Congestion Drivers report focused on physical-to-cash drivers, moving the legacy stack/portfolio/hedge study into its own named companion volume.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="decision-box" data-decision="interactive">
+          <div class="decision-top">
+            <h4>6. Interactive HTML &amp; Visual Depth</h4>
+            <span class="rec-tag">Recommended: Option A</span>
+          </div>
+          <div class="opt-grid">
+            <label class="opt-card selected">
+              <input type="radio" name="interactive" value="Option A: Full pure-Plotly + server-side KaTeX + 2 embedded client-side explorers (Cross-Regional Driver Matrix + 5-Min Event Replay Lab), targeting &lt;8 MB offline HTML" checked>
+              <div>
+                <strong>Option A · Full Interactive Suite + 2 Explorers (Recommended)</strong>
+                <span>100% interactive Plotly, crisp KaTeX math, SVG schematic, and client-side Cross-Regional Driver Explorer + 5-Minute Event Replay Lab replacing 107 collapsed tables.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="interactive" value="Option B: Lean interactive Plotly + KaTeX narrative report only (no embedded client-side replay lab; bulk views via downloadable CSVs), targeting &lt;4 MB">
+              <div>
+                <strong>Option B · Lean Plotly + KaTeX Narrative (&lt;4 MB)</strong>
+                <span>Fast-loading narrative report with interactive Plotly exhibits and KaTeX math, keeping event replays and filterable tables in downloadable CSVs.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="decision-box" data-decision="baseline">
+          <div class="decision-top">
+            <h4>7. Baseline Preservation &amp; Git Verification Policy</h4>
+            <span class="rec-tag">Recommended: Option A</span>
+          </div>
+          <div class="opt-grid">
+            <label class="opt-card selected">
+              <input type="radio" name="baseline" value="Option A: Leave reports/congestion_attribution_v1/ untouched as frozen baseline; build &amp; verify Flagship v2 locally (pytest, Virtual Barrels lint, Playwright QA) before any git commit/push" checked>
+              <div>
+                <strong>Option A · Preserve v1 Untouched &amp; Verify Locally First (Recommended)</strong>
+                <span>Keep <code>congestion_attribution_v1</code> completely intact for side-by-side comparison; review the finished Flagship v2 HTML before publishing to Git.</span>
+              </div>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="baseline" value="Option B: Build Flagship v2, run full verification gates, update README.md, and publish cleanly to remote branch automatically">
+              <div>
+                <strong>Option B · End-to-End Build, Verify &amp; Publish</strong>
+                <span>Complete all 4 waves, pass all verification gates, update <code>README.md</code>, and commit/push cleanly in one autonomous run.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="sec-kicker" style="margin-bottom:4px">Copyable Execution Brief</div>
+          <strong>Review your selections below, then copy and reply to start building Flagship v2:</strong>
+          <pre id="briefOutput"></pre>
+          <button type="button" class="primary" id="copyBtn">Copy execution brief</button>
+          <button type="button" id="resetBtn">Reset to recommended defaults</button>
+          <span id="copyStatus" class="copy-status"></span>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="plan-rail" aria-label="Section index">
+      <div class="rail-label">Contents</div>
+      <nav class="toc">
+        <a href="#sec-audit" class="active">1. Quantitative Audit</a>
+        <a href="#sec-rootcause">2. 8 Root-Cause Defects</a>
+        <a href="#sec-charts">3. Visual &amp; UX Audit</a>
+        <a href="#sec-synergy">4. Cross-Report Assets</a>
+        <a href="#sec-crossregional">5. Cross-Regional Framework</a>
+        <a href="#sec-upgrades">6. Upgrades (U1–U11, E1–E4)</a>
+        <a href="#sec-arch">7. Naming &amp; v2 Structure</a>
+        <a href="#sec-roadmap">8. Execution Waves</a>
+        <a href="#sec-checklist">9. Scoping Decisions</a>
+      </nav>
+      <div class="rail-box">
+        <strong>Target Deliverable Name</strong>
+        <code>NEM_Congestion_Drivers_and_SRA_Attribution_v2.html</code> (replacing generic <code>report.html</code>).
+      </div>
+      <div class="rail-box teal">
+        <strong>Core Analytical Shift</strong>
+        4-Layer 5-Region Cross-Regional Drivers + Mandatory 5-Step Data-Backed Explanation Protocol on every border.
+      </div>
+      <div class="rail-box">
+        <strong>Biggest Technical Fix</strong>
+        Fixing <code>corridor_equations.py</code> (U1) cuts unknowns from 57.9% → &lt;5% and restores NSW–QLD &amp; VIC–SA spell cash immediately.
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>IC Flow Forecasting · NEM Congestion Drivers &amp; SRA Attribution (v1 → v2) Improvement Plan</span>
+    <span>Offline Self-Contained HTML · Audited 9 December 2026 against Commit <code>4684eaf</code></span>
+  </footer>
+</main>
+<a class="back-top" href="#top">↑ Top</a>
+
+<script>
+'use strict';
+// Upgrade cards filter
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.upgrade-card');
+const countEl = document.getElementById('filterCount');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    let shown = 0;
+    cards.forEach(card => {
+      const cats = (card.dataset.cat || '').split(' ');
+      const ok = f === 'all' || card.dataset.tier === f || cats.includes(f);
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    countEl.textContent = `Showing ${shown} of ${cards.length}`;
+  });
+});
+
+// Active TOC highlight on scroll
+const tocLinks = document.querySelectorAll('.toc a');
+const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+    }
+  });
+}, { rootMargin: '-15% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// Scoping checklist live brief generator
+function updateBrief() {
+  const names = ['naming', 'scope', 'synergy', 'borders', 'appendices', 'interactive', 'baseline'];
+  const labels = [
+    '1. Report Naming',
+    '2. Scope & Cross-Regional Depth',
+    '3. Cross-Report Integration',
+    '4. Corridor Structure',
+    '5. Legacy v1 Appendices',
+    '6. Interactive HTML & UX',
+    '7. Baseline & Git Policy'
+  ];
+  const lines = ['Approved scoping decisions for NEM Congestion Drivers & SRA Attribution (v1 → v2) Improvement Plan:'];
+  names.forEach((n, i) => {
+    const checked = document.querySelector('input[name="' + n + '"]:checked');
+    document.querySelectorAll('input[name="' + n + '"]').forEach(inp => {
+      inp.closest('.opt-card').classList.toggle('selected', inp.checked);
+    });
+    if (checked) lines.push('- ' + labels[i] + ': ' + checked.value);
+  });
+  document.getElementById('briefOutput').textContent = lines.join('\n');
+}
+
+document.querySelectorAll('#sec-checklist input[type="radio"]').forEach(inp => {
+  inp.addEventListener('change', updateBrief);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.querySelectorAll('.decision-box').forEach(box => {
+    const first = box.querySelector('input[type="radio"]');
+    if (first) first.checked = true;
+  });
+  updateBrief();
+  document.getElementById('copyStatus').textContent = 'Reset to recommended defaults.';
+});
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const txt = document.getElementById('briefOutput').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      document.getElementById('copyStatus').textContent = 'Copied to clipboard.';
+    }).catch(() => {
+      document.getElementById('copyStatus').textContent = 'Select and copy the text box manually.';
+    });
+  } else {
+    document.getElementById('copyStatus').textContent = 'Select and copy the text box manually.';
+  }
+});
+
+updateBrief();
+</script>
+</body>
+</html>

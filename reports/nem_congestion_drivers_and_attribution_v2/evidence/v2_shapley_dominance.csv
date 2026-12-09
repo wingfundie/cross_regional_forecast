@@ -1,0 +1,25 @@
+border,asset,direction,target,oos_r2,n_train,n_test,Own-Destination Demand & Ramp,Thermal Coal Deficit,Own-Origin VRE (Wind & Solar),Third-Region & Competing-Border,NOS Transmission Outage,Storage (BESS) & Gas Basis
+Northern Border,QNI,QLDNSW,Binding Share,0.043,7269,7266,38.6,0.0,54.6,2.5,2.9,1.3
+Northern Border,QNI,QLDNSW,Regional Spread ($/MWh),0.096,7269,7266,61.7,1.7,27.6,3.5,0.0,5.6
+Northern Border,QNI,NSWQLD,Binding Share,0.15,7270,7266,54.1,4.0,12.7,19.6,7.7,2.0
+Northern Border,QNI,NSWQLD,Regional Spread ($/MWh),0.195,7270,7266,60.6,2.5,7.9,28.2,0.0,0.8
+Northern Border,Directlink,QLDNSW,Binding Share,0.357,7269,7266,8.9,0.3,86.6,3.7,0.0,0.6
+Northern Border,Directlink,QLDNSW,Regional Spread ($/MWh),0.104,7269,7266,60.6,1.9,29.6,2.6,0.0,5.4
+Northern Border,Directlink,NSWQLD,Binding Share,-0.011,7270,7266,33.3,0.0,28.2,33.8,4.5,0.2
+Northern Border,Directlink,NSWQLD,Regional Spread ($/MWh),0.191,7270,7266,61.4,2.4,7.4,28.0,0.0,0.8
+Central Spine,VNI,VICNSW,Binding Share,0.45,7270,7266,24.8,0.0,34.3,38.8,0.2,1.9
+Central Spine,VNI,VICNSW,Regional Spread ($/MWh),-0.088,7270,7266,53.7,3.8,23.3,16.4,0.3,2.5
+Central Spine,VNI,NSWVIC,Binding Share,-0.036,7270,7266,27.8,2.4,49.5,16.8,0.1,3.5
+Central Spine,VNI,NSWVIC,Regional Spread ($/MWh),0.178,7270,7266,66.8,1.1,3.2,26.8,0.0,2.2
+Southern Ring,Heywood,VICSA,Binding Share,0.162,7270,7271,70.7,1.5,7.3,19.6,0.2,0.8
+Southern Ring,Heywood,VICSA,Regional Spread ($/MWh),0.204,7270,7271,73.8,3.6,3.5,12.2,0.3,6.7
+Southern Ring,Heywood,SAVIC,Binding Share,0.305,7270,7271,3.5,1.9,84.7,5.2,2.7,2.0
+Southern Ring,Heywood,SAVIC,Regional Spread ($/MWh),0.213,7270,7271,0.4,0.2,90.6,3.3,0.1,5.3
+Southern Ring,Murraylink,VICSA,Binding Share,0.32,7270,7271,10.2,0.7,52.5,36.0,0.0,0.6
+Southern Ring,Murraylink,VICSA,Regional Spread ($/MWh),0.203,7270,7271,73.9,3.2,2.7,13.3,0.2,6.7
+Southern Ring,Murraylink,SAVIC,Binding Share,0.464,7270,7271,6.7,0.3,44.8,47.3,0.9,0.0
+Southern Ring,Murraylink,SAVIC,Regional Spread ($/MWh),0.212,7270,7271,0.2,0.2,91.2,3.2,0.1,5.3
+Bass Strait,Basslink,TASVIC,Binding Share,-0.533,7270,7271,0.0,0.0,2.9,97.1,0.0,0.0
+Bass Strait,Basslink,TASVIC,Regional Spread ($/MWh),0.347,7270,7271,63.1,5.0,20.7,7.7,1.5,2.0
+Bass Strait,Basslink,VICTAS,Binding Share,-3.043,7270,7271,81.8,0.0,0.0,11.1,7.1,0.0
+Bass Strait,Basslink,VICTAS,Regional Spread ($/MWh),0.329,7270,7271,20.6,5.3,26.4,45.3,1.1,1.3
