@@ -134,10 +134,18 @@ class Report:
         return " ".join(f"[{self.numbers[k]}]" for k in keys)
 
     def section(self, anchor, title):
-        self.doc.section(anchor, title)
+        if anchor.startswith("corridor-"):
+            self.doc.md.append(f'<a id="{escape(anchor, quote=True)}"></a>')
+        self.doc.section(anchor, ("Appendix: " if anchor.startswith("ch") else "") + title)
 
     def p(self, text, *keys):
         self.doc.paragraph(text + (" " + self.cite(*keys) if keys else ""))
+
+    def downloads(self, *keys):
+        entries = [SOURCE_HREF[key] for key in keys]
+        self.doc.html.append('<p class="downloads">Download evidence: ' + ' · '.join(
+            f'<a href="{escape(href, quote=True)}" download>{escape(label)}</a>' for label, href in entries) + '</p>')
+        self.doc.md.append("Download evidence: " + " · ".join(f"[{label}]({href})" for label, href in entries))
 
     def derive(self, frame, name):
         path = self.evidence_dir / f"report_{name}.csv"
@@ -195,8 +203,12 @@ class Report:
         path = self.doc.figure_dir / f"exhibit-{self.doc.figure_number:02d}.png"
         path.write_bytes(data)
         src = "data:image/png;base64," + base64.b64encode(data).decode("ascii")
-        self.doc.html.append(theme.figure_html(
-            f'<img alt="{escape(caption, quote=True)}" src="{src}" style="border-top:2px solid #4c94df">', caption, note))
+        ident = f'plot-{self.doc.figure_number}'
+        image = (f'<div class="static-plot"><input class="figure-zoom" type="checkbox" id="{ident}-zoom" aria-controls="{ident}">'
+                 f'<label for="{ident}-zoom">Enlarge chart labels; swipe to pan</label>'
+                 f'<div id="{ident}" class="plot-frame" tabindex="0" role="region" aria-label="{escape(caption, quote=True)}">'
+                 f'<img alt="{escape(caption, quote=True)}" src="{src}" style="border-top:2px solid #4c94df"></div></div>')
+        self.doc.html.append(theme.figure_html(image, caption, note))
         self.doc.md.append(f"![{caption}](figures/{path.name})\n\n*{caption}. {note}*")
 
     def subsection(self, anchor, title):
@@ -248,7 +260,28 @@ def interval_panel():
 
 
 def load():
-    ev = {p.stem: pd.read_csv(p) for p in EVIDENCE.glob("*.csv") if not p.stem.startswith("report_")}
+    from nemic.attribution.chapters.corridor_network import EVIDENCE as corridor_tables
+
+    comparison = DATA / "corridors/comparison.json"
+    if not comparison.is_file():
+        raise FileNotFoundError("Missing corridor comparison manifest. Run python -m nemic.attribution corridors --step all before rendering.")
+    outputs = json.loads(comparison.read_text("utf-8"))["outputs"]
+    required = set(corridor_tables) | {"case_unit_terms", "equation_allocation_coverage", "offer_cases", "sources",
+                                       "supplement_sources", "discovery_days", "discovery_trace", "persistence_pressure", "case_plants"}
+    paths = {name: EVIDENCE / f"corridor_{name}.csv" for name in required}
+    missing = [name for name, path in paths.items() if path.relative_to(ROOT).as_posix() not in outputs]
+    if missing:
+        raise ValueError("Incomplete corridor comparison; rebuild before rendering: " + ", ".join(sorted(missing)))
+    for name, expected in outputs.items():
+        path = ROOT / name
+        if not path.is_file() or manifest_sha(path) != expected:
+            raise ValueError(f"Corridor evidence does not match the completed comparison: {name}")
+    # Large download-only provenance and trace registers need a checksum, not a second in-memory copy.
+    display = required - {"evidence_hashes", "provenance", "sources", "supplement_sources", "discovery_days", "discovery_trace",
+                          "offer_cases", "balance", "thresholds", "cash_tracking", "episode_day_concentration",
+                          "pool_monthly", "asset_cash_quarterly", "pool_reconciliation"}
+    ev = {p.stem: pd.read_csv(p) for p in EVIDENCE.glob("*.csv") if not p.stem.startswith(("report_", "corridor_"))}
+    ev.update({paths[name].stem: pd.read_csv(paths[name]) for name in sorted(display)})
     ev["db"] = pd.read_parquet(PANEL / "direction_blocks.parquet")
     ev["pb"] = pd.read_parquet(PANEL / "pair_blocks.parquet")
     for key in ("db", "pb"):
@@ -430,7 +463,9 @@ python -m nemic.attribution dispatch
 python -m nemic.attribution setters
 python -m nemic.attribution context
 python -m nemic.attribution analysis
+python -m nemic.attribution corridors --step all
 python -m nemic.attribution report
+python -m nemic.attribution package --no-zip
 python -m nemic.attribution verify"""
 
 
@@ -506,6 +541,8 @@ EXTRA_CSS = (
     ".interactive-exhibit{width:100%;min-width:0}.interactive-exhibit:empty{display:none}.interactive-exhibit.ready+picture{display:none}"
     ".interactive-exhibit .modebar{touch-action:manipulation}"
     ".callout{border-left:3px solid #4c94df;background:#f6f9fb;padding:10px 14px;margin:18px 0}"
+    ".figure-zoom,.figure-zoom+label{display:none}.plot-frame{max-width:100%;overflow-x:auto}"
+    "@media(max-width:600px){.static-plot .figure-zoom{display:inline-block}.figure-zoom+label{display:inline-block;padding:6px;font-size:14px;cursor:pointer}.figure-zoom:checked~.plot-frame img{width:900px;max-width:none}}"
     ".callout-takeaway{border-left-color:#438075}.callout-context{border-left-color:#a3a9b3}"
     ".callout-title{font-weight:600;color:#073c64;margin:0 0 4px}.callout p:last-child{margin-bottom:0}"
     ".research-body h3{color:#073c64;margin:28px 0 8px;font-size:1.05em}"
@@ -540,6 +577,8 @@ def write_manifest(output_dir=REPORT):
               ROOT / "data/constraint_vni_2y/months" / str(pd.Period(RECENT[-1]).asfreq("M", "end")) / "unit_sensitivities.parquet",
               ROOT / "reports/interregional_valuation_research_v3/evidence/loop_attribution_waterfall.csv",
               DRIVERS / "quarter_regulated_q3_settlement.csv",
+              ROOT / "GLOSSARY.md", ROOT / "execution/congestion_attribution_v1/CORRIDOR_PROTOCOL.md",
+              ROOT / "execution/congestion_attribution_v1/CORRIDOR_SOURCE_REVIEW.md", DATA / "corridors/comparison.json",
               *(DATA / "dispatch" / f"{month}.parquet" for month in pd.period_range(
                   pd.Period(RECENT[0]).asfreq("M", "start"), pd.Period(RECENT[-1]).asfreq("M", "end"), freq="M")),
               *sorted((DATA / "price_setter").glob("*.json")),

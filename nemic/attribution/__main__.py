@@ -8,6 +8,7 @@ STAGES = {
     "setters": "nemic.attribution.price_setter",
     "context": "nemic.attribution.context",
     "analysis": "nemic.attribution.analysis",
+    "corridors": "nemic.attribution.corridors",
     "report": "nemic.attribution.report",
     "verify": "nemic.attribution.verify",
     "package": "nemic.attribution.package",

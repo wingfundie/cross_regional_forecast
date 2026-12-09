@@ -1,0 +1,52 @@
+asset,direction,case,time,DUID,effective_interval,offer_timestamp,known_prior,ramp_up,ramp_down,offered_max,online_setter_evidence,at_or_below_300_mw,above_300_mw,status
+VNI,VICNSW,highest complete border cash episode,2025-02-03 18:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+VNI,VICNSW,median onset,2025-03-10 02:10:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+VNI,VICNSW,highest complete direction cash episode,2025-07-07 20:05:00,BLYTHB1,2025-07-07 20:05:00,2025-07-07 19:59:28,True,80,80,200,True,,,"Selected period offer; band depth only on exact effective daily version, not deliverable system depth."
+VNI,VICNSW,highest complete direction cash episode,2025-07-07 20:05:00,BLYTHB1,2025-07-07 20:05:00,2025-07-07 19:59:28,True,80,80,200,True,,,"Selected period offer; band depth only on exact effective daily version, not deliverable system depth."
+VNI,VICNSW,discordant spread,2025-11-25 12:20:00,BW03,2025-11-25 12:20:00,2025-11-25 12:13:15,True,4,4,685,True,,,"Selected period offer; band depth only on exact effective daily version, not deliverable system depth."
+VNI,NSWVIC,discordant spread,2024-11-26 17:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+VNI,NSWVIC,highest complete direction cash episode,2025-02-03 18:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+VNI,NSWVIC,highest complete border cash episode,2025-02-03 18:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+VNI,NSWVIC,median onset,2025-11-06 06:25:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+QNI,NSWQLD,discordant spread,2025-11-25 12:20:00,BW03,2025-11-25 12:20:00,2025-11-25 12:13:15,True,4,4,685,True,,,"Selected period offer; band depth only on exact effective daily version, not deliverable system depth."
+QNI,NSWQLD,highest complete direction cash episode,2025-11-13 17:05:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+QNI,NSWQLD,median onset,2025-12-27 13:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+QNI,QLDNSW,documented alternative: cheap gas with and without dispatch response,2024-09-03 16:05:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+QNI,QLDNSW,median onset,2025-01-28 09:05:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+QNI,QLDNSW,highest complete direction cash episode,2025-07-17 14:45:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+QNI,QLDNSW,discordant spread,2026-01-15 18:55:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,VICSA,discordant spread,2024-10-23 07:30:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,VICSA,documented alternative: like rooftop output at different protection headroom,2024-12-01 05:45:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,VICSA,documented ordinary analogue: like rooftop output at different protection headroom,2024-12-08 05:45:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,VICSA,median onset,2025-07-03 16:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,VICSA,highest complete direction cash episode,2025-09-24 22:00:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,VICSA,highest complete border cash episode,2025-09-22 19:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,SAVIC,highest complete border cash episode,2025-09-22 19:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,SAVIC,median onset,2025-12-20 18:10:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,SAVIC,discordant spread,2025-12-28 22:45:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Heywood,SAVIC,highest complete direction cash episode,2026-01-09 19:50:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Directlink,NSWQLD,median onset,2025-11-13 21:50:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Directlink,NSWQLD,discordant spread,2025-11-26 11:00:00,BW01,2025-11-26 11:00:00,2025-11-26 06:25:32,True,4,4,660,True,,,"Selected period offer; band depth only on exact effective daily version, not deliverable system depth."
+Directlink,NSWQLD,discordant spread,2025-11-26 11:00:00,BW02,2025-11-26 11:00:00,2025-11-26 06:25:32,True,4,4,685,True,,,"Selected period offer; band depth only on exact effective daily version, not deliverable system depth."
+Directlink,NSWQLD,highest complete direction cash episode,2025-11-13 17:05:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Directlink,QLDNSW,documented alternative: cheap gas with and without dispatch response,2024-09-03 16:05:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Directlink,QLDNSW,highest complete direction cash episode,2025-07-17 14:45:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Directlink,QLDNSW,discordant spread,2026-02-05 14:30:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Directlink,QLDNSW,median onset,2026-04-24 16:55:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Murraylink,VICSA,median onset,2025-06-05 14:00:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Murraylink,VICSA,highest complete direction cash episode,2025-09-24 22:00:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Murraylink,VICSA,highest complete border cash episode,2025-09-22 19:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Murraylink,VICSA,discordant spread,2025-12-28 22:45:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Murraylink,SAVIC,discordant spread,2024-10-17 10:25:00,DALNTH1,2024-10-17 10:25:00,2024-10-17 10:18:04,True,100,100,7,True,,,"Selected period offer; band depth only on exact effective daily version, not deliverable system depth."
+Murraylink,SAVIC,discordant spread,2024-10-17 10:25:00,DALNTH1,2024-10-17 10:25:00,2024-10-17 10:18:04,True,100,100,29,True,,,"Selected period offer; band depth only on exact effective daily version, not deliverable system depth."
+Murraylink,SAVIC,median onset,2025-04-17 12:30:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Murraylink,SAVIC,highest complete border cash episode,2025-09-22 19:40:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Murraylink,SAVIC,highest complete direction cash episode,2026-01-09 19:50:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Basslink,TASVIC,discordant spread,2024-10-20 14:55:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Basslink,TASVIC,highest complete direction cash episode,2025-10-03 19:30:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Basslink,TASVIC,median onset,2025-12-02 17:05:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Basslink,TASVIC,highest complete border cash episode,2026-01-16 11:20:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Basslink,VICTAS,highest complete direction cash episode,2025-08-06 10:35:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Basslink,VICTAS,discordant spread,2026-01-12 17:00:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Basslink,VICTAS,highest complete border cash episode,2026-01-16 11:20:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.
+Basslink,VICTAS,median onset,2026-04-22 06:50:00,,,,,,,,,,,No verified selected period offer for this interval and endpoint setter.

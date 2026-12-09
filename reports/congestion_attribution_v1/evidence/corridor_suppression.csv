@@ -1,0 +1,405 @@
+asset,direction,mechanism,disposition,reason,known_hours,eligible_hours
+VNI,VICNSW,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,VICNSW,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,VICNSW,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+VNI,VICNSW,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+VNI,VICNSW,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+VNI,VICNSW,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,VICNSW,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+VNI,VICNSW,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,VICNSW,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+VNI,VICNSW,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+VNI,VICNSW,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,VICNSW,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,VICNSW,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,VICNSW,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,VICNSW,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+VNI,VICNSW,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+VNI,VICNSW,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+VNI,VICNSW,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,VICNSW,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+VNI,VICNSW,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+VNI,VICNSW,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,VICNSW,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+VNI,VICNSW,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+VNI,VICNSW,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,VICNSW,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+VNI,VICNSW,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+VNI,VICNSW,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,VICNSW,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+VNI,VICNSW,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+VNI,VICNSW,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+VNI,VICNSW,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+VNI,VICNSW,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+VNI,VICNSW,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+VNI,NSWVIC,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,NSWVIC,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,NSWVIC,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+VNI,NSWVIC,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+VNI,NSWVIC,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+VNI,NSWVIC,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,NSWVIC,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+VNI,NSWVIC,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,NSWVIC,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+VNI,NSWVIC,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+VNI,NSWVIC,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,NSWVIC,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,NSWVIC,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,NSWVIC,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+VNI,NSWVIC,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+VNI,NSWVIC,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+VNI,NSWVIC,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+VNI,NSWVIC,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,NSWVIC,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+VNI,NSWVIC,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+VNI,NSWVIC,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,NSWVIC,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+VNI,NSWVIC,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+VNI,NSWVIC,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,NSWVIC,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+VNI,NSWVIC,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+VNI,NSWVIC,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+VNI,NSWVIC,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+VNI,NSWVIC,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+VNI,NSWVIC,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+VNI,NSWVIC,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+VNI,NSWVIC,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+VNI,NSWVIC,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+QNI,NSWQLD,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,NSWQLD,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,NSWQLD,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+QNI,NSWQLD,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+QNI,NSWQLD,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+QNI,NSWQLD,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,NSWQLD,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+QNI,NSWQLD,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,NSWQLD,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+QNI,NSWQLD,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+QNI,NSWQLD,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,NSWQLD,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,NSWQLD,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,NSWQLD,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,NSWQLD,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+QNI,NSWQLD,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+QNI,NSWQLD,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+QNI,NSWQLD,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,NSWQLD,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+QNI,NSWQLD,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+QNI,NSWQLD,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,NSWQLD,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+QNI,NSWQLD,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+QNI,NSWQLD,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,NSWQLD,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+QNI,NSWQLD,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+QNI,NSWQLD,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,NSWQLD,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+QNI,NSWQLD,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+QNI,NSWQLD,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+QNI,NSWQLD,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+QNI,NSWQLD,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+QNI,NSWQLD,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+QNI,QLDNSW,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,QLDNSW,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,QLDNSW,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+QNI,QLDNSW,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+QNI,QLDNSW,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+QNI,QLDNSW,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,QLDNSW,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+QNI,QLDNSW,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,QLDNSW,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+QNI,QLDNSW,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+QNI,QLDNSW,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,QLDNSW,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,QLDNSW,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,QLDNSW,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+QNI,QLDNSW,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+QNI,QLDNSW,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+QNI,QLDNSW,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+QNI,QLDNSW,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,QLDNSW,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+QNI,QLDNSW,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+QNI,QLDNSW,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,QLDNSW,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+QNI,QLDNSW,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+QNI,QLDNSW,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,QLDNSW,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+QNI,QLDNSW,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+QNI,QLDNSW,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+QNI,QLDNSW,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+QNI,QLDNSW,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+QNI,QLDNSW,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+QNI,QLDNSW,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+QNI,QLDNSW,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+QNI,QLDNSW,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Heywood,VICSA,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,VICSA,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,VICSA,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Heywood,VICSA,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Heywood,VICSA,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Heywood,VICSA,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,VICSA,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Heywood,VICSA,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,VICSA,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Heywood,VICSA,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Heywood,VICSA,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,VICSA,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,VICSA,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,VICSA,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,VICSA,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Heywood,VICSA,d_coal_loss,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Heywood,VICSA,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Heywood,VICSA,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,VICSA,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Heywood,VICSA,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Heywood,VICSA,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,VICSA,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Heywood,VICSA,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Heywood,VICSA,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,VICSA,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Heywood,VICSA,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Heywood,VICSA,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,VICSA,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Heywood,VICSA,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+Heywood,VICSA,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+Heywood,VICSA,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+Heywood,VICSA,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+Heywood,VICSA,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Heywood,VICSA,UFLS headroom,not estimable,Rooftop output observed; no independent load-armed-for-shedding and protection-setting telemetry.,,16032
+Heywood,SAVIC,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,SAVIC,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,SAVIC,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Heywood,SAVIC,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Heywood,SAVIC,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Heywood,SAVIC,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,SAVIC,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Heywood,SAVIC,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,SAVIC,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Heywood,SAVIC,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Heywood,SAVIC,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,SAVIC,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,SAVIC,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,SAVIC,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Heywood,SAVIC,s_coal_loss,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Heywood,SAVIC,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Heywood,SAVIC,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Heywood,SAVIC,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,SAVIC,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Heywood,SAVIC,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Heywood,SAVIC,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,SAVIC,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Heywood,SAVIC,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Heywood,SAVIC,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,SAVIC,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Heywood,SAVIC,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Heywood,SAVIC,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Heywood,SAVIC,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Heywood,SAVIC,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+Heywood,SAVIC,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+Heywood,SAVIC,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+Heywood,SAVIC,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+Heywood,SAVIC,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Heywood,SAVIC,UFLS headroom,not estimable,Rooftop output observed; no independent load-armed-for-shedding and protection-setting telemetry.,,16032
+Directlink,NSWQLD,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,NSWQLD,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,NSWQLD,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Directlink,NSWQLD,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Directlink,NSWQLD,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Directlink,NSWQLD,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,NSWQLD,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Directlink,NSWQLD,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,NSWQLD,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Directlink,NSWQLD,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Directlink,NSWQLD,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,NSWQLD,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,NSWQLD,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,NSWQLD,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,NSWQLD,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Directlink,NSWQLD,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Directlink,NSWQLD,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Directlink,NSWQLD,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,NSWQLD,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Directlink,NSWQLD,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Directlink,NSWQLD,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,NSWQLD,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Directlink,NSWQLD,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Directlink,NSWQLD,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,NSWQLD,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Directlink,NSWQLD,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Directlink,NSWQLD,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,NSWQLD,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Directlink,NSWQLD,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+Directlink,NSWQLD,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+Directlink,NSWQLD,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+Directlink,NSWQLD,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+Directlink,NSWQLD,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Directlink,NSWQLD,converter versus meter,not estimable,No independent converter target/local border-load time series in the matched register.,,16032
+Directlink,QLDNSW,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,QLDNSW,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,QLDNSW,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Directlink,QLDNSW,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Directlink,QLDNSW,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Directlink,QLDNSW,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,QLDNSW,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Directlink,QLDNSW,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,QLDNSW,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Directlink,QLDNSW,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Directlink,QLDNSW,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,QLDNSW,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,QLDNSW,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,QLDNSW,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Directlink,QLDNSW,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Directlink,QLDNSW,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Directlink,QLDNSW,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Directlink,QLDNSW,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,QLDNSW,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Directlink,QLDNSW,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Directlink,QLDNSW,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,QLDNSW,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Directlink,QLDNSW,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Directlink,QLDNSW,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,QLDNSW,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Directlink,QLDNSW,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Directlink,QLDNSW,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Directlink,QLDNSW,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Directlink,QLDNSW,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+Directlink,QLDNSW,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+Directlink,QLDNSW,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+Directlink,QLDNSW,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+Directlink,QLDNSW,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Directlink,QLDNSW,converter versus meter,not estimable,No independent converter target/local border-load time series in the matched register.,,16032
+Murraylink,VICSA,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,VICSA,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,VICSA,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Murraylink,VICSA,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Murraylink,VICSA,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Murraylink,VICSA,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,VICSA,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Murraylink,VICSA,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,VICSA,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Murraylink,VICSA,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Murraylink,VICSA,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,VICSA,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,VICSA,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,VICSA,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,VICSA,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Murraylink,VICSA,d_coal_loss,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Murraylink,VICSA,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Murraylink,VICSA,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,VICSA,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Murraylink,VICSA,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Murraylink,VICSA,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,VICSA,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Murraylink,VICSA,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Murraylink,VICSA,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,VICSA,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Murraylink,VICSA,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Murraylink,VICSA,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,VICSA,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Murraylink,VICSA,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+Murraylink,VICSA,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+Murraylink,VICSA,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+Murraylink,VICSA,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+Murraylink,VICSA,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Murraylink,VICSA,runback operation,not estimable,Effective equation can describe a scheme. No independent interval flag establishes it actually operated.,,16032
+Murraylink,SAVIC,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,SAVIC,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,SAVIC,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Murraylink,SAVIC,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Murraylink,SAVIC,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Murraylink,SAVIC,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,SAVIC,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Murraylink,SAVIC,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,SAVIC,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Murraylink,SAVIC,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Murraylink,SAVIC,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,SAVIC,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,SAVIC,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,SAVIC,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Murraylink,SAVIC,s_coal_loss,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Murraylink,SAVIC,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Murraylink,SAVIC,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Murraylink,SAVIC,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,SAVIC,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Murraylink,SAVIC,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Murraylink,SAVIC,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,SAVIC,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Murraylink,SAVIC,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Murraylink,SAVIC,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,SAVIC,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Murraylink,SAVIC,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Murraylink,SAVIC,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Murraylink,SAVIC,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Murraylink,SAVIC,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+Murraylink,SAVIC,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+Murraylink,SAVIC,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+Murraylink,SAVIC,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+Murraylink,SAVIC,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Murraylink,SAVIC,runback operation,not estimable,Effective equation can describe a scheme. No independent interval flag establishes it actually operated.,,16032
+Basslink,TASVIC,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,TASVIC,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,TASVIC,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Basslink,TASVIC,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Basslink,TASVIC,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Basslink,TASVIC,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,TASVIC,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Basslink,TASVIC,pre_d_other_imports,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Basslink,TASVIC,s_battery_prior4_mwh,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,TASVIC,d_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Basslink,TASVIC,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,TASVIC,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,TASVIC,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,TASVIC,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,TASVIC,s_coal_loss,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Basslink,TASVIC,d_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Basslink,TASVIC,s_solar_change_30,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16010.0,16032
+Basslink,TASVIC,s_solar_change_60,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Basslink,TASVIC,s_solar_change_180,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15944.0,16032
+Basslink,TASVIC,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Basslink,TASVIC,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Basslink,TASVIC,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Basslink,TASVIC,d_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Basslink,TASVIC,d_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Basslink,TASVIC,d_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Basslink,TASVIC,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Basslink,TASVIC,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Basslink,TASVIC,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Basslink,TASVIC,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+Basslink,TASVIC,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+Basslink,TASVIC,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+Basslink,TASVIC,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+Basslink,TASVIC,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Basslink,TASVIC,scheduled reversal,not estimable,A zero crossing is observed; it does not identify a cable command or reserve shortfall.,,16032
+Basslink,VICTAS,rbp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,VICTAS,msp_pre_mdq_tj_day,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,VICTAS,rbp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Basslink,VICTAS,msp_pre_linepack_warning,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16032.0,16032
+Basslink,VICTAS,prior_storage_gwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Basslink,VICTAS,pre_gasday_lng_nomination_tj,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,VICTAS,iona_inventory_tj,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16032.0,16032
+Basslink,VICTAS,pre_d_other_imports,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Basslink,VICTAS,s_battery_prior4_mwh,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15925.0,16032
+Basslink,VICTAS,d_battery_prior4_mwh,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,VICTAS,s_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,VICTAS,d_raise6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,VICTAS,s_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,VICTAS,d_lower6_local_req,not estimable,Discovery quintiles tied or exposure missing. No contrast.,0.0,16032
+Basslink,VICTAS,s_coal_loss,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15969.0,16032
+Basslink,VICTAS,d_coal_loss,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Basslink,VICTAS,s_solar_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Basslink,VICTAS,s_solar_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Basslink,VICTAS,s_solar_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Basslink,VICTAS,s_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Basslink,VICTAS,s_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Basslink,VICTAS,s_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Basslink,VICTAS,d_solar_change_30,not estimable,Discovery quintiles tied or exposure missing. No contrast.,16010.0,16032
+Basslink,VICTAS,d_solar_change_60,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15988.0,16032
+Basslink,VICTAS,d_solar_change_180,not estimable,Discovery quintiles tied or exposure missing. No contrast.,15944.0,16032
+Basslink,VICTAS,d_wind_change_30,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",16010.0,16032
+Basslink,VICTAS,d_wind_change_60,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15988.0,16032
+Basslink,VICTAS,d_wind_change_180,descriptive screen,"Fixed discovery quintiles; complete eligible hours only; unadjusted, not a replicated mechanism.",15944.0,16032
+Basslink,VICTAS,forecast revisions,case only or not estimable,"Two regional runs for one delivery interval with independent actual pre-delivery receipt times are required. The retained PDPASA report-generation clock is a publication proxy, not a receipt.",,16032
+Basslink,VICTAS,start readiness and offer depth,case only or not estimable,Selected daily and period bids document particular participants and hours only. No representative pre-event all-unit deliverable offered stack.,,16032
+Basslink,VICTAS,industrial flexible load,case only or not estimable,Regional demand does not identify an industrial process or its independent schedule.,,16032
+Basslink,VICTAS,battery duration,case only or not estimable,Prior net dispatched MWh and reported aggregate BDU storage are distinct; neither is complete unit-specific usable state of charge.,,16032
+Basslink,VICTAS,site thermal ratings,case only or not estimable,Regional temperature alone is not a dated line rating or evidence that the rating changed.,,16032
+Basslink,VICTAS,scheduled reversal,not estimable,A zero crossing is observed; it does not identify a cable command or reserve shortfall.,,16032

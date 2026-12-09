@@ -1,0 +1,23 @@
+family,days,onsets,first,equations,rank,meaning,asset,direction
+Transient Stability,28,34,2024-09-05 21:05:00,8.0,1,"Out = NIL, prevent transient instability for fault and trip of a HWTS-SMTS 500 kV line, Other than VIC accelerates. Yallourn W G1 on 500kV.",VNI,VICNSW
+Voltage Stability,18,22,2024-09-13 19:15:00,6.0,2,"Out = Nil, avoid voltage collapse around Murray for loss of all APD potlines",VNI,VICNSW
+Thermal,16,17,2024-09-13 16:20:00,10.0,3,"Out= NIL, avoid O/L Wagga to Yass (990) on trip of Wagga to Lower Tumut (051) line, Feedback",VNI,VICNSW
+Voltage Stability,15,19,2024-09-14 13:15:00,5.0,1,"Out = Nil, avoid voltage collapse in southern NSW for loss of Ballarat to Waubra to Ararat 220kV lines (this also trips Waubra, Ararat and Crowlands, Bulgana and Murra Warra WFs)",VNI,NSWVIC
+Thermal,9,10,2024-09-04 22:35:00,7.0,2,"Out= Nil, avoid O/L Elaine to Moorabool 220kV line on trip of Ballarat to Moorabool No.2 220kV line, Feedback",VNI,NSWVIC
+Thermal,9,10,2024-11-06 18:50:00,2.0,1,"Out= Nil, avoid Bayswater to Liddell (33 or 34) O/L on loss of other Bayswater to Liddell (34 or 33), Feedback",QNI,NSWQLD
+Thermal,16,17,2024-09-21 07:10:00,4.0,1,"Out= NIL, avoid O/L Port Macquarie to Herron Creek Tee (964/2) on trip of Tamworth to Liddell (84) line, Feedback",QNI,QLDNSW
+Other,1,1,2025-06-02 11:40:00,1.0,2,"Out=Nil, limit Qld to NSW on QNI considering Qld Raise FCAS enablement, for loss of a NSW 750 MW unit",QNI,QLDNSW
+Transient Stability,20,25,2024-09-05 21:05:00,9.0,1,"Out = NIL, prevent transient instability for fault and trip of a HWTS-SMTS 500 kV line, Other than VIC accelerates. Yallourn W G1 on 500kV.",Heywood,VICSA
+Other,14,20,2025-01-26 11:15:00,2.0,2,"Out= Nil, Limit Heywood flows when SA under frequency load shedding (UFLS) is insufficient (i.e. when UFLS blocks in SA <1000 MW) to manage for double-circuit loss of Heywood IC. Note: Constraint is swamped if UFLS blocks >= 1000 MW.",Heywood,VICSA
+Thermal,5,5,2025-02-12 18:35:00,5.0,3,"Out= NIL, avoid O/L Tailem Bend-Tungkillo 275kV line 1 or 2 on trip of parallel Tailem Bend-Tungkillo 275 kV line 2 or 1, Feedback",Heywood,VICSA
+ROC Frequency,3,3,2024-09-07 04:00:00,1.0,4,"Out = NIL, limit VIC to SA Heywood interconnection flow to prevent Rate of Change of Frequency exceeding 2 Hz/sec in SA immediately following loss of Heywood interconnector. Heywood limit increased by 24 MW when Dalrymple BESS is charging.",Heywood,VICSA
+FCAS,2,2,2025-02-12 01:00:00,2.0,5,"Out = Equipment west of MLTS or Moorabool to Sydenham, SA Raise 6 sec Requirement for risk of islanding, considering action of Lake Bonney WF trip scheme",Heywood,VICSA
+Voltage Stability,29,37,2024-09-28 23:30:00,4.0,1,"Out = Bundey to Buronga (6F) 330kV line, manage flow towards Moorabool across Haunted Gully to Cressy and Mortlake to Cressy 500kV lines to avoid voltage instability for the loss of Haunted Gully to Cressy 500kV line and both APD potlines ",Heywood,SAVIC
+Thermal,6,10,2024-09-18 05:15:00,4.0,2,"Out = South Morang 500/330kV F2 transformer, avoid pre-contingent O/L of the remaining South Morang F1 500/330kV transformer, radial mode, YWPS unit 1 on 500kV,  feedback",Heywood,SAVIC
+Other,1,1,2025-05-10 11:15:00,1.0,3,"Out = Nil, SA to Vic on Heywood limit of 550 MW, limit for testing of Heywood interconnection upgrade",Heywood,SAVIC
+Thermal,1,1,2025-02-17 07:55:00,1.0,1,"Out = Any one 132 kV line between Ballina and Mullumbimby that opens the 132 kV path, avoid Lismore132 to Dunoon 132kV line (9U6 or 9U7) O/L on trip of the other 9U7 or 9U6 line, Swamp out when all 3 directlink cable O/S, feedback",Directlink,NSWQLD
+Thermal,2,2,2025-02-07 10:20:00,3.0,1,"Out= NIL, avoid O/L Uralla to Tamworth (85) on trip of Armidale to Tamworth (86) line, Feedback",Directlink,QLDNSW
+,0,0,,,0,No verified family at an uncovered discovery onset.,Murraylink,VICSA
+Voltage Stability,2,3,2025-04-17 11:15:00,2.0,1,"Out= Nil, avoid voltage collapse for loss of Horsham - Murra Warra - Kiamal 220kV line. Murraylink VFRB disabled. Swamp if Murraylink VFRB enabled.",Murraylink,SAVIC
+FCAS,8,9,2025-01-27 19:00:00,4.0,1,"Out = Nil, Lower 6 sec requirement for a Reclassified Tasmania Load Event, Basslink able to transfer FCAS",Basslink,TASVIC
+Transient Stability,2,2,2024-09-07 23:50:00,2.0,1,"Out = NIL, prevent transient instability for fault and trip of a HWTS-SMTS 500 kV line, VIC accelerates. Yallourn W G1 on 220kV.",Basslink,VICTAS

@@ -1,0 +1,210 @@
+asset,direction,contrast,exposure,mode,block,units,arm_definition,exposure_units,split,check,endpoint,matched_hours,exposed_mean,control_mean,effect,ci_low,ci_high,p_value,leave_week_reversals,weeks_tested,leave_week_min,leave_week_max,pair_p20,pair_p80,bootstrap_valid_draws,eligible_hours
+QNI,QLDNSW,primary,gas_basis,negative,evening,incidence fraction,negative vs nonnegative basis,A$/GJ,discovery,high_quality_both_arms,incidence,6,0.0,0.16666666666666666,-0.16666666666666666,-0.44999999999999996,0.0,0.44891640866873067,0.0,7.0,-0.24,0.0,-0.5,0.0,968.0,
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,discovery,minus_7d,gas_basis,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,discovery,minus_7d,s_change_output_gas,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,discovery,minus_7d,flow_growth_mw,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,discovery,minus_7d,spread,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,discovery,plus_7d,gas_basis,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,discovery,plus_7d,s_change_output_gas,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,discovery,plus_7d,flow_growth_mw,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,discovery,plus_7d,spread,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,discovery,matched_nonbinding,gas_basis,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,discovery,matched_nonbinding,s_change_output_gas,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,discovery,matched_nonbinding,flow_growth_mw,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,discovery,matched_nonbinding,spread,0,,,,,,,,,,,,,,0.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,incidence fraction,negative vs nonnegative basis,A$/GJ,discovery,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,discovery,contemporaneous_sibling,sibling_flow,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,discovery,contemporaneous_sibling,sibling_flow_growth_mw,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,QLDNSW,primary,gas_basis,negative,evening,incidence fraction,negative vs nonnegative basis,A$/GJ,replication,high_quality_both_arms,incidence,51,0.02567693744164332,0.01888492770845712,0.0067920097331862035,-0.03323947965606615,0.0476554438834584,0.7162837162837162,2.0,20.0,-0.005425241722033168,0.01975756337572569,0.0,0.0,1000.0,
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,replication,minus_7d,gas_basis,0,,,,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,minus_7d,s_change_output_gas,0,,,,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,minus_7d,flow_growth_mw,0,,,,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,replication,minus_7d,spread,0,,,,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,replication,plus_7d,gas_basis,0,,,,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,plus_7d,s_change_output_gas,0,,,,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,plus_7d,flow_growth_mw,0,,,,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,replication,plus_7d,spread,0,,,,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,replication,matched_nonbinding,gas_basis,4,-0.15209999999999946,0.1528062499999998,-0.30490624999999927,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,matched_nonbinding,s_change_output_gas,4,342.5065530538559,137.69785097241402,204.80870208144188,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,matched_nonbinding,flow_growth_mw,4,75.14323312500001,22.502291874999997,52.64094125000001,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,replication,matched_nonbinding,spread,4,8.388838541666669,-22.044945625,30.43378416666667,,,,,,,,,,,4.0
+QNI,QLDNSW,primary,gas_basis,negative,evening,incidence fraction,negative vs nonnegative basis,A$/GJ,replication,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,contemporaneous_sibling,sibling_flow,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,contemporaneous_sibling,sibling_flow_growth_mw,0,,,,,,,0.0,0.0,,,,,0.0,
+Directlink,QLDNSW,primary,gas_basis,negative,evening,incidence fraction,negative vs nonnegative basis,A$/GJ,replication,high_quality_both_arms,incidence,8,0.14583333333333334,0.08333333333333333,0.06250000000000001,,,,1.0,3.0,-0.09090909090909091,0.14583333333333334,0.0,0.10000000000000009,877.0,
+Directlink,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,replication,minus_7d,gas_basis,0,,,,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,minus_7d,s_change_output_gas,0,,,,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,minus_7d,flow_growth_mw,0,,,,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,replication,minus_7d,spread,0,,,,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,replication,plus_7d,gas_basis,0,,,,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,plus_7d,s_change_output_gas,0,,,,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,plus_7d,flow_growth_mw,0,,,,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,replication,plus_7d,spread,0,,,,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,A$/GJ,negative vs nonnegative basis,A$/GJ,replication,matched_nonbinding,gas_basis,2,-0.694,0.21365000000000034,-0.9076500000000003,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,matched_nonbinding,s_change_output_gas,2,415.1918935775757,77.3041582107544,337.8877353668213,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,matched_nonbinding,flow_growth_mw,2,4.169394583333333,18.57588375,-14.406489166666667,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,A$/MWh,negative vs nonnegative basis,A$/GJ,replication,matched_nonbinding,spread,2,3.2509949999999965,7.914744166666668,-4.663749166666671,,,,,,,,,,,2.0
+Directlink,QLDNSW,primary,gas_basis,negative,evening,incidence fraction,negative vs nonnegative basis,A$/GJ,replication,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+Directlink,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,contemporaneous_sibling,sibling_flow,0,,,,,,,0.0,0.0,,,,,0.0,
+Directlink,QLDNSW,primary,gas_basis,negative,evening,MW,negative vs nonnegative basis,A$/GJ,replication,contemporaneous_sibling,sibling_flow_growth_mw,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,NSWQLD,primary,s_solar_available,tails,midday,incidence fraction,discovery P80 and above vs P20 and below,MW,discovery,high_quality_both_arms,incidence,1,0.0,0.0,0.0,,,,0.0,2.0,0.0,0.0,0.0,0.0,703.0,
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,s_solar_available,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,s_change_solar,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,flow_growth_mw,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,spread,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,s_solar_available,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,s_change_solar,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,flow_growth_mw,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,spread,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,s_solar_available,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,s_change_solar,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,flow_growth_mw,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,spread,0,,,,,,,,,,,,,,0.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,incidence fraction,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_flow,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_flow_growth_mw,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,NSWQLD,primary,s_solar_available,tails,midday,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,high_quality_both_arms,incidence,7,0.03809523809523809,0.0,0.03809523809523809,0.0,0.05555555555555555,0.0794979079497908,0.0,5.0,0.025,0.05333333333333333,0.0,0.08000000000000007,955.0,
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_solar_available,0,,,,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_change_solar,0,,,,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,flow_growth_mw,0,,,,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,minus_7d,spread,0,,,,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_solar_available,0,,,,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_change_solar,0,,,,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,flow_growth_mw,0,,,,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,plus_7d,spread,0,,,,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_solar_available,2,4025.8442470833334,2274.2598054166665,1751.5844416666666,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_change_solar,2,-12.958950416666767,425.6774354166665,-438.6363858333333,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,flow_growth_mw,2,142.73952083333333,104.3263691666667,38.41315166666665,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,spread,2,3.483931666666666,-20.787334583333333,24.271266249999996,,,,,,,,,,,2.0
+QNI,NSWQLD,primary,s_solar_available,tails,midday,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_flow,0,,,,,,,0.0,0.0,,,,,0.0,
+QNI,NSWQLD,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_flow_growth_mw,0,,,,,,,0.0,0.0,,,,,0.0,
+VNI,NSWVIC,primary,s_solar_available,tails,midday,incidence fraction,discovery P80 and above vs P20 and below,MW,discovery,high_quality_both_arms,incidence,48,0.02932449494949495,0.006259018759018758,0.023065476190476192,0.006621850239119,0.03573251905269036,0.003996003996003996,0.0,24.0,0.018270055770055766,0.025559163059163056,0.0,0.0,1000.0,
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,s_solar_available,4,3575.1388652083338,3324.0300304166667,251.10883479166694,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,s_change_solar,4,117.58154812500021,-4.5089139583333235,122.09046208333353,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,flow_growth_mw,4,25.469739999999998,7.939343125000002,17.530396875,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,spread,4,2.9855839583333337,-46.204023750000005,49.18960770833334,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,s_solar_available,3,3396.321893055556,2501.4174422222222,894.9044508333333,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,s_change_solar,3,-5.430689444444397,10.81688277777774,-16.247572222222136,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,flow_growth_mw,3,59.79436777777777,3.447083888888882,56.34728388888889,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,spread,3,2.678339166666666,-1.2477658333333326,3.9261049999999993,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,s_solar_available,6,3594.550180833334,1961.0121983333331,1633.5379825,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,s_change_solar,6,16.490365416666805,14.716906388888892,1.7734590277779176,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,flow_growth_mw,6,-15.675679861111108,-57.08901659722221,41.41333673611111,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,spread,6,0.5114261111111111,-36.30970763888889,36.82113375,,,,,,,,,,,7.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,high_quality_both_arms,incidence,26,0.061188811188811185,0.020192307692307693,0.040996503496503495,-0.02592917580137438,0.09315242407795218,0.1998001998001998,0.0,21.0,0.010908170776591824,0.054938811188811186,0.0,0.0,1000.0,
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_solar_available,0,,,,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_change_solar,0,,,,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,flow_growth_mw,0,,,,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,minus_7d,spread,0,,,,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_solar_available,0,,,,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_change_solar,0,,,,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,flow_growth_mw,0,,,,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,plus_7d,spread,0,,,,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_solar_available,2,3795.8198970833337,1839.2179141666666,1956.6019829166669,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_change_solar,2,-167.87602916666674,57.504797083333514,-225.38082625000027,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,flow_growth_mw,2,79.46570500000001,-254.483968125,333.949673125,,,,,,,,,,,3.0
+VNI,NSWVIC,primary,s_solar_available,tails,midday,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,spread,2,0.7173695833333333,-6.063937083333333,6.781306666666667,,,,,,,,,,,3.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,discovery,high_quality_both_arms,incidence,36,0.059027777777777776,0.10545524691358024,-0.04642746913580245,-0.13895162425469176,0.03790046055495549,0.3196803196803197,0.0,27.0,-0.07988583754208754,-0.025576489992704676,-0.16666666666666666,0.0,1000.0,
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,d_residual_ramp,1,99.09774000000107,130.06826999999976,-30.97052999999869,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,s_change_coal_hydro,1,-134.9144287109375,-73.64458084106445,-61.26984786987305,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,flow_growth_mw,1,-336.7275366666667,38.11916916666666,-374.8467058333334,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,spread,1,44.15418833333334,-4.787860833333332,48.94204916666667,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,d_residual_ramp,3,202.81916333333325,-481.93579666666636,684.7549599999996,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,s_change_coal_hydro,3,-272.0591417948405,-181.55478111902872,-90.50436067581177,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,flow_growth_mw,3,-255.5109775,-44.6645861111111,-210.84639138888892,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,spread,3,518.7153225000001,-43.96831694444444,562.6836394444445,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,d_residual_ramp,3,342.03915666666717,-563.89532,905.9344766666671,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,s_change_coal_hydro,3,-153.7913510799408,-267.01216117541,113.22081009546916,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,flow_growth_mw,3,-286.0438130555555,-36.432787499999996,-249.61102555555559,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,spread,3,523.0622175000001,-33.09823194444444,556.1604494444445,,,,,,,,,,,6.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,high_quality_both_arms,incidence,65,0.03079420579420579,0.0055769230769230765,0.02521728271728272,-0.0042448445153700845,0.06282289872073069,0.18181818181818182,0.0,30.0,0.00903346653346653,0.02899209813833345,0.0,0.0,1000.0,
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,d_residual_ramp,3,861.1712199999996,451.4261099999994,409.7451100000001,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_change_coal_hydro,3,51.58536720275879,55.32286580403646,-3.7374986012776694,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,flow_growth_mw,3,83.2237275,66.77902361111111,16.444703888888885,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,minus_7d,spread,3,17.917703333333332,-204.44383249999998,222.3615358333333,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,d_residual_ramp,3,1017.4526233333336,764.6928166666665,252.75980666666706,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_change_coal_hydro,3,105.98769696553548,179.99542109171549,-74.00772412618001,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,flow_growth_mw,3,141.31117277777778,-112.5251886111111,253.83636138888892,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,plus_7d,spread,3,4.329491388888887,3.1130486111111133,1.2164427777777744,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,d_residual_ramp,7,993.7339228571428,-618.1970095238095,1611.930932380952,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_change_coal_hydro,7,53.68482569285801,-106.25530989964804,159.94013559250607,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,flow_growth_mw,7,85.99990059523807,-59.721059107142864,145.72095970238095,,,,,,,,,,,7.0
+VNI,VICNSW,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,spread,7,14.042589880952377,3.0466734325396834,10.995916448412697,,,,,,,,,,,7.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,discovery,high_quality_both_arms,incidence,234,0.03257699091032424,0.030217236467236466,0.0023597544430877756,-0.02466650922941307,0.02884320500191427,0.8741258741258742,4.0,44.0,-0.0038887776783424685,0.008693553809495443,0.0,0.0,1000.0,
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,d_residual_ramp,11,225.48159090909093,-106.8987718181818,332.38036272727277,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,s_change_dispatch,11,200.07062189484185,-76.8615317994898,276.93215369433165,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,flow_growth_mw,11,-17.073786893939392,21.103923560606052,-38.17771045454545,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,spread,11,-5.947421893939393,-3.4519183333333334,-2.49550356060606,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,d_residual_ramp,10,215.857053,-58.736753,274.593806,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,s_change_dispatch,10,155.7207145690918,50.93468074500561,104.78603382408619,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,flow_growth_mw,10,-13.239744083333335,-33.35806216666667,20.118318083333328,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,spread,10,-2.986762166666664,-18.53440625,15.547644083333338,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,d_residual_ramp,26,240.4067373076923,-264.6818837692308,505.0886210769232,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,s_change_dispatch,26,145.12597889682422,50.53307035378634,94.59290854303786,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,flow_growth_mw,26,0.09696499999999798,-31.801805143696583,31.89877014369658,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,spread,26,-6.9406974038461495,-28.054092694444446,21.11339529059829,,,,,,,,,,,28.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_flow,4,-57.68732395833333,-80.843201875,23.155877916666665,,,,0.0,5.0,1.0041321527777853,55.15823104166667,-5.922596666666664,43.98987333333336,945.0,
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_flow_growth_mw,4,-5.573261041666667,5.201979791666667,-10.775240833333333,,,,0.0,5.0,-14.536417777777778,-5.404934513888889,-17.978096833333332,-2.7786244999999967,945.0,
+Heywood,VICSA,primary,d_residual_ramp,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,high_quality_both_arms,incidence,451,0.04052826331096841,0.042414670408018516,-0.0018864070970501128,-0.031439555864035705,0.019199467457953052,0.8871128871128872,4.0,43.0,-0.004623342891296893,0.009172200247454312,-0.030303030303030304,0.0,1000.0,
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,d_residual_ramp,25,263.8614076,-20.112831600000046,283.97423920000006,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_change_dispatch,25,186.25349344968797,89.66424825668335,96.58924519300461,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,flow_growth_mw,25,39.72283086666667,26.720529933333328,13.002300933333336,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,minus_7d,spread,25,7.377928433333334,-1.0360820000000002,8.414010433333335,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,d_residual_ramp,25,270.5339476000001,-17.408682400000004,287.94263000000007,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_change_dispatch,25,137.0893021941185,107.31093277931214,29.778369414806367,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,flow_growth_mw,25,43.7622307,-6.900358133333332,50.66258883333334,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,plus_7d,spread,25,7.736321400000001,-5.924416766666667,13.660738166666665,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,d_residual_ramp,59,234.29762627118643,-270.4520053841808,504.7496316553673,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_change_dispatch,56,149.26043386509576,34.07906447109722,115.18136939399854,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,flow_growth_mw,59,42.722456497175145,-28.461058592278718,71.18351508945385,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,spread,59,6.274076214689266,-5.961185759416195,12.23526197410546,,,,,,,,,,,66.0
+Heywood,VICSA,primary,d_residual_ramp,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_flow,8,-75.14629135416666,-99.53347052083332,24.387179166666666,-63.24560757271287,120.9384633000826,0.6396396396396397,1.0,12.0,-0.6615846180555565,69.62966576704545,-8.640718500000013,58.200000000000024,998.0,
+Heywood,VICSA,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_flow_growth_mw,8,-3.0732318750000003,-14.794361354166668,11.721129479166667,-5.213264088124838,43.49339063938492,0.3063063063063063,0.0,12.0,3.1192069345238087,18.445839185606058,-1.0520328333333342,14.390168500000014,998.0,
+Heywood,SAVIC,primary,s_wind_available,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,discovery,high_quality_both_arms,incidence,279,0.042809042809042804,0.006380615766816483,0.036428427042226326,0.013879068342408414,0.05857157165908887,0.002997002997002997,0.0,39.0,0.02953236448210126,0.039734144633658194,0.0,0.0,1000.0,
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,s_wind_available,31,1797.361275752688,654.2073794623656,1143.1538962903226,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,s_change_wind,31,-14.340463279569928,-25.372013118279565,11.031549838709639,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,flow_growth_mw,31,7.6347420430107515,0.5598930645161251,7.074848978494623,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,minus_7d,spread,31,4.822332956989247,-21.038094731182795,25.86042768817205,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,s_wind_available,33,1779.9574004040405,476.3555390656566,1303.6018613383837,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,s_change_wind,33,26.892713434343396,14.545537196969697,12.3471762373737,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,flow_growth_mw,33,22.434223484848484,17.065491439393938,5.368732045454548,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,plus_7d,spread,33,5.465414848484849,-10.719742449494946,16.1851572979798,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,s_wind_available,47,1784.1224902127658,172.98678279137116,1611.135707421395,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,s_change_wind,47,13.191683297872313,20.59151042582743,-7.399827127955113,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,flow_growth_mw,47,16.28513815602837,4.772866682919622,11.512271473108745,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,discovery,matched_nonbinding,spread,47,3.6693578014184403,-17.439483449763593,21.10884125118203,,,,,,,,,,,47.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_flow,13,-154.2611103846154,-159.64123220299143,5.380121818376062,-27.103818678066922,62.370018020342826,0.8291708291708292,1.0,14.0,-12.524612033119723,18.089045674444378,-12.464903833333333,4.0910830000000145,1000.0,
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,discovery,contemporaneous_sibling,sibling_flow_growth_mw,13,-0.9932183333333326,-9.352713655982908,8.359495322649575,-0.4441363485720515,16.843420337449373,0.06393606393606394,0.0,14.0,5.843077227053142,11.604358064674523,-2.8932792999999988,23.739548900000017,1000.0,
+Heywood,SAVIC,primary,s_wind_available,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,high_quality_both_arms,incidence,904,0.035009984484542005,0.015372930341127244,0.01963705414341476,0.0006606773176212395,0.03795268950876672,0.04095904095904096,0.0,42.0,0.016188238774998368,0.024127022886719827,0.0,0.0,1000.0,
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_wind_available,54,1742.0153037654322,820.8173584722223,921.1979452932098,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_change_wind,54,7.717721759259263,-49.157314413580245,56.8750361728395,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,flow_growth_mw,54,2.8973687191358017,-1.5125864660493844,4.409955185185186,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,minus_7d,spread,54,-1.805514135802469,-9.986167376543213,8.180653240740739,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_wind_available,65,1710.53584274359,802.2546810384615,908.2811617051282,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_change_wind,65,-38.61917628205128,-26.52270961538461,-12.096466666666668,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,flow_growth_mw,65,8.197328602564104,20.027782064102563,-11.830453461538461,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,plus_7d,spread,65,-0.7002712692307695,-8.353603807692306,7.653332538461538,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_wind_available,103,1702.9610788592238,219.43103726577667,1483.5300415934466,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_change_wind,103,-1.3504016343042016,14.486527758764831,-15.836929393069033,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,flow_growth_mw,103,4.164803325242721,-0.08481933603020608,4.249622661272922,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,spread,103,-2.0431200647249192,-31.225109495954687,29.18198943122977,,,,,,,,,,,110.0
+Heywood,SAVIC,primary,s_wind_available,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_incidence,0,,,,,,,0.0,0.0,,,,,0.0,
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_flow,12,-143.0444045138889,-126.19275452546299,-16.85164998842593,-36.4870120082031,7.630842626614311,0.111,0.0,14.0,-20.754671256543432,-9.61836533927405,-39.99844605555556,-0.9270737499999796,999.0,
+Heywood,SAVIC,primary,s_wind_available,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,contemporaneous_sibling,sibling_flow_growth_mw,12,-12.678843472222225,-3.7172169999999998,-8.961626472222223,-35.29951817062881,7.107979001863436,0.396,0.0,14.0,-12.500477738888886,-1.3907627727272702,-2.5786423333333337,4.2769965,999.0,
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,incidence fraction,discovery P80 and above vs P20 and below,MW,replication,high_quality_both_arms,incidence,7,0.028571428571428574,0.15714285714285717,-0.1285714285714286,-0.638095238095238,0.06666666666666667,0.4291457286432161,1.0,9.0,-0.24642857142857144,0.011904761904761894,-0.07999999999999999,0.0,994.0,
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,d_residual_ramp,0,,,,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,s_change_output_hydro,0,,,,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,minus_7d,flow_growth_mw,0,,,,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,minus_7d,spread,0,,,,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,d_residual_ramp,0,,,,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,s_change_output_hydro,0,,,,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,plus_7d,flow_growth_mw,0,,,,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,plus_7d,spread,0,,,,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,d_residual_ramp,1,279.27192000000014,-414.34330000000045,693.6152200000006,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,s_change_output_hydro,1,-41.712584257125854,-9.431047439575195,-32.28153681755066,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,MW,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,flow_growth_mw,1,-5.286855833333334,8.33385583333333,-13.620711666666663,,,,,,,,,,,1.0
+Basslink,TASVIC,primary,d_residual_ramp,tails,all,A$/MWh,discovery P80 and above vs P20 and below,MW,replication,matched_nonbinding,spread,1,-52.838435833333335,-85.69613333333332,32.857697499999986,,,,,,,,,,,1.0
