@@ -31,3 +31,6 @@ execution/congestion_drivers/HANDOFF.md -text whitespace=cr-at-eol
 execution/congestion_drivers/QUARTER_AHEAD_VALUATION.md -text whitespace=cr-at-eol
 execution/congestion_drivers/build_quarter_ahead_evidence.py -text whitespace=cr-at-eol
 station_modelling/nem_coal_prices_reviewed.csv text eol=lf
+
+# Self-contained report contains an embedded chart runtime and bitmap fallbacks.
+reports/congestion_attribution_v1/report.html -diff

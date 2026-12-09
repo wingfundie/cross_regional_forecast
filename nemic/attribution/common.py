@@ -1,4 +1,5 @@
 """Shared vocabulary, assumptions and storage limits for the congestion attribution study."""
+from hashlib import sha256
 from pathlib import Path
 
 import pandas as pd
@@ -44,6 +45,13 @@ HEDGE_CASES = {"low": (0.60, 0.60), "base": (0.85, 0.75), "full": (1.00, 1.00)} 
 
 GAS_HEAT_RATE = 10.0
 COAL_MIN_LOAD = 0.5  # share of available coal MW held at minimum stable load, offered below wind and solar
+
+
+def manifest_sha(path):
+    """Hash binary inputs verbatim and checked-out text with Git-independent LF newlines."""
+    if path.suffix.lower() in {".py", ".js", ".css", ".csv", ".md", ".json", ".html"}:
+        return sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return sha(path)
 
 
 def interval_start(interval_end):

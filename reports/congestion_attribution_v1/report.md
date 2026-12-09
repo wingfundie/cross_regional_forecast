@@ -1,693 +1,881 @@
-# What drives interregional residue
+# What backs an interregional price spread?
 
-Regional stacks, fuel costs and portfolio positions against SRA cash, swap spreads and cap-cap spreads in the National Electricity Market, October 2021 to June 2026.
+How generation, transfer and settlement divide a quarter between ordinary energy and scarcity above A$300/MWh in the Australian National Electricity Market.
 
-Window **Oct 2021 to Jun 2026** · Five-minute intervals **499,392** · Directions **8** · Day-blocks **41,616**
+Window **Oct 2021 to Jun 2026** · Five-minute intervals **499,392** · Directions **8** · Exhibits **67**
+
+## Two import routes, two exposures
+
+Consider two ways to own an NSW price rise: import from Queensland or import from Victoria. The destination price is identical. Yet 54.1% of Queensland-to-NSW residue accrued when either region exceeded A$300/MWh, against 14.2% from Victoria. Which units set the two regional prices, and how much energy crossed while those prices differed, determined what backed the spread. [12]
+
+An April–June comparison puts that distinction in dollars. Increasing the historical frequency of NSW gas-or-cap evenings by half, without changing their conditional outcomes, adds A$10,681 per QLDNSW unit but only A$497 per VICNSW unit. The analysis below tests which quarters supplied that sensitivity and what a sold cap spread would have paid alongside the unit. It values a stated mix of past conditions, not a forward curve. [65] [67]
 
 ## Principal findings
 
-1. QLDNSW separated in the cap band in 2.61% of intervals, and those intervals earned 54.1% of its residue from October 2021 to June 2026. VICSA earned 59.1% in the cap band. VICNSW earned 91.8% of its residue below A$300/MWh outside 2022. [11]
-2. Batteries rose from 3.0% to 50.4% of NSW NEMDE setter weight between 2021Q4 and 2026Q2, and from 2.4% to 49.2% in Queensland. These shares include energy prices set through FCAS co-optimisation. On energy offers alone the rise was 0.9% to 46.4% in NSW and 0.6% to 44.8% in Queensland. [17]
-3. The assumed fuel-cost merit order matched the observed NEMDE setter technology in 20.3% to 59.6% of mainland setter weight, lowest in SA overnight (20.27%) and SA evening (20.34%). [24]
-4. Day-blocks whose flow followed the regional cost ranking were 71.1% of VICNSW day-blocks and earned 93.8% of its residue. Counter-natural day-blocks were 18.3% and earned 3.7%. [26]
-5. NSW evenings that the assumed stack placed in the cap band were 6.9% of QLDNSW evening day-blocks but earned 17.3% of all QLDNSW residue, A$780 per unit per evening on average. [28]
-6. On QLDNSW evenings, the third of day-blocks with the shortest NSW gentailer position carried A$251,042 of cap-band residue per day-block against A$817 for the longest third. The ranking mostly tracks demand. [34]
-7. Raising the frequency of NSW gas or cap evenings by 50% lifts the QLDNSW April to June value from A$44,067 to A$54,748 per unit, 95.5% of it in the cap band. VICNSW moves from A$29,245 to A$29,742. The QLDNSW result rests mainly on 2024Q2 and 2025Q2, which earned 87.0% of its April to June cap-band cash. [36] [13]
+1. The prior block model’s nominal 80% interval covered 34.5% of held-out auction observations. The dispatch replay passed its price-and-flow gate in 2 of 12 cases. Neither supports a precise forward bid or a causal reconstruction from this study. [9] [13]
+2. The highest-paying 1% of five-minute intervals earned 58.3% of Queensland-to-NSW positive residue and 18.2% of Victoria-to-NSW residue. Excluding 2022 the shares were 60.9% and 16.7%. [14]
+3. Outside 2022, NSW evening prices exceeded A$300/MWh in 30.2% of intervals on the 61 negative-margin evenings, against 0.27% on the 328 evenings with at least 3,000 MW of assumed local margin. [18]
+4. The assumed Sydney gas tier averaged A$209.0/MWh in 2022 and A$128.7/MWh in 2025. The mean 2025 Sydney premium to the Victorian gas tier was only A$8.94/MWh at the common heat rate. [26] [29]
+5. Battery weight in NSW energy prices rose from 3.0% to 50.4% between 2021Q4 and 2026Q2 including FCAS-linked setting. Restricted to energy offers, the increase was from 0.9% to 46.4% in NSW and 0.6% to 44.8% in Queensland. [38]
+6. Flow followed the assumed cost ranking in 71.1% of Victoria-to-NSW day-blocks, accounting for 93.8% of northbound cash. The reverse pool still earned 26.0% of its cash on counter-natural blocks. The ranking partly reflects fixed regional coal costs. [47] [26]
+7. The same 119 NSW scarcity-tier evenings accounted for 17.3% of all QLDNSW unit cash but 4.2% of VICNSW cash. On these evenings the cap band paid A$723 versus A$141 per unit on average. [50]
+8. QLDNSW cap-band receipts averaged A$251,042 per evening in the shortest third of assumed NSW gentailer positions, against A$817 in the longest. Estimated retail rises with demand, so this association is not a measured portfolio effect. [57] [63]
+9. Increasing NSW gas-or-cap evening frequency by half adds A$10,681 to the historical April–June QLDNSW unit and A$497 to VICNSW. Two quarters supplied 87.0% of QLDNSW’s April–June cap-band cash. [66] [11]
+10. At fixed historical dispatch the loop rule reduced the VICNSW allocation by A$174.9m over 19 quarters. Pass-through reallocation accounted for A$164.7m; these are counterfactual allocations, not settlement losses. [72] [75]
 
-## What the earlier work established and what it left open
+## What a unit buys: the settlement interval before the quarter
 
-An SRA unit pays its holder a fixed share of the positive settlement residue in one direction for one quarter. Residue accrues in a five-minute interval when the destination price exceeds the origin price and energy flows towards the destination. Three earlier valuation reports and the congestion-drivers report measured that cash, its relation to regional spreads, and how well historical models predicted it. [1] [2] [3]
+A regional swap pays on a difference between prices. A settlements residue auction (SRA) unit buys a fraction of a directional pool. The price difference matters to both, but a swap specifies the megawatts in advance and the pool does not. The same NSW price spike can settle both import swaps identically on the NSW leg and leave the Victorian and Queensland units with quite different cash. [1] [2]
 
-This study recomputed the earlier headline figures on its own panel before building on them. Most reproduce exactly. The one material difference comes from a definition. The v3 report moved price-coupled intervals, where residue is only loss rent, into a separate loss state. This study keeps those intervals in the energy band because the energy band is what a clipped swap spread prices. [4]
+> [!MECHANISM] **Price each transfer before adding the quarter**
+>
+> Ignoring losses, a forward transfer of F megawatts for five minutes at a destination premium of S dollars per megawatt-hour earns F × S / 12 dollars. Settlement values energy entering and leaving the link at different regional prices, with metering and loss allocation on each asset. The positive directional amount, not a flat block of nominal capacity, is the base for the unit entitlement. [1] [2]
 
-**Exhibit 1. The v3 band shares reproduce once the v3 loss state is used**
+For one asset, let F be signed metered flow towards the destination, L the MW losses and s the share of losses allocated to the origin. The receiving end values F − (1 − s)L at the destination price; the sending end values F + sL at the origin price. Subtract the sending-end value from the receiving-end value and divide by 12 for five-minute dollars. The ledger then allocates residue by direction. Even equal prices can therefore leave a loss term. [1] [2]
 
-| Check | Direction | Published | Recomputed | Difference (pp) | Flagged |
-| --- | --- | --- | --- | --- | --- |
-| v3 residue share, sub-A$300 band | VICNSW | 80.0 | 85.8 | 5.80 | yes |
-| v3 residue share, scarcity band | VICNSW | 13.0 | 14.2 | 1.20 | yes |
-| v3 residue share, sub-A$300 band, v3 definition | VICNSW | 80.0 | 80.3 | 0.28 | no |
-| v3 residue share, scarcity band, v3 definition | VICNSW | 13.0 | 13.0 | -0.05 | no |
-| v3 residue share, sub-A$300 band | QLDNSW | 40.0 | 45.9 | 5.87 | yes |
-| v3 residue share, scarcity band | QLDNSW | 51.0 | 54.1 | 3.13 | yes |
-| v3 residue share, sub-A$300 band, v3 definition | QLDNSW | 40.0 | 39.6 | -0.35 | no |
-| v3 residue share, scarcity band, v3 definition | QLDNSW | 51.0 | 51.0 | -0.01 | no |
-| v3 residue share, sub-A$300 band | VICSA | 35.0 | 40.9 | 5.87 | yes |
-| v3 residue share, scarcity band | VICSA | 58.0 | 59.1 | 1.13 | yes |
-| v3 residue share, sub-A$300 band, v3 definition | VICSA | 35.0 | 34.8 | -0.17 | no |
-| v3 residue share, scarcity band, v3 definition | VICSA | 58.0 | 57.8 | -0.17 | no |
-| congestion-drivers destination-only cap share | QLDNSW | 41.2 | 41.2 | -0.00 | no |
-| congestion-drivers destination-only cap share | VICNSW | 11.2 | 11.2 | 0.01 | no |
+The Victoria–NSW border has one regulated corridor. Queensland–NSW pools QNI with Terranora; Victoria–SA pools Heywood with Murraylink. Asset flows need not have the same sign. A signed regional net transfer cannot reconstruct two asset-level meters, their loss factors or the directional allocation. The mainland results therefore use the positive settlement ledger and the quarter’s dated unit fraction. A counter-price transfer can produce negative residue without becoming an equal negative payment by the unit holder. [2] [1] [3]
 
-*Share of positive directional residue in percent. October 2021 to June 2026. Flagged means a difference above 1 percentage point. The four-state rows give the share earned while only NSW was above A$300/MWh. [4]*
+### Why the average spread times average flow is not even the lossless answer
 
-Under this study's band definition, 6 of the 14 share checks differ by more than one percentage point, by up to 5.9 points. Under the v3 definition the largest difference is 0.35 points. The congestion-drivers four-state shares reproduce to within 0.02 points. Neither definition is wrong. A trader pricing a clipped swap spread needs the coupled intervals inside the energy band, because those intervals settle the swap. [4]
+Consider two five-minute transfers: 600 MW at A$10/MWh, then 60 MW at A$100/MWh. Each earns A$500 before losses. Pricing the mean 330 MW at the mean A$55/MWh for ten minutes gives A$3,025, not A$1,000. This is not a transmission-loss error. It arises because the wider spread occurred when fewer megawatts crossed. If the widest spread instead accompanied the largest flow, the error would change sign.
 
-**Exhibit 2. Unit cash tracks the clipped spread on VICNSW and the cap-cap spread on QLDNSW and VICSA**
+**Exhibit 1. Four calculations on the same clock**
 
-| Direction | Published unit cash | Recomputed | Realised ÷ clearing | r with clipped spread | r with cap-cap spread |
-| --- | --- | --- | --- | --- | --- |
-| VICNSW | A$25,642 | A$25,642 | 1.04 | 0.60 | 0.13 |
-| NSWVIC | A$3,787 | A$3,787 | 1.77 | 0.42 | -0.07 |
-| QLDNSW | A$28,222 | A$28,222 | 1.54 | 0.61 | 0.80 |
-| NSWQLD | A$12,201 | A$12,200 | 1.04 | 0.85 | 0.67 |
-| VICSA | A$22,418 | A$22,418 | 1.40 | 0.24 | 0.82 |
-| SAVIC | A$6,263 | A$6,263 | 1.04 | 0.50 | -0.47 |
-| TASVIC | A$20,577 | A$20,577 | n/a | n/a | n/a |
-| VICTAS | A$35,301 | A$35,301 | n/a | n/a | n/a |
-
-*Mean quarterly gross unit cash, 19 quarters, October 2021 to June 2026. Basslink rows are notional, 500 units on metered flow. Realised ÷ clearing is settled payout divided by the auction clearing price over 150 tranche rows. Correlations are quarterly, unit cash against each spread leg, from the v3 hedge evidence. [4] [5]*
-
-Auction clearing prices sat below settled payouts in every direction. The ratio of realised payout to clearing price ranged from 1.04 to 1.77. VICNSW unit cash moved with the clipped energy spread (r = 0.60) and barely with the cap-cap spread (r = 0.13). VICSA shows the reverse, r = 0.82 with the cap-cap spread and 0.24 with the clipped spread. QLDNSW cash moved with both legs, r = 0.80 with the cap-cap spread and 0.61 with the clipped spread. [4]
-
-**Exhibit 3. Earlier cap hedges and the block model missed by thousands of dollars per unit**
-
-| Direction | Cash only | Destination cap | Cap difference | Block model | Prior tranche price | 80% interval coverage |
-| --- | --- | --- | --- | --- | --- | --- |
-| VICNSW | A$9,991 | A$12,801 | A$13,134 | A$11,933 | A$5,685 | 42.5% |
-| NSWVIC | A$3,732 | A$3,417 | A$3,973 | A$2,962 | A$2,629 | 34.2% |
-| QLDNSW | A$18,722 | A$14,543 | A$15,134 | A$22,386 | A$16,773 | 26.0% |
-| NSWQLD | A$9,374 | A$7,991 | A$7,921 | A$7,322 | A$4,045 | 41.1% |
-| VICSA | A$12,790 | A$9,274 | A$6,680 | A$12,020 | A$12,523 | 53.4% |
-| SAVIC | A$3,881 | A$3,666 | A$3,381 | A$4,117 | A$2,681 | 9.6% |
-
-*Mean absolute residual in A$ per unit over 10 held-out quarters, 2024Q1 to 2026Q2. Hedge sizes were fitted on earlier quarters only. Block-model rows cover 438 auction-direction observations in 11 delivery quarters. [6] [7]*
-
-The cap-difference hedge cut the QLDNSW residual from A$18,722 to A$15,134 per unit and raised the VICNSW residual from A$9,991 to A$13,134. The block model's nominal 80% interval held 34.5% of settled payouts. The prior tranche price missed by A$7,389 on average against A$10,123 for the model. The dispatch replay passed its price and flow gate in 2 of 12 cases, so counterfactual dispatch was not available to this study. [6] [7] [8]
-
-Those results left three questions open. Which observable regional conditions separate a high-value quarter from a low one? How much of the swap spread and of SRA cash belongs to the cap band that a cap-cap spread can strip? What remains after stripping it? The repository holds no ASX futures, cap or swap prices, so this study values states historically and does not mark them against forward prices. [9]
-
-## How residue is earned in the energy and cap bands
-
-Each five-minute interval belongs to the cap band if either regional price exceeded A$300/MWh and to the energy band otherwise. Within each band the residue splits into four parts. Frequency is the share of all intervals in which the destination price exceeded the origin price by more than A$1/MWh while energy flowed towards the destination. Severity is the mean spread in those intervals. Volume is the mean flow in those intervals. Losses and other differences are the gap between the lossless product of spread and flow and the settled cash. [10] [9]
-
-**Exhibit 4. A few cap-band intervals earn half the residue on QLDNSW and VICSA**
-
-| Direction | Period | Energy freq. | Energy severity | Energy volume | Energy loss share | Cap freq. | Cap severity | Cap volume | Cap loss share | Cap share of cash | Unit cash per quarter |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| VICNSW | Full window | 61.7% | 41.0 | 574 | 8.5% | 2.49% | 333 | 552 | 7.4% | 14.2% | A$25,642 |
-| VICNSW | 2022 only | 59.8% | 56.6 | 561 | 7.3% | 9.60% | 148 | 604 | 10.2% | 26.8% | A$39,267 |
-| VICNSW | Excluding 2022 | 62.3% | 37.0 | 577 | 8.9% | 0.60% | 1,122 | 331 | 2.8% | 8.2% | A$22,008 |
-| NSWVIC | Full window | 12.8% | 34.0 | 358 | 6.0% | 1.22% | 142 | 288 | 11.0% | 33.5% | A$3,787 |
-| NSWVIC | 2022 only | 11.1% | 18.1 | 332 | 27.5% | 4.04% | 68 | 273 | 27.7% | 54.4% | A$2,248 |
-| NSWVIC | Excluding 2022 | 13.2% | 37.5 | 364 | 3.3% | 0.47% | 314 | 322 | 5.4% | 30.5% | A$4,198 |
-| QLDNSW | Full window | 46.1% | 24.4 | 604 | 14.2% | 2.61% | 403 | 733 | 7.2% | 54.1% | A$28,222 |
-| QLDNSW | 2022 only | 33.5% | 25.8 | 568 | 21.3% | 9.20% | 93 | 688 | 19.8% | 49.6% | A$18,296 |
-| QLDNSW | Excluding 2022 | 49.5% | 24.2 | 611 | 12.8% | 0.85% | 1,295 | 865 | 5.0% | 54.8% | A$30,869 |
-| NSWQLD | Full window | 25.3% | 20.8 | 274 | 21.7% | 1.38% | 644 | 175 | 4.2% | 53.4% | A$12,200 |
-| NSWQLD | 2022 only | 28.0% | 24.7 | 252 | 28.5% | 4.61% | 523 | 142 | 6.2% | 69.2% | A$19,944 |
-| NSWQLD | Excluding 2022 | 24.6% | 19.7 | 281 | 19.4% | 0.52% | 929 | 252 | 2.6% | 45.1% | A$10,136 |
-| VICSA | Full window | 39.9% | 24.7 | 362 | 17.4% | 3.73% | 506 | 308 | 3.3% | 59.1% | A$22,418 |
-| VICSA | 2022 only | 34.5% | 24.7 | 340 | 24.5% | 9.71% | 262 | 296 | 7.9% | 70.0% | A$21,506 |
-| VICSA | Excluding 2022 | 41.4% | 24.7 | 367 | 16.0% | 2.13% | 801 | 321 | 1.8% | 56.4% | A$22,661 |
-| SAVIC | Full window | 23.3% | 27.9 | 266 | 9.5% | 1.27% | 153 | 230 | 23.1% | 18.9% | A$6,263 |
-| SAVIC | 2022 only | 26.8% | 40.5 | 243 | 10.5% | 4.78% | 74 | 231 | 31.3% | 20.0% | A$9,660 |
-| SAVIC | Excluding 2022 | 22.4% | 23.9 | 273 | 9.1% | 0.33% | 457 | 226 | 18.0% | 18.4% | A$5,357 |
-
-*Frequency is separated intervals over all intervals. Severity is A$/MWh and volume is MW, both over separated intervals. Loss share is one minus settled cash over lossless residue. Unit cash is the mean per quarter. October 2021 to June 2026, 499,392 intervals per direction. 2022 has four quarters. [11] [10]*
-
-QLDNSW separated in the cap band in 2.61% of intervals, yet those intervals earned 54.1% of its cash. VICSA earned 59.1% of its cash the same way. VICNSW is an energy-band route. Outside 2022 it separated in 62.3% of intervals at a mean A$37.0/MWh and earned 91.8% of its cash below the cap strike. 2022 changes the picture. VICNSW cap-band frequency rose from 0.60% to 9.60% and its cap share rose to 26.8%. Cap-band severity was lower in 2022 than in other years on every route. The administered price cap does not explain most of that. It applied only in June 2022, at A$300, and a price held at exactly A$300 falls in the energy band under the above-A$300 rule. In 2022Q3, with no cap in force, cap-band severity was as low, at A$75/MWh on QLDNSW, A$91/MWh on VICNSW, A$296/MWh on VICSA. [11] [12] [10]
-
-![Exhibit 5. Quarterly unit cash split at the cap strike](figures/exhibit-01.png)
-
-*Exhibit 5. Quarterly unit cash split at the cap strike. Gross A$ per unit by quarter, October 2021 to June 2026, 19 quarters. Bars stack the energy band and the cap band. [13] [10]*
-
-**Exhibit 6. Stripping the cap-cap leg leaves the clipped spread and the energy-band cash**
-
-| Direction | Period | Swap spread | Clipped spread | Cap-cap spread | Destination cap payout | Origin cap payout | Energy-band share of cash |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| VICNSW | Full window | 39.03 | 28.62 | 10.41 | 18.91 | 8.51 | 85.8% |
-| VICNSW | 2022 only | 48.65 | 40.86 | 7.79 | 24.59 | 16.80 | 73.2% |
-| VICNSW | Excluding 2022 | 36.46 | 25.35 | 11.10 | 17.40 | 6.29 | 91.8% |
-| NSWVIC | Full window | -39.03 | -28.62 | -10.41 | 8.51 | 18.91 | 66.5% |
-| NSWVIC | 2022 only | -48.65 | -40.86 | -7.79 | 16.80 | 24.59 | 45.6% |
-| NSWVIC | Excluding 2022 | -36.46 | -25.35 | -11.10 | 6.29 | 17.40 | 69.5% |
-| QLDNSW | Full window | 3.42 | 4.57 | -1.14 | 18.91 | 20.05 | 45.9% |
-| QLDNSW | 2022 only | -22.43 | 1.76 | -24.19 | 24.59 | 48.78 | 50.4% |
-| QLDNSW | Excluding 2022 | 10.32 | 5.31 | 5.00 | 17.40 | 12.40 | 45.2% |
-| NSWQLD | Full window | -3.42 | -4.57 | 1.14 | 20.05 | 18.91 | 46.6% |
-| NSWQLD | 2022 only | 22.43 | -1.76 | 24.19 | 48.78 | 24.59 | 30.8% |
-| NSWQLD | Excluding 2022 | -10.32 | -5.31 | -5.00 | 12.40 | 17.40 | 54.9% |
-| VICSA | Full window | 20.19 | 4.27 | 15.92 | 24.43 | 8.51 | 40.9% |
-| VICSA | 2022 only | 21.83 | -0.87 | 22.71 | 39.51 | 16.80 | 30.0% |
-| VICSA | Excluding 2022 | 19.75 | 5.64 | 14.11 | 20.40 | 6.29 | 43.6% |
-| SAVIC | Full window | -20.19 | -4.27 | -15.92 | 8.51 | 24.43 | 81.1% |
-| SAVIC | 2022 only | -21.83 | 0.87 | -22.71 | 16.80 | 39.51 | 80.0% |
-| SAVIC | Excluding 2022 | -19.75 | -5.64 | -14.11 | 6.29 | 20.40 | 81.6% |
-
-*Interval-weighted mean A$/MWh, destination minus origin. Swap = clipped + cap-cap holds to 1.8e-12 A$/MWh in all 152 direction-quarters. Cap payouts are mean max(P - 300, 0) in each region. October 2021 to June 2026. [11] [10]*
-
-The identity matters for trading because each leg has a market. A long swap spread equals a long clipped spread plus a long cap-cap spread on the same intervals. On QLDNSW the full-window swap spread of A$3.42/MWh split into A$4.57 clipped and -A$1.14 cap-cap. Both regions carried cap payouts, so the cap-cap spread is a small difference of two large numbers. NSW paid A$18.91/MWh and Queensland A$20.05/MWh. Selling the cap-cap spread removes the capacity leg from the swap. It does not remove it from the SRA, because the SRA earns cap-band cash only when flow continues towards the destination during the event. [11]
-
-![Exhibit 7. The cap-cap leg carries the large quarterly moves on QLDNSW](figures/exhibit-02.png)
-
-*Exhibit 7. The cap-cap leg carries the large quarterly moves on QLDNSW. Quarterly interval-weighted spreads, destination minus origin, October 2021 to June 2026. Solid and dashed lines add to the swap spread. [13] [10]*
-
-## The regional stack as observed
-
-The dispatch stage records availability and cleared output for every registered unit by hour. The registry maps each unit to its region, fuel and trading participant on each date. Regional operational demand is generator output less scheduled load plus net imports. Its error against the drivers panel averaged 0.45% from September 2023. [14] [15] [16]
-
-![Exhibit 8. Battery availability rose from near zero to more than 1,000 MW in NSW and Queensland](figures/exhibit-03.png)
-
-*Exhibit 8. Battery availability rose from near zero to more than 1,000 MW in NSW and Queensland. Hour-weighted mean available MW by fuel and quarter, base case, October 2021 to June 2026. Battery is discharge availability. [17] [14]*
-
-**Exhibit 9. Midday coal output fell and evening battery output rose between 2022 and the last four quarters**
-
-| Region | Block | Period | Black coal | Brown coal | Gas | Hydro | Wind | Solar | Battery | Demand | A$300 margin |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NSW | evening | 2022 | 6,267 | 0 | 493 | 768 | 646 | 284 | 1 | 8,922 | 1,489 |
-| NSW | evening | Last four quarters | 5,942 | 0 | 329 | 581 | 880 | 531 | 214 | 9,094 | 2,417 |
-| NSW | midday | 2022 | 4,426 | 0 | 150 | -14 | 526 | 1,440 | -6 | 7,037 | 4,459 |
-| NSW | midday | Last four quarters | 3,303 | 0 | 32 | -208 | 710 | 2,494 | -253 | 6,397 | 6,540 |
-| NSW | overnight | 2022 | 5,218 | 0 | 240 | 298 | 698 | 360 | -2 | 7,394 | 3,139 |
-| NSW | overnight | Last four quarters | 4,886 | 0 | 69 | 178 | 886 | 668 | -22 | 7,350 | 3,898 |
-| QLD | evening | 2022 | 5,474 | 0 | 1,062 | 328 | 207 | 196 | 10 | 7,230 | 694 |
-| QLD | evening | Last four quarters | 5,413 | 0 | 776 | 385 | 707 | 348 | 362 | 7,678 | 1,854 |
-| QLD | midday | 2022 | 4,390 | 0 | 294 | -211 | 131 | 1,162 | -11 | 5,377 | 3,018 |
-| QLD | midday | Last four quarters | 3,688 | 0 | 146 | -308 | 343 | 1,999 | -368 | 5,168 | 4,113 |
-| QLD | overnight | 2022 | 4,956 | 0 | 462 | 47 | 253 | 302 | -1 | 5,830 | 2,092 |
-| QLD | overnight | Last four quarters | 4,700 | 0 | 274 | 79 | 807 | 557 | -47 | 6,065 | 2,785 |
-| SA | evening | 2022 | 0 | 0 | 654 | 0 | 760 | 65 | 1 | 1,619 | -36 |
-| SA | evening | Last four quarters | 0 | 0 | 468 | 0 | 877 | 73 | 87 | 1,612 | 494 |
-| SA | midday | 2022 | 0 | 0 | 258 | 0 | 558 | 212 | -21 | 951 | 528 |
-| SA | midday | Last four quarters | 0 | 0 | 160 | 0 | 562 | 196 | -171 | 825 | 1,072 |
-| SA | overnight | 2022 | 0 | 0 | 417 | 0 | 805 | 43 | -7 | 1,368 | 183 |
-| SA | overnight | Last four quarters | 0 | 0 | 288 | 0 | 934 | 45 | -5 | 1,398 | 594 |
-| TAS | evening | 2022 | 0 | 0 | 23 | 1,156 | 145 | 0 | 0 | 1,276 | 96 |
-| TAS | evening | Last four quarters | 0 | 0 | 15 | 948 | 173 | 0 | 0 | 1,127 | 347 |
-| TAS | midday | 2022 | 0 | 0 | 7 | 783 | 138 | 0 | 0 | 1,125 | 438 |
-| TAS | midday | Last four quarters | 0 | 0 | 11 | 655 | 170 | 0 | 0 | 946 | 472 |
-| TAS | overnight | 2022 | 0 | 0 | 9 | 928 | 132 | 0 | 0 | 1,139 | 461 |
-| TAS | overnight | Last four quarters | 0 | 0 | 12 | 798 | 166 | 0 | 0 | 1,008 | 446 |
-| VIC | evening | 2022 | 0 | 3,808 | 521 | 715 | 1,036 | 108 | 24 | 5,735 | 1,515 |
-| VIC | evening | Last four quarters | 0 | 3,682 | 229 | 498 | 1,542 | 190 | 234 | 5,984 | 2,607 |
-| VIC | midday | 2022 | 0 | 3,339 | 82 | 128 | 836 | 422 | -43 | 4,488 | 2,992 |
-| VIC | midday | Last four quarters | 0 | 2,881 | 43 | 51 | 1,082 | 670 | -334 | 4,220 | 4,232 |
-| VIC | overnight | 2022 | 0 | 3,711 | 160 | 330 | 974 | 105 | -6 | 4,705 | 2,598 |
-| VIC | overnight | Last four quarters | 0 | 3,500 | 86 | 235 | 1,463 | 175 | -11 | 4,903 | 3,315 |
-
-*Mean cleared MW by fuel, operational demand and the assumed A$300 margin (MW offered below A$300 less demand). 2022 is four quarters. The last four quarters are 2025Q3 to 2026Q2. Battery output is net of charging. [14]*
-
-**Exhibit 10. Hydro sets the evening price more often than gas in every mainland region**
-
-| Region | Block | VRE | Battery | Black coal | Brown coal | Gas | Hydro | Import | Liquid | Local share |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NSW | evening | 2.0% | 17.3% | 25.1% | 1.4% | 15.4% | 35.8% | 1.5% | 0.6% | 39.2% |
-| NSW | midday | 23.4% | 16.7% | 38.7% | 5.9% | 2.3% | 11.4% | 0.9% | 0.1% | 45.9% |
-| NSW | overnight | 4.5% | 10.7% | 49.3% | 2.7% | 7.3% | 23.4% | 1.3% | 0.1% | 46.5% |
-| QLD | evening | 1.2% | 17.3% | 27.8% | 0.8% | 19.7% | 30.7% | 1.1% | 0.6% | 53.6% |
-| QLD | midday | 38.0% | 14.3% | 34.9% | 2.9% | 2.0% | 7.3% | 0.4% | 0.0% | 67.2% |
-| QLD | overnight | 7.7% | 10.3% | 51.7% | 1.7% | 7.9% | 19.0% | 1.0% | 0.1% | 50.0% |
-| SA | evening | 11.6% | 19.2% | 10.3% | 6.0% | 19.6% | 27.4% | 2.4% | 2.6% | 32.2% |
-| SA | midday | 46.4% | 20.3% | 9.2% | 9.0% | 5.1% | 7.3% | 1.4% | 0.7% | 44.7% |
-| SA | overnight | 15.4% | 14.3% | 20.3% | 11.8% | 14.2% | 19.6% | 2.4% | 1.3% | 28.3% |
-| TAS | evening | 0.8% | 7.3% | 4.0% | 1.5% | 2.6% | 68.4% | 12.8% | 0.1% | 63.7% |
-| TAS | midday | 4.4% | 7.5% | 3.5% | 2.4% | 0.7% | 70.8% | 8.6% | 0.0% | 71.5% |
-| TAS | overnight | 1.5% | 7.1% | 5.8% | 2.6% | 1.6% | 66.6% | 12.2% | 0.1% | 63.6% |
-| VIC | evening | 7.3% | 18.3% | 12.5% | 8.9% | 14.2% | 33.8% | 3.1% | 0.8% | 40.4% |
-| VIC | midday | 37.4% | 18.2% | 13.2% | 14.5% | 2.9% | 10.8% | 2.2% | 0.1% | 55.9% |
-| VIC | overnight | 12.4% | 12.3% | 22.6% | 17.2% | 8.1% | 23.2% | 2.9% | 0.3% | 45.1% |
-
-*NEMDE price-setter weight by technology, weighted by each setter's price increase, October 2021 to June 2026. Setters may sit in another region. Import means an interconnector set the price. Local is the share of weight from units in the priced region. [14]*
-
-NEMDE often names a unit outside the priced region as the setter. In the NSW evening only 39.2% of setter weight came from NSW units. A remote setter means the priced region was coupled to at least one neighbour in that interval. It does not mean no residue accrued. NSW has two interconnectors and can be coupled to Queensland while VNI binds. In 2025, 46.7% of VICNSW residue and 44.6% of QLDNSW residue accrued in intervals whose NSW setter weight was entirely remote. The local share therefore measures coupling of the priced region, not separation on a given border. [14] [18]
-
-![Exhibit 11. Batteries became the most frequent price setter in every mainland region by 2026Q2](figures/exhibit-04.png)
-
-*Exhibit 11. Batteries became the most frequent price setter in every mainland region by 2026Q2. Battery share of NEMDE setter weight, hour-weighted across blocks, October 2021 to June 2026. As in the NEMDE convention, energy prices that NEMDE set through FCAS co-optimisation are included. [17]*
-
-The battery share of NSW setter weight rose from 3.0% in 2021Q4 to 50.4% in 2026Q2. Queensland moved from 2.4% to 49.2%. A battery offers stored energy at a price that reflects what its operator expects to earn later in the day. A battery setter therefore links a midday or overnight price to the expected evening price. The assumed stack has no battery tier, and the merit-order section below shows what that costs. [17]
-
-These shares follow the NEMDE price-setter convention. A record whose DispatchedMarket is an FCAS market (R6SE, L60S and similar) is an energy price set through FCAS co-optimisation, and it counts towards its unit's technology. Counting energy-offer records only, the NSW battery share rose from 0.9% to 46.4% and the Queensland share from 0.6% to 44.8%. The rise survives. The early level is mostly FCAS-linked. [17]
-
-## Fuel and certificate costs
-
-Gas is the most expensive hedged tier of the assumed evening stack and the reference cost for hydro in the evening. Observed evening setters are more often hydro than gas, as the previous chapter shows. The study uses the daily ex-ante price at the Sydney, Brisbane and Adelaide STTM hubs and the 6 am Victorian DWGM price, which also stands for Tasmania. A heat rate of 10 GJ/MWh turns each into an offer cost. [19] [9]
-
-![Exhibit 12. Gas prices spiked in mid-2022 and traded in a narrower range from 2023](figures/exhibit-05.png)
-
-*Exhibit 12. Gas prices spiked in mid-2022 and traded in a narrower range from 2023. Daily hub prices, 2021-10-01 to 2026-06-30, 1,734 days per hub. Red bands mark the market suspension and the coal and gas price-cap events. [19] [12]*
-
-**Exhibit 13. Regional offer costs that the assumed stack uses**
-
-| Year | Region | Gas A$/GJ | Gap to DWGM | Gas cost | Hydro evening | Hydro other | Coal | VRE | Coal min-load |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | NSW | 10.65 | 0.63 | 106.5 | 95.9 | 90 | 80 | -42.4 | -43.4 |
-| 2021 | QLD | 10.91 | 0.89 | 109.1 | 98.2 | 80 | 70 | -42.4 | -43.4 |
-| 2021 | VIC | 10.02 | 0.00 | 100.2 | 90.2 | 60 | 50 | -42.4 | -43.4 |
-| 2021 | SA | 10.67 | 0.64 | 106.7 | 96.0 | 60 | n/a | -42.4 | -43.4 |
-| 2021 | TAS | 10.02 | 0.00 | 100.2 | 90.2 | 60 | n/a | -42.4 | -43.4 |
-| 2022 | NSW | 20.90 | 0.84 | 209.0 | 188.1 | 90 | 80 (120) | -54.7 | -55.7 |
-| 2022 | QLD | 20.74 | 0.68 | 207.4 | 186.7 | 80 | 70 (95) | -54.7 | -55.7 |
-| 2022 | VIC | 20.06 | 0.00 | 200.6 | 180.6 | 60 | 50 (50) | -54.7 | -55.7 |
-| 2022 | SA | 21.64 | 1.58 | 216.4 | 194.8 | 60 | n/a | -54.7 | -55.7 |
-| 2022 | TAS | 20.06 | 0.00 | 200.6 | 180.6 | 60 | n/a | -54.7 | -55.7 |
-| 2023 | NSW | 11.99 | 0.47 | 119.9 | 107.9 | 90 | 80 | -51.2 | -52.2 |
-| 2023 | QLD | 11.89 | 0.38 | 118.9 | 107.0 | 80 | 70 | -51.2 | -52.2 |
-| 2023 | VIC | 11.52 | 0.00 | 115.2 | 103.6 | 60 | 50 | -51.2 | -52.2 |
-| 2023 | SA | 12.48 | 0.96 | 124.8 | 112.3 | 60 | n/a | -51.2 | -52.2 |
-| 2023 | TAS | 11.52 | 0.00 | 115.2 | 103.6 | 60 | n/a | -51.2 | -52.2 |
-| 2024 | NSW | 12.97 | 0.69 | 129.7 | 116.7 | 90 | 80 | -41.5 | -42.5 |
-| 2024 | QLD | 13.20 | 0.92 | 132.0 | 118.8 | 80 | 70 | -41.5 | -42.5 |
-| 2024 | VIC | 12.28 | 0.00 | 122.8 | 110.5 | 60 | 50 | -41.5 | -42.5 |
-| 2024 | SA | 12.96 | 0.68 | 129.6 | 116.6 | 60 | n/a | -41.5 | -42.5 |
-| 2024 | TAS | 12.28 | 0.00 | 122.8 | 110.5 | 60 | n/a | -41.5 | -42.5 |
-| 2025 | NSW | 12.87 | 0.89 | 128.7 | 115.8 | 90 | 80 | -14.0 | -15.0 |
-| 2025 | QLD | 12.94 | 0.97 | 129.4 | 116.5 | 80 | 70 | -14.0 | -15.0 |
-| 2025 | VIC | 11.98 | 0.00 | 119.8 | 107.8 | 60 | 50 | -14.0 | -15.0 |
-| 2025 | SA | 13.00 | 1.02 | 130.0 | 117.0 | 60 | n/a | -14.0 | -15.0 |
-| 2025 | TAS | 11.98 | 0.00 | 119.8 | 107.8 | 60 | n/a | -14.0 | -15.0 |
-| 2026 | NSW | 9.93 | 0.48 | 99.3 | 89.3 | 90 | 80 | -5.0 | -6.0 |
-| 2026 | QLD | 9.94 | 0.49 | 99.4 | 89.4 | 80 | 70 | -5.0 | -6.0 |
-| 2026 | VIC | 9.44 | 0.00 | 94.4 | 85.0 | 60 | 50 | -5.0 | -6.0 |
-| 2026 | SA | 9.94 | 0.49 | 99.4 | 89.4 | 60 | n/a | -5.0 | -6.0 |
-| 2026 | TAS | 9.44 | 0.00 | 94.4 | 85.0 | 60 | n/a | -5.0 | -6.0 |
-
-*Annual means in A$/MWh except gas in A$/GJ. Gas cost is 10 × hub price. Evening hydro is 0.9 × gas cost. Other hydro is regional coal cost + A$10, using Victorian coal for SA and TAS. Coal costs are fixed, with the 2022 stress case in brackets. VRE is minus the LGC spot price. Coal minimum-load tier is 50% of available coal, offered A$1 below VRE. 2021 covers October to December and 2026 covers January to June. [20] [19] [21]*
-
-The Sydney gas cost averaged A$209.0/MWh in 2022 and A$128.7/MWh in 2025. Sydney traded A$0.89/GJ above the DWGM in 2025 and Brisbane A$0.97/GJ. Those gaps are small against the price of an evening cap event. This study did not test whether gas basis changes the direction of flow. At this size it mainly decides which regional peaker is cheaper when both regions need one. [20] [19]
-
-![Exhibit 14. Export coal fell back after 2022 and LGC prices collapsed from 2024](figures/exhibit-06.png)
-
-*Exhibit 14. Export coal fell back after 2022 and LGC prices collapsed from 2024. World Bank monthly Newcastle FOB price converted with the Federal Reserve monthly AUD rate, 2021-10 to 2026-06. LGC quarter-end spot from the CER, 2021Q4 to 2026Q2. [22] [21]*
-
-Export coal peaked at A$646/t in 2022-09. From December 2022 to June 2024 the NSW and Queensland price caps limited coal sold to domestic generators to A$125/t. The export price therefore overstates the domestic fuel cost in 2022 and 2023. The study holds coal cost fixed by region and tests 2022 with a stress case. The LGC fell from A$64.25 to A$2.90. A falling LGC raises the offer floor of wind and solar towards zero, which reduces the depth of negative midday prices. [22] [21] [12] [9]
-
-**Exhibit 15. Dated events that changed fuel costs, unit availability or market rules**
-
-| Date | Region | Type | Event |
-| --- | --- | --- | --- |
-| 2021-05-25 | QLD | unit outage | Callide C4 explosion forces the unit offline; the other Callide units trip. C4 stays out until 30 Aug 2024, so the outage spans the start of the study window. |
-| 2022-02-17 | NSW | closure change | Origin gives notice it may close Eraring (2,880 MW) as early as August 2025, seven years earlier than expected. |
-| 2022-04-01 | NSW | closure | AGL closes Liddell Unit 3, the first of Liddell's four units. |
-| 2022-06-12 | QLD;NSW;VIC;SA | market intervention | Administered price caps triggered in Queensland, New South Wales, Victoria and South Australia on 12 and 13 June 2022. |
-| 2022-06-15 | NEM | market suspension | AEMO suspends the spot market in all NEM regions. |
-| 2022-06-24 | NEM | market suspension | AEMO announces the formal end of the spot market suspension in all regions. |
-| 2022-10-31 | QLD | unit outage | Partial structural collapse of the Callide C3 cooling plant; C3 taken offline (ABC report of 1 Nov 2022 says the incident occurred on Monday). |
-| 2022-12-01 | QLD | coal price cap | In late December 2022 the Queensland Government directs state-owned coal generators to implement the A$125/t coal price cap. |
-| 2022-12-09 | NEM | price cap | Energy Price Relief Plan agreed by National Cabinet: temporary A$12/GJ gas price cap and A$125/t coal price caps in NSW and Queensland. |
-| 2022-12-22 | NSW | coal price cap | NSW Premier declares a coal market price emergency from 22 Dec 2022 to 30 Jun 2024, enabling A$125/t caps on coal for NSW power stations. |
-| 2022-12-23 | NSW | coal price cap | NSW Minister for Energy gazettes directions to coal mines and power stations implementing the coal price cap. |
-| 2022-12-23 | NEM | gas price cap | Competition and Consumer (Gas Market Emergency Price) Order 2022 takes effect for 12 months, capping new wholesale gas sales at A$12/GJ. |
-| 2023-04-28 | NSW | closure | AGL retires the remaining Liddell units; Liddell closes. |
-| 2023-07-11 | NEM | gas price cap | Mandatory Gas Market Code commences, carrying the A$12/GJ reasonable price cap forward. |
-| 2023-12-12 | NSW | coal price cap | NSW Minister revokes the existing coal directions and issues revised directions to coal mines and power stations for 2024. |
-| 2024-05-23 | NSW | closure change | NSW Government announces Origin will operate Eraring until August 2027 under an underwriting agreement. |
-| 2024-06-30 | NSW | coal price cap | NSW coal market price emergency and its coal price cap directions end. |
-| 2024-06-30 | QLD | coal price cap | The Energy Price Relief Plan coal price cap expires. |
-| 2024-08-30 | QLD | unit return | Callide C4 returns to service after the May 2021 failure. |
-| 2025-10-26 | QLD | unit outage | Lightning strike at Calvale switchyard trips Callide C4; the unit returns to service on 29 Oct 2025. |
-| 2026-01-20 | NSW | closure change | Origin advises AEMO it will operate Eraring until April 2029; the agreement requires closure by 30 Apr 2029. |
-
-*21 events transcribed from primary sources, 2021-05-25 to 2026-01-20. Each row links to its source in the evidence file. [12]*
-
-## Where the assumed merit order fails
-
-The assumed stack orders each region's available MW by the offer costs in the previous chapter. It meets regional demand from local units only, so the result is the price each region would set without trade. The marginal technology is the first tier whose cumulative availability meets demand after battery output. Comparing it with the NEMDE setter tests whether regional costs explain regional prices. [9] [23]
-
-**Exhibit 16. The coal minimum-load tier fixed midday in QLD and VIC and moved evenings by at most 2.6 pp**
-
-| Region | Block | Before tier | After tier | Change (pp) |
+| Direction | Product of quarterly means | Interval signed products | Forward, positive spread only | Positive ledger |
 | --- | --- | --- | --- | --- |
-| NSW | evening | 31.6% | 31.4% | -0.1 |
-| NSW | midday | 41.1% | 48.1% | 7.1 |
-| NSW | overnight | 48.0% | 48.7% | 0.8 |
-| QLD | evening | 26.6% | 26.6% | -0.0 |
-| QLD | midday | 34.5% | 59.6% | 25.1 |
-| QLD | overnight | 50.0% | 54.0% | 4.0 |
-| SA | evening | 20.3% | 20.3% | -0.0 |
-| SA | midday | 43.8% | 43.8% | -0.0 |
-| SA | overnight | 20.3% | 20.3% | -0.0 |
-| TAS | evening | 65.5% | 65.5% | 0.0 |
-| TAS | midday | 69.6% | 69.6% | -0.0 |
-| TAS | overnight | 65.2% | 65.2% | 0.0 |
-| VIC | evening | 26.2% | 28.9% | 2.6 |
-| VIC | midday | 23.9% | 44.0% | 20.1 |
-| VIC | overnight | 27.3% | 31.8% | 4.5 |
-
-*Share of NEMDE setter weight whose technology matches the assumed marginal technology, October 2021 to June 2026. The before column is the stack without a minimum-load tier. [24] [23]*
-
-Without a minimum-load tier, all coal offered at its fuel cost and VRE was almost never marginal at midday. Holding 50% of available coal below VRE lifted midday agreement in Queensland from 34.5% to 59.6% and in Victoria from 23.9% to 44.0%. Evening agreement stayed between 20.3% and 31.4% on the mainland. Tasmania agrees in about two thirds of intervals because hydro is both assumed and observed most of the time. [24]
-
-**Exhibit 17. When the stack expects gas in the evening, NEMDE more often names a hydro unit**
-
-| Region | Assumed | Weight | Coal | Gas | Hydro | Battery | VRE | Import, constraint or unregistered | Liquid | Mean price |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NSW | VRE | 0.9% | 32.8% | 0.3% | 5.1% | 17.3% | 43.6% | 0.8% | 0.0% | 15 |
-| NSW | black coal | 28.2% | 40.2% | 8.1% | 28.0% | 17.6% | 4.0% | 1.9% | 0.1% | 89 |
-| NSW | cap | 6.5% | 9.2% | 20.5% | 41.0% | 21.4% | 0.5% | 5.3% | 2.1% | 33,282 |
-| NSW | gas | 22.6% | 13.6% | 20.8% | 41.3% | 19.9% | 0.6% | 2.6% | 1.2% | 3,045 |
-| NSW | hydro | 41.7% | 26.8% | 16.9% | 37.8% | 15.0% | 0.7% | 2.4% | 0.4% | 183 |
-| QLD | black coal | 21.0% | 38.1% | 9.7% | 24.0% | 21.9% | 4.3% | 1.7% | 0.2% | 833 |
-| QLD | cap | 3.0% | 18.9% | 31.1% | 32.8% | 13.3% | 0.6% | 1.3% | 1.9% | 5,059 |
-| QLD | gas | 58.3% | 24.5% | 23.7% | 33.5% | 15.1% | 0.3% | 2.0% | 0.8% | 2,742 |
-| QLD | hydro | 17.7% | 32.5% | 16.1% | 28.7% | 19.8% | 0.5% | 2.0% | 0.3% | 2,953 |
-| VIC | VRE | 7.2% | 22.4% | 0.3% | 5.4% | 7.2% | 62.7% | 1.8% | 0.0% | -15 |
-| VIC | brown coal | 36.3% | 35.4% | 7.3% | 27.9% | 17.9% | 7.1% | 4.3% | 0.0% | 60 |
-| VIC | cap | 2.5% | 5.5% | 16.5% | 40.7% | 26.7% | 0.1% | 4.2% | 6.3% | 27,953 |
-| VIC | gas | 22.1% | 8.4% | 21.4% | 43.2% | 20.1% | 0.1% | 4.3% | 2.3% | 6,008 |
-| VIC | hydro | 31.9% | 15.5% | 19.9% | 39.7% | 19.4% | 0.5% | 4.4% | 0.5% | 1,132 |
-| SA | VRE | 19.5% | 17.8% | 3.7% | 12.5% | 14.0% | 49.8% | 2.2% | 0.0% | 26 |
-| SA | cap | 27.1% | 8.3% | 30.6% | 28.3% | 22.3% | 0.1% | 3.3% | 7.1% | 7,715 |
-| SA | gas | 53.4% | 19.7% | 19.9% | 32.4% | 19.5% | 3.5% | 3.8% | 1.2% | 678 |
-
-*Evening block, October 2021 to June 2026. Each row is one assumed marginal technology, and its columns give the observed setter mix. Weight is the share of the region's evening setter weight. Mean price in A$/MWh. [23]*
-
-Three failures stand out. First, batteries carry about a fifth of evening setter weight on the mainland, and the stack has no tier for them. Second, on evenings the stack assigns to gas, hydro units set the price more often than gas units in every mainland region. The stack prices evening hydro at 0.9 × the gas cost, so it always ranks hydro below gas. Hydro offers price stored water, and NEMDE often finds them at the margin. Third, SA agrees in only about one interval in five outside midday. Under half of SA setter weight comes from SA units, so a local stack describes the SA price poorly. Offer data, planned in the offer data plan, would replace assumed costs with offered prices. [23] [14] [25]
-
-## Natural against observed flow
-
-The natural direction of a border is from the region with the lower assumed marginal cost to the region with the higher one. Costs within A$5/MWh count as balanced. A day-block is consistent when the observed mean flow runs in the natural direction and counter-natural when it runs against it. The joint class names the origin and destination marginal technologies, for example gas>cap. In the evidence file, rows with joint class all are subtotals over classes and must not be added to the class rows. [26] [9]
-
-**Exhibit 18. Consistent day-blocks earn more than their share of residue on the NSW import routes**
-
-| Direction | Period | Consistent days | Consistent cash | Counter days | Counter cash | Balanced days | Balanced cash |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| VICNSW | Full window | 71.1% | 93.8% | 18.3% | 3.7% | 10.5% | 2.5% |
-| VICNSW | 2022 only | 71.8% | 90.0% | 20.5% | 5.6% | 7.8% | 4.4% |
-| VICNSW | Excluding 2022 | 71.0% | 95.6% | 17.8% | 2.8% | 11.3% | 1.6% |
-| NSWVIC | Full window | 71.1% | 49.1% | 18.3% | 26.0% | 10.5% | 24.9% |
-| NSWVIC | 2022 only | 71.8% | 57.7% | 20.5% | 38.7% | 7.8% | 3.6% |
-| NSWVIC | Excluding 2022 | 71.0% | 47.9% | 17.8% | 24.2% | 11.3% | 28.0% |
-| QLDNSW | Full window | 68.1% | 90.1% | 16.1% | 2.7% | 15.8% | 7.3% |
-| QLDNSW | 2022 only | 68.3% | 91.3% | 21.9% | 3.9% | 9.8% | 4.8% |
-| QLDNSW | Excluding 2022 | 68.0% | 89.9% | 14.5% | 2.5% | 17.5% | 7.7% |
-| NSWQLD | Full window | 68.1% | 81.0% | 16.1% | 9.3% | 15.8% | 9.6% |
-| NSWQLD | 2022 only | 68.3% | 74.2% | 21.9% | 16.6% | 9.8% | 9.2% |
-| NSWQLD | Excluding 2022 | 68.0% | 84.6% | 14.5% | 5.5% | 17.5% | 9.9% |
-| VICSA | Full window | 72.1% | 96.8% | 16.9% | 2.6% | 11.0% | 0.6% |
-| VICSA | 2022 only | 71.9% | 96.3% | 22.9% | 2.7% | 5.2% | 1.0% |
-| VICSA | Excluding 2022 | 72.1% | 96.9% | 15.3% | 2.6% | 12.6% | 0.5% |
-| SAVIC | Full window | 72.1% | 72.3% | 16.9% | 18.1% | 11.0% | 9.6% |
-| SAVIC | 2022 only | 71.9% | 65.0% | 22.9% | 29.1% | 5.2% | 5.9% |
-| SAVIC | Excluding 2022 | 72.1% | 75.8% | 15.3% | 12.9% | 12.6% | 11.3% |
-| TASVIC (notional) | Full window | 68.2% | 67.4% | 19.2% | 19.9% | 12.5% | 12.7% |
-| TASVIC (notional) | 2022 only | 67.9% | 77.4% | 17.5% | 15.7% | 14.6% | 7.0% |
-| TASVIC (notional) | Excluding 2022 | 68.3% | 64.6% | 19.7% | 21.1% | 12.0% | 14.3% |
-| VICTAS (notional) | Full window | 68.2% | 91.8% | 19.2% | 3.9% | 12.5% | 4.3% |
-| VICTAS (notional) | 2022 only | 67.9% | 90.7% | 17.5% | 4.3% | 14.6% | 5.0% |
-| VICTAS (notional) | Excluding 2022 | 68.3% | 92.1% | 19.7% | 3.8% | 12.0% | 4.1% |
-
-*Share of day-blocks and share of directional residue by relation, October 2021 to June 2026. A border's two directions share the same day-block classification, so their day-block shares match. [26]*
-
-On VICNSW, consistent day-blocks were 71.1% of the sample and earned 93.8% of the residue. Counter-natural day-blocks were 18.3% and earned 3.7%. QLDNSW shows the same pattern, 90.1% of cash from 68.1% of day-blocks. Part of this is mechanical. The fixed coal cost is A$80/MWh in NSW against A$50/MWh in Victoria, so the ranking usually points into NSW, the direction in which the import routes earn. The ranking still identifies the price setter poorly. NSWVIC is the exception. It earned 26.0% of its cash on counter-natural days, which were 18.3% of day-blocks. On most of those days the cost ranking pointed into NSW while flow ran from NSW to Victoria, and the NSWVIC pool still earned within the day-block. The ranking misses the battery and hydro offers that set evening prices, which may explain part of this. [26] [23]
-
-![Exhibit 19. Counter-natural days earn little on the NSW import routes and VICSA](figures/exhibit-07.png)
-
-*Exhibit 19. Counter-natural days earn little on the NSW import routes and VICSA. Counter-natural share of day-blocks and of residue by direction, October 2021 to June 2026. Basslink is notional. [26]*
-
-## What each regional state is worth
-
-A regional state is the pair of assumed marginal technologies on a day-block. The value of a state is the mean cash per unit earned on the historical day-blocks in that state, split at the cap strike, with its P10 to P90 range and the number of days behind it. Values are per day-block, so a quarter value multiplies them by the number of days in each state. [27] [28]
-
-**Exhibit 20. Scarce destination evenings are rare but pay far more per day-block than any other state**
-
-| Direction | Destination state | Day-blocks | Share of evenings | Energy band | Cap band | P10 to P90 | Cap-cap spread | Share of cash | Mean excluding 2022 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| QLDNSW | gas | 428 | 24.7% | A$31 | A$190 | A$0 to A$156 | 19.54 | 17.6% | A$264 |
-| QLDNSW | cap | 119 | 6.9% | A$57 | A$723 | A$11 to A$1,014 | 149.58 | 17.3% | A$907 |
-| QLDNSW | hydro | 793 | 45.8% | A$9 | A$7 | A$0 to A$27 | -50.89 | 2.3% | A$19 |
-| QLDNSW | black coal | 393 | 22.7% | A$4 | A$0 | A$0 to A$10 | -14.17 | 0.3% | A$4 |
-| VICNSW | hydro | 793 | 45.8% | A$47 | A$5 | A$1 to A$167 | 12.88 | 8.5% | A$50 |
-| VICNSW | gas | 428 | 24.7% | A$38 | A$27 | A$1 to A$173 | 95.80 | 5.7% | A$57 |
-| VICNSW | cap | 119 | 6.9% | A$30 | A$141 | A$2 to A$382 | 142.58 | 4.2% | A$160 |
-| VICNSW | black coal | 393 | 22.7% | A$42 | A$1 | A$0 to A$145 | -0.86 | 3.5% | A$40 |
-| VICSA | cap | 519 | 29.9% | A$46 | A$250 | A$7 to A$334 | 124.27 | 36.1% | A$356 |
-| VICSA | gas | 949 | 54.8% | A$7 | A$1 | A$0 to A$16 | -0.40 | 1.8% | A$9 |
-| VICSA | VRE | 265 | 15.3% | A$1 | A$0 | A$0 to A$2 | -0.08 | 0.1% | A$1 |
-
-*Evening day-blocks by the destination's assumed marginal technology, October 2021 to June 2026. Values are A$ per unit per day-block. Share of cash is of the direction's full-window residue across all blocks. [28]*
-
-On QLDNSW, NSW evenings assumed short of capacity occurred on 119 day-blocks, 6.9% of evenings. They earned A$723 per unit in the cap band on average and 17.3% of all QLDNSW residue. NSW gas evenings earned A$190 in the cap band, which shows that an assumed gas margin still carried real scarcity. A coal or hydro evening in NSW earned little in either band. [28]
-
-![Exhibit 21. Where each direction's residue came from, by destination state](figures/exhibit-08.png)
-
-*Exhibit 21. Where each direction's residue came from, by destination state. Share of full-window residue by the destination's assumed marginal technology, all blocks, October 2021 to June 2026. [28]*
-
-**Exhibit 22. The six most valuable joint states on April to June evenings**
-
-| Direction | Origin>destination | Days | Frequency | Energy band | Cap band | P10 to P90 | Swap | Clipped | Cap-cap | Representative day |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| QLDNSW | hydro>gas | 16 | 3.5% | A$60 | A$1,715 | A$11 to A$730 | 721.26 | 28.92 | 692.34 | 2024-05-22 |
-| QLDNSW | black coal>cap | 2 | 0.4% | A$153 | A$1,558 | A$562 to A$2,859 | 330.28 | 42.54 | 287.74 | 2024-05-20 |
-| QLDNSW | gas>cap | 52 | 11.4% | A$32 | A$965 | A$6 to A$619 | 218.96 | 11.99 | 206.97 | 2024-06-23 |
-| QLDNSW | hydro>cap | 8 | 1.8% | A$171 | A$207 | A$26 to A$864 | 84.32 | 45.52 | 38.80 | 2024-06-15 |
-| QLDNSW | black coal>gas | 14 | 3.1% | A$46 | A$157 | A$14 to A$131 | 51.00 | 15.26 | 35.74 | 2024-05-29 |
-| QLDNSW | gas>gas | 114 | 25.1% | A$20 | A$170 | A$0 to A$102 | 4.20 | 5.86 | -1.67 | 2023-06-01 |
-| VICNSW | brown coal>cap | 2 | 0.4% | A$138 | A$432 | A$119 to A$1,020 | 1,003.11 | 105.71 | 897.41 | 2025-06-06 |
-| VICNSW | VRE>gas | 1 | 0.2% | A$257 | A$0 | A$257 to A$257 | 151.77 | 151.77 | 0.00 | 2025-05-05 |
-| VICNSW | VRE>hydro | 4 | 0.9% | A$203 | A$0 | A$104 to A$273 | 89.55 | 89.55 | 0.00 | 2025-05-24 |
-| VICNSW | brown coal>gas | 21 | 4.6% | A$85 | A$95 | A$10 to A$508 | 323.65 | 74.64 | 249.01 | 2023-05-20 |
-| VICNSW | VRE>black coal | 4 | 0.9% | A$165 | A$0 | A$86 to A$242 | 62.87 | 62.87 | 0.00 | 2026-05-02 |
-| VICNSW | cap>cap | 13 | 2.9% | A$4 | A$126 | A$1 to A$306 | 65.44 | 6.63 | 58.80 | 2024-06-18 |
-
-*Q2 autumn evenings, five Q2 quarters 2022 to 2026. Values are A$ per unit per day-block. Spreads are A$/MWh. The representative day is nearest the class centre on regional margins, gas cost and demand. [27]*
-
-The P10 to P90 ranges are wide. Within a valuable state most days earn little and a few earn a great deal, so the mean depends on the tail. Several of the highest-value classes rest on fewer than twenty days. Treat their means as a description of what happened, not as an estimate of what a future day in the same state will pay. [27]
-
-## Portfolios, hedging and constraints
-
-A portfolio is the registered trading participant of each unit on each date. Retail load is the portfolio's small-customer share × regional demand × 0.45 for the mass market. Swaps sold are coal cover × available coal MW and caps sold are peaker cover × gas and hydro MW. The low, base and full hedge cases set those covers. They are sensitivities. The headline drivers remain the generation tables above. [29] [30] [15]
-
-**Exhibit 23. NSW gentailers run short in the base case and Queensland government generators run long**
-
-| Region | Portfolio | Available | Cleared | Retail load | Swaps (base) | Caps (base) | Net low | Net base | Net full |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NSW | AGL | 2,385 | 1,737 | 790 | 1,999 | 0 | 183 | -405 | -757 |
-| NSW | Alinta | 0 | 0 | 68 | 0 | 0 | -68 | -68 | -68 |
-| NSW | EnergyAustralia | 1,694 | 812 | 685 | 1,085 | 278 | 20 | -354 | -639 |
-| NSW | Origin | 2,917 | 1,667 | 925 | 1,759 | 487 | 361 | -253 | -726 |
-| NSW | Other | 3,400 | 2,515 | 0 | 812 | 10 | 2,819 | 2,578 | 2,431 |
-| NSW | Snowy Hydro | 2,904 | 188 | 485 | 0 | 2,164 | 688 | 255 | -466 |
-| QLD | AGL | 73 | -1 | 497 | 0 | 0 | -424 | -424 | -424 |
-| QLD | Alinta | 0 | 0 | 259 | 0 | 0 | -259 | -259 | -259 |
-| QLD | CS Energy | 2,957 | 2,099 | 0 | 2,324 | 0 | 1,317 | 633 | 223 |
-| QLD | EnergyAustralia | 0 | 0 | 114 | 0 | 0 | -114 | -114 | -114 |
-| QLD | Origin | 553 | 149 | 731 | 0 | 163 | -308 | -341 | -395 |
-| QLD | Other | 4,587 | 2,159 | 0 | 625 | 1,260 | 3,138 | 2,702 | 2,171 |
-| QLD | Snowy Hydro | 0 | 0 | 121 | 0 | 0 | -121 | -121 | -121 |
-| QLD | Stanwell | 2,908 | 2,122 | 0 | 2,175 | 0 | 1,373 | 733 | 350 |
-| SA | AGL | 680 | 226 | 218 | 0 | 273 | 244 | 189 | 98 |
-| SA | EnergyAustralia | 184 | 7 | 35 | 0 | 138 | 39 | 11 | -35 |
-| SA | Origin | 304 | 73 | 177 | 0 | 228 | -55 | -101 | -177 |
-| SA | Other | 1,948 | 902 | 0 | 0 | 261 | 1,739 | 1,687 | 1,600 |
-| SA | Snowy Hydro | 115 | 1 | 52 | 0 | 0 | 63 | 63 | 63 |
-| TAS | Other | 1,878 | 980 | 0 | 0 | 1,282 | 853 | 596 | 169 |
-| VIC | AGL | 2,549 | 1,704 | 519 | 1,578 | 422 | 579 | 30 | -389 |
-| VIC | Alinta | 1,230 | 985 | 102 | 928 | 56 | 428 | 143 | -39 |
-| VIC | EnergyAustralia | 1,492 | 985 | 319 | 873 | 328 | 295 | -28 | -291 |
-| VIC | Origin | 412 | 72 | 410 | 0 | 308 | -245 | -307 | -410 |
-| VIC | Other | 2,776 | 1,494 | 0 | 0 | 0 | 2,776 | 2,776 | 2,776 |
-| VIC | Snowy Hydro | 1,667 | 181 | 290 | 0 | 1,250 | 376 | 126 | -290 |
-
-*Hour-weighted mean MW, 2025Q3 to 2026Q2. Hedge cases: low 60% swaps and 60% caps, base 85% swaps and 75% caps, full 100% swaps and 100% caps. Net = available - retail load - swaps - caps. CleanCo assets sit in Other because AEMO lists CleanCo as participant. [31] [29]*
-
-**Exhibit 24. Revealed cover compares output in cheap hours with retail load**
-
-| Region | Portfolio | Median 2022 | Median excluding 2022 | Low-price hours | Mean retail load MW |
-| --- | --- | --- | --- | --- | --- |
-| NSW | AGL | 3.57 | 1.92 | 20.3% | 666 |
-| NSW | Alinta | 0.00 | 0.00 | 20.3% | 70 |
-| NSW | EnergyAustralia | 0.64 | 0.72 | 20.3% | 649 |
-| NSW | Origin | 0.80 | 1.30 | 20.3% | 787 |
-| NSW | Snowy Hydro | -0.69 | -0.35 | 20.3% | 327 |
-| QLD | AGL | 0.27 | -0.03 | 24.9% | 422 |
-| QLD | Alinta | 0.00 | 0.00 | 24.9% | 218 |
-| QLD | EnergyAustralia | 0.00 | 0.00 | 24.9% | 101 |
-| QLD | Origin | 0.11 | 0.07 | 24.9% | 626 |
-| QLD | Snowy Hydro | 0.00 | 0.00 | 24.9% | 74 |
-| SA | AGL | 1.37 | 1.05 | 42.5% | 179 |
-| SA | Origin | 0.71 | 0.07 | 42.5% | 140 |
-| VIC | AGL | 3.98 | 3.48 | 44.5% | 444 |
-| VIC | Alinta | 10.35 | 10.90 | 44.5% | 84 |
-| VIC | EnergyAustralia | 3.23 | 2.93 | 44.5% | 286 |
-| VIC | Origin | 0.00 | 0.00 | 44.5% | 336 |
-| VIC | Snowy Hydro | 0.07 | 0.04 | 44.5% | 254 |
-
-*Median quarterly ratio of cleared MW in hours with regional price below A$50/MWh to estimated retail load, October 2021 to June 2026. Values above one mean the portfolio generated more than its retail load when energy was cheap. [32]*
-
-Revealed cover uses only observed output. AGL and EnergyAustralia in Victoria generated about three times their estimated retail load in cheap hours. Origin in Victoria and Queensland generated almost none of its load in those hours and must buy the rest from the pool or from contracts. Snowy Hydro pumped in cheap NSW hours, so its ratio is below zero. These ratios are structural. They describe who needs to buy imported energy, not how each portfolio hedged. [32]
-
-**Exhibit 25. Who sits on both sides of each binding constraint family**
-
-| Direction | Band | Constraint | Family | Residue share | Largest generation shares | Destination net MW |
-| --- | --- | --- | --- | --- | --- | --- |
-| NSWQLD | cap | N>>NIL_33_34 | Thermal | 89.8% | Other 46%, AGL 27%, Origin 13% | AGL -424, Origin -341 |
-| NSWQLD | energy | N>>NIL_33_34 | Thermal | 57.7% | Other 46%, AGL 27%, Origin 13% | AGL -424, Origin -341 |
-| NSWVIC | cap | N^^V_CTMN_1 | Voltage Stability | 41.3% | Snowy Hydro 60%, Other 25%, Origin 10% | Snowy Hydro 126, Origin -307 |
-| NSWVIC | energy | N^^V_NIL_1 | Voltage Stability | 47.6% | Snowy Hydro 60%, Other 25%, Origin 10% | Snowy Hydro 126, Origin -307 |
-| QLDNSW | cap | QN+RAISE_NIL | FCAS / Frequency | 45.8% | No generator terms | n/a |
-| QLDNSW | cap | N>>NIL_85_86_S | Thermal | 16.8% | Other 100% | n/a |
-| QLDNSW | energy | QN+RAISE_NIL | FCAS / Frequency | 24.4% | No generator terms | n/a |
-| QLDNSW | energy | N>>NIL_964_84_S | Thermal | 20.8% | Other 100% | n/a |
-| SAVIC | cap | SV_550_TEST | not in atlas top list | 36.2% | Other 85%, Origin 15% | Origin -307 |
-| SAVIC | energy | S>>BDBU_TUTB_TUTB_1 | not in atlas top list | 12.5% | Other 91%, Origin 9% | Origin -307 |
-| VICNSW | cap | N>>NIL_1_7 | not in atlas top list | 29.7% | Other 53%, Snowy Hydro 37%, Origin 8% | Snowy Hydro 255, Origin -253 |
-| VICNSW | energy | V^^N_NIL_1 | Voltage Stability | 33.2% | Other 46%, Snowy Hydro 29%, AGL 13% | Snowy Hydro 255, AGL -405 |
-| VICSA | cap | VS_600_TEST | Other | 44.0% | Other 92%, Alinta 4%, AGL 3% | Alinta -24, AGL 189 |
-| VICSA | energy | VS_600_TEST | Other | 31.0% | Other 92%, Alinta 4%, AGL 3% | Alinta -24, AGL 189 |
-
-*Constraints ranked by directional residue in the intervals where each constraint set the limit, from the constraint data folders. When a constraint has no generator terms, the next constraint by residue is added. Family comes from the constraint atlas where it lists the constraint. 2024-09-01 to 2026-07-01. Residue share is of the direction's band residue. Portfolio shares weight each unit by |coefficient| × registered MW on the constraint's left-hand side. The last column is each named portfolio's base-case net position in MW in the destination region, 2025Q3 to 2026Q2. [33] [31]*
-
-The constraints that earn the most residue are dominated by generators outside the named gentailers. On VICNSW the V^^N_NIL_1 voltage stability equation earned a third of the energy-band residue in the atlas window. Its left-hand side is weighted towards Other (46%) and Snowy Hydro (29%) units. AGL holds 13% and ran a base-case NSW position of -405 MW. A portfolio with generation on a binding equation and a short retail position in the destination sits on both sides of the constraint. Its units enter the limit equation, and the destination price applies to its retail load. This study did not observe whether any portfolio dispatched to move a limit. On QLDNSW the largest equation is the QN+RAISE_NIL frequency constraint, which has no generator terms, so no portfolio sits on it. This study does not observe SRA holdings, so it cannot say whether exposed portfolios hold the matching units. [33] [31]
-
-**Exhibit 26. Short destination gentailers coincide with cap-band residue, through demand on QLDNSW and through time on VICSA**
-
-| Direction | Block | Position third | Mean net MW | Counter-natural share | Cap-band cash | Energy-band cash | Cap-cap spread | Cap separation freq. | In 2022 | 2024 on |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| QLDNSW | evening | short | -1,999 | 15.4% | A$251,042 | A$33,117 | -10.43 | 10.38% | 22.2% | 47.8% |
-| QLDNSW | evening | middle | -1,525 | 21.2% | A$107,545 | A$15,719 | -11.19 | 2.36% | 23.1% | 48.8% |
-| QLDNSW | evening | long | -1,140 | 16.9% | A$817 | A$10,203 | -12.58 | 0.07% | 17.9% | 61.0% |
-| VICNSW | evening | short | -1,999 | 15.1% | A$67,865 | A$59,702 | 51.58 | 11.05% | 22.2% | 47.8% |
-| VICNSW | evening | middle | -1,525 | 17.4% | A$15,732 | A$61,888 | 63.93 | 2.80% | 23.1% | 48.8% |
-| VICNSW | evening | long | -1,140 | 12.8% | A$2,154 | A$69,525 | 2.17 | 0.27% | 17.9% | 61.0% |
-| VICSA | evening | short | -206 | 11.1% | A$148,735 | A$27,009 | 74.64 | 16.78% | 36.7% | 24.4% |
-| VICSA | evening | middle | -7 | 19.8% | A$50,046 | A$14,278 | 36.35 | 3.75% | 20.5% | 53.3% |
-| VICSA | evening | long | 171 | 21.4% | A$688 | A$6,282 | 0.16 | 0.27% | 6.0% | 79.8% |
-
-*Evening day-blocks split into thirds by the destination region's summed gentailer net position (base case), October 2021 to June 2026. Cash is total residue per day-block in A$, not per unit. The year columns give each third's share of day-blocks in 2022 and from 2024. [34]*
-
-On QLDNSW evenings, the shortest third of NSW gentailer positions coincided with A$251,042 of cap-band residue per day-block. The longest third coincided with A$817. Retail load scales with regional demand, so on QLDNSW the short third is largely the high-demand third. On VICSA the thirds track time more than demand. 36.7% of the short third falls in 2022 and 79.8% of the long third falls from 2024, so the VICSA ranking mixes demand with changes in SA portfolios over the window. The table does not show that portfolio positions cause scarcity. It shows that on QLDNSW the days when NSW retailers are most exposed are the days that fill the import SRA. [34]
-
-## Valuing a quarter from regional states
-
-A quarter value is the sum over blocks and joint states of state frequency × mean state value × days in the quarter, using comparable days from the same season. With historical frequencies it reproduces the realised mean quarter to within 0.27%. The worked view raises the frequency of NSW evenings whose assumed margin is gas or cap by 50% and scales the other evening states down so frequencies still sum to one. [35] [36]
-
-**Exhibit 27. A more frequent NSW evening shortfall lifts QLDNSW through the cap band and barely moves VICNSW**
-
-| Direction | Season | Energy, historical | Cap, historical | Total, historical | Energy, shifted | Cap, shifted | Total, shifted | Change |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| QLDNSW | Q1 summer | A$6,606 | A$9,982 | A$16,588 | A$6,808 | A$13,757 | A$20,565 | 24.0% |
-| QLDNSW | Q2 autumn | A$17,711 | A$26,356 | A$44,067 | A$18,187 | A$36,561 | A$54,748 | 24.2% |
-| QLDNSW | Q3 winter | A$19,947 | A$13,327 | A$33,274 | A$20,604 | A$14,958 | A$35,562 | 6.9% |
-| QLDNSW | Q4 spring | A$8,930 | A$11,076 | A$20,006 | A$9,217 | A$12,222 | A$21,438 | 7.2% |
-| VICNSW | Q1 summer | A$15,424 | A$1,508 | A$16,932 | A$15,524 | A$2,055 | A$17,579 | 3.8% |
-| VICNSW | Q2 autumn | A$21,873 | A$7,372 | A$29,245 | A$21,408 | A$8,334 | A$29,742 | 1.7% |
-| VICNSW | Q3 winter | A$28,286 | A$2,626 | A$30,913 | A$27,802 | A$3,032 | A$30,834 | -0.3% |
-| VICNSW | Q4 spring | A$23,717 | A$2,858 | A$26,575 | A$23,791 | A$3,637 | A$27,428 | 3.2% |
-
-*A$ per unit per quarter. Historical uses observed state frequencies. Shifted applies the view. Each season averages four or five quarters, October 2021 to June 2026. QLDNSW April to June cap-band cash per unit was A$14,767 in 2022Q2, A$2,300 in 2023Q2, A$55,811 in 2024Q2, A$58,889 in 2025Q2, A$13 in 2026Q2. 2024Q2 and 2025Q2 supplied 87.0% of it, so the Q2 class means that the view scales rest mainly on those two quarters. [36] [35]*
-
-For QLDNSW in April to June, the view raises the quarter from A$44,067 to A$54,748 per unit. The cap band supplies 95.5% of the change. VICNSW moves from A$29,245 to A$29,742. VICNSW earns 91.8% of its cash in the energy band outside 2022, so a view on NSW evening scarcity moves it little. QLDNSW April to June cap-band cash per unit was A$14,767 in 2022Q2, A$2,300 in 2023Q2, A$55,811 in 2024Q2, A$58,889 in 2025Q2, A$13 in 2026Q2. 2024Q2 and 2025Q2 supplied 87.0% of it, so the Q2 class means that the view scales rest mainly on those two quarters. [36] [11] [13]
-
-**Exhibit 28. The same view moves the cap-cap spread more than the clipped spread**
-
-| Direction | Season | Swap, historical | Clipped, historical | Cap-cap, historical | Swap, shifted | Clipped, shifted | Cap-cap, shifted |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| QLDNSW | Q1 summer | -18.18 | -6.20 | -11.98 | -15.83 | -5.81 | -10.02 |
-| QLDNSW | Q2 autumn | 22.13 | 12.84 | 9.29 | 28.41 | 13.48 | 14.92 |
-| QLDNSW | Q3 winter | 12.79 | 14.19 | -1.40 | 15.36 | 15.00 | 0.37 |
-| QLDNSW | Q4 spring | -1.41 | -0.79 | -0.63 | -0.76 | -0.15 | -0.61 |
-| VICNSW | Q1 summer | 33.97 | 29.53 | 4.44 | 37.61 | 30.08 | 7.54 |
-| VICNSW | Q2 autumn | 42.74 | 21.39 | 21.35 | 50.45 | 21.39 | 29.06 |
-| VICNSW | Q3 winter | 23.62 | 23.02 | 0.60 | 24.04 | 22.74 | 1.30 |
-| VICNSW | Q4 spring | 52.65 | 39.37 | 13.28 | 54.46 | 40.05 | 14.40 |
-
-*Hour-weighted quarter mean A$/MWh, destination minus origin, under historical and shifted state frequencies. [36]*
-
-![Exhibit 29. Where the shifted view adds value](figures/exhibit-09.png)
-
-*Exhibit 29. Where the shifted view adds value. Shifted minus historical quarter value per unit by band. Seasons Q1 to Q4. [36]*
-
-A trader who wants the energy-band value alone holds the SRA and sells the cap-cap spread, short the destination cap and long the origin cap. Per MWh the hedge pays the destination price above A$300 and receives the origin price above A$300, whatever flows. The SRA pays only for flow that reaches the destination while prices are separated. The next table splits cap-band intervals and cash by which region was above the strike. [11]
-
-**Exhibit 30. What a cap-cap hedge leaves behind**
-
-| Direction | Period | Destination-only intervals | Joint intervals | Origin-only intervals | Cap cash, destination-only | Cap cash, joint | Cap cash, origin-only | Destination cap payout | Origin cap payout | Cap-band loss share | Energy-band loss share |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| VICNSW | Full window | 31.1% | 55.5% | 13.4% | 79.0% | 21.0% | 0.01% | 18.91 | 8.51 | 7.4% | 8.5% |
-| VICNSW | 2022 only | 25.2% | 66.7% | 8.1% | 66.7% | 33.3% | 0.01% | 24.59 | 16.80 | 10.2% | 7.3% |
-| VICNSW | Excluding 2022 | 47.6% | 23.8% | 28.6% | 98.1% | 1.9% | 0.01% | 17.40 | 6.29 | 2.8% | 8.9% |
-| NSWVIC | Full window | 13.4% | 55.5% | 31.1% | 88.3% | 11.7% | 0.01% | 8.51 | 18.91 | 11.0% | 6.0% |
-| NSWVIC | 2022 only | 8.1% | 66.7% | 25.2% | 65.1% | 34.9% | 0.00% | 16.80 | 24.59 | 27.7% | 27.5% |
-| NSWVIC | Excluding 2022 | 28.6% | 23.8% | 47.6% | 94.2% | 5.7% | 0.02% | 6.29 | 17.40 | 5.4% | 3.3% |
-| QLDNSW | Full window | 18.7% | 51.6% | 29.8% | 76.1% | 23.9% | 0.02% | 18.91 | 20.05 | 7.2% | 14.2% |
-| QLDNSW | 2022 only | 16.5% | 58.9% | 24.6% | 75.1% | 24.9% | 0.01% | 24.59 | 48.78 | 19.8% | 21.3% |
-| QLDNSW | Excluding 2022 | 24.5% | 31.7% | 43.8% | 76.3% | 23.7% | 0.03% | 17.40 | 12.40 | 5.0% | 12.8% |
-| NSWQLD | Full window | 29.8% | 51.6% | 18.7% | 73.7% | 26.3% | 0.00% | 20.05 | 18.91 | 4.2% | 21.7% |
-| NSWQLD | 2022 only | 24.6% | 58.9% | 16.5% | 77.6% | 22.4% | 0.00% | 48.78 | 24.59 | 6.2% | 28.5% |
-| NSWQLD | Excluding 2022 | 43.8% | 31.7% | 24.5% | 70.6% | 29.4% | 0.01% | 12.40 | 17.40 | 2.6% | 19.4% |
-| VICSA | Full window | 41.9% | 51.2% | 6.9% | 90.4% | 9.6% | 0.00% | 24.43 | 8.51 | 3.3% | 17.4% |
-| VICSA | 2022 only | 24.3% | 68.4% | 7.3% | 77.4% | 22.6% | 0.00% | 39.51 | 16.80 | 7.9% | 24.5% |
-| VICSA | Excluding 2022 | 70.0% | 23.9% | 6.1% | 94.5% | 5.5% | 0.00% | 20.40 | 6.29 | 1.8% | 16.0% |
-| SAVIC | Full window | 6.9% | 51.2% | 41.9% | 54.0% | 46.0% | 0.00% | 8.51 | 24.43 | 23.1% | 9.5% |
-| SAVIC | 2022 only | 7.3% | 68.4% | 24.3% | 50.2% | 49.8% | 0.00% | 16.80 | 39.51 | 31.3% | 10.5% |
-| SAVIC | Excluding 2022 | 6.1% | 23.9% | 70.0% | 56.0% | 44.0% | 0.00% | 6.29 | 20.40 | 18.0% | 9.1% |
-
-*Shares of cap-band intervals and cap-band cash by which region exceeded A$300/MWh, the mean destination and origin cap payouts in A$/MWh over all intervals, and loss shares by band, October 2021 to June 2026. Origin-only intervals earn almost no cash in this direction. [11] [10]*
-
-Joint scarcity is the first residual risk. When both regions exceed the strike, the two caps net to the price spread, which the hedger pays, while SRA cash depends on how much flow reaches the destination. Joint intervals were 51.6% of QLDNSW cap-band intervals and earned 23.9% of its cap-band cash. Destination-only scarcity with little qualifying flow is the second. The hedger pays the full destination excess, and the SRA earns only on the flow that reaches the destination, which falls when the interconnector is limited or flows the other way. Destination-only intervals were 18.7% of QLDNSW cap-band intervals and earned 76.1% of its cap-band cash. The third is the energy-band cash itself, which the hedge never touches. Its frequency and severity carry the whole energy-band value, and losses took 14.2% of QLDNSW lossless energy-band residue and 8.5% on VICNSW. [11]
-
-Origin-only scarcity is not a risk for this position. The long origin cap pays the hedger the origin excess, while the SRA earns 0.02% of QLDNSW cap-band cash in those intervals. They were 29.8% of QLDNSW cap-band intervals and 13.4% on VICNSW. The basis there favours the hedger. [11]
-
-![Exhibit 31. Quarterly cap-band SRA cash against the cap-cap spread](figures/exhibit-10.png)
-
-*Exhibit 31. Quarterly cap-band SRA cash against the cap-cap spread. One point per quarter, October 2021 to June 2026, 19 quarters per direction. A tight line would mean a fixed cap-cap hedge ratio strips the cap band. [13]*
-
-Across 19 quarters the correlation between QLDNSW cap-band cash and the cap-cap spread was 0.72, and 0.87 without 2022. In 2022 Queensland was the scarcer region in several quarters, so the cap-cap spread was negative while QLDNSW still earned cap-band cash. For VICNSW the correlations were 0.48 and 0.65. Outside 2022 a cap-cap hedge would have moved with QLDNSW cap-band cash. In a quarter of origin scarcity both legs paid this position, since the SRA still earned cap-band cash and the hedger received the net origin excess. [13]
-
-## Basslink notional residue and the loop period
-
-Basslink had no SRA units before July 2026. This study computes a notional residue with the same formula on metered flow and loss factors and 500 notional units. The figures are labelled notional everywhere. [9] [37] [10]
-
-**Exhibit 32. Basslink notional residue per unit by year**
-
-| Direction | Year | Quarters | Unit cash | Energy band | Cap band | Cap share | Mean flow MW | Swap spread |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TASVIC (notional) | 2021 | 1 | A$15,571 | A$15,548 | A$22 | 0.1% | 9 | -1.82 |
-| TASVIC (notional) | 2022 | 4 | A$21,618 | A$7,041 | A$14,577 | 67.4% | -75 | -12.95 |
-| TASVIC (notional) | 2023 | 4 | A$30,524 | A$25,881 | A$4,642 | 15.2% | -79 | -0.95 |
-| TASVIC (notional) | 2024 | 4 | A$21,771 | A$10,355 | A$11,416 | 52.4% | -189 | -13.65 |
-| TASVIC (notional) | 2025 | 4 | A$18,588 | A$6,771 | A$11,817 | 63.6% | -149 | -18.12 |
-| TASVIC (notional) | 2026 | 2 | A$2,693 | A$2,319 | A$375 | 13.9% | -55 | -40.86 |
-| VICTAS (notional) | 2021 | 1 | A$21,043 | A$20,695 | A$348 | 1.7% | -9 | 1.82 |
-| VICTAS (notional) | 2022 | 4 | A$30,691 | A$27,005 | A$3,687 | 12.0% | 75 | 12.95 |
-| VICTAS (notional) | 2023 | 4 | A$31,246 | A$30,416 | A$829 | 2.7% | 79 | 0.95 |
-| VICTAS (notional) | 2024 | 4 | A$41,717 | A$39,388 | A$2,328 | 5.6% | 189 | 13.65 |
-| VICTAS (notional) | 2025 | 4 | A$46,715 | A$46,498 | A$217 | 0.5% | 149 | 18.12 |
-| VICTAS (notional) | 2026 | 2 | A$24,099 | A$23,694 | A$405 | 1.7% | 55 | 40.86 |
-
-*Notional A$ per unit per quarter, 500 units, metered flow, October 2021 to June 2026. Mean flow is towards the destination. [37]*
-
-**Exhibit 33. EnergyConnect commissioning windows, October and November 2026**
-
-| Era | Window | Days | Dates | Median flow | Median SA less NSW | Eastbound share |
-| --- | --- | --- | --- | --- | --- | --- |
-| pec_oct | Midday | 31 | 2026-10-01 to 2026-10-31 | 15 | -93.12 | 26.8% |
-| pec_oct | Evening | 31 | 2026-10-01 to 2026-10-31 | -56 | -14.40 | 68.1% |
-| pec_nov_150 | Midday | 3 | 2026-11-01 to 2026-11-03 | 0 | -106.60 | 0.0% |
-| pec_nov_150 | Evening | 3 | 2026-11-01 to 2026-11-03 | -73 | -17.71 | 76.7% |
-| pec_cutover | Midday | 1 | 2026-11-04 to 2026-11-04 | 28 | -153.73 | 20.0% |
-| pec_cutover | Evening | 1 | 2026-11-04 to 2026-11-04 | -255 | -96.37 | 90.0% |
-| pec_testing | Midday | 18 | 2026-11-05 to 2026-11-22 | 232 | -71.89 | 12.2% |
-| pec_testing | Evening | 18 | 2026-11-05 to 2026-11-22 | -80 | -10.62 | 55.6% |
-
-*Median NSW-to-SA flow in MW and median SA less NSW price in A$/MWh over midday (10:00 to 15:00) and evening (16:00 to 21:00) half-hours in each commissioning era. Eastbound share is the share of those half-hours with flow from SA to NSW. Descriptive only. The windows lie outside this study's panel. [38]*
-
-The congestion-drivers study repeated the 18 commissioning days from 2026-11-05 to 2026-11-22 across 2027Q1. The result is a stress case, not a forecast. VICNSW came to A$7,699 per unit with a P10 to P90 range of A$6,899 to A$8,549. The loop changes which directions share residue and how flow splits around it, so the regional states of this study do not transfer to the loop period without a separate settlement record. [39] [38]
-
-## Limitations, methods and reproduction
-
-This study describes history. It fits no forecasting model and uses no forward prices. Regional states use realised availability, demand and fuel prices, so the values are conditional on knowing the state. A forward valuation needs a view on state frequencies from information available at the trade date. [9]
-
-| Assumption | Value |
+| VICNSW | 488.8 | 718.1 | 797.3 | 730.9 |
+| NSWVIC | 488.8 | 718.1 | 101.5 | 93.5 |
+| QLDNSW | 173.1 | 834.7 | 719.4 | 643.5 |
+| NSWQLD | 173.1 | 834.7 | 147.0 | 127.5 |
+| VICSA | 68.5 | 483.7 | 414.9 | 374.8 |
+| SAVIC | 68.5 | 483.7 | 104.8 | 91.6 |
+
+*A$ million, summed across quarters. Signed all-flow diagnostics are identical in the two directions of a border because both signs reverse. The forward proxy and pool are directional. [4]*
+
+On Queensland–NSW, pairing price and flow before summing changes the signed result by A$661.6 million. That is the within-quarter covariance term, not money owed to either direction. Taking only forward MW and positive price differences gives A$719.4 million for Queensland to NSW. The difference from the ledger includes losses, the use of net rather than individual asset flow and the pool’s sign convention; it cannot be labelled pure congestion or pure loss rent. [4]
+
+![Exhibit 2. What changes when each price is paired with its own five-minute flow?](figures/exhibit-01.png)
+
+*Exhibit 2. What changes when each price is paired with its own five-minute flow?. Signed two-way transfer, before losses. Positive means the paired calculation exceeded the product of the quarterly averages. This is not a holder’s payout. [4]*
+
+The sign depends on the ordering of events. A wide destination premium as transfer rises contributes differently from the same premium while transfer collapses. During origin scarcity, both signed quantities can reverse. Their product can then be positive while the named forward pool receives nothing. A price correlation alone cannot identify the directional cash.
+
+![Exhibit 3. NSW import volume changes with the price difference](figures/exhibit-02.png)
+
+*Exhibit 3. NSW import volume changes with the price difference. Median signed five-minute flow including reversals; bucket counts and P10/P90 in the download. [5]*
+
+When NSW exceeded Victoria by more than A$300/MWh, median flow into NSW was 158 MW. The middle 80% of the 4,366 intervals ran from -562 to 932 MW. The spread bucket describes the price outcome, not which limit bound, but the range measures the volume risk a flat spread position cannot absorb. [5]
+
+When NSW exceeded Queensland by more than A$300/MWh, median flow into NSW was 766 MW. The middle 80% of the 2,176 intervals ran from 116 to 1,337 MW. The spread bucket describes the price outcome, not which limit bound, but the range measures the volume risk a flat spread position cannot absorb. [5]
+
+### Two different ways of cutting at A$300
+
+For each region, the price is exactly its lesser of spot and A$300 plus its excess above A$300. Subtract origin from destination in each term. Selling one MW of the destination cap and buying one MW of the origin cap against one MW of long base spread leaves the clipped price difference. Negative spot prices stay negative; no floor is applied. This is an identity of settlement legs, before entry prices, not an empirical hedge ratio. [3] [2]
+
+![Exhibit 4. The cap spread depends on two prices and no power flow](figures/exhibit-03.png)
+
+*Exhibit 4. The cap spread depends on two prices and no power flow. Illustrative grid. Equal spacing indicates cases, not a continuous price scale. [6]*
+
+At origin A$100 and destination A$500, the A$400 swap difference contains A$200 of clipped spread and A$200 of cap difference. Yet every dollar of SRA cash earned in that interval is tagged as cap-band cash in this study. The tag answers “when was the pool paid?” It does not say that every dollar would vanish if the two prices were capped at A$300. Repricing on fixed flow is a different experiment again. [6] [3]
+
+![Exhibit 5. The same prices can leave the unit with no transfer behind it](figures/exhibit-04.png)
+
+*Exhibit 5. The same prices can leave the unit with no transfer behind it. Illustrative fixed forward flows before losses and unit allocation; origin A$100/MWh. [6]*
+
+> [!TAKEAWAY] **Strip the price leg exactly; test the unit hedge empirically**
+>
+> A cap-cap trade removes the upper price leg of a matched swap. It only offsets part of a directional unit’s exposure, because the unit pays on variable volume and only its share of the pool. First write down the gross unit and cap settlements on the same clock. Only then add premiums, funding and the auction purchase price. [1] [6]
+
+## What clearing prices, hedge errors and dispatch replays actually test
+
+- Gross payout relative to the auction clearing price ranged from 1.04 to 1.77 across the six mainland directions. This comparison contains no price for taking delivery risk.
+- On QLDNSW, adding the cap difference changed the held-out absolute residual by -A$3,588 per unit. On VICNSW the change was A$3,143.
+- The nominal 80% block-model interval captured 34.5% of settlements. Precision of the cash calculation did not carry through to precision of the bid range. [7] [8] [9]
+
+Three comparisons in the earlier research answer different questions. A settled unit divided by its auction price measures an outcome for a buyer who held to delivery. A regression residual asks how closely two settlement legs move together. A dispatch replay asks whether a physical counterfactual starts from a credible reconstruction of the observed market. Passing one test cannot substitute for passing either of the others. [2] [10]
+
+![Exhibit 6. A positive average purchase discount did not have the same size on each border](figures/exhibit-05.png)
+
+*Exhibit 6. A positive average purchase discount did not have the same size on each border. Aggregated realised payout divided by aggregate clearing price on the matched auction rows, not the proportion of profitable units. [7]*
+
+The ratio was 1.77 on NSWVIC and 1.04 on VICNSW. At the higher ratio, one dollar of purchase price corresponded to 1.77 dollars of eventual gross cash across the sample. It does not follow that the next tranche is cheap. Credit support ties up capital ahead of delivery; bidders can demand compensation for a payout concentrated in a few hours. Thin auction demand or a shared error about dispatch can produce the same ratio. Realised cash and clearing alone cannot separate these explanations. [7] [2]
+
+### Correlation identifies a candidate hedge, not its entry price
+
+![Exhibit 7. Clipped energy and unit payout for the two NSW import pools](figures/exhibit-06.png)
+
+*Exhibit 7. Clipped energy and unit payout for the two NSW import pools. Each point is one delivery quarter, not one observation per auction tranche. [11]*
+
+The correlations with the clipped difference were 0.60 for Victorian imports and 0.61 for Queensland imports. A low origin price can widen this leg even if NSW is nowhere near scarcity. Buying the NSW cap against such an exposure does nothing in those intervals: the relevant price movement happened below the strike. [11]
+
+![Exhibit 8. Cap difference and unit payout for the two NSW import pools](figures/exhibit-07.png)
+
+*Exhibit 8. Cap difference and unit payout for the two NSW import pools. Each point is one delivery quarter, not one observation per auction tranche. [11]*
+
+The same two correlations with the upper leg were 0.13 and 0.80. An NSW spike alone cannot explain the difference between the borders: both have the same destination cap. What differs is the origin cap and how much of each pool was backed by flow at that time. Each point also collapses an entire quarter; it does not tell a trader whether a weekly margin call was covered. [11] [12]
+
+![Exhibit 9. A cap offset reduced errors on one NSW import route and increased them on the other](figures/exhibit-08.png)
+
+*Exhibit 9. A cap offset reduced errors on one NSW import route and increased them on the other. Average absolute residual; 10 delivery quarters, 2024Q1 to 2026Q2. Sizes and fitted cash intercept from preceding history. [8]*
+
+The cap-difference residual on QLDNSW fell from A$18,722 to A$15,134 per unit. On VICNSW it rose from A$9,991 to A$13,134. Adding a volatile leg is not harmless when the pool usually earns its cash below the strike. The fitted intercept is not a tradeable asset, and these residuals exclude entry premiums. They test tracking, not executable returns. [8]
+
+### Reconcile the definitions before interpreting a difference
+
+**Exhibit 10. Changing the loss-state boundary explains the apparent disagreement**
+
+| Boundary used for comparison | Maximum gap (percentage points) |
 | --- | --- |
-| Window | Intervals ending 2021-10-01 00:05 to 2026-07-01 00:00, fixed NEM time (UTC+10). Hour, day and quarter use interval end minus five minutes. |
-| Blocks | Midday 10:00 to 15:00, evening 16:00 to 21:00, overnight all other hours, by interval-start hour. |
-| Cap strike | A$300/MWh. An interval is cap band if either regional price exceeds it. |
-| Coal | Fixed A$/MWh: NSW 80, QLD 70, VIC 50. 2022 stress case: NSW 120, QLD 95, VIC 50. 50% of available coal offered A$1 below VRE. |
-| Gas | 10 GJ/MWh × daily hub price: NSW STTM_SYD, QLD STTM_BRI, SA STTM_ADL, VIC DWGM, TAS DWGM. |
-| Wind and solar | Minus the CER quarter-end LGC spot price. |
-| Hydro | 0.9 × regional gas cost in the evening. Regional coal cost + A$10 otherwise. |
-| Batteries | Do not set price in the assumed stack. Net discharge reduces the demand the stack must meet. |
-| Peakers | Hedged gas and hydro capacity offers at cost. The unhedged share, liquid fuel and any shortfall sit above A$300. |
-| Hedge cases | Low: 60% coal swap cover and 60% peaker cap cover. Base: 85% coal swap cover and 75% peaker cap cover. Full: 100% coal swap cover and 100% peaker cap cover. Base case for headlines. |
-| Retail load | AER small-customer share × regional demand × 0.45. |
-| Natural flow | Sign of destination minus origin marginal cost. A gap within A$5/MWh is balanced. |
+| Two price bands; coupled intervals retained | 5.87 |
+| Published v3 convention; separate coupled state | 0.35 |
 
-The table below compares hourly reconstructed operational demand with the drivers panel. Bias and MAE are in MW. [16]
+*Maximum absolute difference from the published rounded residue shares; same cash ledger. [7]*
 
-| Region | Months | Mean bias | Mean MAE | MAE % |
+The three-state v3 decomposition distinguishes loss-related separation from congestion. This study instead partitions time by whether either spot price exceeded the cap strike. Coupled intervals are not a third price band here. Moving their cash between buckets changes the reported share without changing a single dollar of unit settlement. Neither definition measures the marginal cash caused by a generator changing its bid. [2] [7]
+
+> [!CONTEXT] **Two limits on what can be carried forward**
+>
+> The block model’s nominal 80% range covered 34.5% of outcomes over 11 delivery quarters. Its average error was A$10,123 per unit versus A$7,389 for the prior tranche. Only 2 of 12 dispatch replays passed the price and flow gate. The first result argues against using the model as a calibrated bid range; the second argues against claiming a precise price response to removing a constraint. [9] [13]
+
+**Exhibit 11. A model has to beat information already available at auction**
+
+| Direction | Auction rows | Delivery quarters | Model error | Prior tranche error | Interval hit rate |
+| --- | --- | --- | --- | --- | --- |
+| VICNSW | 73 | 11 | A$11,933 | A$5,685 | 42.5% |
+| NSWVIC | 73 | 11 | A$2,962 | A$2,629 | 34.2% |
+| QLDNSW | 73 | 11 | A$22,386 | A$16,773 | 26.0% |
+| NSWQLD | 73 | 11 | A$7,322 | A$4,045 | 41.1% |
+| VICSA | 73 | 11 | A$12,020 | A$12,523 | 53.4% |
+| SAVIC | 73 | 11 | A$4,117 | A$2,681 | 9.6% |
+
+*Matched observations by direction. Mean absolute error in A$ per unit; interval hit rate for nominal P10 to P90. Auction rows sharing a delivery quarter are not independent physical outcomes. [9]*
+
+The block model reduced point error relative to the prior tranche on 1 of the 6 directions. Previous clearing prices embed other bidders’ information at an earlier date; they are not a physical measure of flow. Conversely, a stack model can describe why two regions separated without improving the auction price estimate. A new candidate needs the same auction rows and information cutoff, then a separate test of whether its intervals cover rare payouts. [9] [10]
+
+The remaining task is narrower and answerable: which observed states paid, how much transfer accompanied those prices, and which part of that cash survived a cap offset? Answering those questions on identical delivery intervals gives a quarter-ahead analyst comparable outcomes without treating realised conditions as forecasts.
+
+## Which five minutes paid for the quarter?
+
+There are two clocks in a directional unit. The calendar clock counts every settlement interval. The paying clock counts intervals when a price difference coincides with transfer into the expensive region. A small number of intervals on the second clock can outweigh months on the first. Their dates, direction and flow matter more than the quarter’s average spot price. [3]
+
+**Exhibit 12. How often prices separated and what crossed then**
+
+| Direction | Energy freq. | Energy spread (A$/MWh) | Energy flow (MW) | Cap freq. | Cap spread (A$/MWh) | Cap flow (MW) | Cap share of cash |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| VICNSW | 61.7% | 41 | 574 | 2.49% | 333 | 552 | 14.2% |
+| NSWVIC | 12.8% | 34 | 358 | 1.22% | 142 | 288 | 33.5% |
+| QLDNSW | 46.1% | 24 | 604 | 2.61% | 403 | 733 | 54.1% |
+| NSWQLD | 25.3% | 21 | 274 | 1.38% | 644 | 175 | 53.4% |
+| VICSA | 39.9% | 25 | 362 | 3.73% | 506 | 308 | 59.1% |
+| SAVIC | 23.3% | 28 | 266 | 1.27% | 153 | 230 | 18.9% |
+
+*Separation: forward net flow and destination premium above A$1/MWh. Frequency uses all intervals; severity and volume are means on qualifying intervals. Positive pool cash includes losses and intervals outside that screen. [12]*
+
+On QLDNSW, forward cap-band separation occupied 2.61% of the calendar. Conditional on separation, the destination premium averaged A$403 per MWh and 733 MW crossed into NSW. Cap-band intervals as a whole earned 54.1% of the pool. On VICNSW their share was 14.2%, falling to 8.2% outside 2022. An analyst who substitutes one NSW scarcity frequency for both units loses the volume and origin-price conditions. [12]
+
+![Exhibit 13. Which band paid each NSW import unit in each delivery quarter?](figures/exhibit-09.png)
+
+*Exhibit 13. Which band paid each NSW import unit in each delivery quarter?. Stacked gross cash per unit, with the applicable quarter’s unit share. The two panels use different vertical scales. [11] [3]*
+
+### How many independent observations support a high payout?
+
+![Exhibit 14. The most valuable tenth of the clock is not an average tenth](figures/exhibit-10.png)
+
+*Exhibit 14. The most valuable tenth of the clock is not an average tenth. Ranked independently by positive directional cash, with zero-cash intervals retained in the denominator. [14]*
+
+**Exhibit 15. Concentration with and without the crisis year**
+
+| Direction | Top 0.1% | Top 1% | Top 5% | Top 1%, 2022 | Top 1%, outside 2022 |
+| --- | --- | --- | --- | --- | --- |
+| VICNSW | 6.8% | 18.2% | 42.9% | 15.6% | 16.7% |
+| NSWVIC | 29.7% | 58.2% | 92.8% | 65.1% | 57.0% |
+| QLDNSW | 44.3% | 58.3% | 78.3% | 38.6% | 60.9% |
+| NSWQLD | 43.2% | 67.9% | 93.0% | 70.3% | 66.4% |
+| VICSA | 41.8% | 59.8% | 83.3% | 62.8% | 59.0% |
+| SAVIC | 18.3% | 44.7% | 81.3% | 37.4% | 46.0% |
+
+*Share of each period’s pool earned by its highest-paying intervals. A separate ranking is made within each period. [14]*
+
+One interval in a hundred accounted for 58.3% of Queensland-to-NSW cash, against 18.2% from Victoria. Five-minute rows in the same heatwave, unit trip or network outage do not represent independent experiments. Resampling those intervals separately would let the same event count as many unrelated observations. For a forward judgement, inspect whole event days and test the range after removing an influential quarter. [14]
+
+### When the price and the transfer overlap
+
+![Exhibit 16. The paying hours differ by border even within the same month](figures/exhibit-11.png)
+
+*Exhibit 16. The paying hours differ by border even within the same month. Mean positive pool cash per observed hour, not cumulative monthly cash. Each panel has its own scale. [15]*
+
+QLDNSW had its highest historical cash rate in the 17:00 hour in May: A$178,014 per observed hour. That cell includes all matching intervals, not just positive ones. It locates the exposure; it does not make the same month and hour a reliable prediction. [15]
+
+VICNSW had its highest historical cash rate in the 18:00 hour in December: A$58,245 per observed hour. That cell includes all matching intervals, not just positive ones. It locates the exposure; it does not make the same month and hour a reliable prediction. [15]
+
+VICSA had its highest historical cash rate in the 19:00 hour in January: A$108,552 per observed hour. That cell includes all matching intervals, not just positive ones. It locates the exposure; it does not make the same month and hour a reliable prediction. [15]
+
+![Exhibit 17. Frequency measures the clock, not the dollars](figures/exhibit-12.png)
+
+*Exhibit 17. Frequency measures the clock, not the dollars. Qualifying intervals divided by all intervals at that hour. Neither series is conditional on already being in its price band. [15]*
+
+A high-frequency hour can earn little if its spreads stay narrow. Conversely a rare dispatch interval can dominate the cash heatmap without moving hourly frequency much. This distinction matters when shifting the generation mix: adding low-priced midday supply can increase ordinary separation without creating any cap payout. [15] [12]
+
+### What changed between two adjacent quarters?
+
+![Exhibit 18. A change in extreme spreads need not be a change in their frequency](figures/exhibit-13.png)
+
+*Exhibit 18. A change in extreme spreads need not be a change in their frequency. Cap-band positive pool; full duration, frequency, severity, volume and joint settlement bridge in the download. [16]*
+
+The largest adjacent cap-band move for QLDNSW was -A$65.2 million in 2025Q3. Starting at the previous quarter and replacing calendar hours, then separation frequency, then mean spread, then mean qualifying flow gives contributions of A$0.7, -A$28.0, -A$34.9 and A$0.7 million respectively. The remaining -A$3.7 million reconciles the product of separate conditional means to settled cash. It includes within-band price–volume covariance and settlement adjustments. The bridge adds up, but a different replacement order allocates interactions differently; these are accounting contributions, not independent causes. [16]
+
+## The regional stack: what was available, what ran and when prices cleared above the strike
+
+- NSW grid solar delivered 2,494 MW at midday in 2025Q3 to 2026Q2, against 531 MW in the evening.
+- NSW batteries absorbed a net 253 MW at midday and supplied 214 MW in the evening over the same period.
+- Outside 2022, NSW prices exceeded A$300/MWh in 30.2% of intervals on negative-margin evenings, against 0.3% in the highest margin bin. [17] [18]
+
+The quantity a plant makes available and the quantity it clears answer different questions. The first describes capacity at that time, not how long it can run or the price at which its owner offers it. The second is the dispatch outcome in a connected market. A coal unit can remain available as its output falls; a battery can remain available to discharge while the fleet as a whole is charging. [19] [20]
+
+> [!MECHANISM] **Subtract the battery once**
+>
+> The regional balance starts with signed local dispatch plus net imports. Subtract observed net battery output to find the demand facing the non-battery stack: discharge reduces that demand, charging increases it. The margin compares this demand with local MW placed strictly below the cap strike under the base assumptions. It is not a physical reserve or an inventory of actual offers. [21] [20]
+
+![Exhibit 19. Availability is a clock-hour quantity, not nameplate capacity](figures/exhibit-14.png)
+
+*Exhibit 19. Availability is a clock-hour quantity, not nameplate capacity. NSW, mean MW by hour of day, 2025Q3 to 2026Q2. Selected fuels; battery is discharge availability. Observed region-hours only. [22] [19] [23]*
+
+Solar adds available megawatts when the sun is up, but cannot carry that availability into the evening. The thermal fleet has a different profile: its aggregate availability varies much less with the clock than its actual loading does. The lines are averages across days, so an evening with unusually weak wind need not have access to the wind quantity on this curve. [22]
+
+![Exhibit 20. Cleared energy changes hands between technologies over the day](figures/exhibit-15.png)
+
+*Exhibit 20. Cleared energy changes hands between technologies over the day. NSW, selected fuels, mean signed dispatched MW by clock hour, 2025Q3 to 2026Q2. Negative battery or hydro output denotes net load. [22] [19] [23]*
+
+At midday, a charging fleet is a buyer even when some individual batteries discharge. Across complete NSW midday blocks the net purchase was 253 MW. By evening the change in net battery supply was 467 MW; that is the change between two block means, not the volume of a single discharge cycle. Neither the charging source nor the stored energy remaining can be inferred from these net MW. [17] [22]
+
+**Exhibit 21. The local fuel mix does not have to cover regional demand**
+
+| Region | Block | Coal | Wind + solar | Gas | Hydro | Battery | Net imports | Demand |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NSW | midday | 3,303 | 3,204 | 32 | -208 | -253 | 319 | 6,397 |
+| NSW | evening | 5,942 | 1,411 | 329 | 581 | 214 | 617 | 9,094 |
+| QLD | midday | 3,688 | 2,343 | 146 | -308 | -368 | -333 | 5,168 |
+| QLD | evening | 5,413 | 1,055 | 776 | 385 | 362 | -317 | 7,678 |
+| VIC | midday | 2,881 | 1,751 | 43 | 51 | -334 | -172 | 4,220 |
+| VIC | evening | 3,682 | 1,732 | 229 | 498 | 234 | -392 | 5,984 |
+| SA | midday | 0 | 759 | 160 | 0 | -171 | 76 | 825 |
+| SA | evening | 0 | 950 | 468 | 0 | 87 | 100 | 1,612 |
+| TAS | midday | 0 | 170 | 11 | 655 | 0 | 110 | 946 |
+| TAS | evening | 0 | 173 | 15 | 948 | 0 | -9 | 1,127 |
+
+*Mean MW by complete block, 2025Q3 to 2026Q2. Positive imports supply demand. Liquid and other resources are included in demand but not shown separately. The download includes all fuels, other hours and 2022. [17]*
+
+The timing changed as well as the mix. In NSW, midday black coal averaged 4,426 MW in 2022 and 3,303 MW in the recent window. Over the same comparison grid solar moved from 1,440 to 2,494 MW. The changes need not offset: wind, demand, storage and interchange also moved. Tasmania illustrates why a mainland coal-and-solar template cannot simply be applied to every region. [17]
+
+### What does a thin local margin actually tell us?
+
+**Exhibit 22. A worked NSW evening: a positive average can contain a short hour**
+
+| Local balance item | MW |
+| --- | --- |
+| Regional demand | 12,440 |
+| Battery net discharge | 51 |
+| Demand after battery | 12,389 |
+| Assumed supply below strike | 12,893 |
+| Mean margin | 504 |
+| Smallest hourly margin | -124 |
+
+*01 July 2025, 5 evening hours; mean MW except where stated. [24]*
+
+The arithmetic on 01 July 2025 is 12,893 MW below strike less 12,389 MW of demand after battery output, leaving roughly 504 MW. In the tightest hour the same balance was -124 MW. NSW actually cleared above the strike in 16.7% of that evening’s intervals. It would be wrong to read the average buffer as insurance for every dispatch interval. [24]
+
+![Exhibit 23. Thin margins coincided with scarcity, but the frequency depended on the year](figures/exhibit-16.png)
+
+*Exhibit 23. Thin margins coincided with scarcity, but the frequency depended on the year. NSW evening, October 2021 to June 2026. Five-minute prices strictly above A$300/MWh; grouped by the evening mean local margin. [18]*
+
+A negative buffer was neither necessary nor sufficient for a cap payout. Outside 2022 the negative bin contained 61 evenings, including 2,553 five-minute intervals at or below strike. Even the highest bin recorded 53 above-strike intervals. The gap between years at a common margin can reflect changes in offers, imports or the timing of tight hours; this comparison does not separate them. [18]
+
+**Exhibit 24. How much history sits behind each margin comparison?**
+
+| Mean margin (MW) | 2022 evenings | 2022 above / total | Other evenings | Other above / total |
+| --- | --- | --- | --- | --- |
+| Below 0 | 72 | 3,302 / 4,320 | 61 | 1,107 / 3,660 |
+| 0 to <500 | 12 | 452 / 720 | 76 | 613 / 4,560 |
+| 500 to <1,500 | 44 | 496 / 2,640 | 329 | 898 / 19,740 |
+| 1,500 to <3,000 | 149 | 281 / 8,940 | 574 | 388 / 34,440 |
+| 3,000 or more | 88 | 5 / 5,280 | 328 | 53 / 19,680 |
+
+*NSW, October 2021 to June 2026. Numerator counts five-minute prices above the strike; denominator counts observed evening intervals. Each evening falls in one bin. [18]*
+
+Several above-strike prices can belong to the same evening. The interval denominator is appropriate for measuring time spent above the strike; it does not give that many independent scarcity events. Retaining the evening count prevents a short run of stressed days from being mistaken for a well-populated operating state. [18]
+
+### Reading the stack for swaps, caps and SRA units
+
+> [!TAKEAWAY] **Compare both ends of the transfer**
+>
+> A thin NSW evening margin is a reason to examine the destination price tail on comparable days. A swap spread needs the origin price as well; a cap-cap spread pays only the difference between the two excesses. An SRA unit additionally needs directional settlement cash, so a thin destination alongside a constrained import path can be a poor substitute for a fixed-MW spread. [18] [3] [1]
+
+The reconstructed load is not a demand forecast, dispatch availability is not a firm energy budget, and the assumed below-strike supply is not the bid stack that NEMDE cleared. The comparison conditions on realised batteries, availability and load. It neither identifies a particular outage as the cause of scarcity nor measures the price effect of removing a battery. [25] [21] [18]
+
+## What a fuel price puts into the regional cost stack
+
+- At the study heat rate of 10 GJ/MWh, the Sydney gas tier averaged A$209.0/MWh in 2022 and A$128.7/MWh in 2025.
+- Outside 2022 the middle four fifths of the daily Sydney premium to Victoria ran from -A$0.24 to A$1.56/GJ. The corresponding mean gas-tier difference was A$6.55/MWh.
+- The renewable offer proxy ranged from -A$64.25 to -A$2.90/MWh. The NSW coal reference stayed at A$80/MWh in the base case. [26] [27] [28]
+
+A daily gas purchase, an export tonne of coal and a renewable certificate are not interchangeable quotations. The gas input can be translated directly into a running cost once the heat rate is specified. An export coal quotation still needs a domestic delivered price and a plant conversion rate. A certificate, in contrast, represents revenue attached to eligible renewable generation, so it enters the stylised offer with a negative sign. [29] [30] [31] [21]
+
+> [!MECHANISM] **Rank prices, accumulate available MW**
+>
+> Put each non-empty tier on the same A$/MWh basis. Sort by the assumed offer and add the available megawatts until the sum covers demand after observed battery output. The price of that last tier is a regional, no-trade reference. Nothing in the calculation requires the actual regional reference price to equal it. [21] [32]
+
+### Gas: separate the common price move from the regional basis
+
+![Exhibit 25. Gas costs can move together across regions without giving either a large relative advantage](figures/exhibit-17.png)
+
+*Exhibit 25. Gas costs can move together across regions without giving either a large relative advantage. Daily A$/GJ × 10 GJ/MWh, by month, October 2021 to June 2026. Ribbon is within-month dispersion, not a forecast interval. [33] [29]*
+
+The Sydney tier on the worked evening starts with A$19.5044/GJ multiplied by 10 GJ/MWh, or A$195.04/MWh before rounding. The daily observations are ex-ante hub prices for Sydney, Brisbane and Adelaide and the beginning-of-day Victorian gas price. Tasmania takes the Victorian reference by assumption. These are hub quotations, not evidence of what an individual unit paid for fuel, transport or a start. [32] [29] [26]
+
+**Exhibit 26. The regional gas basis is a matched-day difference, not a second outright gas price**
+
+| Period | Hub less Victoria | Days | P10 | Median | P90 | Mean A$/MWh |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2022 | Adelaide | 365 | -0.90 | 1.14 | 4.46 | 15.81 |
+| 2022 | Brisbane | 365 | -2.33 | 0.68 | 3.76 | 6.80 |
+| 2022 | Sydney | 365 | -1.50 | 0.72 | 3.53 | 8.38 |
+| Other years | Adelaide | 1,369 | -0.19 | 0.77 | 1.90 | 8.19 |
+| Other years | Brisbane | 1,369 | -0.41 | 0.65 | 2.01 | 7.29 |
+| Other years | Sydney | 1,369 | -0.24 | 0.60 | 1.56 | 6.55 |
+
+*Each hub less Victoria in A$/GJ; final column is the mean translated into A$/MWh. Matched days, October 2021 to June 2026. [27] [29]*
+
+If both regional gas tiers are marginal, their relative fuel cost is the daily hub difference times the common heat rate. If coal remains marginal on one side, the relevant comparison is gas against coal instead. In 2025 Sydney averaged A$0.89/GJ above Victoria, while Brisbane averaged A$0.97/GJ above. These are inputs to conditional rankings, not measured effects of gas basis on border flow. [27] [26]
+
+### Coal and certificates: two different reasons not to pass an index straight through
+
+![Exhibit 27. Currency conversion does not turn an export quotation into a domestic power-station cost](figures/exhibit-18.png)
+
+*Exhibit 27. Currency conversion does not turn an export quotation into a domestic power-station cost. World Bank monthly Newcastle FOB coal; US$/t divided by US$/A$ at the monthly exchange rate, October 2021 to June 2026. [34] [30]*
+
+The Australian-dollar export high occurred in September 2022: US$430.80/t divided by 0.6671 US$/A$ gives A$646/t. Domestic contracts and temporary price directions differ from the export basis. The base coal tier is therefore an assumption of A$80, A$70 and A$50/MWh in NSW, Queensland and Victoria. A separate 2022 stress case uses A$120, A$95 and A$50/MWh respectively, not the export-price path. [34] [35] [26]
+
+![Exhibit 28. A lower certificate price moves the assumed renewable offer towards zero](figures/exhibit-19.png)
+
+*Exhibit 28. A lower certificate price moves the assumed renewable offer towards zero. Negative of quarter-end large-scale generation certificate spot price, October 2021 to June 2026. One A$/certificate is mapped to one A$/MWh in the assumption. [28] [31]*
+
+The most negative renewable tier was -A$64.25/MWh in 2022Q3. At the least negative observation, 2026Q1, it was -A$2.90/MWh. The calculation assigns the same quarter-end certificate observation to the whole delivery quarter. It describes a historical incentive for generation, not an intraday bid floor, a vintage available at the start of each day or proof that any observed negative price was certificate-driven. [28] [31]
+
+### A worked merit order: NSW evening supply in price order
+
+**Exhibit 29. How much local capacity is reached at each offer?**
+
+| Tier | A$/MWh | Available MW | Cumulative MW |
+| --- | --- | --- | --- |
+| Minimum-load coal | -A$11.80 | 3,601 | 3,601 |
+| Wind and solar | -A$10.80 | 2,270 | 5,871 |
+| Remaining coal | A$80.00 | 3,601 | 9,472 |
+| Covered hydro | A$175.54 | 1,847 | 11,319 |
+| Covered gas | A$195.04 | 1,574 | 12,893 |
+| Uncovered peakers and liquid | A$1,000.00 | 1,140 | 14,034 |
+
+*NSW, 01 July 2025, evening block mean MW, base hedge case. Non-empty tiers only. The final tier is a ranking convention, not a market price forecast. [32] [26]*
+
+At 12,389 MW of demand after batteries, the block-average ladder reaches covered gas at A$195.04/MWh. The first 50% of available coal is placed one dollar below renewables to represent minimum stable running. The remaining coal is priced at fuel cost. Hydro in the evening is priced at 90% of gas; outside the evening it is the regional coal reference plus A$10/MWh, using Victoria as the reference for South Australia and Tasmania. [32] [26] [21]
+
+Only the assumed covered 75% of gas and hydro capacity enters at its reference cost. Uncovered peakers and liquid fuel enter the last tier at A$1,000/MWh; a local shortfall is given the same label. That nominal price identifies a state, not the amount of a cap payout. Ranking the block means illustrates the arithmetic, whereas the underlying study ranks each hour separately before summarising it. An expensive hour can therefore affect the mean marginal cost without changing the most common technology. [32] [21]
+
+### What the cost basis contributes to valuation
+
+> [!TAKEAWAY] **Keep the ranking separate from the payoff**
+>
+> The gas and certificate series put historical days on comparable input bases. For swaps compare the two observed regional prices; for cap-cap spreads compare only the excesses over A$300/MWh. For SRA units compare the actual directional cash as well as the ranking. A fixed NSW coal premium can make a northward flow look natural without identifying its cause or its value. [26] [36] [3] [1]
+
+The rank excludes actual offer bands, start costs, water inventories, battery opportunity values and interconnector constraints. A quoted gas day and a quarter-end certificate are inputs at different frequencies, not a contemporaneous forward curve. No hedge size or fair auction price follows from this ladder alone. [21] [37] [32]
+
+## Who actually set the price?
+
+- Between 2021Q4 and 2026Q2, battery weight in the NSW energy price rose from 3.0% to 50.4% including FCAS-linked setting. On energy offers alone it rose from 0.9% to 46.4%.
+- Adding a minimum-load coal tier moved Queensland midday technology agreement from 34.5% to 59.6%. Queensland evening agreement was only 26.6% afterwards.
+- In 2025, 46.7% of Victoria-to-NSW residue accrued with no NSW unit contributing setter weight to the NSW price. [38] [39] [40]
+
+Most of the energy in a region can come from coal while the price of its next increment is set by hydro elsewhere. A historical dispatch mix therefore cannot identify the marginal offer. The local cost stack asks which assumed tier covers the last megawatt if the region supplies itself; the dispatch engine reports what contributes to a regional energy price given the actual offers, interregional transfers and other requirements. Comparing their technologies tests a specific simplification, not whether the engine dispatched the wrong plant. [21] [41] [42]
+
+> [!MECHANISM] **Count contributions, not names or megawatt-hours**
+>
+> For each priced region and interval the study takes the absolute reported increase attached to each setter record and divides by the total absolute increase. It then allocates that weight to the recorded unit’s technology. Several records can share an interval, so half the weight is not the same as being the sole setter half the time. A match means the same technology, not the same unit, bid or price. [41] [42] [21]
+
+### A battery can affect an energy price without selling the marginal energy offer
+
+![Exhibit 30. The rise in battery setting survives the energy-offer restriction](figures/exhibit-20.png)
+
+*Exhibit 30. The rise in battery setting survives the energy-offer restriction. Quarterly hour-weighted means of block shares, October 2021 to June 2026. Both series concern energy prices. The denominator changes for the energy-only series. [38] [41]*
+
+The all-record measure includes contributions to the energy price through co-optimisation with frequency control ancillary services (FCAS). Reserving capacity for a service can change the incremental cost of supplying energy. The restricted series counts battery weight from energy offers relative to all energy-offer weight within the block. Subtracting the two curves therefore does not give the percentage of total weight contributed by battery FCAS offers. [38] [41] [20]
+
+**Exhibit 31. The endpoint comparison extends beyond NSW and Queensland**
+
+| Priced region | 2021Q4 all | 2021Q4 energy only | 2026Q2 all | 2026Q2 energy only |
+| --- | --- | --- | --- | --- |
+| NSW | 3.0% | 0.9% | 50.4% | 46.4% |
+| QLD | 2.4% | 0.6% | 49.2% | 44.8% |
+| VIC | 4.5% | 2.3% | 41.5% | 39.2% |
+| SA | 5.7% | 3.8% | 43.1% | 40.3% |
+| TAS | 3.0% | 0.5% | 8.0% | 5.2% |
+
+*Battery share of regional energy-price setter weight, 2021Q4 and 2026Q2. Tasmania can be priced by mainland units. These are not local battery generation shares. [38]*
+
+Queensland moved from 2.4% to 49.2% on the inclusive measure and from 0.6% to 44.8% on energy offers. In NSW the endpoints also coincided with a change in mean battery discharge availability from 6 to 1,094 MW. These quantities need not move proportionately: the former is marginal weight at a priced node, the latter is physical availability within the region. The association cannot identify the price effect of the additional capacity. [38]
+
+### Where the assumed local order agrees, and where it misses
+
+![Exhibit 32. The minimum-load assumption improves the midday classification, not the evening one](figures/exhibit-21.png)
+
+*Exhibit 32. The minimum-load assumption improves the midday classification, not the evening one. Exact assumed and observed fuel match as a percentage of weighted observations, October 2021 to June 2026. Before and after refer to adding the coal minimum-load tier. [39] [42]*
+
+Offering 50% of available coal below renewables makes a different technology marginal when demand is low but coal remains running. The midday gain was 25.1 percentage points in Queensland and 20.1 points in Victoria. The largest absolute evening change on the mainland was 2.6 points. Tasmania is a useful contrast: a hydro-heavy system can match technology frequently without matching the marginal water value. [39] [21]
+
+![Exhibit 33. On evenings assigned to gas, hydro carries more observed weight than gas in every mainland region](figures/exhibit-22.png)
+
+*Exhibit 33. On evenings assigned to gas, hydro carries more observed weight than gas in every mainland region. Hourly assumed tier matched to individual five-minute price records within evening blocks, October 2021 to June 2026. Selected technologies, not intended to sum to 100%. [43]*
+
+In NSW gas-classified evening hours, hydro accounted for 9,709.0 of 23,531.0 interval-equivalents, or 41.3%. Gas itself contributed 20.8% and batteries 19.9%. Stored water and stored electricity can reflect the value of waiting to generate. The stack links evening water value to gas and incorporates batteries through net demand rather than an offer tier, so it cannot represent those choices directly. [43] [21]
+
+### The location of a setter is not the location of a binding border
+
+**Exhibit 34. A local technology match and a local setter are separate tests**
+
+| Priced region | Local weight | Match given local | Match given no local unit |
+| --- | --- | --- | --- |
+| NSW | 39.2% | 38.0% | 27.2% |
+| QLD | 53.6% | 32.2% | 20.2% |
+| VIC | 40.4% | 43.8% | 18.7% |
+| SA | 32.2% | 43.0% | 9.6% |
+| TAS | 63.7% | 95.6% | 12.7% |
+
+*Evening setter weight, October 2021 to June 2026. The second and third percentages are technology-match rates within each location category. Non-local includes interconnector, generic and unregistered records where no local unit is identified. [44] [42]*
+
+Only 39.2% of NSW evening weight was attached to a registered NSW unit. Within that local subset, 38.0% matched the assumed technology, against 27.2% elsewhere. Local plants can offer well away from the modelled fuel cost; a remote hydro plant can happen to match the technology predicted by a local ladder. The location flag alone therefore neither validates nor invalidates the ladder. [44]
+
+![Exhibit 35. NSW import pools still earned when the NSW setter weight was entirely non-local](figures/exhibit-23.png)
+
+*Exhibit 35. NSW import pools still earned when the NSW setter weight was entirely non-local. Annual shares, October 2021 to June 2026. The dashed line counts intervals with zero local NSW weight, the solid lines sum each directional pool’s recorded cash in those intervals. [40] [45]*
+
+An identified remote unit indicates a price connection to at least one neighbour, not necessarily the same connection that earned the residue. In 2025, 59.5% of NSW intervals had no local setter weight. Victoria-to-NSW earned A$51.4 million of A$109.9 million in those intervals; Queensland-to-NSW earned 44.6% of its cash there. The zero-local screen is a registration test, not proof that every contributing record names a generator in another region. [40] [41]
+
+### What setter evidence contributes to valuation
+
+> [!TAKEAWAY] **Use the setter to qualify the analogue, not to price the trade**
+>
+> A battery or hydro setter flags a margin where stored-energy value can matter; it does not specify the level of either regional price. A swap needs their signed difference, a cap-cap spread their difference above strike, and a settlement residue auction unit also needs transfer in the paying intervals. Do not throw away a positive-cash interval solely because the destination setter was remote. [43] [40] [3] [1]
+
+Mainland agreement ranged from 20.3% to 59.6% across region and block, weighted by reported contributions rather than by cash. This measures classification, not the error in a price estimate. Neither the simplified offer ladder nor NEMDE’s setter records reveal a battery’s state of charge, a hydro owner’s water valuation, or the counterfactual price absent its offer. [39] [42] [21]
+
+## Natural against observed flow: a signed test at the border
+
+- On the Victoria-to-NSW route the cost ranking and mean flow agreed in 71.1% of day-blocks. Those blocks accounted for 93.8% of positive directional residue.
+- A positive NSW cost premium of more than A$5 and up to A$50/MWh coincided with median flow of 297 MW towards NSW. The middle four fifths ranged from -166 to 689 MW.
+- In the reverse pool, NSW to Victoria, 26.0% of positive cash accrued on counter-natural blocks. The same physical classification therefore carries different financial weight in each direction. [46] [47]
+
+A local offer ladder gives each region a reference cost without interchange. Subtract the origin reference from the destination reference: a positive result favours imports to the named destination, while a negative result favours exports from it. The observed side of the comparison is mean signed transfer across the border, not a regional price spread or an interconnector limit. Both the costs and the flow refer to the same operating block. [21] [36]
+
+> [!MECHANISM] **A balanced cost comparison can still have substantial flow**
+>
+> Within ±A$5/MWh the study assigns no natural direction. Outside this band the label is consistent if the signs of the cost difference and observed flow agree; a different sign is counter-natural. Reversing the route reverses both signs and leaves agreement unchanged. It does not preserve cash, because each direction has its own settlement pool. [21] [36] [1]
+
+### How does signed transfer vary with the size of the cost difference?
+
+![Exhibit 36. Larger positive NSW cost gaps tend to coincide with northbound flow, but the ranges overlap](figures/exhibit-24.png)
+
+*Exhibit 36. Larger positive NSW cost gaps tend to coincide with northbound flow, but the ranges overlap. Complete Victoria and NSW day-blocks, October 2021 to June 2026. P10, median and P90 of signed block-mean flow; bins have unequal widths and equal visual spacing. [46]*
+
+For the 1,083 blocks with NSW dearer by more than A$50 through A$250/MWh, median northbound flow was 557 MW. That was not an export capability: the middle four fifths ran from 10 to 912 MW. In the smaller positive-premium bin the lower decile was already southbound. The same sign of regional cost difference can coexist with different constraint sets, neighbouring trades and storage decisions. [46] [21]
+
+**Exhibit 37. The same cost bins have different transfer implications on different paths**
+
+| Cost gap (A$/MWh) | VIC to NSW: n / positive | QLD to NSW: n / positive | VIC to SA: n / positive |
+| --- | --- | --- | --- |
+| <−250 | 43 / 32.6% | 79 / 13.9% | 28 / 0.0% |
+| −250 to <−50 | 256 / 25.0% | 325 / 37.2% | 502 / 5.0% |
+| −50 to <−5 | 472 / 43.2% | 1,060 / 44.9% | 577 / 8.7% |
+| −5 to +5 | 547 / 56.5% | 824 / 74.6% | 573 / 23.7% |
+| >5 to 50 | 2,631 / 78.9% | 2,239 / 90.0% | 931 / 50.9% |
+| >50 to 250 | 1,083 / 90.2% | 490 / 99.2% | 1,394 / 78.3% |
+| >250 | 167 / 94.0% | 182 / 100.0% | 1,194 / 96.4% |
+
+*Complete day-blocks, October 2021 to June 2026. Each cell gives count and percentage with positive mean flow towards the named destination. Reverse directions are not independent observations. [46]*
+
+The balanced category is a cost convention and not a zero-flow prediction. Of 547 balanced Victoria-to-NSW blocks, 56.5% had positive mean flow towards NSW. Conversely, a strongly positive cost gap can reflect an arbitrary local scarcity-tier price rather than a proportionately strong transmission opportunity. Nothing in this ranking clears a network or imposes its operating limits. [46] [21]
+
+### Why frequency and directional cash give different answers
+
+![Exhibit 38. The reverse pools earn a different share on the same counter-natural blocks](figures/exhibit-25.png)
+
+*Exhibit 38. The reverse pools earn a different share on the same counter-natural blocks. Mainland, October 2021 to June 2026. Block share weights each block once; cash share weights it by its positive five-minute directional residue. [47]*
+
+On the Victoria-to-NSW pool the 953 counter-natural blocks carried 3.7% of cash. Seen from the NSW-to-Victoria pool, the same blocks carried 26.0%. Part of the asymmetry is built into the local cost comparison: NSW coal is fixed at A$80/MWh against A$50/MWh in Victoria. A ranking that often points towards NSW can agree with profitable northbound trade while missing profitable southbound intervals. [47] [26] [36]
+
+**Exhibit 39. Does agreement still concentrate cash after separating 2022?**
+
+| Direction | 2022: consistent blocks | 2022: consistent cash | Other: consistent blocks | Other: consistent cash |
+| --- | --- | --- | --- | --- |
+| VIC to NSW | 71.8% | 90.0% | 71.0% | 95.6% |
+| NSW to VIC | 71.8% | 57.7% | 71.0% | 47.9% |
+| QLD to NSW | 68.3% | 91.3% | 68.0% | 89.9% |
+| NSW to QLD | 68.3% | 74.2% | 68.0% | 84.6% |
+| VIC to SA | 71.9% | 96.3% | 72.1% | 96.9% |
+| SA to VIC | 71.9% | 65.0% | 72.1% | 75.8% |
+
+*Complete mainland blocks, October 2021 to June 2026. Consistent cash is a share of all cash in that direction and year sample, not just cash on active-flow days. [47]*
+
+On the northbound Victorian pool the share of cash on consistent blocks was 90.0% in 2022 and 95.6% outside it. On the reverse pool, counter-natural cash represented 38.7% in 2022 against 24.2% otherwise. The stress year changes the magnitude but does not create the entire reverse-direction exposure. These are separate historical denominators, not two estimates of a fixed trading probability. [47]
+
+### A counter-natural evening that still paid the southbound pool
+
+The example is the middle positive-cash observation among 98 non-2022 evenings where the cost ranking pointed towards NSW and mean flow ran towards Victoria. On 02 August 2025, Victoria’s mean assumed marginal cost was A$117.64/MWh against A$131.76/MWh in NSW. The destination-minus-origin gap was -A$14.11/MWh, outside the balanced band. Even so, mean flow was 96 MW from NSW into Victoria. [48]
+
+![Exhibit 40. Within a counter-natural evening, neither price separation nor signed flow was constant](figures/exhibit-26.png)
+
+*Exhibit 40. Within a counter-natural evening, neither price separation nor signed flow was constant. NSW and Victorian prices and signed flow to Victoria, 02 August 2025. Negative MW is flow towards NSW. The download includes the cash in each interval. [49] [48]*
+
+At 19:40 NEM time, the highest-cash interval, NSW cleared at A$166.83/MWh and Victoria at A$205.53/MWh. Flow towards Victoria was 276 MW, and the ledger credited A$914.94 to the southbound pool. The evening average spread was -A$1.77/MWh. Averaging prices first discards which intervals paid and how much volume moved then. [49] [48]
+
+**Exhibit 41. One evening, three different units of account**
+
+| Position or ledger | Calculation basis | Evening amount |
+| --- | --- | --- |
+| Directional pool | Sum of positive interval cash | A$4,671.35 |
+| One SRA unit | 0.07692% of the pool | A$3.59 |
+| Long 1 MW swap spread | Signed price difference × interval hours | -A$8.86 |
+| Long 1 MW cap-cap | Signed excess difference × interval hours | A$0.00 |
+
+*NSW to Victoria, 02 August 2025, 5 hours. A long spread receives the Victorian leg and pays NSW. Unit cash is before auction cost or fees. [48] [49] [1]*
+
+The SRA unit earned A$3.59 while the fixed-MW swap spread returned -A$8.86 over the same evening. The cap-cap leg contributed A$0.00: it only compares the two price excesses, not the volume crossing the border. This is a deliberately conditional example, not the return of an unselected evening or the cost of putting on either hedge. [48] [49]
+
+### Using a directional ranking without mistaking it for a hedge
+
+> [!TAKEAWAY] **Keep three signs on the blotter**
+>
+> Record the sign of the assumed cost gap, the sign of actual flow and the sign of the traded price difference separately. The swap spread follows the third; the cap-cap spread follows the difference of the two excesses, which can be zero even with substantial transfer. The long SRA depends on the paying direction and interval cash. Selling the destination-minus-origin cap-cap receives the origin excess and pays the destination excess, not the other way round. [36] [3] [1] [48]
+
+The natural sign uses the mean of hourly local stack costs, not the observed difference in regional prices or a secure physical transfer capability. A mean flow can conceal reversals within the block, and the extreme cost bins can include the nominal scarcity tier. Nothing here identifies an individual binding equation, actual fuel offer or counterfactual dispatch. The counts and the 2022 split describe the sample; neither is a forecast. [36] [21] [46]
+
+## What a regional state contributes to an SRA unit
+
+- NSW reached the assumed scarcity tier on 6.9% of evenings. Those evenings earned 17.3% of all Queensland-to-NSW unit cash, against 4.2% from Victoria into the same market.
+- On April to June evenings the largest Queensland contribution was gas at origin and scarcity in NSW: 52 evenings at A$997 per unit, or A$114 averaged over every evening, including other states.
+- Queensland hydro against NSW gas earned A$1,775 per unit on average but only A$59 at the median. The mean describes accumulated cash, not a typical comparable evening. [50] [51]
+
+A destination with little spare capacity can pay a high price without generating much residue on a particular import path. The origin may also be short, or power may be leaving rather than entering the destination when the price separates. To keep those possibilities visible, each evening gets two labels: the assumed marginal technology at the origin and the assumed marginal technology at the destination. Cash is then measured independently from settlement, not imputed from the difference between two assumed fuel costs. [52] [3] [1]
+
+> [!MECHANISM] **Count occurrences before valuing the class**
+>
+> For Queensland gas against NSW scarcity, 52 of 455 April to June evenings fell in the class. Multiplying 11.4% by its conditional mean of A$997 gives A$114 per unit per calendar evening. Add that product across classes to recover the historical evening mean. The other classes are not zero-value days; they enter through their own products. [51]
+
+### The same NSW state did not pay the two import routes equally
+
+![Exhibit 42. Two import units face the same NSW evening](figures/exhibit-27.png)
+
+*Exhibit 42. Two import units face the same NSW evening. A$ per unit per evening, all seasons, October 2021 to June 2026. Each pair uses identical dates; this is not pool cash. [50]*
+
+On the identical 119 scarcity evenings, the cap band contributed A$723 per Queensland unit and A$141 per Victorian unit. Excluding the crisis year, total conditional cash was A$907 and A$160, respectively. The units have different proportions, origin prices and transfers. Neither the common demand centre nor the scarcity label fixes the difference between them. [50] [3]
+
+### Which pairs accounted for the evening mean?
+
+![Exhibit 43. Frequency changes the rank of the joint states](figures/exhibit-28.png)
+
+*Exhibit 43. Frequency changes the rank of the joint states. April to June evenings. Three largest contributions per route; omitted classes remain in the denominator. All classes and both sample windows are downloadable. [51]*
+
+The leading Victorian pair, brown coal → hydro, contributed A$13 per calendar evening, of which A$12 came from the energy band. Queensland hydro against NSW gas paid more per occurrence than the Queensland leader, but occurred on only 3.5% of evenings. Its contribution was therefore A$62, below the A$114 from Queensland gas against NSW scarcity. Ranking by the largest payment alone gives a different answer to the question of what supported the unit. [51]
+
+![Exhibit 44. A class mean can lie beyond its ninetieth percentile](figures/exhibit-29.png)
+
+*Exhibit 44. A class mean can lie beyond its ninetieth percentile. A$ per unit on observed class evenings, April to June. Percentiles describe the outcomes, not confidence intervals for the mean. [51]*
+
+For the 16 hydro-against-gas evenings from Queensland, the tenth to ninetieth percentile ran from A$11 to A$730. A few larger observations are enough to put the arithmetic mean above the upper end of that range. The median describes an ordinary occurrence better, but replacing the mean with it in the attribution would discard real settlement receipts. Small classes can have a precise historical sum and still offer very little evidence about the next occurrence. [51]
+
+![Exhibit 45. Similar calendar quarters contained very different scarcity evenings](figures/exhibit-30.png)
+
+*Exhibit 45. Similar calendar quarters contained very different scarcity evenings. Sum of actual cap-band unit receipts on April to June evenings only. The rest of each quarter's receipts are excluded. [53]*
+
+The Queensland evening cap band was not primarily a crisis-year result. 2024 and 2025 supplied 95.4% of its April to June total, compared with A$3,354 in 2022 and A$0 in 2026. For VICNSW the 2022 April to June evenings alone paid A$8,295 in that band. Excluding 2022 is a useful check, but it does not remove concentration in other years. [53]
+
+### A representative day represents the physical class, not the payout
+
+**Exhibit 46. Follow both import paths on the class-centre dates**
+
+| Selected for | Evening | Route | Origin → NSW | Flow MW | Swap A$/MWh | Cap-cap A$/MWh | Cash A$/unit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| QLDNSW | 23 Jun 2024 | VICNSW | gas → cap | 669 | 41.55 | 32.34 | A$50.34 |
+| QLDNSW | 23 Jun 2024 | QLDNSW | gas → cap | 605 | 13.75 | 7.90 | A$47.56 |
+| VICNSW | 24 Apr 2025 | VICNSW | brown coal → hydro | 68 | 4.69 | 0.00 | A$1.23 |
+| VICNSW | 24 Apr 2025 | QLDNSW | gas → hydro | 47 | -4.68 | 0.00 | A$0.61 |
+
+*Representative evening of the largest frequency-weighted class on each route. Flow is the block mean, positive into NSW. Cash is the sum of interval receipts for one unit. [54] [52]*
+
+On 23 June 2024, the evening closest to the Queensland class centre earned A$47.56, against the class mean of A$997. The corresponding Victorian example on 24 April 2025 earned A$1.23, against A$126. The selection minimises distance to the class centre on standardised regional spare margins, gas costs and demand. It uses neither payout nor trade direction, so a large gap between the selected day and the cash average is informative, not a failed match. [54] [51]
+
+### Reading the state across an SRA unit, a swap and a cap-cap spread
+
+The swap spread is the difference between regional prices averaged over the same hours, whether or not the border carries power. The cap-cap spread isolates destination excess above A$300/MWh less origin excess above that strike. On the representative Queensland evening the swap spread was A$13.75/MWh; removing the A$7.90/MWh cap-cap component leaves A$5.86/MWh. That arithmetic is exact for the price spread. It is not a subtraction of two per-unit SRA cash amounts. [54] [3]
+
+> [!TAKEAWAY] **Use the historical class for three different questions**
+>
+> For an SRA unit, retain incidence, conditional cash and the distribution on each path. For a swap spread, retain signed prices in every interval, including reverse spreads. For a unit hedged by selling the cap-cap spread, the hedge pays the destination excess and receives the origin excess: a destination spike with little import flow can cost more on the hedge than the unit earns. [52] [3] [1]
+
+These are classifications of realised days, not measurements of the actual marginal offer or probabilities assigned before delivery. Block averaging can hide a flow reversal in the precise interval that set the payout. Neither a representative day nor the spread of historical outcomes establishes an auction valuation, a hedge ratio or a future frequency. [52] [54]
+
+## Who carries the exposure when an import path earns residue?
+
+- NSW AGL had 2,385 MW available against 790 MW of estimated retail. After assumed swaps and caps its residual moved from 183 MW under low cover to -757 MW under full cover; neither endpoint is an observed trading position.
+- Outside 2022, Victorian AGL generated 3.46 times its estimated retail load during cheap hours. NSW Snowy Hydro's corresponding ratio was -0.35, reflecting net consumption rather than generation in those hours.
+- QLDNSW evening cap-band residue averaged A$251,042 for the shortest third of NSW positions and A$817 for the longest. These are whole-pool amounts; the longest third was still net short at -1,140 MW. [55] [56] [57]
+
+A retailer owes its customers electricity at their contracted terms while buying load at the regional spot price. Generation in the same region can offset some of that price exposure, but capacity that could run is not necessarily energy that did run. The dispatch record gives available and cleared megawatts for each unit. It does not identify the customer book, swaps, caps, bilateral power purchases or SRA units belonging to its registered participant. [58] [23] [59]
+
+> [!MECHANISM] **Build the residual in megawatts, not dollars**
+>
+> Start with available generation, subtract estimated retail, then subtract assumed coal-backed swaps and gas- or hydro-backed caps sold. For AGL in NSW the base case gives approximately 2,385 − 790 − 1,999 − 0 = -405 MW, before rounding. This is capacity left after assumed obligations, not spot P&L: a sold cap only pays out above its strike. [55] [58]
+
+### How much of the position is observed?
+
+Retail megawatts are estimated from each portfolio's small-customer share times 45% of regional demand. Where financial-year shares are unavailable the nearest published year is used; customer counts are not metered customer consumption. A retail-only book remains in the calculation: Alinta in Queensland had 0 MW of mean cleared generation against 259 MW of estimated demand. Dropping it because no local generator ran would understate the region's short exposure. [59] [55] [58]
+
+![Exhibit 47. The sign of a regional book can change under alternative hedge assumptions](figures/exhibit-31.png)
+
+*Exhibit 47. The sign of a regional book can change under alternative hedge assumptions. Hour-weighted NSW means, 2025Q3 to 2026Q2. Assumed swap / cap cover of eligible availability: low 60% / 60%; base 85% / 75%; full 100% / 100%. Negative is short. [55] [58]*
+
+Raising assumed cover does not change either the plant or the load. For Snowy Hydro in NSW, the residual falls from 688 MW in the low case to -466 MW in the full case because hydro capacity is assigned to sold caps. Alinta in the same region stays at -68 MW: without an eligible local plant there is no assumed hedge to scale. The cases isolate this dependence on hedge assumptions; they are not probabilities, confidence bounds or evidence that a particular contract was sold. [55] [58]
+
+### Cleared generation provides an independent physical comparison
+
+![Exhibit 48. Who generated more than their estimated retail load when prices were low?](figures/exhibit-32.png)
+
+*Exhibit 48. Who generated more than their estimated retail load when prices were low?. Mean MW in matched hours below A$50/MWh outside 2022, October 2021 to June 2026. Signed cleared dispatch includes charging and pumping. Selected contrasting books; all books are downloadable. [56] [60]*
+
+During cheap hours outside 2022, AGL's Victorian units cleared 1,538 MW against estimated retail of 444 MW. Snowy Hydro in NSW cleared -125 MW net against 354 MW of estimated retail: pumping adds to the portfolio's physical purchase rather than covering customer load. A low ratio therefore need not indicate a failed hedge. It may describe a storage portfolio buying energy in cheap hours, a retailer with few local plants, or contracts outside this record. [56] [60]
+
+**Exhibit 49. A pooled output ratio and a typical quarter answer different questions**
+
+| Region | Portfolio | 2022 pooled | Other years pooled | Quarter P10 to P90 | Other years, cheap hours |
+| --- | --- | --- | --- | --- | --- |
+| NSW | AGL | 3.40 | 2.08 | 1.74 to 2.76 | 7,767 |
+| NSW | Snowy Hydro | -0.45 | -0.35 | -0.69 to -0.08 | 7,767 |
+| QLD | Alinta | 0.00 | 0.00 | 0.00 to 0.00 | 9,303 |
+| QLD | Origin | 0.08 | 0.06 | 0.03 to 0.08 | 9,303 |
+| VIC | AGL | 3.94 | 3.46 | 3.07 to 3.86 | 15,760 |
+| VIC | EnergyAustralia | 3.25 | 3.00 | 2.64 to 3.36 | 15,760 |
+
+*Cleared output divided by estimated retail load in hours below A$50/MWh. Pooled ratios use matched hours; percentile range is across quarterly ratios outside 2022. [56]*
+
+Pooling the hours answers how much load the output covered in aggregate; each quarter's contribution depends on how many qualifying hours and megawatts of retail load it contained. Giving each quarter an equal place in the distribution instead puts the middle range for Victorian AGL at 3.07 to 3.86 times its retail estimate. Neither calculation identifies the bought or sold contracts. In particular, the gap between output and retail in cheap hours says little about dispatch during a destination price spike. [56]
+
+### Participation in a binding equation has a direction
+
+The northbound Victorian voltage-stability equation ranked first in the energy band: 33.2% of the direction's energy-band residue coincided with it setting the limit in the constraint window. AGL accounted for 12.7% of the equation's absolute generator weight, not that share of the money. The ranking counts directional residue when an equation sets the bound, not shadow rent; if the leader has no generator terms the study retains it and examines the next equation. On QLDNSW the leading frequency equation contained no generator terms but coincided with 24.4% of energy-band cash. [61]
+
+![Exhibit 50. Absolute involvement conceals opposing effects on the same transfer bound](figures/exhibit-33.png)
+
+*Exhibit 50. Absolute involvement conceals opposing effects on the same transfer bound. 2026-06 published northbound Victorian equation, signed sensitivity times registered unit MW, grouped by participant. Scale only: not actual dispatch, simultaneous feasible movements or a change in the reported limit. [62] [23] [61]*
+
+Solving the equation for northbound flow gives a local slope equal to minus the unit coefficient divided by the interconnector coefficient. Holding all other terms fixed, an additional MW from Murray raises this particular bound by 0.473 MW, while an additional MW from the largest negatively weighted unit lowers it by 0.550 MW. AGL had both signs: 315 MW of positive nameplate-weighted involvement and -37 MW of negative involvement. Another equation can become limiting before either movement is realised; absolute weights alone say nothing about the sign of a dispatch change. [62] [61]
+
+### Shorter destination books coincide with, but do not explain, scarcity
+
+![Exhibit 51. Ranking evenings by the destination book also ranks cap-band receipts](figures/exhibit-34.png)
+
+*Exhibit 51. Ranking evenings by the destination book also ranks cap-band receipts. Whole directional pools, not unit cash, October 2021 to June 2026. Within-season ranks are pooled across years. Both NSW import routes share the same NSW rankings. [57]*
+
+The shortest NSW third averaged -1,999 MW, compared with -1,140 MW for the longest. QLDNSW cap-band separation occurred in 10.4% of the intervals in the short group but 0.07% in the long group. A different composition matters in SA: 36.7% of short evenings came from 2022, whereas 79.8% of long evenings came from 2024 onward. Ranking within season controls for the calendar quarter, not for changing plant ownership, availability, demand or year. [57] [58]
+
+**Exhibit 52. A rank based only on NSW demand also separates QLDNSW evening receipts**
+
+| Sample | Demand third | Evenings | Mean demand MW | Mean cap-band pool A$ |
+| --- | --- | --- | --- | --- |
+| 2022 | Lower | 122 | 8,066 | A$310 |
+| 2022 | Middle | 120 | 8,851 | A$4,470 |
+| 2022 | Upper | 123 | 9,839 | A$58,318 |
+| Outside 2022 | Lower | 456 | 7,990 | A$2,420 |
+| Outside 2022 | Middle | 454 | 8,821 | A$130,743 |
+| Outside 2022 | Upper | 458 | 10,146 | A$303,629 |
+
+*Independent demand thirds within calendar quarter of year, calculated separately in each sample. These are not the same memberships as the position thirds. Total directional cap-band A$ per evening. [63]*
+
+Retail load enters the residual with a minus sign, so a high-demand evening makes an unchanged generation and contract book look shorter. Outside 2022, sorting on demand alone puts average QLDNSW cap-band pool cash at A$303,629 in the highest third and A$2,420 in the lowest. This alternative sort is not an estimate of the effect of the book after controlling for demand. It demonstrates why the position gradient cannot by itself distinguish a commercial decision from common exposure to system conditions. [63] [58]
+
+### Match the hedge to the obligation, not to the portfolio name
+
+> [!TAKEAWAY] **Separate regional price risk from transfer risk**
+>
+> A retail short in NSW is exposed to the NSW price. A swap spread buys a regional price difference for contracted megawatts, not the NSW price alone. An import SRA unit pays for a share of positive directional residue and can earn little precisely when imports are constrained. Selling the destination-minus-origin cap-cap leg against the unit pays destination excess and receives origin excess: the retail position and the sold destination cap can both require cash in the same event. [1] [57] [3]
+
+No disclosed portfolio holdings link these calculated positions to a specific auction, cap trade, swap trade or dispatch decision. The participant registry is not ultimate equity ownership; registered MW need not be available, and available MW need not clear. The constraint overlap identifies an exposure worth examining, not control of the dispatch solution, evidence of strategic behaviour or a realised hedge return. [23] [58] [61]
+
+## From a view on NSW evenings to a quarter and a hedge
+
+Start with a view that specifies what changes and what stays put. Suppose NSW has more evenings when the assumed stack reaches gas or the cap tier. Keep the seasonal day count, other blocks and each class’s conditional settlement unchanged. Within the evening block increase the frequency of the selected classes and reduce the others in proportion. This describes a different mix of observed days; it is not a dispatch simulation of building or retiring a plant. [64]
+
+> [!MECHANISM] **Reweight days, not megawatt-hours of already averaged spread**
+>
+> For each block, multiply each class’s share of days by its mean dollars per unit per block. Sum over classes and blocks, then multiply by delivery days. Do not multiply by block hours again: the unit cash already contains its five-minute energy. For a swap or cap, instead average the per-MWh settlement using the delivery hours in each block. [64] [65]
+
+In April–June, increasing the frequency by half moves the NSW gas-or-cap evening share from 45.7% to 68.6%, not up by fifty percentage points. The QLDNSW quarter moves from A$44,067 to A$54,748 per unit; A$10,205 of the change is cash earned during cap-band intervals. The same NSW view moves VICNSW from A$29,245 to A$29,742. The contracts share an importing region; they do not share a distribution of conditional transfers. [66]
+
+![Exhibit 53. A midday renewable state is not a substitute for an evening scarcity state](figures/exhibit-35.png)
+
+*Exhibit 53. A midday renewable state is not a substitute for an evening scarcity state. April–June. The remaining probability in the affected block funds each increase. A zero initial share stays zero. Download includes both bands for every season. [66]*
+
+The slope is the probability transferred times the difference between the target classes’ mean payoff and that of the classes they displace. It can be small even for a large change in probability. A renewable-marginal midday in NSW also differs from a renewable-marginal midday in Victoria: changing the origin rather than the destination can reverse the expected price difference. The calculation neither prices a new generator nor allows an unprecedented class to appear. [66]
+
+**Exhibit 54. The same evening view translated into the other two instruments**
+
+| Route | Base: historical → shifted | Clipped: historical → shifted | Cap-cap: historical → shifted |
+| --- | --- | --- | --- |
+| QLDNSW | 22.13 → 28.41 | 12.84 → 13.48 | 9.29 → 14.92 |
+| VICNSW | 42.74 → 50.45 | 21.39 → 21.39 | 21.35 → 29.06 |
+
+*Mean A$/MWh, NSW minus origin, April–June. Amounts are expected spot settlement under the stated mix, not observed futures quotes. [65]*
+
+The historical frequencies reproduce the seasonal cash means to within 0.27%; the small discrepancy is in July–September, where incomplete dispatch coverage reduces matched days. That reconciliation verifies the units and weighting, not an ability to predict the mix. The same realised class values enter both sides. [65] [25]
+
+![Exhibit 55. Two April–June quarters supplied most of the Queensland pool’s cap-band cash](figures/exhibit-36.png)
+
+*Exhibit 55. Two April–June quarters supplied most of the Queensland pool’s cap-band cash. All five April–June deliveries in the panel. These are gross unit settlements, not class-weighted projections. [11]*
+
+2024Q2 and 2025Q2 contributed 87.0% of that cash. A large sample of five-minute prices has not supplied a large sample of independent April–June scarcity episodes. To test whether one quarter sets the result, omit it, rebuild both the state frequencies and conditional means, and repeat the same tilt. [11] [67]
+
+![Exhibit 56. Leaving one delivery out changes the size of the same view](figures/exhibit-37.png)
+
+*Exhibit 56. Leaving one delivery out changes the size of the same view. Both the historical mix and class values are recalculated. A sensitivity to sample membership, not a confidence interval. [67]*
+
+The Queensland uplift ranges from A$5,940 to A$13,221 per unit across those omissions. That is a range for the change from each reduced sample’s own baseline, not the range of future payouts. A quarter-ahead analyst can disagree separately with the frequency assumption and with the payoff attached to an assumed gas evening. [67]
+
+### A hedge in MW per unit, not dollars per megawatt-hour
+
+Hold one SRA unit and sell 0.25 MW of destination cap minus origin cap. The short spread pays the destination excess and receives the origin excess. Multiply the quarterly average cap difference by actual delivery hours and by 0.25 before subtracting it from unit cash. This is a fixed illustration, not a fitted or recommended hedge size. The same position is deliberately used across routes so different errors cannot be attributed to different sizing. [68]
+
+![Exhibit 57. A short cap spread offsets some quarters and pays alongside the unit in others](figures/exhibit-38.png)
+
+*Exhibit 57. A short cap spread offsets some quarters and pays alongside the unit in others. 0.25 MW sold per unit. All six mainland books, including whole-unit settlements, are downloadable. Premiums and costs excluded. [68]*
+
+In April–June 2022, Queensland’s cap exceeded NSW’s on average: NSW less Queensland was -A$30.34/MWh. The sold spread therefore received A$16,565 per unit over 2,184 delivery hours, alongside A$14,767 of cap-band SRA cash. Both legs can pay because one is signed across every hour and the other is one-sided and tied to flow. This favourable outcome is basis risk too: a change in which region is scarce can reverse the offset. [68]
+
+**Exhibit 58. Read the short spread in each price state**
+
+| Price state | Intervals | Cap-band cash | Settlement on the short cap spread |
+| --- | --- | --- | --- |
+| NSW only | 18.7% | 76.12% | Pays NSW excess, even at zero flow |
+| Both regions | 51.6% | 23.86% | Receives origin price less destination price; either sign |
+| Queensland only | 29.8% | 0.02% | Receives Queensland excess |
+
+*Queensland to NSW. Frequency and cash shares are conditional on at least one region above strike. [12]*
+
+> [!TAKEAWAY] **What to compare at the trade date**
+>
+> For a given delivery quarter, mark the clipped forward spread as the quoted base difference less the quoted cap difference. Compare that with the scenario’s clipped settlement on the same MW and hours. Separately compare the gross SRA scenario with the tranche purchase price, and add the premium received or paid on the cap overlay. Execution spreads, financing, fees and collateral belong in the comparison. Without dated base and cap quotes the book above measures a historical settlement exposure, not a relative-value signal. [69] [2]
+
+## When the physical interconnector and the settlement right change
+
+- Pre-regulation Basslink had two different earning hours. Notional value into Victoria peaked at 17:00 NEM time (A$39.77 per unit-hour); into Tasmania it peaked at 12:00 (A$33.45). Neither series was payable to an SRA holder.
+- In 2022, 67.4% of notional Tasmania-to-Victoria cash fell in the cap band, against 12.0% in the reverse direction. Positive directional cash need not follow the sign of the average spread.
+- Holding the old dispatch fixed, the loop calculation reduced the VICNSW pool from A$730.9m to A$556.0m over 19 quarters. The largest adjustment, A$164.7m, reallocated pass-through trade; this was not a settled loss. [70] [71] [72]
+
+A physical transfer, a settlement surplus and a tradable claim are different records. Basslink has metered transfers and regional prices before July 2026, but the two regulated directional SRA categories had no delivery entitlement over those historical quarters. Project EnergyConnect presents a different break: physical commissioning on the NSW to South Australia path and a change in how the southern loop's surplus is allocated. Neither event changes what was actually paid under the rules in force in the earlier sample. [73] [74] [75]
+
+> [!MECHANISM] **Reconstruct an interval, then ask whether anyone owned the claim**
+>
+> For the pre-regulation Basslink calculation, value metered energy at the two regional prices with dated loss shares and marginal losses. Assign positive residue to the direction of actual flow; a negative amount makes no contribution to this positive-only comparison. Divide the accumulated notional pool by 500 illustrative units. A transfer at a quoted spread is neither that loss-adjusted pool nor evidence that a unit existed for delivery. [3] [21] [73] [1]
+
+### Basslink reversed the time of day at which value was earned
+
+![Exhibit 59. The midday peak into Tasmania and evening peak into Victoria occurred on the same cable](figures/exhibit-39.png)
+
+*Exhibit 59. The midday peak into Tasmania and evening peak into Victoria occurred on the same cable. Notional A$ for one unit in each clock hour averaged over 1,734 days, including hours with no receipt, October 2021 to June 2026. [70]*
+
+At the hour of the southbound peak, mean transfer towards Tasmania was 262 MW. At the northbound peak, mean transfer towards Victoria was only 7 MW, yet that hour earned A$39.77 per notional unit. Mean signed flow nets imports against exports across dates, whereas the northbound ledger retains only positive northbound receipts. A few strongly separated intervals can therefore matter more for cash than many hours of moderate flow. [70]
+
+![Exhibit 60. What the northbound notional evening peak was made of](figures/exhibit-40.png)
+
+*Exhibit 60. What the northbound notional evening peak was made of. A$ per notional unit per clock hour, October 2021 to June 2026. Cap band means either endpoint exceeded A$300/MWh in that interval, not an incremental cap payout. [70] [3]*
+
+At 17:00, intervals above the strike at either endpoint contributed A$25.19 of the A$39.77 northbound notional mean. The balance was positive residue from intervals in the energy band. This difference matters for hedging: a band records the entire receipt in the interval, whereas a cap contract settles only the excess of its own regional price above the strike. Even perfect knowledge of which hours paid would not make these interchangeable. [70] [3]
+
+![Exhibit 61. Year and direction change how much notional cash came from scarcity](figures/exhibit-41.png)
+
+*Exhibit 61. Year and direction change how much notional cash came from scarcity. Mean per sampled quarter within each year, October 2021 to June 2026; first and last years are partial. These bars do not include regulated settlement. [71]*
+
+In 2022 the northbound notional unit earned A$7,041 in ordinary-price intervals plus A$14,577 in cap-band intervals per quarter, or A$21,618 in total. The southbound notional unit earned A$30,691, mostly outside the cap band. Excluding that year, the northbound cap share was 36.9% when weighted by notional receipts rather than by year. It is unsafe to take either the crisis-year mix or the final partial year's average as representative of a complete trading history. [71]
+
+### What the first regulated quarter actually paid
+
+**Exhibit 62. A separate delivery quarter supplies settled evidence for Basslink**
+
+| Quarter | Regulated category | Settled intervals | Gross settled pool | Unit share | Gross settled A$/unit |
+| --- | --- | --- | --- | --- | --- |
+| 2026Q3 | TASVIC | 26,496 | A$1,899,931 | 0.200% | A$3,799.86 |
+| 2026Q3 | VICTAS | 26,496 | A$1,355,539 | 0.200% | A$2,711.08 |
+
+*Gross positive pool divided using each dated entitlement; notional history is excluded, and no auction acquisition costs or fees are deducted. [76] [73]*
+
+In 2026Q3 the regulated northbound pool was A$1,899,930.66. Applying the actual unit proportion of 0.200% yields A$3,799.86 per unit. This is gross settled cash, not a reconstructed price-times-flow proxy or a trading return. The entitlement happens to match the notional scaling in the earlier calculation; it does not turn the earlier values into a history of distributions. [76] [73] [71]
+
+### EnergyConnect commissioning changed the physical comparison
+
+![Exhibit 63. Westbound midday and eastbound evening flow during commissioning](figures/exhibit-42.png)
+
+*Exhibit 63. Westbound midday and eastbound evening flow during commissioning. Half-hour medians, 2026-10-01 to 2026-11-22. The windows have unequal lengths; the cutover observation is not a typical week. [77] [74]*
+
+During 18 testing days from 2026-11-05 to 2026-11-22, median transfer was 232 MW westbound at midday but 80 MW eastbound in the evening. Eastbound flow occurred in 12.2% of midday observations and 55.6% of evening observations. Median SA less NSW price was -A$71.89/MWh at midday, so the two midday medians cannot simply be multiplied into an observed cashflow. The change in release stage coincides with different weather and dispatch; it is not an isolated capacity experiment. [77] [10]
+
+Project EnergyConnect introduced a direct path alongside the route through Victoria. AEMO distinguished the October dispatch representation from the November loop settlement start; a later physical testing window is not the rule commencement date. A megawatt entering Victoria from SA and leaving Victoria for NSW is a trade between the net exporter and net importer to the extent that Victoria passes it through. Physical flow past Victoria does not, by itself, identify the SRA category that benefits under loop settlement. [74] [75] [77]
+
+### Changing the allocation while holding the dispatch record fixed
+
+The loop calculation starts with signed residue on the arms, not with a list of independently payable positive arms. If the loop has no positive net surplus there is nothing to distribute to its unit holders. If it does, net regional exports and imports determine provisional directional allocations, with losses reconciled and negative provisional allocations netted against positive amounts. The adjustment changes who receives the pool without requiring a change to either regional reference price. [75] [74]
+
+![Exhibit 64. The same dispatch record produces a different allocation by direction](figures/exhibit-43.png)
+
+*Exhibit 64. The same dispatch record produces a different allocation by direction. Historical 19-quarter comparison, October 2021 to June 2026. Main study period predates loop settlement; direct EnergyConnect transfer is held at zero. The loop bars are calculated, not settled. [72] [75] [2]*
+
+On VICNSW the fixed-dispatch change was -23.9% cumulatively, with individual-quarter changes from -34.6% to -11.4%. Negative-arm netting accounted for A$9.1m of the reduction, pass-through reallocation for A$164.7m, and secondary netting for A$1.1m. The new SA-to-NSW category received a calculated A$217.5m even with no direct physical transfer on EnergyConnect. Net trade can run between those regions via Victoria, which is precisely what a directional arm ledger misses. [72] [75]
+
+Repeating the observed commissioning weeks is a different calculation again. The archived stress case used 18 days and 12 overlapping blocks of 7 days; its VICNSW result was A$7,699 per unit with a tenth-to-ninetieth percentile range of A$6,899 to A$8,549. It uses observed commissioning prices and metered dispatch proxies under loop allocation, not a complete settled loop quarter. Repeating a short sample can compress the range; it supplies neither the probability of that commissioning regime nor evidence of its long-run yield. [78] [77]
+
+### Keep the price hedge separate from the delivery regime
+
+> [!TAKEAWAY] **Match a cash claim to its settlement rules before comparing it with a spread**
+>
+> For a swap spread, removing destination excess above A$300/MWh less origin excess leaves a clipped regional spread on the same hours. For an SRA unit the positive directional allocation, dated entitlement and transfer all matter. Selling the cap-cap spread pays the destination excess and receives the origin excess; it cannot reverse a reallocation of surplus to another loop category. Keep pre-regulation Basslink notionals, regulated distributions and fixed-dispatch loop comparisons on separate lines. [3] [76] [75]
+
+The Basslink reconstruction does not identify merchant revenue or a pre-regulation holder return. The loop comparison cannot identify how bids, regional prices, losses or dispatch would have changed with a live parallel path. A settled post-change quarter and the appropriate auction cost are needed before interpreting a computed distribution as an investment return; neither an hourly price shape nor a commissioning stress replaces those records. [73] [72] [78]
+
+## What was measured, what was assumed and how to reproduce it
+
+The core sample covers 01 October 2021 to 30 June 2026. The settlement identity checks span 152 direction-quarters. Their largest absolute band-sum error is A$7.5e-09; the largest error in the price decomposition is A$1.8e-12/MWh at the source precision. An accounting identity is necessary before interpreting a sensitivity. It does not test whether coal set the price, a historical frequency will recur or a hedge can be executed. [3] [21]
+
+**Exhibit 65. Keep the unit of observation with the claim**
+
+| Layer | What enters | What does not follow |
+| --- | --- | --- |
+| Settlement interval | Regional spot, signed border flow, positive directional pool; merchant Basslink is separately notional. | A price difference need not imply a binding equation or an auction payment. |
+| Hourly supply | Available and cleared MW in the non-intervention pricing run, dated unit registry and participant. | Availability is not an energy offer, a private hedge or a secure transfer limit. |
+| Day and clock block | Midday 10:00–15:00; evening 16:00–21:00; remaining hours grouped together. | The modal technology can hide an expensive five-minute interval in an otherwise ordinary block. |
+| Quarter | Dated unit proportions for traded directions; price legs weighted by delivery hours. | A tranche is not a new physical outcome for the same delivery quarter. |
+| Beyond the window | Separate October and November commissioning observations. | A historical southern unit cannot be carried unchanged into a new settlement regime. |
+
+*Market calculations use fixed UTC+10 and the beginning of each five-minute interval for calendar assignment. An interval ending at midnight belongs to the preceding trading day in these calculations. [21] [1] [77]*
+
+**Exhibit 66. Inputs to the stylised supply and portfolio comparisons**
+
+| Assumption | Calculation | Where it matters |
+| --- | --- | --- |
+| Black and brown coal | NSW A$80/MWh, QLD A$70/MWh, VIC A$50/MWh; 50% of available coal placed A$1 below renewables. | A cost ranking across coal regions is partly built into the comparison. |
+| Gas and hydro | Hub price × 10 GJ/MWh; evening hydro 0.9 × regional gas cost, otherwise coal reference plus A$10/MWh. | Hub basis is observed; heat rate, transport and the water value at a particular station are not. |
+| Wind, solar and batteries | Wind and solar at minus the quarter-end certificate spot. Battery net discharge reduces residual demand; there is no battery offer tier. | A negative renewable offer is economic in this illustration. Storage can still set the observed market price. |
+| Coverage | low: 60% coal, 60% peakers; base: 85% coal, 75% peakers; full: 100% coal, 100% peakers. Retail load proxy: customer share × regional demand × 0.45. | Only the covered part of gas and hydro is placed below the cap tier at assumed cost. This is a scenario, not revealed willingness to bid. |
+| Price bands | Either price strictly above A$300/MWh defines a cap-band interval. At the strike the excess is zero; no lower price floor. | Cash during such an interval is not the upper-leg payoff on a flat swap. |
+
+*These are declared sensitivities. They do not reveal contract books or actual dispatch offers. [20] [58] [26] [21]*
+
+**Exhibit 67. How closely reconstructed demand matched the comparison panel**
+
+| Region | Months | Mean bias (MW) | Mean absolute error (MW) | Mean monthly error (%) |
 | --- | --- | --- | --- | --- |
 | NSW | 34 | 33.0 | 33.6 | 0.46 |
 | QLD | 34 | 8.6 | 9.0 | 0.15 |
@@ -695,20 +883,22 @@ The table below compares hourly reconstructed operational demand with the driver
 | TAS | 34 | 1.6 | 1.6 | 0.15 |
 | VIC | 34 | 45.5 | 45.6 | 0.98 |
 
-The dispatch stage read 57 monthly DISPATCHLOAD archives, 5.6 GB in total, and kept hourly unit aggregates. The setter stage read 1,735 daily NemPriceSetter files. Every file's URL, size, SHA-256 and retrieval time is in the archive evidence. Raw archives were deleted after aggregation. The September 2025 DISPATCHLOAD archive lacks 20 hours on 30 September. The study leaves them unfilled, so the pair panel has one fewer day than the residue panel. [40]
+*Equal-weighted averages of available region-month checks, not a full-window test or an evaluation of price. [25]*
 
-| Context source | Bytes | SHA-256 | Retrieved |
-| --- | --- | --- | --- |
-| https://www.aemo.com.au/-/media/files/gas/sttm/data/sttm-price-and-withdrawals.xlsx | 1,699,764 | d239b47789f938412a2748a4ff65c5d5b237c4aadf124a82d9361bd7edd5ef3e | 2026-12-08 |
-| https://www.aemo.com.au/-/media/files/gas/dwgm/dwgm-prices-and-demand.xlsx | 940,388 | d99624b916c5a8c5d170af8d0aad88cb5c3401bfc497f0f86e1ddd898d497b4b | 2026-12-08 |
-| https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx | 588,632 | d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14 | 2026-12-08 |
-| https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXUSAL | 12,102 | 28f4c340f8e7375943ae91122ba82dfecb1e7907c5146fb05395c5d4ce63b101 | 2026-12-08 |
+The dispatch records flag 20 missing hours in 2025-09, left unfilled. The directional ledger has 1,734 dates; the paired state panel has 1,733. For that reason comparisons requiring both regions’ stacks use their own matched denominator, not the larger settlement panel. Good demand reconstruction does not imply that a stylised fuel stack can reproduce NEMDE’s marginal offer. [19] [25]
 
-Offer data would close the largest gap. The assumed stack prices each technology at fuel cost, and the merit-order section shows where that fails. Bid and offer files for the same window would replace assumed costs with offered prices and let the stack represent batteries. The offer data plan sets out the download, the storage budget and the decision gate. [25]
+### Evidence that would change the interpretation
 
-Rebuild the study from the repository root with these commands. The acquisition stages skip completed months.
+- For price setting and flow: join dated energy offers, storage levels and binding-equation coefficients to distinguish an expensive offer from missing deliverable MW. Aggregate by interval before attributing a pool.
+- For portfolios: obtain actual retail load and dated contract disclosures. Check whether the ranking survives conditioning on demand and year before drawing any behavioural conclusion.
+- For quarter values: use longer matched history and dated auction-time information for state frequency, not the final observed demand, weather and availability. Keep commissioning regimes separate.
+- For a trade: match an auction tranche and delivery hours to dated, executable base and cap quotes. Include contract multipliers, credit, fees and variation margin. Gross spot settlement alone does not identify a premium. [69] [37]
 
-```
+### Reproduction from cached inputs
+
+Restore both release archives at the repository root using the data inventory. With the cached panels and evidence in place, only the last two commands below are needed to publish the report again. The earlier commands are for reconstruction; they are not part of a presentation-only change. The source register records the original archive locations, retrieval times and SHA-256 values, including the gas, coal and certificate sources. The report manifest covers the report, source modules, input panels and downloadable evidence. [79] [19] [80]
+
+```text
 python -m nemic.attribution registry
 python -m nemic.attribution dispatch
 python -m nemic.attribution setters
@@ -724,173 +914,160 @@ python -m nemic.attribution verify
 
 [2] [Interregional valuation research v3, report and evidence](../interregional_valuation_research_v3/README.md)
 
-[3] [The conditions behind congestion, congestion-drivers report, December 2026](../congestion_drivers/report.md)
+[3] [Residue bands by direction, quarter and band, with reconciliation checks](evidence/residue_bands_quarterly.csv)
 
-[4] [Earlier published figures recomputed on this panel, with flagged differences](evidence/prior_findings_check.csv)
+[4] [Quarterly bridge from a signed average to positive directional pool cash](evidence/report_flow_price_bridge.csv)
 
-[5] [Quarter-ahead unit cash and spread legs](../congestion_drivers/evidence/quarter_ahead_cash.csv)
+[5] [Transfer distribution by destination spread bucket](evidence/report_flow_price_buckets.csv)
 
-[6] [Held-out quarterly cap hedge residuals](../congestion_drivers/evidence/quarter_ahead_hedges.csv)
+[6] [Illustrative lossless five-minute settlement payoffs](evidence/report_payoff_geometry.csv)
 
-[7] [Block-model auction benchmark scores](../congestion_drivers/evidence/quarter_benchmark_scores.csv)
+[7] [Earlier published figures recomputed on this panel, with flagged differences](evidence/prior_findings_check.csv)
 
-[8] [Dispatch replay cases and gate results](../congestion_drivers/evidence/replay_catalog.json)
+[8] [Held-out quarterly cap hedge residuals](../congestion_drivers/evidence/quarter_ahead_hedges.csv)
 
-[9] [Congestion attribution v1 study specification](../../execution/congestion_attribution_v1/SPEC.md)
+[9] [Block-model auction benchmark scores](../congestion_drivers/evidence/quarter_benchmark_scores.csv)
 
-[10] [Residue bands by direction, quarter and band, with reconciliation checks](evidence/residue_bands_quarterly.csv)
+[10] [The conditions behind congestion, congestion-drivers report, December 2026](../congestion_drivers/report.md)
 
-[11] [Band decomposition by direction and period](evidence/report_band_decomposition.csv)
+[11] [Quarterly unit cash and spread legs by direction](evidence/report_cap_quarterly.csv)
 
-[12] [Dated coal, gas, closure and market events](evidence/context/policy_events.csv)
+[12] [Band decomposition by direction and period](evidence/report_band_decomposition.csv)
 
-[13] [Quarterly unit cash and spread legs by direction](evidence/report_cap_quarterly.csv)
+[13] [Dispatch replay cases and gate results](../congestion_drivers/evidence/replay_catalog.json)
 
-[14] [Regional stack states by quarter, block and hedge case](evidence/stack_states_quarterly.csv)
+[14] [Concentration of interval cash within each direction and period](evidence/report_interval_concentration.csv)
 
-[15] [Dated DUID registry with portfolio and fuel](evidence/unit_registry.csv)
+[15] [Monthly and hourly cash, hours and separation counts](evidence/report_cash_clock.csv)
 
-[16] [Operational demand reconstruction against the drivers panel](evidence/demand_reconstruction.csv)
+[16] [Sequential quarter-to-quarter cash bridge by band](evidence/report_cash_change.csv)
 
-[17] [Observed NEMDE setter shares by region and quarter](evidence/report_setter_quarterly.csv)
+[17] [Regional fuel balances for 2022 and the last four quarters](evidence/report_ch04_blocks.csv)
 
-[18] [Residue earned in intervals whose destination setter weight was entirely remote, by direction and year](evidence/remote_setter_residue.csv)
+[18] [Below-strike margin bins, evening counts and observed price exceedances](evidence/report_ch04_margin.csv)
 
-[19] [Daily STTM and DWGM gas prices](evidence/context/gas_daily.csv)
+[19] [AEMO archive files used by the dispatch and setter stages, with bytes and SHA-256](evidence/report_source_archives.csv)
 
-[20] [Regional offer costs used by the assumed stack, by year](evidence/report_marginal_costs.csv)
+[20] [Regional stack states by quarter, block and hedge case](evidence/stack_states_quarterly.csv)
 
-[21] [LGC quarter-end spot prices reported by the Clean Energy Regulator](evidence/context/lgc_quarterly.csv)
+[21] [Congestion attribution v1 study specification](../../execution/congestion_attribution_v1/SPEC.md)
 
-[22] [Newcastle coal export price and the AUD exchange rate](evidence/context/coal_newc_monthly.csv)
+[22] [NSW hourly fuel availability and signed output by clock hour](evidence/report_ch04_clock.csv)
 
-[23] [Assumed against observed marginal technology by region and block](evidence/setter_confusion.csv)
+[23] [Dated DUID registry with portfolio and fuel](evidence/unit_registry.csv)
 
-[24] [Setter agreement before and after the coal minimum-load tier](evidence/report_setter_agreement.csv)
+[24] [NSW evening demand and margin calculation on the first day of the recent window](evidence/report_ch04_evening.csv)
 
-[25] [Offer data plan and decision gate](../../execution/congestion_attribution_v1/BID_DATA_PLAN.md)
+[25] [Operational demand reconstruction against the drivers panel](evidence/demand_reconstruction.csv)
 
-[26] [Natural against observed flow by direction, joint class and relation](evidence/natural_flow_summary.csv)
+[26] [Regional offer costs used by the assumed stack, by year](evidence/report_marginal_costs.csv)
 
-[27] [Day-block values by direction, season, block and joint class](evidence/state_values.csv)
+[27] [Matched daily regional hub basis to Victoria](evidence/report_ch05_basis.csv)
 
-[28] [Day-block values by destination marginal technology](evidence/report_dest_state_values.csv)
+[28] [Quarterly certificate and assumed offer floors](evidence/report_ch05_floors.csv)
 
-[29] [Portfolio positions by region, quarter and block](evidence/portfolio_positions.csv)
+[29] [Daily STTM and DWGM gas prices](evidence/context/gas_daily.csv)
 
-[30] [Retail small-customer shares by portfolio, region and year](evidence/retail_shares.csv)
+[30] [Newcastle coal export price and the AUD exchange rate](evidence/context/coal_newc_monthly.csv)
 
-[31] [Portfolio positions summarised for 2022 and the last four quarters](evidence/report_position_summary.csv)
+[31] [LGC quarter-end spot prices reported by the Clean Energy Regulator](evidence/context/lgc_quarterly.csv)
 
-[32] [Revealed cover by portfolio, region and quarter](evidence/revealed_cover.csv)
+[32] [Worked NSW evening: ranked offer tiers, megawatts and cumulative supply](evidence/report_ch05_ladder.csv)
 
-[33] [Constraint co-ownership by direction and band](evidence/constraint_coownership.csv)
+[33] [Daily gas-derived offer distributions by hub and month](evidence/report_ch05_gas_months.csv)
 
-[34] [Destination gentailer position against flow and residue](evidence/portfolio_flow_relation.csv)
+[34] [Monthly Newcastle coal in US and Australian dollars](evidence/report_ch05_coal.csv)
 
-[35] [Quarter view worked examples for QLDNSW and VICNSW](evidence/quarter_view_examples.csv)
+[35] [Dated coal, gas, closure and market events](evidence/context/policy_events.csv)
 
-[36] [Quarter view totals by band and spread leg](evidence/report_quarter_view_totals.csv)
+[36] [Natural against observed flow by direction, joint class and relation](evidence/natural_flow_summary.csv)
 
-[37] [Basslink notional residue by year](evidence/report_basslink_notional.csv)
+[37] [Offer data plan and decision gate](../../execution/congestion_attribution_v1/BID_DATA_PLAN.md)
 
-[38] [EnergyConnect commissioning windows](../congestion_drivers/evidence/pec_commissioning_windows.csv)
+[38] [Battery share of energy-price setter weight under two market conventions](evidence/report_ch06_storage.csv)
 
-[39] [Commissioning stress quarter, 2027Q1](../congestion_drivers/evidence/quarter_commissioning_stress.json)
+[39] [Setter agreement before and after the coal minimum-load tier](evidence/report_setter_agreement.csv)
 
-[40] [AEMO archive files used by the dispatch and setter stages, with bytes and SHA-256](evidence/report_source_archives.csv)
+[40] [Destination-local weight and recorded cash on the two NSW import routes](evidence/report_ch06_remote.csv)
 
-[41] [Context source files with bytes and SHA-256](evidence/context/sources.json)
+[41] [AEMO, NEMDE market data and daily energy price-setter files](https://nemweb.com.au/Data_Archive/Wholesale_Electricity/NEMDE/)
 
-- [evidence/constraint_coownership.csv](evidence/constraint_coownership.csv)
+[42] [Assumed against observed marginal technology by region and block](evidence/setter_confusion.csv)
 
-- [evidence/context/coal_newc_monthly.csv](evidence/context/coal_newc_monthly.csv)
+[43] [Observed fuel and location within each assumed technology and operating block](evidence/report_ch06_mix.csv)
 
-- [evidence/context/gas_daily.csv](evidence/context/gas_daily.csv)
+[44] [Local and non-local setter weight and same-technology agreement](evidence/report_ch06_location.csv)
 
-- [evidence/context/lgc_quarterly.csv](evidence/context/lgc_quarterly.csv)
+[45] [Residue earned in intervals whose destination setter weight was entirely remote, by direction and year](evidence/remote_setter_residue.csv)
 
-- [evidence/context/policy_events.csv](evidence/context/policy_events.csv)
+[46] [Signed cost-gap bins and flow quantiles on matched mainland day-blocks](evidence/report_ch07_gaps.csv)
 
-- [evidence/context/sources.json](evidence/context/sources.json)
+[47] [Day-block frequencies and positive directional cash by sign and year sample](evidence/report_ch07_relations.csv)
 
-- [evidence/demand_reconstruction.csv](evidence/demand_reconstruction.csv)
+[48] [NSW-to-Victoria worked evening, local assumed costs, flow and hedge legs](evidence/report_ch07_case.csv)
 
-- [evidence/natural_flow_summary.csv](evidence/natural_flow_summary.csv)
+[49] [Worked evening: signed five-minute flow, regional prices and positive pool cash](evidence/report_ch07_intervals.csv)
 
-- [evidence/portfolio_flow_relation.csv](evidence/portfolio_flow_relation.csv)
+[50] [Day-block values by destination marginal technology](evidence/report_dest_state_values.csv)
 
-- [evidence/portfolio_positions.csv](evidence/portfolio_positions.csv)
+[51] [April to June evening class frequencies, conditional cash, quantiles and contributions](evidence/report_ch08_classes.csv)
 
-- [evidence/prior_findings_check.csv](evidence/prior_findings_check.csv)
+[52] [Day-block values by direction, season, block and joint class](evidence/state_values.csv)
 
-- [evidence/quarter_view_examples.csv](evidence/quarter_view_examples.csv)
+[53] [NSW import unit cash by band on April to June evenings, by year](evidence/report_ch08_years.csv)
 
-- [evidence/remote_setter_residue.csv](evidence/remote_setter_residue.csv)
+[54] [Paired results on representative evenings for the leading classes](evidence/report_ch08_days.csv)
 
-- [evidence/report_band_decomposition.csv](evidence/report_band_decomposition.csv)
+[55] [Portfolio positions summarised for 2022 and the last four quarters](evidence/report_position_summary.csv)
 
-- [evidence/report_basslink_notional.csv](evidence/report_basslink_notional.csv)
+[56] [Cleared output, estimated retail and quarter-level cover distribution in low-price hours](evidence/report_ch09_cheap.csv)
 
-- [evidence/report_cap_quarterly.csv](evidence/report_cap_quarterly.csv)
+[57] [Destination gentailer position against flow and residue](evidence/portfolio_flow_relation.csv)
 
-- [evidence/report_dest_state_values.csv](evidence/report_dest_state_values.csv)
+[58] [Portfolio positions by region, quarter and block](evidence/portfolio_positions.csv)
 
-- [evidence/report_marginal_costs.csv](evidence/report_marginal_costs.csv)
+[59] [Retail small-customer shares by portfolio, region and year](evidence/retail_shares.csv)
 
-- [evidence/report_position_summary.csv](evidence/report_position_summary.csv)
+[60] [Revealed cover by portfolio, region and quarter](evidence/revealed_cover.csv)
 
-- [evidence/report_quarter_view_totals.csv](evidence/report_quarter_view_totals.csv)
+[61] [Constraint co-ownership by direction and band](evidence/constraint_coownership.csv)
 
-- [evidence/report_setter_agreement.csv](evidence/report_setter_agreement.csv)
+[62] [Signed unit sensitivities on the leading northbound Victorian energy-band constraint](evidence/report_ch09_terms.csv)
 
-- [evidence/report_setter_quarterly.csv](evidence/report_setter_quarterly.csv)
+[63] [Independent demand-third comparison of evening NSW import residue by period](evidence/report_ch09_demand.csv)
 
-- [evidence/report_source_archives.csv](evidence/report_source_archives.csv)
+[64] [Quarter view worked examples for QLDNSW and VICNSW](evidence/quarter_view_examples.csv)
 
-- [evidence/residue_bands_quarterly.csv](evidence/residue_bands_quarterly.csv)
+[65] [Quarter view totals by band and spread leg](evidence/report_quarter_view_totals.csv)
 
-- [evidence/retail_shares.csv](evidence/retail_shares.csv)
+[66] [State-frequency sensitivities, with membership and probability checks](evidence/report_frequency_sensitivities.csv)
 
-- [evidence/revealed_cover.csv](evidence/revealed_cover.csv)
+[67] [April–June sensitivity with each delivery quarter omitted](evidence/report_quarter_influence.csv)
 
-- [evidence/setter_confusion.csv](evidence/setter_confusion.csv)
+[68] [Historical unit and fixed-MW cap settlements per quarter](evidence/report_cap_book.csv)
 
-- [evidence/stack_states_quarterly.csv](evidence/stack_states_quarterly.csv)
+[69] [Data extensions: offers, forecasts and executable hedge prices](../../execution/congestion_attribution_v1/DATA_EXTENSIONS.md)
 
-- [evidence/state_values.csv](evidence/state_values.csv)
+[70] [Pre-regulation notional Basslink hourly cash, signed flow and regional spread](evidence/report_ch11_hour.csv)
 
-- [evidence/unit_registry.csv](evidence/unit_registry.csv)
+[71] [Basslink notional residue by year](evidence/report_basslink_notional.csv)
 
-| Evidence file | SHA-256 |
-| --- | --- |
-| evidence/constraint_coownership.csv | 037f9afc69cf049b2c9d532622b3be65d4fc01fef7229e1cb0c12364b88ddb59 |
-| evidence/context/coal_newc_monthly.csv | c5888588850da09a29e5f05ed5516d518d0ee7a3f24305c36769f3086879380b |
-| evidence/context/gas_daily.csv | 2a98f2677961ff49d1502bbc7d88b5e9a34799efd2e2750eb10640805ba8fdd7 |
-| evidence/context/lgc_quarterly.csv | 8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b |
-| evidence/context/policy_events.csv | 63167e260bb2deebcdc32b761896304b52bc1130404ec303ed1e7c4c7879b022 |
-| evidence/context/sources.json | 9bf6fc9067736368aed9a458b79261fcb43540685e2207f9f3dc24886e5e2f95 |
-| evidence/demand_reconstruction.csv | 60b9c9e183c048c9233d50fc5090b0525cfcade5f01a0b92b03bf8d78f552e87 |
-| evidence/natural_flow_summary.csv | 1534773865178d423dda3f90f754a591e8862cd2adc12da0cfb353b1c19301bc |
-| evidence/portfolio_flow_relation.csv | 8f7ffa83eef390d449eea86f32765166fec92f6ebf411e2a84c67751ada2fd35 |
-| evidence/portfolio_positions.csv | 34edd730576017a8c1939a329bbae6237e18832b230afd9809eab099c28c6165 |
-| evidence/prior_findings_check.csv | 168d3c2b995264610e0d98ad5e8ab2d68af4a16b672f9c25608dfeb29257057a |
-| evidence/quarter_view_examples.csv | 6874fb947556f82be943b837fdf7d97bc60359e3d087421ea06faee6936459aa |
-| evidence/remote_setter_residue.csv | b0f85b4ce75588c9f32239ad47e70193d1599d384b451165d1911dbb24ccedab |
-| evidence/report_band_decomposition.csv | ad004aab9b9a84d3decb3c0197a1239c44c9be6ff6b65cf965fd085db174ee81 |
-| evidence/report_basslink_notional.csv | e490ce3b4511a56352a5845d3caa88b6ca5b6dd3a4069f15837f8309bc355c26 |
-| evidence/report_cap_quarterly.csv | 19ffc53a689856d27bdc15f673a84cfac6ec7bf52f896defc74bb909f8e1d0b4 |
-| evidence/report_dest_state_values.csv | bc34f7dce5b0779ca62918b2efabbf8d6b6eb5748dd3ac44a82fc51a9ff24218 |
-| evidence/report_marginal_costs.csv | fe6ab03bfc324939761f8e1afcba887a6f1e00421dd53fc78bb6dea6401c7b94 |
-| evidence/report_position_summary.csv | 298312b00c42b1ca018f52de80b0faec833173d952387cc732cc449cdbe9911c |
-| evidence/report_quarter_view_totals.csv | 1d551404409972c848166110d3a5aaf1c21a476e9fb8a9a7411abaa21f0c6c71 |
-| evidence/report_setter_agreement.csv | f52ef6b651eba7069bb31b3cebca33e7422edd883e55ee19f3d9540823eceff5 |
-| evidence/report_setter_quarterly.csv | b55d61a6db67e05e7b8147ca21b0183cce2c40d35eb549c6fec9904c705f83e2 |
-| evidence/report_source_archives.csv | 5817bdfa19cf24ccd9e888e26da024e69e176e9001a1d366f55ec5776368e9ea |
-| evidence/residue_bands_quarterly.csv | 21adf36bd5a618308058d3e7dbc83d083a7aef58ce6cf337af475f1303e4b3f3 |
-| evidence/retail_shares.csv | 65191d957f9115dbd6fa413ddb6cc719110eb019cbd19b8e72354cd8e818a674 |
-| evidence/revealed_cover.csv | baf40da2ddd6a62bab43a5543a8083fae7a8ad2e36fbe2285fe5f35a4abbeccb |
-| evidence/setter_confusion.csv | 3f297bd273d0a02c008c6975da206db5ae0b6a1c403dda07dd0a2fe9914e6eff |
-| evidence/stack_states_quarterly.csv | f67763bd05e48098ba3f0910158286e48e42b3a61629c8e02f0e8e0101a22e60 |
-| evidence/state_values.csv | 7538cc05d656156aef17956c5172eb405ea04a19e30a5829e909175b2e554b47 |
-| evidence/unit_registry.csv | a315877c1fc4178440d712e336e463abdd2257be5b23fb345c7cbef8c554a7da |
+[72] [Historical pre-loop baseline and fixed-dispatch allocation changes by quarter and category](../interregional_valuation_research_v3/evidence/loop_attribution_waterfall.csv)
+
+[73] [AEMO, final expedited consultation report on Basslink settlements residue auction arrangements](https://www.aemo.com.au/-/media/files/electricity/nem/settlements_and_payments/settlements/2026/final-report-expedited-consultation-for-the-nem-basslink-30-april-2026.pdf)
+
+[74] [AEMO, Project EnergyConnect market integration settlements stakeholder reference paper](https://www.aemo.com.au/-/media/files/initiatives/project-energyconnect/pec-mi-settlements---stakeholder-reference-paper.pdf)
+
+[75] [AEMC, interregional settlements residue arrangements for transmission loops, final determination](https://www.aemc.gov.au/sites/default/files/2025-09/Final%20determination-%20ERC0386.pdf)
+
+[76] [First full regulated Basslink quarter, gross settled pool and dated entitlement](../congestion_drivers/evidence/quarter_regulated_q3_settlement.csv)
+
+[77] [EnergyConnect commissioning windows](../congestion_drivers/evidence/pec_commissioning_windows.csv)
+
+[78] [Commissioning stress quarter, 2027Q1](../congestion_drivers/evidence/quarter_commissioning_stress.json)
+
+[79] [Data inventory, source registers, archive hashes and restore instructions](../../execution/congestion_attribution_v1/DATA_INVENTORY.md)
+
+[80] [Context source files with bytes and SHA-256](evidence/context/sources.json)
+
+[Download the report manifest and evidence checksums](manifest.json)

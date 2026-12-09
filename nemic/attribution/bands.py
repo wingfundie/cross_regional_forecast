@@ -5,7 +5,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from nemic.attribution.common import CAP_STRIKE, DIRECTIONS, NOTIONAL_BEFORE, ROOT
+from nemic.attribution.common import CAP_STRIKE, DIRECTIONS, NOTIONAL_BEFORE, ROOT, interval_start
 from nemic.congestion.quarter import unit_terms
 
 BANDS = ("energy", "cap")
@@ -27,7 +27,7 @@ def unit_proportion(direction, quarter):
 
 def notional_mask(index, direction):
     cutoff = NOTIONAL_BEFORE.get(direction)
-    return np.zeros(len(index), bool) if cutoff is None else np.asarray(index < pd.Timestamp(cutoff))
+    return np.zeros(len(index), bool) if cutoff is None else np.asarray(interval_start(index) < pd.Timestamp(cutoff))
 
 
 def interval_terms(market, ledger, direction):

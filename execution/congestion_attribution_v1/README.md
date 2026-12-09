@@ -6,7 +6,7 @@ The study is historical research with comparable days. It fits no forecasting mo
 
 ## Read the report
 
-Open [`reports/congestion_attribution_v1/report.html`](../../reports/congestion_attribution_v1/report.html) in a browser. It works offline, and its charts respond to hover, zoom and legend clicks. [`report.md`](../../reports/congestion_attribution_v1/report.md) carries the same text with static PNG figures.
+Open the [offline report](../../reports/congestion_attribution_v1/report.html) or its [Markdown edition with static figures](../../reports/congestion_attribution_v1/report.md). Start with the five-minute settlement example, then follow the cash through regional generation, transfer and portfolio positions to the April–June NSW comparison. Interactive figures support hover and zoom; heatmaps and more complex layouts are embedded images.
 
 Every number in the text cites a file under `reports/congestion_attribution_v1/evidence/`. Files named `report_*.csv` are aggregates written by the report stage. The other CSV files come from the analysis and acquisition stages.
 
@@ -19,7 +19,7 @@ Run each stage from the repository root.
 3. `python -m nemic.attribution setters` streams daily NEMDE NemPriceSetter files.
 4. `python -m nemic.attribution context` collects gas, coal, LGC and dated events.
 5. `python -m nemic.attribution analysis` writes the panels under `data/congestion_attribution_v1/panel/` and the evidence CSV files. It takes about four minutes. Add `--skip-bands` to reuse the residue bands.
-6. `python -m nemic.attribution report` writes `report.md`, `report.html`, `figures/`, the `report_*.csv` evidence and `manifest.json`. It reads cached evidence and panels only and takes about 15 seconds.
+6. `python -m nemic.attribution report` rebuilds both editions, figures, compact exhibit tables and the manifest from the restored study and upstream inputs. No fit or download is needed.
 7. `python -m nemic.attribution verify` checks every manifest hash, confirms that `report.html` loads no network resource, and resolves every anchor, local link and cited evidence file.
 
 Stages 1 to 4 skip completed months. If you change only report text or charts, run stages 6 and 7.

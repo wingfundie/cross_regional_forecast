@@ -5,7 +5,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-from nemic.attribution.common import REPORT, ROOT, sha
+from nemic.attribution.common import REPORT, ROOT, manifest_sha
 
 REMOTE = re.compile(r"^(https?:)?//", re.I)
 LOADS = {"script": "src", "link": "href", "img": "src", "source": "srcset", "iframe": "src", "audio": "src", "video": "src"}
@@ -14,7 +14,7 @@ LOCAL_SCHEMES = ("#", "http:", "https:", "data:", "mailto:", "javascript:")
 
 def check_hashes():
     manifest = json.loads((REPORT / "manifest.json").read_text("utf-8"))["sha256"]
-    bad = [rel for rel, expected in manifest.items() if not (ROOT / rel).is_file() or sha(ROOT / rel) != expected]
+    bad = [rel for rel, expected in manifest.items() if not (ROOT / rel).is_file() or manifest_sha(ROOT / rel) != expected]
     if bad:
         raise ValueError(f"{len(bad)} manifest hashes do not match, first: {bad[:5]}")
     return len(manifest)
