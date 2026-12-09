@@ -1,0 +1,45 @@
+surface,asset,direction,axis_x,axis_y,hours,bind_pct,mean_spread_aud,mean_cash_aud_hr,mean_headroom_mw,mean_neg_cash_aud_hr
+Coal Deficit x NOS Outage,QNI,QLDNSW,High Coal Deficit (>=P75),NOS Outage Active,1693,40.8,16.88,12573.0,392.0,
+Coal Deficit x NOS Outage,QNI,QLDNSW,High Coal Deficit (>=P75),System Normal,2342,27.3,17.37,16172.0,506.7,
+Coal Deficit x NOS Outage,QNI,QLDNSW,Normal Coal Avail,NOS Outage Active,4278,34.7,18.85,18790.0,442.8,
+Coal Deficit x NOS Outage,QNI,QLDNSW,Normal Coal Avail,System Normal,7711,19.2,11.39,19588.0,699.1,
+Coal Deficit x NOS Outage,VNI,VICNSW,High Coal Deficit (>=P75),NOS Outage Active,1811,37.9,32.1,10473.0,355.4,
+Coal Deficit x NOS Outage,VNI,VICNSW,High Coal Deficit (>=P75),System Normal,2224,40.0,35.02,17215.0,378.3,
+Coal Deficit x NOS Outage,VNI,VICNSW,Normal Coal Avail,NOS Outage Active,6085,41.5,50.44,14506.0,360.2,
+Coal Deficit x NOS Outage,VNI,VICNSW,Normal Coal Avail,System Normal,5905,39.3,22.56,13861.0,408.4,
+Coal Deficit x NOS Outage,Heywood,VICSA,High Coal Deficit (>=P75),NOS Outage Active,1970,21.2,0.35,5566.0,315.4,
+Coal Deficit x NOS Outage,Heywood,VICSA,High Coal Deficit (>=P75),System Normal,2040,15.9,-1.29,3146.0,344.1,
+Coal Deficit x NOS Outage,Heywood,VICSA,Normal Coal Avail,NOS Outage Active,5596,25.6,23.94,10126.0,263.5,
+Coal Deficit x NOS Outage,Heywood,VICSA,Normal Coal Avail,System Normal,6424,28.6,26.61,14463.0,258.6,
+Evening Ramp x Pre-Headroom,VNI,VICNSW,Mild Evening Ramp,Ample Pre-Headroom,1397,9.2,2.94,4870.0,683.6,
+Evening Ramp x Pre-Headroom,VNI,VICNSW,Mild Evening Ramp,Tight Pre-Headroom (<=P33),605,87.3,177.34,38769.0,24.5,
+Evening Ramp x Pre-Headroom,VNI,VICNSW,Steep Evening Ramp,Ample Pre-Headroom,1286,19.0,42.8,10066.0,528.9,
+Evening Ramp x Pre-Headroom,VNI,VICNSW,Steep Evening Ramp,Tight Pre-Headroom (<=P33),717,86.9,135.38,23155.0,30.3,
+Evening Ramp x Pre-Headroom,QNI,QLDNSW,Mild Evening Ramp,Ample Pre-Headroom,1397,1.1,-21.61,4002.0,842.6,
+Evening Ramp x Pre-Headroom,QNI,QLDNSW,Mild Evening Ramp,Tight Pre-Headroom (<=P33),605,58.8,98.33,113363.0,92.5,
+Evening Ramp x Pre-Headroom,QNI,QLDNSW,Steep Evening Ramp,Ample Pre-Headroom,1286,3.1,-5.61,16179.0,849.1,
+Evening Ramp x Pre-Headroom,QNI,QLDNSW,Steep Evening Ramp,Tight Pre-Headroom (<=P33),716,55.8,95.07,89670.0,117.3,
+Evening Ramp x Pre-Headroom,Heywood,VICSA,Mild Evening Ramp,Ample Pre-Headroom,1310,3.5,-9.93,571.0,483.7,
+Evening Ramp x Pre-Headroom,Heywood,VICSA,Mild Evening Ramp,Tight Pre-Headroom (<=P33),693,51.7,96.9,41942.0,97.0,
+Evening Ramp x Pre-Headroom,Heywood,VICSA,Steep Evening Ramp,Ample Pre-Headroom,1375,7.1,-2.4,5435.0,402.8,
+Evening Ramp x Pre-Headroom,Heywood,VICSA,Steep Evening Ramp,Tight Pre-Headroom (<=P33),629,54.9,132.36,58928.0,80.1,
+Evening Ramp x Pre-Headroom,Basslink,TASVIC,Mild Evening Ramp,Ample Pre-Headroom,1331,4.4,-13.82,1485.0,151.9,
+Evening Ramp x Pre-Headroom,Basslink,TASVIC,Mild Evening Ramp,Tight Pre-Headroom (<=P33),672,45.3,40.57,31164.0,50.9,
+Evening Ramp x Pre-Headroom,Basslink,TASVIC,Steep Evening Ramp,Ample Pre-Headroom,1354,9.7,-10.14,2414.0,139.6,
+Evening Ramp x Pre-Headroom,Basslink,TASVIC,Steep Evening Ramp,Tight Pre-Headroom (<=P33),650,41.1,-0.69,9892.0,54.2,
+Midday Solar x Negative Origin Price,Murraylink,VICSA,High Midday Solar,Origin Price < $0/MWh,1649,92.5,-7.7,3906.0,2.8,-3553.0
+Midday Solar x Negative Origin Price,Murraylink,VICSA,High Midday Solar,Origin Price >= $0/MWh,689,70.4,-15.08,6323.0,16.1,-7096.0
+Midday Solar x Negative Origin Price,Murraylink,VICSA,Low Midday Solar,Origin Price < $0/MWh,788,58.3,1.04,2256.0,26.7,-236.0
+Midday Solar x Negative Origin Price,Murraylink,VICSA,Low Midday Solar,Origin Price >= $0/MWh,1549,35.8,2.59,5911.0,38.5,-979.0
+Midday Solar x Negative Origin Price,QNI,NSWQLD,High Midday Solar,Origin Price < $0/MWh,908,18.4,3.96,3856.0,736.8,-67.0
+Midday Solar x Negative Origin Price,QNI,NSWQLD,High Midday Solar,Origin Price >= $0/MWh,1428,10.4,-20.3,2774.0,765.1,-174.0
+Midday Solar x Negative Origin Price,QNI,NSWQLD,Low Midday Solar,Origin Price < $0/MWh,403,9.2,-2.06,1016.0,946.7,-124.0
+Midday Solar x Negative Origin Price,QNI,NSWQLD,Low Midday Solar,Origin Price >= $0/MWh,1932,5.2,-55.23,588.0,922.6,-81.0
+Midday Solar x Negative Origin Price,VNI,NSWVIC,High Midday Solar,Origin Price < $0/MWh,908,26.0,-2.61,4066.0,583.3,-2104.0
+Midday Solar x Negative Origin Price,VNI,NSWVIC,High Midday Solar,Origin Price >= $0/MWh,1428,22.9,-48.07,2378.0,508.2,-16442.0
+Midday Solar x Negative Origin Price,VNI,NSWVIC,Low Midday Solar,Origin Price < $0/MWh,403,25.2,1.92,1732.0,663.7,-862.0
+Midday Solar x Negative Origin Price,VNI,NSWVIC,Low Midday Solar,Origin Price >= $0/MWh,1932,22.0,-51.14,3568.0,607.8,-11665.0
+Midday Solar x Negative Origin Price,Heywood,SAVIC,High Midday Solar,Origin Price < $0/MWh,1836,51.9,22.42,3194.0,125.9,-31.0
+Midday Solar x Negative Origin Price,Heywood,SAVIC,High Midday Solar,Origin Price >= $0/MWh,502,19.5,-6.53,1643.0,296.6,-366.0
+Midday Solar x Negative Origin Price,Heywood,SAVIC,Low Midday Solar,Origin Price < $0/MWh,1023,50.8,17.79,2917.0,172.7,-28.0
+Midday Solar x Negative Origin Price,Heywood,SAVIC,Low Midday Solar,Origin Price >= $0/MWh,1314,12.0,-28.79,749.0,439.0,-428.0

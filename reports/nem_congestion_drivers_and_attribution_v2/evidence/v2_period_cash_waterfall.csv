@@ -1,0 +1,51 @@
+direction,era,border_state,positive_cash,negative_cash,signed_cash
+NSWQLD,Physical Coverage Window (Sep 2024-Jun 2026),Co-Binding (QNI + Directlink),24823957.68219,-168176.61625,24655781.06594
+NSWQLD,Physical Coverage Window (Sep 2024-Jun 2026),Excluded (Intervention / Violation),53973.317409999996,0.0,53973.317409999996
+NSWQLD,Physical Coverage Window (Sep 2024-Jun 2026),NRM / Discretionary Clamp,4211931.768429999,-123592.25527,4088339.5131599996
+NSWQLD,Physical Coverage Window (Sep 2024-Jun 2026),Parallel MNSP Only (Directlink),529192.15932,-178616.1326,350576.02671999997
+NSWQLD,Physical Coverage Window (Sep 2024-Jun 2026),Primary AC Only (QNI),243852.92297,-5179.86797,238673.055
+NSWQLD,Physical Coverage Window (Sep 2024-Jun 2026),Unconstrained / Loss-Coupled,1729859.92416,-578578.7653300001,1151281.15883
+NSWQLD,Pre-Coverage History (Oct 2021-Aug 2024),Pre-Coverage History (no 5-min dual panel),95908055.66431206,-2553368.0578458398,93354687.60646623
+NSWVIC,Physical Coverage Window (Sep 2024-Jun 2026),Excluded (Intervention / Violation),47511.210040000005,-12651255.277110001,-12603744.06707
+NSWVIC,Physical Coverage Window (Sep 2024-Jun 2026),NRM / Discretionary Clamp,1552217.52699,-35247845.48991,-33695627.96292
+NSWVIC,Physical Coverage Window (Sep 2024-Jun 2026),Primary Link Binding,30578044.39028,-7905898.36348,22672146.0268
+NSWVIC,Physical Coverage Window (Sep 2024-Jun 2026),Unconstrained / Loss-Coupled,2225675.4745899998,-41592704.58582,-39367029.11123
+NSWVIC,Pre-Coverage History (Oct 2021-Aug 2024),Pre-Coverage History (no 5-min dual panel),59143678.63849282,-72439165.08902046,-13295486.450527642
+QLDNSW,Physical Coverage Window (Sep 2024-Jun 2026),Co-Binding (QNI + Directlink),208992897.79,-672072.39391,208320825.39609
+QLDNSW,Physical Coverage Window (Sep 2024-Jun 2026),Excluded (Intervention / Violation),31513039.43922,-681692.55753,30831346.88169
+QLDNSW,Physical Coverage Window (Sep 2024-Jun 2026),NRM / Discretionary Clamp,1972799.40776,-161056.10650999998,1811743.30125
+QLDNSW,Physical Coverage Window (Sep 2024-Jun 2026),Parallel MNSP Only (Directlink),2014112.43119,-413130.13138,1600982.29981
+QLDNSW,Physical Coverage Window (Sep 2024-Jun 2026),Primary AC Only (QNI),23652187.47446,-411203.40965000005,23240984.06481
+QLDNSW,Physical Coverage Window (Sep 2024-Jun 2026),Unconstrained / Loss-Coupled,22565430.23401,-3273240.04614,19292190.18787
+QLDNSW,Pre-Coverage History (Oct 2021-Aug 2024),Pre-Coverage History (no 5-min dual panel),352776781.66226983,-24631356.549037162,328145425.11323273
+SAVIC,Physical Coverage Window (Sep 2024-Jun 2026),Co-Binding (Heywood + Murraylink),15123328.769240001,-500279.35541,14623049.41383
+SAVIC,Physical Coverage Window (Sep 2024-Jun 2026),Excluded (Intervention / Violation),25180.09862,-427940.41688,-402760.31826
+SAVIC,Physical Coverage Window (Sep 2024-Jun 2026),NRM / Discretionary Clamp,1339022.46367,-276293.7024,1062728.76127
+SAVIC,Physical Coverage Window (Sep 2024-Jun 2026),Parallel MNSP Only (Murraylink),1081797.25715,-1920837.60187,-839040.3447199999
+SAVIC,Physical Coverage Window (Sep 2024-Jun 2026),Primary AC Only (Heywood),1263531.75921,-91218.27205,1172313.48716
+SAVIC,Physical Coverage Window (Sep 2024-Jun 2026),Unconstrained / Loss-Coupled,2322883.89715,-593889.50527,1728994.39188
+SAVIC,Pre-Coverage History (Oct 2021-Aug 2024),Pre-Coverage History (no 5-min dual panel),70470742.82804975,-8086794.24608209,62383948.58196765
+TASVIC,Physical Coverage Window (Sep 2024-Jun 2026),Excluded (Intervention / Violation),30629.249738844934,-280280.42283897393,-249651.173100129
+TASVIC,Physical Coverage Window (Sep 2024-Jun 2026),NRM / Discretionary Clamp,79132.59260069975,0.0,79132.59260069975
+TASVIC,Physical Coverage Window (Sep 2024-Jun 2026),Primary Link Binding,20856800.365846474,-64258.7772658243,20792541.588580646
+TASVIC,Physical Coverage Window (Sep 2024-Jun 2026),Residual Unknown,811218.4468711698,0.0,811218.4468711698
+TASVIC,Physical Coverage Window (Sep 2024-Jun 2026),Unconstrained / Loss-Coupled,23396441.20039949,-1025665.766469433,22370775.433930054
+TASVIC,Pre-Coverage History (Oct 2021-Aug 2024),Pre-Coverage History (no 5-min dual panel),150307206.11437416,-26167415.28237836,124139790.83199582
+VICNSW,Physical Coverage Window (Sep 2024-Jun 2026),Excluded (Intervention / Violation),4649625.74073,-31652.21329,4617973.52744
+VICNSW,Physical Coverage Window (Sep 2024-Jun 2026),NRM / Discretionary Clamp,1495980.44896,-223201.61799,1272778.83097
+VICNSW,Physical Coverage Window (Sep 2024-Jun 2026),Primary Link Binding,207649748.34512,-1255624.16796,206394124.17716
+VICNSW,Physical Coverage Window (Sep 2024-Jun 2026),Unconstrained / Loss-Coupled,13581282.99875,-2263999.85294,11317283.14581
+VICNSW,Pre-Coverage History (Oct 2021-Aug 2024),Pre-Coverage History (no 5-min dual panel),503483301.01362276,-8161939.89516535,495321361.11845744
+VICSA,Physical Coverage Window (Sep 2024-Jun 2026),Co-Binding (Heywood + Murraylink),119883952.61143,-6316002.6507399995,113567949.96069
+VICSA,Physical Coverage Window (Sep 2024-Jun 2026),Excluded (Intervention / Violation),10632222.01122,-162.72100999999998,10632059.290210001
+VICSA,Physical Coverage Window (Sep 2024-Jun 2026),NRM / Discretionary Clamp,8261059.77334,-3290244.4940899997,4970815.279250001
+VICSA,Physical Coverage Window (Sep 2024-Jun 2026),Parallel MNSP Only (Murraylink),5911388.8156,-7988677.62662,-2077288.81102
+VICSA,Physical Coverage Window (Sep 2024-Jun 2026),Primary AC Only (Heywood),15241392.89283,-617988.46243,14623404.430399999
+VICSA,Physical Coverage Window (Sep 2024-Jun 2026),Unconstrained / Loss-Coupled,7050393.07424,-583295.58401,6467097.49023
+VICSA,Pre-Coverage History (Oct 2021-Aug 2024),Pre-Coverage History (no 5-min dual panel),207867970.34419748,-5151933.13109883,202716037.21309865
+VICTAS,Physical Coverage Window (Sep 2024-Jun 2026),Excluded (Intervention / Violation),1434527.7560311113,-452.5621791897165,1434075.1938519215
+VICTAS,Physical Coverage Window (Sep 2024-Jun 2026),NRM / Discretionary Clamp,410513.51923420926,-143.45941529261668,410370.0598189166
+VICTAS,Physical Coverage Window (Sep 2024-Jun 2026),Primary Link Binding,106075266.8395297,-131218.0836347063,105944048.75589499
+VICTAS,Physical Coverage Window (Sep 2024-Jun 2026),Residual Unknown,1226104.4926045209,-3415.498231165982,1222688.994373355
+VICTAS,Physical Coverage Window (Sep 2024-Jun 2026),Unconstrained / Loss-Coupled,35387568.329183534,-780866.93619537,34606701.39298817
+VICTAS,Pre-Coverage History (Oct 2021-Aug 2024),Pre-Coverage History (no 5-min dual panel),190823429.56779405,-3691023.6803771947,187132405.88741684

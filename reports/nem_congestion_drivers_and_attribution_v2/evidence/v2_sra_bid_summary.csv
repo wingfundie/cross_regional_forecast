@@ -1,0 +1,9 @@
+border,direction,auctions_covered,contracts_covered,total_bid_rows,mean_units_bid_per_tranche,median_bid_p50_aud,median_bid_p90_aud,mean_clearing_aud,mean_realised_aud,median_p90_to_clearing,realised_to_clearing_all,realised_to_clearing_ex2022,realised_to_clearing_2022
+Northern Border,NSWQLD,22,264,27062,501.0,2731.0,6641.0,8965.0,8971.0,1.04,1.0,0.97,2.96
+Central Spine,NSWVIC,22,264,34107,990.9,856.0,2423.0,2522.0,4388.0,1.09,1.74,1.72,3.53
+Northern Border,QLDNSW,22,264,36474,850.4,11756.0,22116.0,22496.0,32195.0,1.08,1.43,1.41,3.08
+Southern Ring,SAVIC,22,264,28742,602.4,2003.0,5093.0,5263.0,5279.0,1.07,1.0,0.96,2.28
+Bass Strait,TASVIC,1,12,1472,778.3,1787.0,7776.0,6565.0,3296.0,1.18,0.5,0.5,
+Central Spine,VICNSW,22,264,39792,1070.0,9506.0,18406.0,21222.0,21608.0,1.1,1.02,0.98,2.28
+Southern Ring,VICSA,22,264,30151,619.7,6104.0,14016.0,16254.0,22173.0,1.11,1.36,1.33,3.17
+Bass Strait,VICTAS,1,12,1404,902.6,2075.0,12961.0,8000.0,899.0,1.17,0.11,0.11,

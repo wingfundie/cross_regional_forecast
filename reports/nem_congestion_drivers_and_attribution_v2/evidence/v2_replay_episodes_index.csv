@@ -1,0 +1,21 @@
+id,border,asset,direction,archetype,peak_time,dominant_setter,constraint_family,peak_spread_aud,window_pos_cash_aud,window_neg_cash_aud
+northern_border_nrm_counterprice,Northern Border,QNI,QLDNSW,Counter-Price / NRM Reversal,2024-11-11 18:05,NRM_QLD1_NSW1,Excluded / Unknown,-14191.5,653034.0,-538517.0
+northern_border_cash_spike,Northern Border,QNI,QLDNSW,Highest Cash Spike,2025-03-15 18:05,Q^^N_NIL_SRAR,Voltage Stability,17289.3,9692161.0,-120.0
+northern_border_limit_contraction,Northern Border,QNI,QLDNSW,Limit-Led Contraction,2024-11-08 15:10,Q^^NIL_CS,Voltage Stability,88.2,11307.0,-270.0
+northern_border_parallel_or_spillover,Northern Border,QNI,QLDNSW,Parallel Divergence (QNI vs Directlink),2025-06-26 17:45,QN+RAISE_NIL,Other / Test Limit,6215.3,46418020.0,0.0
+northern_border_reverse_surge,Northern Border,QNI,NSWQLD,Reverse-Flow Surge (NSWQLD),2026-01-15 18:55,N::Q_8C8J_KC_N-2,Transient Stability,19647.8,1568781.0,-45.0
+central_spine_nrm_counterprice,Central Spine,VNI,VICNSW,Counter-Price / NRM Reversal,2024-11-06 14:10,V^^N_NIL_1,Voltage Stability,-621.5,255728.0,-118728.0
+central_spine_cash_spike,Central Spine,VNI,VICNSW,Highest Cash Spike,2024-11-26 17:40,N>>NIL_998_18,Thermal,17319.9,3665178.0,-7.0
+central_spine_limit_contraction,Central Spine,VNI,VICNSW,Limit-Led Contraction,2025-03-15 16:30,N::N_CTMN_2,Transient Stability,36.5,377418.0,-521.0
+central_spine_reverse_surge,Central Spine,VNI,NSWVIC,Reverse-Flow Surge (NSWVIC),2025-02-03 19:05,N^^V_CTMN_1,Voltage Stability,11070.1,1836920.0,-202.0
+central_spine_parallel_or_spillover,Central Spine,VNI,VICNSW,Third-Region Spillover (QNI -> VNI),2024-11-26 17:40,N>>NIL_998_18,Thermal,17319.9,3665178.0,-7.0
+southern_ring_nrm_counterprice,Southern Ring,Heywood,VICSA,Counter-Price / NRM Reversal,2026-01-27 17:40,V>>X3_WERC_CWBUHO,Unconstrained / Loss-Coupled,-1703.4,12613.0,-270693.0
+southern_ring_cash_spike,Southern Ring,Heywood,VICSA,Highest Cash Spike,2026-01-06 19:40,VS_600_TEST,Other / Test Limit,20048.7,6567525.0,0.0
+southern_ring_limit_contraction,Southern Ring,Heywood,VICSA,Limit-Led Contraction,2025-10-21 21:25,V::N_NIL_V1,Transient Stability,31.0,0.0,0.0
+southern_ring_parallel_or_spillover,Southern Ring,Heywood,VICSA,Parallel Divergence (Heywood vs Murraylink),2024-09-06 09:55,S>>NIL_TBTU_TBTU_1,Thermal,17491.0,1679833.0,-539.0
+southern_ring_reverse_surge,Southern Ring,Heywood,SAVIC,Reverse-Flow Surge (SAVIC),2026-01-27 17:50,V>>NIL_MLGT_MLGT,Thermal,2890.5,49947.0,-1023.0
+bass_strait_nrm_counterprice,Bass Strait,Basslink,TASVIC,Counter-Price / NRM Reversal,2026-06-21 18:00,TVBL_ROC,Excluded / Unknown,-20122.9,21588.0,-281925.0
+bass_strait_cash_spike,Bass Strait,Basslink,TASVIC,Highest Cash Spike,2025-06-26 20:45,F_T++NIL_ML_L6,ROCOF / UFLS / FCAS,15306.9,11985432.0,0.0
+bass_strait_limit_contraction,Bass Strait,Basslink,TASVIC,Limit-Led Contraction,2024-12-02 05:55,F_T++NIL_ML_L6,ROCOF / UFLS / FCAS,33.0,3274.0,0.0
+bass_strait_reverse_surge,Bass Strait,Basslink,VICTAS,Reverse-Flow Surge (VICTAS),2024-12-03 06:30,T_BLINK_TV_NGZ,MNSP Ramp / Bid Envelope,12042.0,2354.0,-133.0
+bass_strait_parallel_or_spillover,Bass Strait,Basslink,TASVIC,Third-Region Spillover (Heywood -> Basslink),2025-06-26 20:45,F_T++NIL_ML_L6,ROCOF / UFLS / FCAS,15306.9,11985432.0,0.0
