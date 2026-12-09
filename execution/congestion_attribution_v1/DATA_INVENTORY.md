@@ -130,7 +130,7 @@ Each row is one dataset. Monthly files are grouped. `data_inventory.csv` lists e
 ### `setter_confusion_before_minload`
 
 - **Path:** `data/congestion_attribution_v1/setter_confusion_before_minload.csv` (1 file, 0.0 MB)
-- **Holds:** Assumed against observed marginal technology before the coal minimum-load tier, kept as the baseline for Exhibit 16.
+- **Holds:** Assumed against observed marginal technology before the coal minimum-load tier, kept as the setter-agreement baseline.
 - **Source:** Earlier output of the analysis stage.
 - **Made by:** saved by hand before the coal minimum-load tier was added (decisions.tsv)
 - **Copy:** `congestion_attribution_v1_study_data.zip`
@@ -243,6 +243,7 @@ These files sit in `reports/congestion_attribution_v1/evidence/`. The report cit
 | File | Rows | Holds |
 | --- | ---: | --- |
 | `constraint_coownership.csv` | 101 | Two constraint families per direction with portfolio coefficient shares and each owner's net position in the destination. |
+| `context/basslink_loss_shares.csv` | 10 | Historical Basslink FROMREGIONLOSSSHARE. Select T-V-MNSP1 from MMSDM MARKET_CONFIG INTERCONNECTORCONSTRAINT (August 2026 FILE01 snapshot), retain highest VERSIONNO per EFFECTIVEDATE. SHA-256 of extracted source Parquet: a7013047239a41af220b223119a5945c0b62c9f4fdcee1892167c50aede539b6. |
 | `context/coal_newc_monthly.csv` | 114 | World Bank 'Coal, Australian' monthly price (US$/t) and AUDUSD (FRED EXUSAL). |
 | `context/gas_daily.csv` | 6,936 | Daily gas prices: STTM Sydney, Brisbane and Adelaide ex ante and the Victorian DWGM 6am price, A$/GJ. |
 | `context/lgc_quarterly.csv` | 19 | Quarter-end LGC spot price, transcribed from Clean Energy Regulator Quarterly Carbon Market Reports. |
@@ -255,16 +256,49 @@ These files sit in `reports/congestion_attribution_v1/evidence/`. The report cit
 | `prior_findings_check.csv` | 40 | Published figures from valuation v3 and the congestion-drivers report against this study's recomputation. |
 | `quarter_view_examples.csv` | 291 | Historical and shifted state-frequency quarter values for QLDNSW and VICNSW. |
 | `remote_setter_residue.csv` | 48 | Share of residue earned in intervals whose NSW price was set entirely outside NSW. |
-| `report_band_decomposition.csv` | 24 | Report aggregate behind one or more exhibits. |
-| `report_basslink_notional.csv` | 12 | Report aggregate behind one or more exhibits. |
-| `report_cap_quarterly.csv` | 152 | Report aggregate behind one or more exhibits. |
-| `report_dest_state_values.csv` | 146 | Report aggregate behind one or more exhibits. |
-| `report_marginal_costs.csv` | 30 | Report aggregate behind one or more exhibits. |
-| `report_position_summary.csv` | 54 | Report aggregate behind one or more exhibits. |
-| `report_quarter_view_totals.csv` | 8 | Report aggregate behind one or more exhibits. |
-| `report_setter_agreement.csv` | 15 | Report aggregate behind one or more exhibits. |
-| `report_setter_quarterly.csv` | 95 | Report aggregate behind one or more exhibits. |
-| `report_source_archives.csv` | 1,848 | Report aggregate behind one or more exhibits. |
+| `report_band_decomposition.csv` | 24 | Band decomposition by direction and period |
+| `report_basslink_notional.csv` | 12 | Basslink notional residue by year |
+| `report_cap_book.csv` | 114 | Historical unit and fixed-MW cap settlements per quarter |
+| `report_cap_quarterly.csv` | 152 | Quarterly unit cash and spread legs by direction |
+| `report_cash_change.csv` | 288 | Sequential quarter-to-quarter cash bridge by band |
+| `report_cash_clock.csv` | 2,304 | Monthly and hourly cash, hours and separation counts |
+| `report_ch04_blocks.csv` | 30 | Regional fuel balances for 2022 and the last four quarters |
+| `report_ch04_clock.csv` | 216 | NSW hourly fuel availability and signed output by clock hour |
+| `report_ch04_evening.csv` | 1 | NSW evening demand and margin calculation on the first day of the recent window |
+| `report_ch04_margin.csv` | 42 | Below-strike margin bins, evening counts and observed price exceedances |
+| `report_ch05_basis.csv` | 6 | Matched daily regional hub basis to Victoria |
+| `report_ch05_coal.csv` | 57 | Monthly Newcastle coal in US and Australian dollars |
+| `report_ch05_floors.csv` | 19 | Quarterly certificate and assumed offer floors |
+| `report_ch05_gas_months.csv` | 228 | Daily gas-derived offer distributions by hub and month |
+| `report_ch05_ladder.csv` | 6 | Worked NSW evening: ranked offer tiers, megawatts and cumulative supply |
+| `report_ch06_location.csv` | 15 | Local and non-local setter weight and same-technology agreement |
+| `report_ch06_mix.csv` | 635 | Observed fuel and location within each assumed technology and operating block |
+| `report_ch06_remote.csv` | 12 | Destination-local weight and recorded cash on the two NSW import routes |
+| `report_ch06_storage.csv` | 95 | Battery share of energy-price setter weight under two market conventions |
+| `report_ch07_case.csv` | 1 | NSW-to-Victoria worked evening, local assumed costs, flow and hedge legs |
+| `report_ch07_gaps.csv` | 42 | Signed cost-gap bins and flow quantiles on matched mainland day-blocks |
+| `report_ch07_intervals.csv` | 60 | Worked evening: signed five-minute flow, regional prices and positive pool cash |
+| `report_ch07_relations.csv` | 54 | Day-block frequencies and positive directional cash by sign and year sample |
+| `report_ch08_classes.csv` | 66 | April to June evening class frequencies, conditional cash, quantiles and contributions |
+| `report_ch08_days.csv` | 4 | Paired results on representative evenings for the leading classes |
+| `report_ch08_years.csv` | 10 | NSW import unit cash by band on April to June evenings, by year |
+| `report_ch09_cheap.csv` | 54 | Cleared output, estimated retail and quarter-level cover distribution in low-price hours |
+| `report_ch09_demand.csv` | 6 | Independent demand-third comparison of evening NSW import residue by period |
+| `report_ch09_terms.csv` | 43 | Signed unit sensitivities on the leading northbound Victorian energy-band constraint |
+| `report_ch11_hour.csv` | 48 | Pre-regulation notional Basslink hourly cash, signed flow and regional spread |
+| `report_dest_state_values.csv` | 146 | Day-block values by destination marginal technology |
+| `report_flow_price_bridge.csv` | 114 | Quarterly bridge from a signed average to positive directional pool cash |
+| `report_flow_price_buckets.csv` | 36 | Transfer distribution by destination spread bucket |
+| `report_frequency_sensitivities.csv` | 64 | State-frequency sensitivities, with membership and probability checks |
+| `report_interval_concentration.csv` | 216 | Concentration of interval cash within each direction and period |
+| `report_marginal_costs.csv` | 30 | Regional offer costs used by the assumed stack, by year |
+| `report_payoff_geometry.csv` | 75 | Illustrative lossless five-minute settlement payoffs |
+| `report_position_summary.csv` | 54 | Portfolio positions summarised for 2022 and the last four quarters |
+| `report_quarter_influence.csv` | 12 | April–June sensitivity with each delivery quarter omitted |
+| `report_quarter_view_totals.csv` | 8 | Quarter view totals by band and spread leg |
+| `report_setter_agreement.csv` | 15 | Setter agreement before and after the coal minimum-load tier |
+| `report_setter_quarterly.csv` | 95 | Observed NEMDE setter shares by region and quarter |
+| `report_source_archives.csv` | 1,848 | AEMO archive files used by the dispatch and setter stages, with bytes and SHA-256 |
 | `residue_bands_quarterly.csv` | 912 | Quarterly residue by direction and band with frequency, severity, volume, losses and the swap, clipped and cap-cap spreads. |
 | `retail_shares.csv` | 125 | Residential electricity customer shares by gentailer, state and financial year (AER Schedule 2, ESC Victoria). Used to estimate retail load. |
 | `revealed_cover.csv` | 513 | Portfolio output in hours below A$50/MWh against estimated retail load. |

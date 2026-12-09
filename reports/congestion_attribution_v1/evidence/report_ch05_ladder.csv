@@ -1,0 +1,7 @@
+tier,mw,price,cumulative_mw,stack_demand_mw,day,region,block,gas_aud_gj
+Minimum-load coal,3601.16666,-11.8,3601.16666,12388.8514,2025-07-01,NSW,evening,19.5044
+Wind and solar,2269.90358,-10.8,5871.07025,12388.8514,2025-07-01,NSW,evening,19.5044
+Remaining coal,3601.16666,80,9472.23691,12388.8514,2025-07-01,NSW,evening,19.5044
+Covered hydro,1846.525,175.5396,11318.7619,12388.8514,2025-07-01,NSW,evening,19.5044
+Covered gas,1574.4625,195.044,12893.2244,12388.8514,2025-07-01,NSW,evening,19.5044
+Uncovered peakers and liquid,1140.32917,1000,14033.5536,12388.8514,2025-07-01,NSW,evening,19.5044

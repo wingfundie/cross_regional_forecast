@@ -4,10 +4,12 @@ The v1 study explains interregional residue from history, using data that is fre
 
 - what the data is and where to get it;
 - what new analysis it allows;
-- which part of the report it improves, by section and exhibit number in `reports/congestion_attribution_v1/report.md`;
+- which section and exhibit it would improve in the [original numbered report](https://github.com/wingfundie/cross_regional_forecast/blob/2da258a041e948fb1e2bb13b8acfb77342ebcf72/reports/congestion_attribution_v1/report.md);
 - how to add it to the pipeline.
 
 The study's end use sets the order: valuing and trading interregional cap-cap spreads, swap spreads and SRA units, with the cap-cap leg stripping the part of the value above A$300/MWh.
+
+**Edition note.** Exhibit numbers below identify that original edition. In the [revised report](../../reports/congestion_attribution_v1/report.html), start with the settlement and cash-timing chapters for the old exhibits 1–8, the regional stack, costs and setters for 9–17, flow and regional states for 18–22, portfolios for 23–26, the quarter and hedge for 27–31, and Basslink and the loop for 32–33.
 
 ## Priorities at a glance
 

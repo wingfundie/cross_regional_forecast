@@ -48,16 +48,18 @@ def load_interconnectors(index, assets):
 def load_ledger(market, basslink):
     """Settled directional ledger, with Basslink replaced by the notional metered-flow residue before 2026-07."""
     from nemic.valuation import settlement
-    from nemic.valuation.config import cfg
     ledger = pd.read_parquet(VALUATION / "settlement/directional_5min.parquet").reindex(market.index)
-    share = settlement.loss_shares(market.index).get(BASSLINK, cfg()["loss_share_default"])
-    share = share.fillna(cfg()["loss_share_default"])
+    # Frozen effective dates from MMSDM, so the two release archives suffice for a report rebuild.
+    dated = pd.read_csv(CONTEXT / "basslink_loss_shares.csv", parse_dates=["effective_date"])
+    share = dated.set_index("effective_date").from_region_loss_share.reindex(market.index, method="ffill")
+    if share.isna().any():
+        raise ValueError("No effective Basslink loss share for part of the study window")
     prices = market[["TAS", "VIC"]].rename(columns={"TAS": "TAS1", "VIC": "VIC1"})
     residue = settlement.asset_residue(prices, basslink, "TAS1", "VIC1", share, "METEREDMWFLOW").fillna(0.0)
     flow = basslink.METEREDMWFLOW.fillna(0.0)
     netflow = f"{DIRECTIONS['TASVIC'][0]}_netflow"
     for d, cutoff in NOTIONAL_BEFORE.items():
-        mask = market.index < pd.Timestamp(cutoff)
+        mask = interval_start(market.index) < pd.Timestamp(cutoff)
         towards = flow * DIRECTIONS[d][1] > 0
         ledger.loc[mask, f"{d}_pos"] = residue.where(towards, 0.0).clip(lower=0.0)[mask]
         ledger.loc[mask, netflow] = flow[mask]

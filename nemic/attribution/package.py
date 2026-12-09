@@ -6,6 +6,7 @@ records the acquisition stages wrote, so it stays true when the data are rebuilt
 import argparse
 import csv
 import hashlib
+import importlib
 import json
 import zipfile
 from pathlib import Path
@@ -64,7 +65,7 @@ DATASETS = [
          source="Derived from region_blocks and direction_blocks."),
     dict(id="setter_confusion_before_minload", zip=STUDY_ZIP, pattern="data/congestion_attribution_v1/setter_confusion_before_minload.csv",
          stage="saved by hand before the coal minimum-load tier was added (decisions.tsv)",
-         what="Assumed against observed marginal technology before the coal minimum-load tier, kept as the baseline for Exhibit 16.",
+         what="Assumed against observed marginal technology before the coal minimum-load tier, kept as the setter-agreement baseline.",
          source="Earlier output of the analysis stage."),
     dict(id="logs", zip=STUDY_ZIP, pattern="data/congestion_attribution_v1/logs/*.log",
          stage="stage runs", what="Console logs of the full acquisition and analysis runs.", source="Written during the runs."),
@@ -129,6 +130,7 @@ EVIDENCE_NOTES = {
     "context/coal_newc_monthly.csv": "World Bank 'Coal, Australian' monthly price (US$/t) and AUDUSD (FRED EXUSAL).",
     "context/policy_events.csv": "Dated policy and plant events affecting coal, gas and the stack, one source URL each.",
     "context/sources.json": "Canonical and fetched URL, bytes, SHA-256 and retrieval date for every context source.",
+    "context/basslink_loss_shares.csv": "Historical Basslink FROMREGIONLOSSSHARE. Select T-V-MNSP1 from MMSDM MARKET_CONFIG INTERCONNECTORCONSTRAINT (August 2026 FILE01 snapshot), retain highest VERSIONNO per EFFECTIVEDATE. SHA-256 of extracted source Parquet: a7013047239a41af220b223119a5945c0b62c9f4fdcee1892167c50aede539b6.",
 }
 
 
@@ -325,11 +327,18 @@ def render(catalogue, record, sources):
         "| File | Rows | Holds |",
         "| --- | ---: | --- |",
     ]
+    from nemic.attribution.chapters import CHAPTERS
+    from nemic.attribution.report import SOURCES
+
+    labels = {href.removeprefix("evidence/"): label for module in CHAPTERS
+              for _, label, href in importlib.import_module(f"nemic.attribution.chapters.{module}").SOURCES
+              if href.startswith("evidence/")}
+    labels.update({href.removeprefix("evidence/"): label for _, label, href in SOURCES if href.startswith("evidence/")})
     for p in sorted(EVIDENCE.rglob("*")):
         if p.is_file():
             rel = p.relative_to(EVIDENCE).as_posix()
             n, _, _ = _profile(p)
-            note = EVIDENCE_NOTES.get(rel) or ("Report aggregate behind one or more exhibits." if p.name.startswith("report_") else "")
+            note = EVIDENCE_NOTES.get(rel) or labels.get(rel, "")
             lines.append(f"| `{rel}` | {'' if n is None else f'{n:,}'} | {note} |")
     by = sources.groupby("dataset").agg(files=("url", "size"), bytes=("bytes", "sum")).reset_index() if len(sources) else pd.DataFrame()
     lines += [

@@ -1,0 +1,2 @@
+day,region,block,hours,demand_mw,battery_net_mw,stack_demand_mw,margin_300_mw,margin_300_min_mw,share_above_300,below_strike_mw
+2025-07-01,NSW,evening,5,12439.8558,51.0043304,12388.8514,504.372974,-123.795418,0.166666667,12893.2244
