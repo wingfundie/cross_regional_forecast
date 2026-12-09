@@ -1,5 +1,10 @@
 """Report chapters, rendered in this order. Each module defines SOURCES and render(r, ev)."""
 CHAPTERS = (
+    "corridor_network",
+    "corridor_routes",
+    "corridor_regimes",
+    "corridor_synthesis",
+    "corridor_methods",
     "ch01_mechanics",
     "ch02_prior",
     "ch03_anatomy",

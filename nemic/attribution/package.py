@@ -5,7 +5,7 @@ records the acquisition stages wrote, so it stays true when the data are rebuilt
 """
 import argparse
 import csv
-import hashlib
+from functools import lru_cache
 import importlib
 import json
 import zipfile
@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 import pyarrow.parquet as pq
 
-from nemic.attribution.common import DATA, EVIDENCE, ROOT, sha, write_json
+from nemic.attribution.common import DATA, EVIDENCE, REPORT, ROOT, manifest_sha, sha, write_json
 
 REPO = "wingfundie/cross_regional_forecast"
 TAG = "congestion-attribution-v1-data"
@@ -138,6 +138,7 @@ def _files(pattern):
     return sorted(p for p in ROOT.glob(pattern) if p.is_file())
 
 
+@lru_cache(maxsize=None)
 def _profile(path):
     """Rows, column names and time coverage for one file; None where the format has no table."""
     if path.suffix == ".parquet":
@@ -188,6 +189,8 @@ def main(argv=None):
     ap.add_argument("--no-zip", action="store_true", help="rewrite the inventory from an existing package record")
     args = ap.parse_args(argv)
     record_path = OUT / "package.json"
+    if not args.no_zip and (DATA / "corridors").is_dir():
+        ap.error("Use --no-zip for the corridor edition: the two existing release assets belong to the earlier study.")
     catalogue = []
     for d in DATASETS:
         files = _files(d["pattern"])
@@ -227,19 +230,58 @@ def source_register():
                          bytes=s.get("bytes"), sha256=s.get("sha256"), retrieved=s.get("retrieved"),
                          read_via=s.get("read_url")))
     for s in json.loads((DATA / "reference/unit_registry.json").read_text("utf-8"))["inputs"]:
-        rows.append(dict(dataset="registry", table=Path(s["path"].replace("\\", "/")).name, period=None,
-                         url=s["path"].replace("\\", "/"), bytes=s.get("bytes"), sha256=s.get("sha256"), retrieved=None))
+        path = Path(s["path"].replace("\\", "/"))
+        ref = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else (
+            path.as_posix() if not path.is_absolute() and path.as_posix().startswith("data/") else path.name)
+        rows.append(dict(dataset="registry", table=path.name, period=None, url=ref,
+                         bytes=s.get("bytes"), sha256=s.get("sha256"), retrieved=None))
     return pd.DataFrame(rows)
+
+
+def _released_members(record):
+    """Do not assign a current file to a historic release by glob or name alone."""
+    members = {}
+    for name, info in record["zips"].items():
+        archive = OUT / name
+        if not archive.is_file():
+            continue
+        if sha(archive) != info["sha256"]:
+            raise ValueError(f"{name}: archive differs from recorded release")
+        with zipfile.ZipFile(archive) as z, z.open("INDEX.csv") as stream:
+            from io import TextIOWrapper
+            for row in csv.DictReader(TextIOWrapper(stream, encoding="utf-8")):
+                members[(name, row["path"])] = row["sha256"]
+    return members
+
+
+def _public_artifacts():
+    groups = {
+        "report and evidence": [p for p in REPORT.rglob("*") if not {"qa", "__pycache__"}.intersection(p.relative_to(REPORT).parts)],
+        "research and release code": (ROOT / "nemic/attribution").rglob("*.py"),
+        "research tests": [*(ROOT / "tests").glob("test_attribution*.py"), *(ROOT / "tests").glob("test_corridor_*.py")],
+        "research protocol and source review": [ROOT / "GLOSSARY.md", *DOCS.glob("*.md")],
+        "release checks and decisions": [DOCS / "check_corridor_layout.py", DOCS / "decisions.tsv"],
+        "data inventories": [DOCS / "data_inventory.csv", DOCS / "data_sources.csv"],
+    }
+    for role, paths in groups.items():
+        for path in sorted(p for p in paths if p.is_file()):
+            yield dict(path=path.relative_to(ROOT).as_posix(), role=role, bytes=path.stat().st_size,
+                       sha256=manifest_sha(path))
 
 
 def write_inventory(catalogue, record):
     DOCS.mkdir(parents=True, exist_ok=True)
     rows = []
+    released = _released_members(record)
     for c in catalogue:
         for p in c["files"]:
             n, cols, span = _profile(p)
-            rows.append(dict(dataset=c["id"], path=p.relative_to(ROOT).as_posix(), bytes=p.stat().st_size, sha256=sha(p),
-                             rows=n, columns=len(cols) or None, first=span[0], last=span[1], release_asset=c["zip"],
+            rel = p.relative_to(ROOT).as_posix()
+            raw_hash = sha(p)
+            available = released.get((c["zip"], rel)) == raw_hash
+            rows.append(dict(dataset=c["id"], path=rel, bytes=p.stat().st_size, sha256=raw_hash,
+                             rows=n, columns=len(cols) or None, first=span[0], last=span[1],
+                             release_asset=c["zip"] if available else "local; archived bytes not verified",
                              produced_by=c["stage"]))
     for p in sorted(EVIDENCE.rglob("*")):
         if p.is_file():
@@ -247,10 +289,34 @@ def write_inventory(catalogue, record):
             rows.append(dict(dataset="evidence", path=p.relative_to(ROOT).as_posix(), bytes=p.stat().st_size, sha256=sha(p),
                              rows=n, columns=len(cols) or None, first=None, last=None, release_asset="git",
                              produced_by="analysis, registry, context or report stage"))
+    work = DATA / "corridors"
+    if work.is_dir():
+        provenance = pd.read_csv(EVIDENCE / "corridor_provenance.csv", keep_default_na=False)
+        seen = {row["path"] for row in rows}
+        for rec in provenance.itertuples():
+            if rec.path in seen:
+                continue
+            # Only data and local derived inputs go in the data inventory; code
+            # and reports have a separate LF-normalised publication inventory.
+            if not rec.path.startswith(("data/", "local_exports/")):
+                continue
+            p = ROOT / rec.path
+            rows.append(dict(dataset="corridor dependency", path=rec.path, bytes=p.stat().st_size if p.is_file() else None,
+                             sha256=rec.sha256, release_asset="local; not supplied by the v1 archives",
+                             produced_by="see corridor_sources.csv, corridor_supplement_sources.csv and corridor_provenance.csv"))
+        seen.update(provenance.path)
+        for p in sorted(work.rglob("*")):
+            rel = p.relative_to(ROOT).as_posix()
+            if p.is_file() and rel not in seen and p.suffix in (".json", ".parquet"):
+                rows.append(dict(dataset="corridor cache", path=rel, bytes=p.stat().st_size, sha256=sha(p),
+                                 release_asset="local; not supplied by the v1 archives",
+                                 produced_by="python -m nemic.attribution corridors --step all"))
     pd.DataFrame(rows).to_csv(DOCS / "data_inventory.csv", index=False)
     sources = source_register()
     sources.to_csv(DOCS / "data_sources.csv", index=False)
     (DOCS / "DATA_INVENTORY.md").write_text(render(catalogue, record, sources), encoding="utf-8")
+    if work.is_dir():
+        pd.DataFrame(_public_artifacts()).to_csv(DOCS / "corridor_release_inventory.csv", index=False)
 
 
 def _cols(cols, limit=14):
@@ -268,12 +334,12 @@ def render(catalogue, record, sources):
         "",
         "## Where the data lives",
         "",
-        "Git holds code, documents and compact evidence. Large data stays out of Git under `data/`, which `.gitignore` excludes. Copies of that data are attached to the GitHub release below.",
+        "Git holds code, documents and compact evidence. Large data stays local. The two release assets below are snapshots of the earlier attribution edition, not a corridor data release.",
         "",
         "| Location | Holds | How to get it |",
         "| --- | --- | --- |",
-        "| `reports/congestion_attribution_v1/evidence/` | Compact evidence tables, the unit registry, retail shares and the context series (gas, LGC, coal, policy events) | In Git |",
-        f"| `{STUDY_ZIP}` ({mb(z[STUDY_ZIP]['bytes'])}, {z[STUDY_ZIP]['members']} files) | Everything under `data/congestion_attribution_v1/`: hourly unit dispatch, NEMDE price setters, the unit registry, the analysis panels, logs and QA screenshots | [Release asset]({z[STUDY_ZIP]['url']}) |",
+        "| `reports/congestion_attribution_v1/evidence/` | Compact evidence and source registers | In Git |",
+        f"| `{STUDY_ZIP}` ({mb(z[STUDY_ZIP]['bytes'])}, {z[STUDY_ZIP]['members']} files) | Earlier edition's listed dispatch, setters, registry, panels, logs and QA; excludes the corridor caches | [Release asset]({z[STUDY_ZIP]['url']}) |",
         f"| `{UPSTREAM_ZIP}` ({mb(z[UPSTREAM_ZIP]['bytes'])}, {z[UPSTREAM_ZIP]['members']} files) | The files from earlier studies that the analysis reads: five-minute prices, interconnector flows, the settled directional ledger, the drivers panel, constraint features and coefficients, AEMO standing tables | [Release asset]({z[UPSTREAM_ZIP]['url']}) |",
         "",
         f"Release page: [{record['tag']}]({record['release_url']}).",
@@ -291,11 +357,18 @@ def render(catalogue, record, sources):
         f"   Expand-Archive {STUDY_ZIP} -DestinationPath . -Force",
         f"   Expand-Archive {UPSTREAM_ZIP} -DestinationPath . -Force",
         "   ```",
-        "",
-        "3. Check each file against `INDEX.csv` inside the zip, or against `data_inventory.csv`.",
-        "4. Run `python -m nemic.attribution analysis`, `report` and `verify`. The analysis needs only the two zips and the files in Git. It does not download anything.",
+        "3. Check each file against the `INDEX.csv` in its own zip. `data_inventory.csv` names a release asset only where the local archive and member hash were verified. An unverified local file is not a promise about release contents.",
+        "4. `python -m nemic.attribution analysis` rebuilds the earlier analysis; its archives alone do **not** reproduce the corridor edition.",
         "",
         "To rebuild the study data from AEMO instead, run the `dispatch`, `setters`, `registry` and `context` stages. `README.md` in this folder lists the commands.",
+        "",
+        "## Corridor edition: additional inputs and rebuild",
+        "",
+        "Start with the upstream data identified by repository-relative path and raw SHA-256 in `corridor_provenance.csv` under report evidence. Restore those inputs from the named source products and applicable upstream study workflows. `corridor_sources.csv` and `corridor_supplement_sources.csv` distinguish retained files from absent or denied requests. Do not replace unavailable records with zeros.",
+        "",
+        "Run `python -m nemic.attribution corridors --step sources` for the source register and targeted retrievals, `--step panel` for dependency-addressed monthly parquet checkpoints, then `--step compare` for frozen discovery, comparisons and accounting. `--step all` runs these stages in order. The local `data/congestion_attribution_v1/corridors/` manifests and caches are not in the legacy ZIPs. Rendering does not fetch them.",
+        "",
+        "Finish with `python -m nemic.attribution report`, `python -m nemic.attribution package --no-zip`, then `python -m nemic.attribution verify`. `corridor_release_inventory.csv` lists the public release artifacts with LF-normalised publication hashes (except itself, to avoid a self-hash); `data_inventory.csv` records raw-byte hashes. The report manifest commits its inputs and the comparison manifest commits the public comparison outputs.",
         "",
         "## Datasets",
         "",
@@ -309,8 +382,8 @@ def render(catalogue, record, sources):
             f"- **Path:** `{c['pattern']}` ({c['n_files']} file{'s' if c['n_files'] != 1 else ''}, {mb(c['bytes'])})",
             f"- **Holds:** {c['what']}",
             f"- **Source:** {c['source']}",
-            f"- **Made by:** `{c['stage']}`" if c["stage"].startswith("python") else f"- **Made by:** {c['stage']}",
-            f"- **Copy:** `{c['zip']}`",
+            f"- **Made by:** {c['stage']}",
+            f"- **Previous-edition archive family:** `{c['zip']}`; see each file's verified availability in `data_inventory.csv`.",
         ]
         if c["rows"] is not None:
             lines.append(f"- **Rows:** {c['rows']:,}")
@@ -345,7 +418,7 @@ def render(catalogue, record, sources):
         "",
         "## External sources",
         "",
-        "`data_sources.csv` lists every external file the study read, with its URL, bytes, SHA-256 and retrieval time. The raw AEMO archives were deleted after aggregation to stay inside the 5 GB storage limit. The hashes let you confirm a re-download matches.",
+        "`data_sources.csv` lists earlier-edition source records. For corridor material, consult the separate source and supplement registers in report evidence. A recorded hash identifies source bytes, not a guarantee that its publisher provides perpetual access.",
         "",
         "| Dataset | Source files | Bytes read |",
         "| --- | ---: | ---: |",

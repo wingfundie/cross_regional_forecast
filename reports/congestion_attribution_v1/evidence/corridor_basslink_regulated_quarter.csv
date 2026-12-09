@@ -1,0 +1,3 @@
+quarter,direction,expected_intervals,observed_intervals,complete,settled_pool_aud,gross_settled_aud_per_unit,unit_proportion,regime,notional,coverage_fraction,unit_identity_error_aud
+2026Q3,TASVIC,26496,26496,True,1899930.66391,3799.86132782,0.002,regulated_Basslink_pre_PEC,False,1.0,0.0
+2026Q3,VICTAS,26496,26496,True,1355539.3423,2711.0786846,0.002,regulated_Basslink_pre_PEC,False,1.0,0.0
