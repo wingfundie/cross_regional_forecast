@@ -22,6 +22,13 @@ def check(browser,width):
         rendered=page.evaluate('''() => ({viewport:innerWidth, document:document.documentElement.scrollWidth, missingImages:[...document.images].filter(i=>i.complete && !i.naturalWidth).map(i=>i.alt), anchors:[...document.querySelectorAll('a[href^="#"]')].map(a=>[a.hash,a.textContent.trim()])})''')
         if rendered['document']>width+1 or rendered['missingImages']:raise ValueError(f'Page width or missing image at {width}: {rendered["document"]}, {rendered["missingImages"]}')
         heads=[]
+        detail=page.locator('details.supporting-evidence').first
+        control=detail.locator('summary');table=detail.locator('table')
+        if table.is_visible():raise ValueError('Supporting data obscure the initial narrative')
+        control.click()
+        if not table.is_visible() or not table.locator('tbody tr, tr td').count():raise ValueError('Supporting evidence did not open')
+        control.click()
+        if table.is_visible():raise ValueError('Supporting evidence did not close')
         if width<=760:page.locator('.mobile-contents summary').click()
         for asset in ('QNI','Directlink','Heywood','Murraylink'):
             target='#corridor-'+asset.lower()
@@ -36,8 +43,10 @@ def check(browser,width):
                     zoom=trace.locator('.figure-zoom');zoom.check()
                     frame=trace.locator('.plot-frame')
                     if not frame.evaluate('(el)=>el.scrollWidth>=900 && el.clientWidth<400 && document.documentElement.scrollWidth<=innerWidth'):raise ValueError('Phone zoom spills or fails to enlarge')
-                    trace.screenshot(path=str(OUT/f'{asset}-timeline-detail-{width}.png'),animations='disabled')
-                    frame.focus();frame.press('End');frame.press('ArrowRight')
+                    # The enlarged figure is taller than a phone. Capture the reader's
+                    # viewport at the zoom control, not a resized, full-element screenshot.
+                    page.screenshot(path=str(OUT/f'{asset}-timeline-detail-{width}.png'),animations='disabled')
+                    frame.press('ArrowRight')
                     page.wait_for_function('(id)=>document.getElementById(id).scrollLeft>0',arg=frame.get_attribute('id'),timeout=3000)
                     zoom.uncheck()
         text=page.locator('body').inner_text()
