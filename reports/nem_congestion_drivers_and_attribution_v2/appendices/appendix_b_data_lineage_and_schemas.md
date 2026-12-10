@@ -10,7 +10,7 @@ Flagship v2 is engineered as a standalone analytical package and report director
 nemic/attribution/v2/
   __init__.py          Shared route order, four-border map, Discovery/Replication splits
   binding_repair.py    U1 standing-table union, two-tier binding recovery, exact cash recon
-  cross_regional.py    U2/U3/U5 5-region hourly panel, fixed inland solar, calipered engine, Shapley
+  cross_regional.py    U2/U3/U5 5-region hourly panel, fixed inland solar, calipered engine, permutation importance
   sra_and_replays.py   U4/U6/U7 215,908 SRA bid stack aggregation, cross-report merge, 20 replays
   runner.py            End-to-end analytics runner writing compact evidence CSVs + JSONs
 

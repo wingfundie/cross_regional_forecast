@@ -87,7 +87,7 @@ def chart_e01_coverage_repair() -> dict:
         "e01",
         "Exhibit 1 · Five-Minute Binding Classification Repair Across All Twelve Corridor Directions",
         "% of 192,384 five-minute intervals per route · September 2024 to June 2026",
-        "Unifying standing constraint metadata across all six link archives, scoping missing versions strictly per direction, and recognising AEMO-named operational setters (ROC, FCAS, MNSP envelopes) collapses overall unknown intervals from 56.83% in v1 to 0.02% in v2 with zero slack dual false positives.",
+        "Unifying standing constraint metadata across all six link archives, scoping missing versions strictly per direction, and recognising AEMO-named operational setters (ROC, FCAS, MNSP envelopes) collapses overall unknown intervals from 56.83% in v1 to 0.02% in v2 under the stated classification rules.",
         "v2_coverage_summary.csv",
         fig,
     )
@@ -107,6 +107,8 @@ def chart_e02_cash_waterfall() -> dict:
             return "Parallel MNSP Only"
         if "NRM" in s:
             return "NRM / Discretionary Clamp"
+        if s == "Incomplete Border":
+            return s
         if "Excluded" in s:
             return "Excluded (Intervention / Violation)"
         if "Unconstrained" in s:
@@ -124,6 +126,7 @@ def chart_e02_cash_waterfall() -> dict:
         ("NRM / Discretionary Clamp", VIOLET),
         ("Unconstrained / Loss-Coupled", "#cbd5e1"),
         ("Excluded (Intervention / Violation)", AMBER),
+        ("Incomplete Border", ORANGE),
         ("Residual Unknown", RED),
     ]
     fig = go.Figure()
@@ -137,7 +140,7 @@ def chart_e02_cash_waterfall() -> dict:
         "e02",
         "Exhibit 2 · Physical-State Attribution of Positive Pool Cash (Physical Coverage Window)",
         "A$ millions · September 2024 to June 2026 (strictly separated from Oct 2021–Aug 2024 pre-coverage history)",
-        "Across all six regulated SRA directions, residual unknown cash during the physical coverage window falls to A$0.0m. Parallel co-binding accounts for A$209.0m on QLD to NSW and A$119.9m on VIC to SA, while Basslink shows a larger unconstrained loss and HVDC bid-band component.",
+        "Each settlement interval contributes once per pool. Incomplete parallel borders have a separate allocation. Basslink is notional during this window.",
         "v2_period_cash_waterfall.csv",
         fig,
     )
@@ -164,7 +167,7 @@ def chart_e03_driver_heatmap() -> dict:
         "Basslink (TASVIC)", "Basslink (VICTAS)",
     ]
     piv = dm.pivot(index="driver_label", columns="route", values="bind_pp").reindex(index=drv_order, columns=route_order)
-    rep = dm.pivot(index="driver_label", columns="route", values="replicated_any").reindex(index=drv_order, columns=route_order)
+    rep = dm.pivot(index="driver_label", columns="route", values="replicated_binding").reindex(index=drv_order, columns=route_order)
 
     text_grid = []
     for r in drv_order:
@@ -225,14 +228,14 @@ def chart_e04_shapley_dominance() -> dict:
     for gname, col in groups:
         if gname in sb.columns:
             fig.add_trace(go.Bar(y=sb["route"], x=sb[gname], name=gname, orientation="h", marker_color=col))
-    fig.update_layout(barmode="stack", xaxis_title="Out-of-Sample Permutation Variance Share (%)", xaxis=dict(range=[0, 100]))
+    fig.update_layout(barmode="stack", xaxis_title="Relative Permutation Importance (%)", xaxis=dict(range=[0, 100]))
     fig.update_xaxes(gridcolor="#eef3f7")
     _apply_white(fig, height=470, margin=dict(l=215, r=24, t=64, b=46))
     return chart_spec(
         "e04",
         "Exhibit 4 · Multivariate Out-of-Sample Driver Dominance Across Twelve Interconnector Routes",
         "Chronological Discovery-to-Replication permutation importance share (%) · September 2024 to June 2026",
-        "Models trained strictly on Discovery (Sep 2024–Jun 2025) and evaluated on Replication (Sep 2025–Jun 2026) quantify how much out-of-sample binding variance stems from local fundamentals versus third-region spillovers, competing borders, and pre-event network state.",
+        "Normalized positive permutation scores describe sensitivity of held-out model fit to shuffled inputs. Check route-level R-squared before interpreting a ranking.",
         "v2_shapley_dominance.csv",
         fig,
     )

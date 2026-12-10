@@ -129,12 +129,13 @@ def build_diagrams() -> dict[str, str]:
 <div class="mechanism-column contract-column"><h3>Layer 4 · Grid &amp; storage</h3><span>NOS outage &amp; N-1-1 pairs</span><span>Equation switch vs LHS/RHS</span><span>BESS 5m impulse &amp; NRM clamp</span></div></div>
 <p class="figure-note">Single-driver bivariate contrasts fail on coupled NEM corridors because transfer binding is jointly determined by destination scarcity, origin surpluses, third-region rerouting, and discrete network outage switches.</p></div>"""
 
-    d3 = """<div id="explanationProtocol" class="mechanism-panel"><div class="diagram-caption"><span>Diagram D3: Mandatory five-step data-backed explanation protocol applied to every border</span></div><div class="mechanism-flow">
-<div class="mechanism-column"><h3>1 · Physical trigger</h3><span>Flow surge vs limit drop</span><span>Exact setter &amp; family</span><span>LHS unit vs RHS vs switch</span></div><div class="flow-arrow">→</div>
-<div class="mechanism-column"><h3>2 · Cross-regional chain</h3><span>Origin + sink + 3rd region</span><span>Parallel AC/HVDC split</span><span>Competing-border relief</span></div><div class="flow-arrow">→</div>
-<div class="mechanism-column"><h3>3 · Calipered evidence</h3><span>Block-matched contrast</span><span>7-day bootstrap 95% CI</span><span>Discovery vs Replication</span></div><div class="flow-arrow">→</div>
-<div class="mechanism-column contract-column"><h3>4 · Cash &amp; 5 · Replay</h3><span>Settled pool AUD ledger</span><span>Positive vs NRM negative</span><span>Dated 5-min episode trace</span></div></div>
-<p class="figure-note">Every border deep dive in Part III follows this five-step chain so no claim about congestion causes is left unverified against physical binding telemetry and settled SRA cash.</p></div>"""
+    d3 = """<div id="explanationProtocol" class="mechanism-panel"><div class="diagram-caption"><span>Diagram D3 · Five questions for each direction and delivery quarter</span></div><div class="mechanism-flow">
+<div class="mechanism-column"><h3>1 · Incentive</h3><span>Offers, losses and residual demand</span></div>
+<div class="mechanism-column"><h3>2 · Desired exchange</h3><span>MW in a specified restriction-release replay</span></div>
+<div class="mechanism-column"><h3>3 · Feasible dispatch</h3><span>Signed limits, outages and headroom</span></div>
+<div class="mechanism-column"><h3>4 · Economic binding</h3><span>Directional duals, setters and clamps</span></div>
+<div class="mechanism-column contract-column"><h3>5 · Instrument cash</h3><span>Joint volume and prices, strike and entitlement</span></div></div>
+<p class="figure-note">Only the dispatch replay changes the specified bound while holding the other case controls fixed.</p></div>"""
 
     return {"nemTopology": d1, "driverHierarchy": d2, "explanationProtocol": d3}
 
@@ -284,17 +285,19 @@ window.initCustomLabs = function() {{
     }};
     const [loKey, hiKey, xTitle] = ciMap[mVal];
 
+    const outcome = {{bind_pp: "binding", flow_mw: "flow", spread_aud: "spread", cash_aud_hr: "cash"}}[mVal];
+    const replicated = r => r["replicated_" + outcome];
     let rows = LAB_DRIVER_MATRIX.filter(r => {{
       if (bVal !== 'ALL' && r.border !== bVal) return false;
       if (lVal !== 'ALL' && !String(r.layer).startsWith(lVal)) return false;
-      if (gVal === 'REPLICATED' && !r.replicated_any) return false;
+      if (gVal === 'REPLICATED' && !replicated(r)) return false;
       return r[mVal] !== null && r[mVal] !== undefined && Number.isFinite(Number(r[mVal]));
     }});
 
     rows.sort((a, b) => Math.abs(Number(b[mVal])) - Math.abs(Number(a[mVal])));
     const topRows = rows.slice(0, 22).reverse();
 
-    const nRep = rows.filter(r => r.replicated_any).length;
+    const nRep = rows.filter(r => replicated(r)).length;
     const nBal = rows.filter(r => r.balance_ok).length;
     const medMatch = rows.length ? rows.map(r => r.match_rate_pct).sort((a,b)=>a-b)[Math.floor(rows.length/2)] : 0;
     const topEff = rows.length ? rows[0] : null;
@@ -310,7 +313,7 @@ window.initCustomLabs = function() {{
     const vals = topRows.map(r => Number(r[mVal]));
     const errPlus = topRows.map(r => Number.isFinite(Number(r[hiKey])) ? Math.max(0, Number(r[hiKey]) - Number(r[mVal])) : 0);
     const errMinus = topRows.map(r => Number.isFinite(Number(r[loKey])) ? Math.max(0, Number(r[mVal]) - Number(r[loKey])) : 0);
-    const colors = topRows.map(r => r.replicated_any ? (Number(r[mVal]) >= 0 ? '#1b4965' : '#c85a17') : '#9aa5b1');
+    const colors = topRows.map(r => replicated(r) ? (Number(r[mVal]) >= 0 ? '#1b4965' : '#c85a17') : '#9aa5b1');
 
     Plotly.react(dePlot, [{{
       type: 'bar',
@@ -331,13 +334,13 @@ window.initCustomLabs = function() {{
     }}, {{ responsive: true, displayModeBar: false }});
 
     deTbody.innerHTML = rows.slice(0, 60).map(r => {{
-      const cls = r.replicated_any ? 'badge-rep' : (String(r.status).startsWith('Direction') ? 'badge-dir' : 'badge-mix');
+      const cls = replicated(r) ? 'badge-rep' : (String(r.status).startsWith('Direction') ? 'badge-dir' : 'badge-mix');
       const fmt = (v, d) => (v === null || v === undefined || !Number.isFinite(Number(v))) ? '—' : ((Number(v) > 0 ? '+' : '') + Number(v).toFixed(d));
       return '<tr>'
         + '<td><strong>' + r.route + '</strong></td>'
         + '<td>' + r.driver_label + '</td>'
         + '<td>' + String(r.layer).split('·')[0].trim() + '</td>'
-        + '<td><span class="' + cls + '">' + r.status + '</span></td>'
+        + '<td><span class="' + cls + '">' + (replicated(r) ? 'Replicated' : (r.balance_ok ? 'Unconfirmed' : 'Insufficient balance / support')) + '</span></td>'
         + '<td style="text-align:right;font-variant-numeric:tabular-nums">' + Number(r.n_matched).toLocaleString('en-AU') + ' (' + Number(r.match_rate_pct).toFixed(0) + '%)</td>'
         + '<td style="text-align:right;font-variant-numeric:tabular-nums">' + Number(r.max_smd).toFixed(3) + '</td>'
         + '<td style="text-align:right;font-variant-numeric:tabular-nums">' + fmt(r.bind_pp, 1) + '</td>'

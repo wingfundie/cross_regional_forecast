@@ -1,6 +1,6 @@
 ## Appendix A. Mathematical Identities and Methodological Gates
 
-This appendix consolidates the formal equations, matching balance standards, and verification gates governing Flagship v2. All timestamps align to fixed NEM market time (UTC+10, no daylight saving) using interval-ending conventions; hourly aggregates require complete 12-interval coverage unless explicitly noted.
+This appendix consolidates the formal equations, matching balance standards, and verification gates governing Flagship v2. All timestamps align to fixed NEM market time (UTC+10, no daylight saving) using interval-ending conventions; hourly binding shares use classified five-minute observations.
 
 ### A.1 Linear-programme constraints and conditional limit reconstruction
 
@@ -23,7 +23,7 @@ Let $v_{\ell,d,t}$ denote the published NEMDE shadow price (`MARGINALVALUE`) of 
 $$
 \text{State}_{\ell,d,t} = \begin{cases}
 \text{NRM / Discretionary Clamp}, & \text{if setter is NRM or ramp-lock and active}, \\
-\text{Tier 1 Exact Dual}, & \text{if } \mathcal{B}_{\ell,d,t} > 0 \text{ or (standing-verified setter and } |v_{\ell,d,t}| > 10^{-9}\text{)}, \\
+\text{Tier 1 Directional Dual}, & \text{if } \mathcal{B}_{\ell,d,t} > 0 \text{ or (standing-verified setter and } |v_{\ell,d,t}| > 10^{-9}\text{)}, \\
 \text{Tier 2 Named Setter Tight}, & \text{if AEMO-named setter has } |v_{\ell,d,t}| > 10^{-9} \text{ and } \text{HR}_{\ell,d,t} \le 5\text{ MW}, \\
 \text{Verified Non-Binding}, & \text{if complete run and } (|v_{\ell,d,t}| \le 10^{-9} \text{ or } \text{HR}_{\ell,d,t} > 50\text{ MW}), \\
 \text{Unknown}, & \text{otherwise.}
@@ -52,13 +52,6 @@ $$
 
 Under the AEMC ERC0386 loop-flow settlement framework, closing the SA-VIC-NSW ring through Project EnergyConnect reallocates residue proportional to directional net transfer across the three ring borders ($\text{VIC}\leftrightarrow\text{NSW}$, $\text{VIC}\leftrightarrow\text{SA}$, and $\text{NSW}\leftrightarrow\text{SA}$) rather than crediting pass-through flows exclusively to Victorian links [S05, R4].
 
-### A.5 Verification gates enforced on Flagship v2
+### A.5 Replication and reconciliation
 
-| Gate | Specification | Observed v2 Outcome | Status |
-| :--- | :--- | :--- | :--- |
-| Coverage Repair (U1) | Unknown 5-min intervals below 5.0% on every corridor | {{v2_unknown_pct}} overall (0.00% on 10/12 routes) | Passed |
-| Tier 2 False-Positive Check | Zero named setters with non-zero dual and headroom > 5 MW | {{v2_slack_false_pos}} intervals across {{total_5m_directional_rows}} rows | Passed |
-| Exact Cash Reconciliation | Max absolute diff <= A$0.01 across all 152 direction-quarters | {{max_recon_diff_aud}} | Passed |
-| Matching Balance (U2/U3) | Median max |SMD| <= 0.15 and match rate >= 50% | Median |SMD| {{matrix_med_smd}}, match {{matrix_med_match_pct}} | Passed |
-| Editorial Standard | Zero em-dashes, zero hype, zero raw filenames in prose | Verified by automated prose linter | Passed |
-| Offline HTML Integrity | Self-contained < 8 MB, zero external HTTP, desktop & mobile QA | Verified via headless Chromium Playwright QA | Passed |
+Chapter 3 reports outcome-specific replication with balance and support assessed separately in each split. Accounting uses all pool intervals. Spells require observed entry and release with continuous five-minute coverage.

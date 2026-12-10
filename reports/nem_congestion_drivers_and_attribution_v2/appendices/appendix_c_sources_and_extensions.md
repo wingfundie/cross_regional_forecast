@@ -38,3 +38,5 @@ Four targeted extensions sit beyond the scope of Flagship v2 and are staged for 
 2. **Issue-time driver-to-forecast bridge:** Converting the top replicated cross-regional drivers (third-region wind forecasts, NOS booking calendars, and competing-border predispatch headroom) into strictly leak-free issue-time vintage features for formal out-of-sample challenger evaluation against AEMO predispatch.
 3. **Granular five-minute generator offer-band attribution:** Separating physical network deliverability restrictions from generator re-bidding into high price bands during the top 2% scarcity intervals using bid-stack replay across major coal, hydro, and BESS portfolios.
 4. **Dynamic multi-border portfolio Value-at-Risk simulator:** Coupling SRA auction bid curves, cap-strip basis risk, and EnergyConnect ERC0386 loop weights into a quarterly hedging frontier for inter-regional gentailers and standalone battery developers.
+
+[R6] IC Flow Forecasting, The conditions behind congestion. Historical five-minute dispatch replay catalog and quarter-ahead scenario evidence.

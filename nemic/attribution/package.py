@@ -257,7 +257,8 @@ def _released_members(record):
 def _public_artifacts():
     groups = {
         "report and evidence": [p for p in REPORT.rglob("*") if not {"qa", "__pycache__"}.intersection(p.relative_to(REPORT).parts)],
-        "research and release code": (ROOT / "nemic/attribution").rglob("*.py"),
+        "research and release code": (p for p in (ROOT / "nemic/attribution").rglob("*.py")
+                                      if "v2" not in p.relative_to(ROOT / "nemic/attribution").parts),
         "research tests": [*(ROOT / "tests").glob("test_attribution*.py"), *(ROOT / "tests").glob("test_corridor_*.py")],
         "research protocol and source review": [ROOT / "GLOSSARY.md", *DOCS.glob("*.md")],
         "release checks and decisions": [DOCS / "check_corridor_layout.py", DOCS / "decisions.tsv"],

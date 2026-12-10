@@ -1,8 +1,36 @@
 ## 1. Five-Region Transfer Plumbing and Settlement Mechanics
 
+### Five questions for each direction and delivery quarter
+
+1. **Incentive to exchange.** Compare the two regional offer stacks after losses. Demand net of wind and solar, fuel availability, storage opportunity costs and bids determine which side can supply the next MWh more cheaply. The observed regional price difference already incorporates the dispatch outcome.
+2. **Desired exchange.** Estimate MW by re-solving the same dispatch with specified restrictions released, holding offers, demand and other controls fixed. At 04:05 NEM on 1 February 2026, releasing the N-BABU wind bound in a baseline-validated replay raised northbound VNI flow by 32.4 MW and NSW-to-QLD flow by 30.1 MW. Heywood and Murraylink moved in opposite directions, by +73.2 and -71.0 MW on their VIC-to-SA orientations. Each change is conditional on this one release. Unrestricted exchange for an entire quarter remains unidentified [R6].
+3. **Feasible transfer.** For each five-minute interval, track the signed dispatch limit and the headroom to scheduled flow. A competing equation, an outage, a ramp limit or a generator dispatch change can move the limit. A secure transfer rating requires a separately specified security assessment.
+4. **Economic binding.** Test whether the identified setter has a directional shadow price. Distinguish a flow increase into a stable limit from a falling limit at stable flow. Report named-setter evidence, discretionary clamps and incomplete parallel-border observations separately.
+5. **Value of the joint outcome.** A regional swap spread pays on the price difference at contracted MW. A cap spread depends on each regional price above strike. A directional SRA unit receives its dated entitlement to the applicable pool. Price, eligible volume, losses and settlement rules must coincide in the same interval.
+
+For a forward quarter, replay coherent five-region demand, VRE, availability, bid and outage scenarios available at the issue date. Preserve simultaneous prices and flows, aggregate each instrument within each path, then compare the distribution across paths. As a historical illustration, the seasonal-history VIC-to-NSW scenario issued on 15 March 2026 for 2026 Q2 had a mean gross payout of A$31,522 per unit and a P10 to P90 range of A$20,625 to A$44,317. Those are conditional historical scenarios before auction cost. The five-minute replay measures a different quantity and supplies no quarterly unrestricted-MW forecast.
+
+
 Understanding why regional electricity prices separate across Australia's National Electricity Market (NEM) requires starting with physical transmission topology and settlement accounting rather than spot-price averages. Five mainland and island pricing regions (Queensland, New South Wales, Victoria, South Australia, and Tasmania) are linked by six legacy interconnectors organised across four shared borders, with Project EnergyConnect (PEC) progressively closing the southern electrical ring between South Australia and New South Wales [S01, R4]. Every five-minute dispatch interval, AEMO's National Electricity Market Dispatch Engine (NEMDE) solves a linear programme that minimises total offer cost subject to regional energy balances, frequency control ancillary services (FCAS), and thousands of generic linear network constraints [S02].
 
 {{diagram:nemTopology}}
+
+### Removing one restriction changes several transfers
+
+The comparison holds case offers, regional balances, FCAS awards and the other network restrictions fixed. Positive MW follows the MMS link orientation. Basslink is held at cleared flow in this replay, so its zero change is imposed by the model.
+
+{{release_table}}
+
+### A forward quarter with limited historical support
+
+For 2027 Q1, the 8 December 2026 seasonal scenario supported the two NSW–Queensland settlement directions. The full quarter evidence download includes all available views, issue dates, intervals of uncertainty and reasons for withholding a value [R6].
+
+| Direction | Mean signed settled MW | Mean destination less source (A$/MWh) | Gross P10 to P90 (A$/unit) |
+| --- | ---: | ---: | ---: |
+| NSW to QLD | -129 | 18.72 | 10,244 to 40,687 |
+| QLD to NSW | 129 | -18.72 | 6,882 to 28,876 |
+
+The mean spread favours northbound exchange while mean settled volume points south. Each directional payout distribution depends on the hours when paid volume and price separation coincide. The companion scenario study withheld southern-loop valuations without validated settled analogues and reported Basslink separately under its changed settlement regime. Each direction's status and reason are retained in the download. The route-quarter observations cover both directions of all six links from September 2024 through June 2026. September alone supplies the 2024 Q3 physical comparison.
 
 ### Linear-programme limits versus physical transfer capability
 
@@ -35,7 +63,7 @@ Positive intervals ($R_{b,t} > 0$) accumulate into the directional SRA pool dist
 
 ### Four-layer cross-regional driver architecture
 
-Prior attribution work tested single isolated variables (such as one region's evening demand or one solar cluster) against binary onset counts on individual interconnectors [R5]. On a five-region meshed spine, that approach confounds physical causes because an evening transfer bottleneck on QNI or VNI is rarely a single-region event. A coal unit outage in New South Wales only binds QNI southbound if Victorian and South Australian wind cannot fill the gap via VNI, or if an active Network Outage Schedule (NOS) constraint simultaneously lowers the transfer ceiling.
+An NSW supply shortfall may pull imports from Queensland or Victoria. Both paths respond to common demand and offers. A coincident flow on the other border is therefore a description of dispatch as well as a possible substitute for a local transfer.
 
 {{diagram:driverHierarchy}}
 
