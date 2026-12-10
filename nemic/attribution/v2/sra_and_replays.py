@@ -61,6 +61,7 @@ def aggregate_sra_bid_stacks() -> dict[str, pd.DataFrame]:
         )
         frames.append(df)
     raw = pd.concat(frames, ignore_index=True)
+    source_rows = len(raw)
     raw["UNITS"] = pd.to_numeric(raw["UNITS"], errors="coerce")
     raw["BIDPRICE"] = pd.to_numeric(raw["BIDPRICE"], errors="coerce")
     raw = raw.drop_duplicates(
@@ -180,7 +181,7 @@ def aggregate_sra_bid_stacks() -> dict[str, pd.DataFrame]:
     return {
         "sra_bid_tranches": merged,
         "sra_bid_summary": dir_summary,
-        "raw_bid_row_count": int(len(raw)),
+        "raw_bid_row_count": source_rows,
         "raw_file_count": int(len(files)),
         "raw_auction_count": int(raw["AUCTIONID"].nunique()),
     }
@@ -194,6 +195,24 @@ def consolidate_cross_report_evidence() -> dict[str, pd.DataFrame]:
     p = ROOT / "reports" / "congestion_drivers" / "evidence" / "day_individual_drivers.csv"
     if p.exists():
         out["sibling_day_drivers"] = pd.read_csv(p)
+
+    out["quarter_scenarios"] = pd.read_csv(p.with_name("quarter_scenarios.csv"))
+
+    catalog = json.loads(p.with_name("replay_catalog.json").read_text(encoding="utf-8"))
+    releases = []
+    for case in catalog["cases"]:
+        if not case["gate_pass"]:
+            continue
+        baseline = next(row for row in case["scenarios"] if row["scenario_id"] == "baseline")
+        for scenario in case["scenarios"]:
+            if not scenario["label"].startswith("Release ") or not scenario["gate_pass"]:
+                continue
+            for link, flow in scenario["flows"].items():
+                releases.append({"interval_end": case["interval_end"], "interconnector": link,
+                                 "restriction_released": scenario["label"], "observed_mw": case["observed_flows"][link],
+                                 "baseline_mw": baseline["flows"][link], "released_mw": flow,
+                                 "incremental_mw": flow - baseline["flows"][link]})
+    out["restriction_releases"] = pd.DataFrame(releases)
 
     # 2. Constraint Pressure Atlas v2 (Switch/RHS/LHS, Top DUIDs, 6x6 Cascades, NRM Clamping, BESS Ramp)
     atlas = ROOT / "reports" / "constraint_pressure_atlas_v2" / "evidence"

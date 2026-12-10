@@ -1,5 +1,7 @@
 # The binding link is not always the paying link
 
+The six corridor chapters preserve the original classification. For revised binding frequencies, complete spells, inland solar comparisons and cash on partially observed borders, use the corrected congestion attribution study. The historical settlement totals and contract definitions remain applicable. [Read the revised analysis](../nem_congestion_drivers_and_attribution_v2/NEM_Congestion_Drivers_and_SRA_Attribution_v2.md).
+
 Six Australian interconnectors, and the difference between power wanted, power scheduled and money settled.
 
 Network study: Sep 2024 to Jun 2026 · Replication: Sep 2025 to Jun 2026 · Known status: 42.1% · Cash context: Oct 2021 to Jun 2026

@@ -26,7 +26,7 @@ Ranking generators by raw five-minute mechanical MW exposure misleads trading de
 
 - **Snowy Hydro (`TUMUT3` and `UPPTUMUT`):** Ranks first economically across three distinct corridors: A$103.7m tight-headroom rent weight on VNI, A$82.4m on QNI, and A$85.8m on Directlink, with 63.0% of `TUMUT3` pressure concentrated in evening peak hours.
 - **Grid-scale batteries (`KESSB1` and `MREHA3`):** Emerge as the single highest rent-weighted units on Heywood (A$6.0m, climbing four places over mechanical rank) and Basslink (A$3.0m), demonstrating how fast-ramping BESS units located near border substations tighten or relieve local stability margins during scarcity intervals.
-- **Northwest Victorian solar (`LIMOSF11`):** Leads Murraylink's economic influence register at A$5.8m, confirming the physical link between midday Sunraysia solar generation and Murraylink transfer constraints.
+- **NSW-registered solar (`LIMOSF11`):** Leads Murraylink's economic influence register at A$5.8m, consistent with a link between midday Sunraysia solar generation and Murraylink transfer constraints.
 
 {{exhibit:e07}}
 

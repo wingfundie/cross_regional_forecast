@@ -2,6 +2,8 @@
 
 How regional fuel costs, offers and transfer conditions shape the cash earned by a quarterly settlement residue unit and its regional cap hedge.
 
+Read each direction in five steps. Regional offers and residual demand establish the incentive to exchange. Releasing a specified bound in a dated dispatch case estimates the incremental transfer. Signed limits and headroom describe the feasible dispatch. Directional setters and shadow prices identify economic pressure. Joint five-minute prices and flows determine the cash available to each instrument. For a delivery quarter, compare coherent scenarios and apply the dated entitlement to each pool. [Directional evidence and replication results](../nem_congestion_drivers_and_attribution_v2/NEM_Congestion_Drivers_and_SRA_Attribution_v2.md).
+
 Operating-day panel **1,178** · Replay checks passed **2/12** · Quarterly market panel **1,790** · Simulation length **7 days**
 
 ## Principal findings

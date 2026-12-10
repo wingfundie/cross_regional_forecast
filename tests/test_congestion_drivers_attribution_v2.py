@@ -90,3 +90,20 @@ def test_u7_sra_bid_stacks_and_replay_episodes():
         assert len(ep["timestamps"]) >= 40
         assert len(ep["flow"]) == len(ep["timestamps"])
         assert len(ep["spread"]) == len(ep["timestamps"])
+
+def test_report_preserves_partial_cash_and_outcome_specific_gates():
+    cash = pd.read_csv(EV / "v2_period_cash_waterfall.csv")
+    partial = cash.loc[cash.border_state.eq("Incomplete Border"), "positive_cash"]
+    assert partial.sum() == pytest.approx(2156316.98888, abs=.01)
+    dm = pd.read_csv(EV / "v2_cross_regional_driver_matrix.csv")
+    flags = dm[["replicated_binding", "replicated_flow", "replicated_spread", "replicated_cash"]]
+    assert dm.replicated_any.equals(flags.any(axis=1))
+    balanced = pd.Series(True, index=dm.index)
+    for prefix in ("", "disc_", "repl_"):
+        balanced &= (dm[prefix + "max_smd"].le(.15) & dm[prefix + "match_rate_pct"].ge(50)
+                     & dm[prefix + "n_matched"].ge(40))
+    assert balanced.equals(dm.balance_ok)
+    assert (balanced | ~dm.replicated_any).all()
+    solar = pd.read_csv(EV / "v2_solar_sensitivity.csv").query("sample == 'replication'")
+    assert len(solar) == 3
+    assert solar.bind_pp.gt(0).all() and solar.max_smd.gt(.15).all()

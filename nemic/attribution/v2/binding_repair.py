@@ -342,6 +342,7 @@ def run_binding_repair_and_cash_waterfall() -> dict[str, Any]:
         "VICTAS": ("Basslink",),
     }
 
+    spell_panels = []
     for ym in COVERAGE_MONTHS:
         df = repair_month_directional(ym)
         pp = pd.read_parquet(DATA_V1_CORRIDORS / ym / "pools.parquet")
@@ -399,7 +400,7 @@ def run_binding_repair_and_cash_waterfall() -> dict[str, Any]:
 
         # Border-level cash attribution & border-spell reconstruction (fixing v1's 0 NSW-QLD / 2 VIC-SA spells!)
         for direction, assets in border_assets_map.items():
-            pdir = pp[pp["direction"] == direction].set_index("time")
+            pdir = pp[pp["direction"] == direction].set_index("time").sort_index()
             if pdir.empty:
                 continue
             sub = df[(df["direction"] == direction) & (df["asset"].isin(assets))]
@@ -438,6 +439,7 @@ def run_binding_repair_and_cash_waterfall() -> dict[str, Any]:
                 b_state = np.select(
                     [
                         ex0 & ex1,
+                        (ex0 | ex1 | unk),
                         nrm0 | nrm1,
                         b0 & b1,
                         b0 & (~b1),
@@ -446,6 +448,7 @@ def run_binding_repair_and_cash_waterfall() -> dict[str, Any]:
                     ],
                     [
                         "Excluded (Intervention / Violation)",
+                        "Incomplete Border",
                         "NRM / Discretionary Clamp",
                         f"Co-Binding ({assets[0]} + {assets[1]})",
                         f"Primary AC Only ({assets[0]})",
@@ -469,7 +472,7 @@ def run_binding_repair_and_cash_waterfall() -> dict[str, Any]:
             tmp["direction"] = direction
             tmp["era"] = "Physical Coverage Window (Sep 2024-Jun 2026)"
             tmp["border_state"] = b_state
-            tmp["constraint_family"] = fam
+            tmp["constraint_family"] = np.where(np.isin(b_state, ["Incomplete Border", "Excluded (Intervention / Violation)", "Residual Unknown"]), b_state, fam)
             period_cash_rows.append(
                 tmp.groupby(["direction", "era", "border_state"], as_index=False)[
                     ["positive_cash", "negative_cash", "signed_cash"]
@@ -484,41 +487,32 @@ def run_binding_repair_and_cash_waterfall() -> dict[str, Any]:
                 )
             )
 
-            # Vectorized contiguous complete border spells (both v1 vs v2)
-            def count_spells(mask: np.ndarray, complete: np.ndarray, pos_cash: np.ndarray) -> tuple[int, float, int]:
-                if not mask.any():
-                    return 0, 0.0, 0
-                m_int = mask.astype(np.int8)
-                diff = np.diff(np.concatenate(([0], m_int, [0])))
-                starts = np.flatnonzero(diff == 1)
-                ends = np.flatnonzero(diff == -1)
-                n_sp, cash_sp, iv_sp = 0, 0.0, 0
-                for s_i, e_i in zip(starts, ends):
-                    if complete[s_i:e_i].all():
-                        n_sp += 1
-                        cash_sp += float(pos_cash[s_i:e_i].sum())
-                        iv_sp += int(e_i - s_i)
-                return n_sp, cash_sp, iv_sp
+            assets_at_time = sub.pivot(index="time", columns="asset", values="v1_state").reindex(pdir.index)
+            old_complete = assets_at_time.isin(["binding", "non_binding"]).all(axis=1)
+            new_states = sub.pivot(index="time", columns="asset", values="v2_binding").reindex(pdir.index)
+            new_complete = new_states.notna().all(axis=1)
+            spell_panels.append(pd.DataFrame({
+                "direction": direction, "v1": assets_at_time.eq("binding").any(axis=1).where(old_complete),
+                "v2": new_states.eq(1).any(axis=1).where(new_complete),
+                "cash": pdir.positive_cash, "both": both_bind & new_complete,
+            }))
 
-            pos_arr = pdir["positive_cash"].to_numpy()
-            v1_sp_n, v1_sp_cash, v1_sp_iv = count_spells(any_bind, v1_complete, pos_arr)
-            v2_sp_n, v2_sp_cash, v2_sp_iv = count_spells(any_bind, v2_complete, pos_arr)
-            border_spell_records.append(
-                {
-                    "ym": ym,
-                    "direction": direction,
-                    "border": DIR_META[direction][3],
-                    "n_intervals": len(pdir),
-                    "v1_complete_border_intervals": int(v1_complete.sum()),
-                    "v2_complete_border_intervals": int(v2_complete.sum()),
-                    "v1_complete_spells": v1_sp_n,
-                    "v1_complete_spell_cash": v1_sp_cash,
-                    "v2_complete_spells": v2_sp_n,
-                    "v2_complete_spell_cash": v2_sp_cash,
-                    "v2_any_bind_intervals": int(any_bind.sum()),
-                    "v2_both_bind_intervals": int(both_bind.sum()),
-                }
-            )
+    for direction, g in pd.concat(spell_panels).groupby("direction"):
+        g = g.sort_index()
+        row = {"direction": direction, "border": DIR_META[direction][3], "n_intervals": len(g),
+               "v2_any_bind_intervals": g.v2.eq(True).sum(), "v2_both_bind_intervals": g.both.sum()}
+        continuous = g.index.to_series().diff().eq(pd.Timedelta(minutes=5))
+        for version in ("v1", "v2"):
+            state = g[version]
+            active = state.eq(True)
+            groups = (active.ne(active.shift()) | ~continuous).cumsum()
+            starts = active & state.shift().eq(False) & continuous
+            ends = active & state.shift(-1).eq(False) & continuous.shift(-1, fill_value=False)
+            complete = active & groups.isin(set(groups[starts]) & set(groups[ends]))
+            row[version + "_complete_border_intervals"] = state.notna().sum()
+            row[version + "_complete_spells"] = groups[complete].nunique()
+            row[version + "_complete_spell_cash"] = g.loc[complete, "cash"].sum()
+        border_spell_records.append(row)
 
     cov_monthly = pd.DataFrame(cov_records)
     cov_summary = (

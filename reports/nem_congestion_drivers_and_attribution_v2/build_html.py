@@ -55,7 +55,7 @@ PART_MAP = {
     "chapters/03_cross_regional_driver_matrix_and_dominance.md": (
         "Part II · Cross-Regional Congestion Drivers, Constraint Anatomy & Modern Price Setters",
         "Four-layer 5-region drivers, multivariate dominance, LHS/RHS switches, outages, and BESS marginal pricing",
-        "Replaces univariate single-driver tests with a full 10-driver by 12-route cross-regional matrix, out-of-sample Shapley variance attribution, 6x6 cascades, and battery-era price formation.",
+        "Replaces univariate single-driver tests with a full 10-driver by 12-route cross-regional matrix, out-of-sample relative permutation importance, 6x6 cascades, and battery-era price formation.",
     ),
     "chapters/06_northern_border_qni_directlink.md": (
         "Part III · Four Shared Borders Deep Dives",
@@ -64,7 +64,7 @@ PART_MAP = {
     ),
     "chapters/10_sra_bid_stacks_hedging_and_labs.md": (
         "Part IV · SRA Auction Valuation, Portfolio Hedging & Interactive Analytics Labs",
-        "215,908 SRA auction bids, cap-strip hedging limits, ERC0386 loop settlement, and live explorers",
+        "21 SRA bid archives, cap-strip hedging limits, ERC0386 loop settlement, and live explorers",
         "Integrates local SRA auction bid stacks with hedging frontiers and embeds two offline interactive labs for cross-regional driver exploration and five-minute episode inspection.",
     ),
     "appendices/appendix_a_equations_and_gates.md": (
@@ -173,11 +173,46 @@ def main() -> None:
         + explorers.build_labs_js(dm_records, replay_episodes)
     )
 
+    matrix = pd.DataFrame(dm_records)
+    coverage = pd.read_csv(EV / "v2_coverage_summary.csv")
+    spells = pd.read_csv(EV / "v2_border_spells_audit.csv")
+    cash = pd.read_csv(EV / "v2_period_cash_waterfall.csv")
+    solar = pd.read_csv(EV / "v2_solar_sensitivity.csv").query("sample == 'replication'")
+    bids = pd.read_csv(EV / "v2_sra_bid_summary.csv")
+    N["unique_bids"] = f"{bids.total_bid_rows.sum():,}"
+    def table(frame, columns):
+        header = "| " + " | ".join(columns.values()) + " |"
+        rows = [header, "| " + " | ".join(["---"] * len(columns)) + " |"]
+        for record in frame[list(columns)].itertuples(index=False, name=None):
+            values = [f"{value:,.2f}" if isinstance(value, float) else str(value) for value in record]
+            rows.append("| " + " | ".join(values) + " |")
+        return "\n".join(rows)
+
+    releases = pd.read_csv(EV / "ext_restriction_releases.csv")
+    case = releases[releases.interval_end.eq("2026-02-01T04:05:00+10:00")]
+    N["release_table"] = table(case, {"interconnector": "Signed MMS link", "observed_mw": "Observed MW",
+        "baseline_mw": "Replay baseline MW", "released_mw": "Released MW", "incremental_mw": "Change MW"})
+    N["solar_table"] = table(solar, {"exposure": "Solar units", "bind_pp": "Binding difference (pp)",
+        "bind_ci_lo": "95% lower", "bind_ci_hi": "95% upper", "max_smd": "Max standardized difference"})
+    spells["positive_m"] = spells.v2_complete_spell_cash / 1e6
+    N["spell_table"] = table(spells, {"direction": "Pool", "v1_complete_spells": "V1 spells",
+        "v2_complete_spells": "Revised spells", "positive_m": "Positive cash during revised spells (A$m)"})
+    outcomes = ["binding", "flow", "spread", "cash"]
+    N["gate_table"] = table(pd.DataFrame({"outcome": outcomes,
+        "passed": [matrix["replicated_" + k].sum() for k in outcomes]}),
+        {"outcome": "Outcome", "passed": "Qualifying driver-route cells out of 120"})
+    for key, border in zip(("north", "central", "south", "bass"),
+                           ("Northern Border", "Central Spine", "Southern Ring", "Bass Strait")):
+        N[key + "_table"] = table(coverage[coverage.border == border], {
+            "asset": "Link", "direction": "Direction", "mean_flow_mw": "Mean flow (MW)",
+            "mean_limit_mw": "Mean dispatch limit (MW)", "v2_binding_pct": "Binding incl. clamps (%)",
+            "mean_spread_bind": "Spread while binding (A$/MWh)", "mean_spread_nonbind": "Spread while slack (A$/MWh)"})
+    incomplete = cash.loc[cash.border_state.eq("Incomplete Border"), "positive_cash"].sum()
     bullets = [
-        f"<strong>Repairing standing-table and direction-scoping bugs collapses unknown binding intervals from {N['v1_unknown_pct']} to {N['v2_unknown_pct']}.</strong> Across {N['total_5m_directional_rows']} five-minute directional observations (September 2024 to June 2026), unifying standing constraint versions and recognising AEMO-named operational setters (ROC, FCAS, and MNSP envelopes with headroom <= 5 MW) achieves {N['v2_slack_false_pos']} slack dual false positives, reduces residual unknown cash across all six regulated SRA directions to {N['reg_unk_22m']}, and reconciles all 152 direction-quarters to within {N['max_recon_diff_aud']}.",
-        f"<strong>Cross-regional spillovers, competing borders, and network outages rival own-border fundamentals across every shared corridor.</strong> Across {N['matrix_total_cells']} calipered block-matched route-driver contrasts (median match rate {N['matrix_med_match_pct']}, median max |SMD| {N['matrix_med_smd']}), {N['matrix_replicated_cells']} effects replicate out-of-sample between Discovery (Sep 2024 to Jun 2025) and Replication (Sep 2025 to Jun 2026). Third-region wind and solar, competing-border transfer substitution, and NOS outage states explain 25% to 55% of out-of-sample binding variance on Northern, Central, Southern, and Bass Strait routes.",
-        f"<strong>Restoring unconditional NW VIC inland solar telemetry ({N['inland_v1_hours']} hours in v1 to {N['inland_v2_hours']} midday hours in v2) and parallel co-binding resolves the Northern and Southern border ledgers.</strong> Parallel AC and HVDC co-binding accounts for A$209.0m of QLD to NSW pool cash and A$119.9m of VIC to SA pool cash across {N['qldnsw_spells_v2']} and {N['vicsa_spells_v2']} complete border spells respectively, while EnergyConnect (ERC0386) shifts loop settlement toward SA to NSW as transfer capability scales from 150 MW to 800 MW.",
-        f"<strong>Aggregating {N['sra_bid_rows']} local SRA auction bids ({N['sra_bid_auctions']} auctions) alongside battery-era price formation clarifies why auction clearing prices lag realised payouts ({N['sra_auction_ratio']}).</strong> Battery energy storage expanded from {N['bess_nsw_start']} to {N['bess_nsw_end']} of NSW marginal price-setter weight between 2021 Q4 and 2026 Q2, while extreme cap-band intervals above A$300/MWh and NRM negative-residue clamping (-A$98.5m on VNI) keep SRA weekly variance reduction at 6% to 59%.",
+        "A regional offer imbalance creates an incentive to trade. A conditional dispatch replay measures how much additional power moves when a specified restriction is released.",
+        f"Across {N['total_5m_directional_rows']} five-minute observations, directional unknowns fell from {N['v1_unknown_pct']} to {N['v2_unknown_pct']}. Incomplete parallel-border intervals account for A${incomplete / 1e6:.2f}m of positive cash.",
+        f"Of 120 driver-route comparisons, {N['matrix_replicated_cells']} pass the matching and same-sign interval checks for at least one outcome. The binding, flow, spread and cash counts are reported separately.",
+        f"Quarterly pool totals reconcile within one cent across 152 direction-quarters. The bid archives contain {N['sra_bid_rows']} source rows and {N['unique_bids']} distinct bid records.",
     ]
 
     brief = [
@@ -189,7 +224,7 @@ def main() -> None:
 
     dual_paths = (
         ("Executive & trading desk path", "Read the four key findings above, review Exhibit 1 through Exhibit 4, jump directly to your shared border in Part III (Chapters 6–9), and test specific drivers or dated events in Interactive Labs 1 and 2."),
-        ("Quantitative & audit path", "Inspect the U1 binding-repair audit in Chapter 2, calipered matching and Shapley dominance gates in Chapter 3, constraint-family and BESS setter mechanics in Chapters 4–5, SRA bid stacks in Chapter 10, and formal KaTeX identities in Appendix A."),
+        ("Quantitative & audit path", "Inspect the U1 binding-repair audit in Chapter 2, calipered matching and held-out importance scores in Chapter 3, constraint-family and BESS setter mechanics in Chapters 4–5, SRA bid stacks in Chapter 10, and formal KaTeX identities in Appendix A."),
     )
 
     nav_links = [
@@ -203,6 +238,10 @@ def main() -> None:
     ]
 
     download_files = [
+        "v2_solar_sensitivity.csv",
+        "v2_route_quarters.csv",
+        "ext_quarter_scenarios.csv",
+        "ext_restriction_releases.csv",
         "v2_coverage_summary.csv",
         "v2_period_cash_waterfall.csv",
         "v2_constraint_family_cash.csv",
@@ -232,6 +271,7 @@ def main() -> None:
         ROOT / "nemic" / "attribution" / "v2" / "cross_regional.py",
         ROOT / "nemic" / "attribution" / "v2" / "sra_and_replays.py",
         ROOT / "nemic" / "attribution" / "v2" / "runner.py",
+        ROOT / "nemic/attribution/v2/route_evidence.py",
         HERE / "charts.py",
         HERE / "explorers.py",
         HERE / "build_html.py",

@@ -12,34 +12,18 @@ Forensic inspection of the v1 constraint-extraction logic isolated three compoun
 
 ### Two-tier auditable binding classification
 
-Flagship v2 eliminates all three defects without introducing heuristic guesses. Standing constraint metadata is unified across all seven local standing repositories, missing versions are scoped strictly per direction, and every five-minute directional observation is assigned to an explicit, auditable physical state:
-
-- **Tier 1 exact directional dual ({{v2_tier1_pct}} of all intervals):** Binding verified directly through either a standing-confirmed directional constraint equation with non-zero marginal value or an exact standing-matched named setter with non-zero marginal value.
-- **Tier 2 AEMO-named operational setter at tight headroom ({{v2_tier2_pct}}):** An equation explicitly published by AEMO in the directional export or import setter field with a strictly non-zero NEMDE shadow price ($|\text{MV}| > 10^{-9}$) AND verified tight directional headroom ($\text{HR}_{\ell,t} \le 5\text{ MW}$). Across all {{total_5m_directional_rows}} observations, the count of intervals where an AEMO-named setter carried a non-zero shadow price while directional headroom exceeded 5 MW was **{{v2_slack_false_pos}}** (0.00% false-positive rate).
-- **NRM and discretionary clamping ({{v2_nrm_pct}}):** Negative-residue management and discretionary ramp locks tracked explicitly as a distinct operational state rather than discarded into opaque exclusions.
-- **Verified non-binding ({{v2_nonbinding_pct}}):** Complete pricing-run coverage with zero binding duals and either a published directional setter carrying zero marginal value or clearly slack headroom exceeding 50 MW.
+The first tier combines observed directional equation counts and positive-direction standing matches for named setters, including a consistent-sign fallback across available versions. The second tier requires a published directional setter with a nonzero shadow price and headroom at or below 5 MW. Negative-residue management is a separate operational category. A zero named-setter dual or a missing named setter with more than 50 MW of headroom can support the non-binding classification when a pricing run and headroom are present. These rules classify evidence of different strengths.
 
 {{exhibit:e01}}
 
-Overall unknown intervals collapse from {{v1_unknown_pct}} in v1 to {{v2_unknown_pct}} ({{v2_unknown_rows}} intervals out of {{total_5m_directional_rows}}), reaching 0.00% on QNI, Directlink, VNI, Heywood, and Murraylink and 0.01% to 0.24% on Basslink. Repaired five-minute binding frequencies reveal the true structural congestion hierarchy of the NEM: Murraylink binds on {{ml_vicsa_v2_bind}} (VIC to SA) and {{ml_savic_v2_bind}} (SA to VIC) of all intervals; VNI binds on {{vni_vicnsw_v2_bind}} northbound (VIC to NSW) versus {{vni_nswvic_v2_bind}} southbound (including {{vni_nswvic_nrm_pct}} under NRM clamping); Basslink binds on {{bl_victas_v2_bind}} southbound (VIC to TAS) versus {{bl_tasvic_v2_bind}} northbound; QNI binds on {{qni_qldnsw_v2_bind}} southbound versus {{qni_nswqld_v2_bind}} northbound; and Heywood binds on {{hey_vicsa_v2_bind}} westbound versus {{hey_savic_v2_bind}} eastbound.
+Across {{total_5m_directional_rows}} directional observations, the unknown share falls from {{v1_unknown_pct}} to {{v2_unknown_pct}}. The combined binding measure includes {{v2_tier1_pct}} of all intervals from tier one, {{v2_tier2_pct}} from tier two and {{v2_nrm_pct}} from clamps. All {{v2_unknown_rows}} remaining unknown observations occur on Basslink.
 
-### Two-era ledger separation and exact quarterly reconciliation
+### From link classifications to border cash
 
-A second methodological error in v1 was pooling 35 months of pre-coverage historical settlement cash (October 2021 to August 2024, where five-minute dual panels were not compiled) into the same grey unknown bucket as unattributed intervals during the 22-month physical coverage window (September 2024 to June 2026). Separating the two eras cleanly establishes exact accounting across all 19 quarters (152 direction-quarters, maximum absolute discrepancy {{max_recon_diff_aud}} against AEMO settlement pools):
-
-| Ledger Window | Regulated 6-Direction Positive Cash | Regulated 6-Direction Negative Cash | Basslink Notional Positive Cash | Residual Unknown Cash (Regulated) |
-| :--- | ---: | ---: | ---: | ---: |
-| Pre-Coverage History (Oct 2021–Aug 2024, 35m) | {{reg_pos_pre}} | Included in 57m total | Pre-coverage notional | Not applicable (no 5m dual panel) |
-| Physical Coverage Window (Sep 2024–Jun 2026, 22m) | {{reg_pos_22m}} | {{reg_neg_22m}} | {{bass_pos_22m}} | **{{reg_unk_22m}}** |
-| **Full 19-Quarter Audit (2021 Q4–2026 Q2, 57m)** | **{{reg_pos_57m}}** | **{{reg_neg_57m}}** | **{{bass_pos_57m}}** | **0.0% in physical window** |
-
-During the 22-month physical coverage window, residual unknown positive pool cash across all six regulated SRA directions drops to exactly **{{reg_unk_22m}}**. Border-level spell reconstruction is simultaneously restored: on QLD to NSW, complete contiguous border spells rise from zero in v1's strict divergence filter to {{qldnsw_spells_v2}} spells capturing {{qldnsw_spell_cash_v2}} (of which A$209.0m occurs under simultaneous QNI and Directlink co-binding); on VIC to SA, complete border spells rise from two spells totaling A$89.70 in v1 to {{vicsa_spells_v2}} spells capturing {{vicsa_spell_cash_v2}} (A$119.9m under Heywood and Murraylink co-binding).
+October 2021 to August 2024 contributes settlement history only. From September 2024 through June 2026, the six regulated directions earned {{reg_pos_22m}} in positive cash. A parallel border with only one classifiable link receives an incomplete-border label. A family assigned to a co-binding interval describes the primary setter under the allocation rule. It cannot identify the marginal dollars caused by that equation. The maximum absolute difference against the frozen cash ledger is {{max_recon_diff_aud}} across 152 direction-quarters.
 
 {{exhibit:e02}}
 
-> [!TAKEAWAY] Parallel AC and HVDC co-binding governs pooled SRA borders
-> On both multi-link SRA borders (Northern Border and Southern Ring), more than 80% of binding positive pool cash accumulates when the regulated AC link and its parallel HVDC link bind simultaneously. Single-link attribution models that examine QNI without Directlink, or Heywood without Murraylink, mis-specify the settlement residue base.
+A complete spell begins after a known non-binding interval and ends before another known non-binding interval, five minutes apart at each boundary. Both parallel legs must be classified throughout. Runs continue across calendar months. Unknown intervals, exclusions, gaps and sample edges censor runs. Both versions use their own binding labels under this common rule. Cash below is positive pool cash observed during complete spells, with Basslink shown on a notional basis.
 
-### Restoring northwest Victorian inland solar telemetry
-
-Alongside the unknown-state repair, v2 fixes the broken inland solar exposure filter that left v1 with only {{inland_v1_hours}} usable midday hours on Murraylink. Rather than intersecting three generator DUIDs onto active constraint setters and requiring all 12 five-minute intervals in an hour to match, v2 aggregates hourly availability directly from unit dispatch telemetry across the northwest Victorian and Murray River solar cluster unconditionally. Midday coverage expands from {{inland_v1_hours}} hours to {{inland_v2_hours}} observed midday hours (out of {{inland_v2_total_midday}} total midday hours, mean cluster availability {{inland_v2_mean_mw}} MW), unlocking full statistical power on Murraylink's solar-driven daytime bottlenecks.
+{{spell_table}}

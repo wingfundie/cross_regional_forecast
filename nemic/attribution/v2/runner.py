@@ -69,6 +69,8 @@ def run_all(reuse_u12: bool = False) -> dict[str, Any]:
         t1 = time.time()
         print("[2/4] Building repaired 22-month 5-region hourly panel & U2/U3/U5 driver engine...", flush=True)
         panel, inland_summary = build_unified_hourly_panel()
+        from nemic.attribution.v2.route_evidence import write_route_evidence
+        write_route_evidence(panel)
         u235 = run_cross_regional_driver_engine(panel)
         u235["driver_matrix"].to_csv(EVIDENCE_DIR / "v2_cross_regional_driver_matrix.csv", index=False)
         u235["shapley_dominance"].to_csv(EVIDENCE_DIR / "v2_shapley_dominance.csv", index=False)

@@ -1,0 +1,7 @@
+interval_end,interconnector,restriction_released,observed_mw,baseline_mw,released_mw,incremental_mw
+2026-02-01T04:05:00+10:00,N-Q-MNSP1,Release N-BABU outage-linked wind output bound,0.0,-0.0,-0.0,0.0
+2026-02-01T04:05:00+10:00,NSW1-QLD1,Release N-BABU outage-linked wind output bound,-54.70055,-54.69977204158297,-24.60205853891015,30.097713502672818
+2026-02-01T04:05:00+10:00,T-V-MNSP1,Release N-BABU outage-linked wind output bound,-60.0,-60.0,-60.0,0.0
+2026-02-01T04:05:00+10:00,V-S-MNSP1,Release N-BABU outage-linked wind output bound,-45.0,-44.99345900283081,-115.99582576609751,-71.0023667632667
+2026-02-01T04:05:00+10:00,V-SA,Release N-BABU outage-linked wind output bound,9.53976,9.535117158593218,82.69560395820686,73.16048679961364
+2026-02-01T04:05:00+10:00,VIC1-NSW1,Release N-BABU outage-linked wind output bound,964.00651,964.0073409683838,996.4203603267214,32.41301935833758

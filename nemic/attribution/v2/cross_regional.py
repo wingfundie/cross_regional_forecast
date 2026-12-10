@@ -648,14 +648,22 @@ def run_cross_regional_driver_engine(panel: pd.DataFrame) -> dict[str, pd.DataFr
             replicated_bind = (b_disc != 0) and (b_disc == b_repl)
             replicated_spread = (s_disc != 0) and (s_disc == s_repl)
             replicated_flow = (f_disc != 0) and (f_disc == f_repl)
-            balance_ok = (full_res.get("max_smd", 9.0) <= 0.15) and (full_res.get("match_rate_pct", 0.0) >= 50.0)
+            def balanced(res):
+                return res.get("max_smd", np.nan) <= 0.15 and res["match_rate_pct"] >= 50 and res["n_matched"] >= 40
 
+            balance_ok = all(balanced(res) for res in (full_res, disc_res, repl_res))
+            cash_disc, cash_repl = _sig_dir(disc_res, "cash"), _sig_dir(repl_res, "cash")
+            replicated_cash = cash_disc != 0 and cash_disc == cash_repl
             if full_res["n_matched"] < 40:
                 status = "Sparse / Low Support"
+            elif not balance_ok:
+                status = "Insufficient match balance or support"
             elif replicated_bind and replicated_spread:
                 status = "Replicated (Binding + Spread)"
             elif replicated_bind:
                 status = "Replicated (Binding)"
+            elif replicated_cash:
+                status = "Replicated (Cash)"
             elif replicated_spread or replicated_flow:
                 status = "Replicated (Flow / Spread)"
             elif (disc_res.get("bind_pp", 0) * repl_res.get("bind_pp", 0)) > 0 and abs(full_res.get("bind_pp", 0)) >= 2.0:
@@ -682,7 +690,10 @@ def run_cross_regional_driver_engine(panel: pd.DataFrame) -> dict[str, pd.DataFr
                     "repl_spread_aud": repl_res.get("spread_aud", np.nan),
                     "disc_flow_mw": disc_res.get("flow_mw", np.nan),
                     "repl_flow_mw": repl_res.get("flow_mw", np.nan),
-                    "replicated_any": bool(replicated_bind or replicated_spread or replicated_flow),
+                    "replicated_any": balance_ok and any((replicated_bind, replicated_spread, replicated_flow, replicated_cash)),
+                    **{f"{split}_{k}": res.get(k, np.nan) for split, res in (("disc", disc_res), ("repl", repl_res))
+                       for k in ("n_matched", "match_rate_pct", "max_smd", "cash_aud_hr", "bind_ci_lo", "bind_ci_hi", "spread_ci_lo", "spread_ci_hi", "flow_ci_lo", "flow_ci_hi", "cash_ci_lo", "cash_ci_hi")},
+                    **{f"replicated_{k}": balance_ok and flag for k, flag in (("binding", replicated_bind), ("spread", replicated_spread), ("flow", replicated_flow), ("cash", replicated_cash))},
                 }
             )
 

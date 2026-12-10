@@ -1,10 +1,10 @@
 ## 10. SRA Auction Bid Stacks, Hedging Limits, and Interactive Analytics Labs
 
-Every physical bottleneck, third-region spillover, transmission outage, and battery price-setter shift documented in Parts I through III ultimately prices into AEMO's quarterly Settlement Residue Auctions (SRA) [S03, R3]. This closing chapter integrates all {{sra_bid_files}} previously unused local SRA auction bid-stack archives ({{sra_bid_rows}} deduplicated bids across {{sra_bid_auctions}} auctions and 264 quarterly contracts), absorbs the non-duplicate cap-strip and portfolio-exposure insights from the v1 appendices [R5], and embeds two offline interactive labs for direct desk exploration.
+Every physical bottleneck, third-region spillover, transmission outage, and battery price-setter shift documented in Parts I through III ultimately prices into AEMO's quarterly Settlement Residue Auctions (SRA) [S03, R3]. This closing chapter integrates all {{sra_bid_files}} previously unused local SRA auction bid-stack archives ({{sra_bid_rows}} source rows and {{unique_bids}} distinct bid records across {{sra_bid_auctions}} auctions and 264 quarterly contracts), absorbs the non-duplicate cap-strip and portfolio-exposure insights from the v1 appendices [R5], and embeds two offline interactive labs for direct desk exploration.
 
 ### SRA auction bid-stack depth and persistent clearing discounts
 
-Aggregating the full historical bid stack alongside auction clearing prices and settled quarterly payouts per unit reveals a pronounced structural split between chronically under-cleared directional corridors and nearly fairly priced corridors:
+Aggregating the full historical bid stack alongside auction clearing prices and settled quarterly payouts per unit reveals a pronounced structural split between directions with different historical payout-to-clearing ratios:
 
 | Border | Direction | Bid Rows | Mean Units Bid / Tranche | Median Bid P50 (A$/unit) | Top-Decile Bid P90 (A$/unit) | Mean Clearing (A$/unit) | Mean Realised (A$/unit) | Realised / Clearing (All) | Realised / Clearing (Ex-2022) | Realised / Clearing (2022) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -19,8 +19,8 @@ Aggregating the full historical bid stack alongside auction clearing prices and 
 
 Three institutional features stand out across these bid stacks:
 
-1. **Structural clearing discounts concentrate on high-volatility scarcity paths.** Even after stripping out the 2022 winter crisis (where realised multiples reached 2.28x to 3.53x), auction clearing prices lag realised payouts by 1.41x on QLD to NSW, 1.33x on VIC to SA, and 1.72x on NSW to VIC. By contrast, heavily traded VIC to NSW (1,070 units bid per tranche, 0.98x ex-2022), NSW to QLD (0.97x ex-2022), and SA to VIC (0.96x ex-2022) clear within three percentage points of realised ex-2022 payouts, demonstrating that the overall 1.51x system-wide auction ratio reported in Valuation v3 [R3] is driven jointly by extreme 2022 convexity and persistent risk discounts on QLD to NSW and VIC to SA.
-2. **Tight top-of-book competition masks steep lower-stack falloff.** Across all six legacy regulated directions, the MW-weighted top-decile bid price (P90) sits just 1.04x to 1.11x above the auction clearing price, while the median bid (P50) sits 45% to 66% below clearing. A deep wall of opportunistic low-priced bids sits below clearing, ensuring high headline bid-to-offer coverage (5.8x) while leaving clearing prices highly sensitive to the top decile of gentailer and trading-desk bids.
+1. **Gross payout relative to entry.** Excluding the two 2022 crisis quarters, realised payouts divided by clearing prices were 1.41 on QLD to NSW, 1.33 on VIC to SA and 1.72 on NSW to VIC. These retrospective ratios condition on realised prices and eligible volumes. They do not establish the fair price at the auction date.
+2. **Bid depth.** The anonymous archive supports price and quantity comparisons. The data do not identify a bidder's hedge book or motive.
 3. **Inaugural regulated Basslink auction pricing.** The first regulated Basslink auction records 2,876 bid rows across 12 contracts, with bidders clearing TAS to VIC at A$6,565/unit (P90 A$7,776) and VIC to TAS at A$8,000/unit (P90 A$12,961), reflecting early valuation uncertainty during Basslink's transition into the prescribed transmission framework [S04].
 
 {{exhibit:e13}}

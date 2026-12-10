@@ -526,6 +526,8 @@ def render(output_dir=REPORT):
         chapter.render(r, ev)
 
     title, front_html, front_md = importlib.import_module("nemic.attribution.chapters.front").render(r, ev)
+    front_md.insert(1, 'The six corridor chapters preserve the original classification. For revised binding frequencies, complete spells, inland solar comparisons and cash on partially observed borders, use the corrected congestion attribution study. The historical settlement totals and contract definitions remain applicable. [Read the revised analysis](../nem_congestion_drivers_and_attribution_v2/NEM_Congestion_Drivers_and_SRA_Attribution_v2.md).')
+    front_html.append('<p>The six corridor chapters preserve the original classification. For revised binding frequencies, complete spells, inland solar comparisons and cash on partially observed borders, use the corrected congestion attribution study. The historical settlement totals and contract definitions remain applicable. <a href="../nem_congestion_drivers_and_attribution_v2/NEM_Congestion_Drivers_and_SRA_Attribution_v2.html">Read the revised analysis</a>.</p>')
     sources_section(r)
     doc = r.doc
     (output_dir / "report.md").write_text("\n\n".join(front_md + doc.md) + "\n", "utf-8")
