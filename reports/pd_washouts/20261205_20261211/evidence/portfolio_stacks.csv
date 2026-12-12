@@ -1,0 +1,23 @@
+﻿region,name,tech,u,deliveries,bLow,aLow,dLow,bHi,aHi,bAv,aAv,dAv,rel,bT,aT,dT,role,roleTxt
+QLD1,Origin,Gas,3,37,336.8,516.0,179.2,44.4,37.2,381.3,553.2,171.9,36.2,336.5,516.8,180.4,ease,Helped · Added Avail (+172) + Repriced (+36)
+QLD1,CS Energy,Coal,9,37,1803.2,1908.4,105.1,87.8,84.3,1891.1,1992.7,101.6,27.6,1783.9,1809.5,25.6,ease,Helped · Added Avail (+102) + Repriced (+28)
+QLD1,Braemar 2 (B2PS),Gas,3,37,0.0,82.2,82.2,472.4,382.0,472.4,464.2,-8.2,86.8,77.4,83.9,6.5,ease,Helped · Repriced Down (+87 MW)
+QLD1,CleanCo,Gas,1,37,91.4,164.9,73.5,0.0,0.0,91.4,164.9,73.5,77.8,91.4,163.9,72.6,ease,Helped · Added Avail (+74) + Repriced (+78)
+QLD1,Braemar 1 (NEWGEN),Gas,3,37,101.1,139.0,37.9,415.1,376.9,516.1,515.9,-0.2,37.9,209.0,94.4,-114.6,ease,Helped · Repriced Down (+38 MW)
+QLD1,Stanwell,Coal,9,37,2494.7,2526.2,31.5,152.7,138.1,2647.4,2664.3,16.9,45.9,2496.0,2497.3,1.3,ease,Helped · Shifted +31 MW <$300
+QLD1,Oakey (ERMPOWER),Gas,2,37,0.0,16.8,16.8,237.5,245.7,237.5,262.5,25.0,18.7,28.4,4.9,-23.6,ease,Helped · Added Avail (+25 MW)
+QLD1,EEQGEN,Gas,1,37,0.0,13.0,13.0,0.0,0.0,0.0,13.0,13.0,13.0,0.0,13.0,13.0,ease,Helped · Modest Supply (+13 MW)
+QLD1,QGC (QGCSALE1),Gas,1,37,0.0,8.9,8.9,0.0,0.0,0.0,8.9,8.9,8.9,0.0,8.9,8.9,ease,Helped · Modest Supply (+9 MW)
+QLD1,Callide / Millmerran (CAPTPL),Coal,2,37,803.6,808.6,5.0,33.9,31.6,837.5,840.3,2.8,7.6,804.0,808.0,4.0,ease,Helped · Modest Supply (+5 MW)
+QLD1,Millmerran (METPL),Coal,2,37,434.7,426.3,-8.4,0.0,0.0,434.7,426.3,-8.4,0.0,434.7,426.3,-8.4,mix,Neutral / Mixed (-8 MW)
+QLD1,CleanCo,Hydro,8,37,648.7,594.1,-54.6,36.4,85.0,685.1,679.1,-6.0,14.2,604.1,413.8,-190.3,tight,Tightened · Shifted 55 MW Above $300
+NSW1,Origin,Gas,4,15,0.0,142.0,142.0,349.5,153.3,349.5,295.3,-54.3,161.5,45.2,142.0,96.8,ease,Helped · Repriced Down (+161 MW)
+NSW1,Snowy Hydro,Hydro,4,15,1705.1,1818.7,113.7,648.2,548.2,2353.3,2366.9,13.7,0.0,948.1,1049.3,101.2,ease,Helped · Shifted +114 MW <$300
+NSW1,Vales Point (DELTA),Coal,2,15,1064.0,1139.3,75.3,256.0,180.7,1320.0,1320.0,0.0,75.3,1088.0,1132.7,44.7,ease,Helped · Repriced Down (+75 MW)
+NSW1,EnergyAustralia,Coal,2,15,1356.0,1424.7,68.7,92.0,0.0,1448.0,1424.7,-23.3,104.0,1356.0,1285.1,-70.9,ease,Helped · Repriced Down (+104 MW)
+NSW1,Smithfield (SITHE),Gas,1,15,0.0,10.1,10.1,0.0,0.0,0.0,10.1,10.1,12.7,0.0,10.1,10.1,ease,Helped · Modest Supply (+10 MW)
+NSW1,Origin,Hydro,1,15,24.0,32.0,8.0,88.0,26.7,112.0,58.7,-53.3,40.0,24.0,27.7,3.7,mix,"Mixed · +40 Repriced, -53 Avail"
+NSW1,Snowy Hydro,Liquid,1,15,0.0,0.0,0.0,20.0,20.0,20.0,20.0,0.0,0.0,17.3,0.0,-17.3,mix,Neutral / Mixed (+0 MW)
+NSW1,EnergyAustralia,Gas,2,15,21.0,0.0,-21.0,294.0,315.0,315.0,315.0,0.0,0.0,21.0,0.0,-21.0,tight,Tightened · Shifted 21 MW Above $300
+NSW1,Origin,Coal,4,15,2173.3,2068.0,-105.3,0.0,0.0,2173.3,2068.0,-105.3,0.0,2173.3,2066.4,-106.9,tight,Tightened · Availability Drop (-105 MW)
+NSW1,AGL,Coal,4,15,1634.0,1370.0,-264.0,0.0,0.0,1634.0,1370.0,-264.0,0.0,1634.0,1370.0,-264.0,tight,Tightened · Availability Drop (-264 MW)
