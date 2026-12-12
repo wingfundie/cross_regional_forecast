@@ -1,0 +1,1963 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washout Report Critique &amp; Redesign Plan · 5–11 Dec 2026</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f5f3ec;
+  --surface: #fffefb;
+  --surface-alt: #f0eee6;
+  --ink: #132220;
+  --muted: #526661;
+  --line: #d4dcd5;
+  --line-strong: #b6c4ba;
+  --forest: #122a27;
+  --forest-2: #1c3f3a;
+  --teal: #176c54;
+  --teal-soft: #e3f2ec;
+  --lime: #c8f17c;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --red: #b42318;
+  --red-soft: #fee4e2;
+  --blue: #1d4ed8;
+  --blue-soft: #dbeafe;
+  --purple: #6d28d9;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(18, 42, 39, 0.06), 0 4px 14px rgba(18, 42, 39, 0.04);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--forest); }
+.shell { width: min(1360px, calc(100% - 3rem)); margin-inline: auto; }
+
+/* Masthead */
+.mast {
+  background: linear-gradient(135deg, var(--forest) 0%, #193834 100%);
+  color: #f4f7f0;
+  border-bottom: 4px solid var(--lime);
+}
+.mast-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  font: 0.78rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; color: #d6e4dc; }
+.brand-dot { width: 10px; height: 10px; background: var(--lime); display: inline-block; border-radius: 2px; }
+.mast-links { display: flex; gap: 1.25rem; flex-wrap: wrap; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 0.86rem; }
+.mast-links a { color: #d8e8df; text-decoration: none; }
+.mast-links a:hover { color: var(--lime); text-decoration: underline; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
+  gap: 2rem;
+  padding: 2.5rem 0 2.3rem;
+  align-items: end;
+}
+.eyebrow {
+  display: inline-block;
+  font: 600 0.73rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 0.6rem;
+}
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font: normal clamp(2rem, 4.3vw, 3.35rem)/1.05 var(--serif);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.hero p.lead {
+  margin: 0;
+  color: #d0e1d7;
+  font-size: 1.03rem;
+  max-width: 68ch;
+}
+.hero-meta {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+}
+.hero-meta div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed rgba(255,255,255,0.12); padding-bottom: 0.4rem; }
+.hero-meta div:last-child { border-bottom: 0; padding-bottom: 0; }
+.hero-meta dt { color: #a8c2b7; }
+.hero-meta dd { margin: 0; font-family: var(--mono); color: #fff; text-align: right; }
+
+/* Sticky Section Nav */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(245, 243, 236, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.toc-inner {
+  display: flex;
+  gap: 0.35rem 1.25rem;
+  flex-wrap: wrap;
+  padding: 0.72rem 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.toc a { color: var(--ink); text-decoration: none; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--teal); border-bottom-color: var(--teal); }
+
+/* Main & Sections */
+main { padding: 2rem 0 4.5rem; }
+section { margin: 3rem 0; scroll-margin-top: 4rem; }
+section:first-child { margin-top: 0.5rem; }
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--forest);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+.sec-num {
+  font: 700 0.75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  margin-right: 0.55rem;
+}
+h2 {
+  margin: 0;
+  font: normal clamp(1.55rem, 2.7vw, 2.15rem)/1.12 var(--serif);
+  letter-spacing: -0.02em;
+}
+h3 { margin: 0 0 0.5rem; font-size: 1.06rem; letter-spacing: -0.01em; }
+h4 { margin: 0 0 0.4rem; font-size: 0.92rem; color: var(--muted); text-transform: uppercase; font-family: var(--mono); letter-spacing: 0.04em; }
+.sec-sub { color: var(--muted); font-size: 0.93rem; max-width: 82ch; margin: 0 0 1.25rem; }
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.kpi::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--red);
+}
+.kpi.good::before { background: var(--teal); }
+.kpi.warn::before { background: var(--amber); }
+.kpi-label { font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi-val { font: normal 2rem/1.1 var(--serif); margin: 0.35rem 0 0.25rem; font-variant-numeric: tabular-nums; }
+.kpi-note { font-size: 0.81rem; color: var(--muted); line-height: 1.4; }
+
+/* Cards & Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.35rem;
+  box-shadow: var(--shadow);
+}
+.card.soft { background: var(--surface-alt); box-shadow: none; }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font: 700 0.7rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+.b-crit { background: var(--red-soft); color: var(--red); border: 1px solid #fecdca; }
+.b-high { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+.b-med  { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+.b-fix  { background: var(--teal-soft); color: var(--teal); border: 1px solid #a7f3d0; }
+
+/* Critique Finding Cards */
+.finding-list { display: grid; gap: 0.95rem; }
+.finding {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.finding-title { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+.finding-title h3 { margin: 0; font-size: 1.04rem; }
+.finding p { margin: 0.35rem 0; font-size: 0.91rem; }
+.finding-ev {
+  background: #faf9f4;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 0.83rem;
+}
+.finding-ev strong { display: block; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+.finding-ev code, .code-pill {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  background: #ecefe9;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  color: var(--forest);
+}
+.raw-snippet {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: #1b2725;
+  color: #e6efe9;
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  margin-top: 0.45rem;
+}
+
+/* Tables */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.86rem; }
+th, td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #e6ece7; vertical-align: top; }
+th {
+  background: #e7efe9;
+  color: #1f3c35;
+  font: 700 0.7rem/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+tbody tr:nth-child(even) { background: #fafbf8; }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pos { color: var(--teal); font-weight: 600; }
+.neg { color: var(--red); font-weight: 600; }
+
+/* Interactive Controls */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.seg {
+  display: inline-flex;
+  background: #e9eee8;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 0.8rem var(--sans);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.seg button.active {
+  background: var(--forest);
+  color: #fff;
+}
+.seg button:hover:not(.active) { background: rgba(23,108,84,0.1); color: var(--ink); }
+
+/* Prototype Showcase Panels */
+.proto-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.45rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.35rem;
+}
+.proto-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e6ece7;
+}
+.proto-tag { font: 700 0.7rem var(--mono); color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; }
+.proto-desc { font-size: 0.87rem; color: var(--muted); margin: 0.25rem 0 0; max-width: 78ch; }
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+.swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+.swatch-line { width: 16px; height: 3px; display: inline-block; border-radius: 2px; }
+svg.viz { display: block; width: 100%; height: auto; overflow: visible; }
+svg.viz text { font-family: var(--mono); fill: var(--muted); }
+
+/* Tooltip */
+#tooltip {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  background: #122a27;
+  color: #f4f7f0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  border: 1px solid rgba(200,241,124,0.35);
+  max-width: 290px;
+  display: none;
+}
+#tooltip strong { color: var(--lime); display: block; margin-bottom: 0.15rem; font-family: var(--mono); }
+
+/* Architecture Comparison */
+.arch-col {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.3rem;
+}
+.arch-col.after { border-color: var(--teal); border-width: 2px; }
+.arch-list { list-style: none; padding: 0; margin: 0.7rem 0 0; display: grid; gap: 0.42rem; font-size: 0.85rem; }
+.arch-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 6px;
+  background: #f6f8f5;
+  border: 1px solid #e5ebe6;
+}
+.arch-col.after .arch-list li { background: #eff8f4; border-color: #c7e6d9; }
+.arch-pill { font: 600 0.7rem var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* Roadmap Phase Cards */
+.phase-grid { display: grid; gap: 1rem; }
+.phase {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.35rem;
+  box-shadow: var(--shadow);
+}
+.phase-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+.phase-meta { font: 600 0.76rem var(--mono); color: var(--teal); background: var(--teal-soft); padding: 0.25rem 0.6rem; border-radius: 6px; }
+.phase ul { margin: 0.4rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.42rem; font-size: 0.9rem; }
+
+/* Coverage Matrix Mini */
+.cov-grid {
+  display: grid;
+  grid-template-columns: 110px repeat(7, 1fr);
+  gap: 4px;
+  font: 0.76rem var(--mono);
+  margin-top: 0.6rem;
+}
+.cov-cell {
+  padding: 0.42rem 0.35rem;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: 600;
+}
+.cov-hdr { background: transparent; color: var(--muted); font-weight: 700; }
+.cov-ok  { background: #d1fae5; color: #065f46; }
+.cov-par { background: #fef3c7; color: #92400e; }
+.cov-gap { background: #fee2e2; color: #991b1b; }
+
+/* Stack Shift & Contribution Badges */
+.role-badge {
+  display: inline-block;
+  font: 700 0.68rem var(--mono);
+  padding: 0.16rem 0.48rem;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.role-ease { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.role-mix  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.role-tight { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.sub-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
+.mini-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.7rem; margin-bottom: 1rem; }
+.mini-kpi { background: #f6f8f5; border: 1px solid var(--line); border-radius: 8px; padding: 0.65rem 0.85rem; }
+.mini-kpi .mk-l { font: 700 0.67rem var(--mono); text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+.mini-kpi .mk-v { font: 700 1.25rem/1.2 var(--serif); margin-top: 0.18rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mini-kpi .mk-s { font-size: 0.76rem; color: var(--muted); margin-top: 0.12rem; }
+.bess-banner {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-left: 4px solid #d97706;
+  border-radius: 7px;
+  padding: 0.75rem 1rem;
+  font-size: 0.84rem;
+  margin-bottom: 0.95rem;
+}
+
+.callout {
+  background: #edf7f2;
+  border-left: 4px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem 1.15rem;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+@media (max-width: 920px) {
+  .hero, .finding, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .shell { width: calc(100% - 1.5rem); }
+}
+</style>
+</head>
+<body>
+
+<div id="tooltip" role="tooltip"></div>
+
+<header class="mast">
+  <div class="shell">
+    <div class="mast-top">
+      <span class="brand"><span class="brand-dot"></span>NEM Pre-Dispatch Washout Study · Report Audit</span>
+      <nav class="mast-links" aria-label="Study artifacts">
+        <a href="index.html">Current Desk Report</a>
+        <a href="explorer.html">Current Explorer (16.8 MB)</a>
+        <a href="REPORT.md">Current REPORT.md</a>
+        <a href="manifest.json">manifest.json</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <div>
+        <span class="eyebrow">UX, Data Visualisation &amp; Engineering Critique</span>
+        <h1>Why the December 2026 Washout Reports Are Hard to Read — and How to Fix Them</h1>
+        <p class="lead">
+          The underlying data pipeline in <code>pd_washouts</code> is rigorous and rich: 672 half-hours, 11,299 price vintages, 7,862 validated offer movements, and matched controls.
+          Yet the published deliverables bury a dramatic market story (<strong>52 of 52 day-ahead spikes washed out completely, wiping $191.7k/MW of implied cap payout</strong>) under 60 dense tables, 319 raw JSON cells, only 2 broken linear charts, and a 16.8 MB table-dump explorer.
+        </p>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>Audited study</dt><dd>20261205_20261211</dd></div>
+        <div><dt>Desk report size</dt><dd>301 KB · 14 secs · 2 SVGs</dd></div>
+        <div><dt>Explorer payload</dt><dd>16.8 MB (price_check: 45.2 MB)</dd></div>
+        <div><dt>Raw JSON in HTML</dt><dd>319 cells in #cases</dd></div>
+        <div><dt>Rebuild cost</dt><dd>Most fixes via --stage report</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Critique sections">
+  <div class="shell toc-inner">
+    <a href="#verdict">1. Executive Verdict</a>
+    <a href="#critique">2. Forensic Critique (8 Issues)</a>
+    <a href="#prototypes">3. Live Chart Prototypes</a>
+    <a href="#proto-stacks-card">3b. Gas, BESS &amp; Portfolio Stacks</a>
+    <a href="#architecture">4. Before vs. After Structure</a>
+    <a href="#explorer-fix">5. Fixing the 16.8 MB Explorer</a>
+    <a href="#roadmap">6. Phased Engineering Fix Plan</a>
+  </div>
+</nav>
+
+<main class="shell">
+
+<!-- SECTION 1: EXECUTIVE VERDICT -->
+<section id="verdict">
+  <div class="sec-head">
+    <h2><span class="sec-num">01</span>Executive Verdict: Strong Forensic Data, Broken Visual Communication</h2>
+  </div>
+  <p class="sec-sub">
+    The current reports were written like a <strong>pipeline audit log</strong> rather than a <strong>trading &amp; market-research brief</strong>.
+    A reader opening <code>index.html</code> wants immediate visual answers to five questions:
+    <em>(1) How big were the washouts and when did they hit? (2) How did prices decay from $20k+ to &lt;$250? (3) Did generator rebids precede or follow price reversals? (4) Was it rebidding, added availability, or demand/VRE/import relief? (5) Which portfolios moved supply and how complete is the data?</em>
+    Right now, answering any of those five questions requires manually reading multi-page tables and mentally subtracting timestamps.
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Charts in 301 KB Desk Report</div>
+      <div class="kpi-val">2 SVGs</div>
+      <div class="kpi-note">Across 14 sections, 60 tables, and 15,657 words — and both SVGs are crushed by a linear $3,261 y-axis.</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Raw JSON Blobs in Tables</div>
+      <div class="kpi-val">319 cells</div>
+      <div class="kpi-note">Dumped straight into <code>#cases</code> Interconnectors &amp; Constraints tables (up to 22 columns wide).</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Explorer File Bloat</div>
+      <div class="kpi-val">16.8 MB</div>
+      <div class="kpi-note"><code>explorer.html</code> embeds 7,862 movement rows (5.85 MB) + explodes 4,355 stacks into 43,550 table rows. <code>price_check</code> is 45.2 MB.</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">Redundant Portfolio Tables</div>
+      <div class="kpi-val">3 tables</div>
+      <div class="kpi-note">Split across <code>#operators</code>, <code>#leaders</code>, and <code>#portfolios</code>, mixing means vs. sums and <code>CleanCo</code> vs. <code>CLEANCO</code>.</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">Fixable Without Re-Download</div>
+      <div class="kpi-val">~85%</div>
+      <div class="kpi-note">Nearly every layout, chart, and explorer fix lives in <code>report.py</code>, <code>desk.css</code>, and <code>desk.js</code> via <code>--stage report</code>.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>What the report is accidentally hiding:</strong> In the actual <code>20261205_20261211</code> evidence, <strong>100% of the 52 first-run spikes</strong> occurred exclusively in the <strong>16:00–22:30 evening peak</strong>; <strong>99.1%</strong> of the $191,721/MW cap gap sat in just two days (6 Dec &amp; 11 Dec); all 22 timed washouts collapsed <strong>9–20 hours before delivery</strong>; <strong>QLD1 Gas nearly doubled cheap (&lt;$300) available supply (+411 MW)</strong> while <strong>NSW1 Gas jumped 7× (+131 MW)</strong>; and — completely invisible in <code>index.html</code> — <strong>34 batteries surged +545 MW in NSW1 and +229 MW in QLD1 actual cleared dispatch</strong> (larger than Gas + Hydro cleared growth combined!), with <strong>2,255 MW (NSW1)</strong> and <strong>1,551 MW (QLD1)</strong> priced below $300/MWh at Interval 6.
+  </div>
+</section>
+
+<!-- SECTION 2: FORENSIC CRITIQUE -->
+<section id="critique">
+  <div class="sec-head">
+    <h2><span class="sec-num">02</span>Forensic Critique: Eight Specific Failures Diagnosed</h2>
+  </div>
+  <p class="sec-sub">
+    Every diagnosis below is backed by direct counts measured from <code>index.html</code>, <code>explorer.html</code>, <code>REPORT.md</code>, and <code>evidence/*.csv</code>.
+  </p>
+
+  <div class="finding-list">
+    <!-- Finding 1 -->
+    <article class="finding">
+      <div>
+        <div class="finding-title">
+          <span class="badge b-crit">Critical · Visuals</span>
+          <h3>1. Visual desert — only 2 SVG charts in 15,657 words, and both are unreadable on a linear axis</h3>
+        </div>
+        <p>
+          Sections <code>#week</code>, <code>#drivers</code>, <code>#timing</code>, <code>#operators</code>, <code>#comparison</code>, <code>#leaders</code>, <code>#tiers</code>, <code>#cases</code>, <code>#portfolios</code>, and <code>#reasons</code> contain <strong>zero SVG charts</strong>.
+          The only two SVGs sit buried in Section 8 (<code>#daily</code>). Because 11 Dec averaged $3,261/MWh (QLD1) and $3,183/MWh (NSW1), the linear y-axis compresses every realised dispatch bar ($53–$141/MWh) and 5 of 7 PD bars into <strong>3–9 px slivers</strong>.
+          Worse, the two side-by-side panels use mismatched, unrounded axis ticks (<code>1,630.57</code> / <code>3,261.14</code> vs. <code>1,591.65</code> / <code>3,183.29</code>).
+        </p>
+        <p>
+          The only other visual in <code>index.html</code> is 105 CSS <code>.band-bar</code> strips hidden inside collapsed <code>&lt;details&gt;</code> blocks in <code>#cases</code> — with <strong>no legend, no MW axis, and no visible labels</strong>.
+        </p>
+      </div>
+      <div class="finding-ev">
+        <strong>Measured evidence in index.html</strong>
+        <div>• <code>#daily</code> QLD1 Dec 5 dispatch bar height: <code>4.28 px</code> out of <code>167 px</code></div>
+        <div>• <code>#daily</code> QLD1 Dec 11 dispatch bar ($140.92): <code>7.21 px</code> vs PD <code>167 px</code></div>
+        <div>• <code>#cases</code>: 0 trajectory charts, 0 bid-bridge charts, 0 network visuals</div>
+        <div>• <strong>Fix:</strong> Replace with a 6-chart narrative suite using symlog/split scales, shared axes, direct labels, and interactive hover tooltips (see live prototypes in Section 3).</div>
+      </div>
+    </article>
+
+    <!-- Finding 2 -->
+    <article class="finding">
+      <div>
+        <div class="finding-title">
+          <span class="badge b-crit">Critical · Readability</span>
+          <h3>2. 319 raw JSON strings and 22-column wide tables dumped into <code>#cases</code> and <code>REPORT.md</code></h3>
+        </div>
+        <p>
+          Section 10 (<code>#cases</code>) accounts for <strong>62% of the entire report’s word count (9,721 of 15,657 words)</strong> across 47 tables.
+          Each delivery case opens with a <strong>22-column horizontal scroll table</strong> (half of which reads <code>Unavailable</code> on Dec 11) followed by nested <code>Interconnectors</code> and <code>Constraints</code> tables containing raw serialised JSON objects inside HTML cells.
+          In <code>REPORT.md</code>, single table lines exceed 1,500 characters of escaped JSON.
+        </p>
+      </div>
+      <div class="finding-ev">
+        <strong>Actual rendered cell in index.html (#cases)</strong>
+        <div class="raw-snippet">[{"delivery": "2026-12-09 19:05:00", "p5": {"rhs": 643.5721, "lhs": 350.5183, "marginal": 0.0, "violation": 0.0, "equation_version": "1", ...</div>
+        <div style="margin-top:0.5rem;">• <strong>Fix:</strong> Never render nested JSON dicts/arrays into desk tables. Extract 4 clean human columns (<code>Equation</code>, <code>PD Marginal $/MW</code>, <code>P5/Disp Binding Intervals (0/6–6/6)</code>, <code>RHS Headroom Δ</code>) and move raw native arrays strictly to downloadable JSON/archive.</div>
+      </div>
+    </article>
+
+    <!-- Finding 3 -->
+    <article class="finding">
+      <div>
+        <div class="finding-title">
+          <span class="badge b-crit">Critical · Information Architecture</span>
+          <h3>3. Backwards hierarchy: pipeline warnings first, 9-paragraph wall of text second, KPIs buried in Section 8</h3>
+        </div>
+        <p>
+          Opening with a giant amber warning box (<code>#status</code>: 184 words of missing file counts and ambiguous tracker rows) followed by <strong>9 consecutive unbulleted paragraphs</strong> (<code>#week</code>: 513 words) forces the reader to wade through methodology disclaimers before learning a single market result.
+          Meanwhile, the report’s only KPI strip (<code>.metric-grid</code>) sits in Section 8 (<code>#daily</code>) and displays uninformative bookkeeping counts (<code>672</code>, <code>672</code>, <code>65</code>) instead of trading-relevant outcomes.
+        </p>
+      </div>
+      <div class="finding-ev">
+        <strong>What a trader needs in the first 5 seconds</strong>
+        <div>• <strong>52 / 52</strong> first-PD spikes washed out (max realised <strong>$250/MWh</strong>)</div>
+        <div>• <strong>$191,721 / MW</strong> combined implied cap payout → <strong>$0</strong> realised</div>
+        <div>• <strong>99.1%</strong> of cap gap concentrated on <strong>6 Dec &amp; 11 Dec</strong></div>
+        <div>• <strong>17 of 22</strong> timed downward bid crossings arrived <strong>after</strong> reversal</div>
+        <div>• Plus a compact <strong>Coverage Pill</strong> ("Partial data: Dec 5–9 complete, Dec 10–11 revision/VRE gaps → Jump to audit") instead of a 184-word wall at the top.</div>
+      </div>
+    </article>
+
+    <!-- Finding 4 -->
+    <article class="finding">
+      <div>
+        <div class="finding-title">
+          <span class="badge b-high">High · Intuition &amp; Metrics</span>
+          <h3>4. Five overlapping MW metrics and inverted sign conventions confuse cause and effect</h3>
+        </div>
+        <p>
+          Across <code>#drivers</code>, <code>#operators</code>, <code>#leaders</code>, and <code>#portfolios</code>, the reader is hit with five subtly different MW columns:
+          <code>Released MW</code>, <code>Redistributed MW</code>, <code>&lt;$300 Δ MW</code>, <code>Available below $300 Δ MW</code>, <code>Availability Δ MW</code>, and <code>Cleared target Δ MW</code>.
+          Without a visual bridge, numbers look contradictory — e.g. on <strong>6 Dec NSW1</strong>, generators released <code>+533 MW</code> below $300, yet <code>Available below $300 Δ</code> was <code>-305 MW</code> (because max availability fell <code>-860 MW</code>!).
+        </p>
+        <p>
+          Likewise, <code>Demand relief MW</code> is negative when demand rose (e.g. <code>-206.83</code> on 11 Dec QLD1 = demand came in 207 MW <em>higher</em> than forecast, tightening the system). Uncolored raw numbers make readers mentally flip signs on every row.
+        </p>
+      </div>
+      <div class="finding-ev">
+        <strong>Fix: Plain-English labels + Supply Bridge visual</strong>
+        <div>• Rename / group columns visually under two headers: <strong>Bid &amp; Offer Shift</strong> vs. <strong>Fundamentals (Green = Eased, Red = Tightened)</strong>.</div>
+        <div>• Show the simple accounting identity right above the chart:<br>
+        <code>Repriced &gt;$300→&lt;$300</code> + <code>Availability Δ</code> ≈ <code>Net Low-Priced Supply Δ</code></div>
+        <div>• Add inline positive/negative color coding and signed <code>+</code>/<code>−</code> formatting on every delta cell.</div>
+      </div>
+    </article>
+
+    <!-- Finding 5 -->
+    <article class="finding">
+      <div>
+        <div class="finding-title">
+          <span class="badge b-high">High · Timing &amp; Trajectory</span>
+          <h3>5. Raw 19-character timestamps hide the timing story — and the explorer trajectory chart is broken</h3>
+        </div>
+        <p>
+          Section 4 (<code>#timing</code>) lists 22 rows of raw timestamps like <code>2026-12-06 06:01:43</code> vs. <code>2026-12-06 08:45:34</code> without even computing the gap in minutes or hours before delivery.
+          You cannot see at a glance that <strong>every washout happened 9–20 hours before delivery</strong>, or that NSW1’s two $21k spikes on 6 Dec had 520 MW cross downward <strong>120 min and 31 min before</strong> reversal.
+        </p>
+        <p>
+          Worse, clicking <em>"Open delivery in explorer"</em> opens a scatter plot of <strong>unconnected 3.1 px dots</strong> on a linear $0–$23,200 scale with <strong>no $300 strike line</strong> and <strong>no vertical bid-crossing or washout markers</strong>.
+        </p>
+      </div>
+      <div class="finding-ev">
+        <strong>Code defects spotted in desk.js (lines 320–370)</strong>
+        <div>• Only draws <code>&lt;circle r="3.1"&gt;</code> — no <code>&lt;polyline&gt;</code> / step path connecting PD runs.</div>
+        <div>• Linear <code>y(price)</code> squashes $0–$300 into <code>1.3%</code> of chart height when PD hits $23,200.</div>
+        <div>• No <code>$300</code> reference line, no washout/bid-crossing markers, no log/symlog toggle, no fast hover crosshair (only slow native <code>&lt;title&gt;</code>).</div>
+        <div>• Hidden unless filtered to 1 exact region AND 1 exact delivery.</div>
+      </div>
+    </article>
+
+    <!-- Finding 6 -->
+    <article class="finding">
+      <div>
+        <div class="finding-title">
+          <span class="badge b-high">High · Table Bloat &amp; Entity Hygiene</span>
+          <h3>6. Redundant tables, summed-MW distortions, inconsistent participant names, and 71-row empty tier grids</h3>
+        </div>
+        <p>
+          Three separate sections show overlapping portfolio tables: <code>#operators</code> (22 rows, mean MW), <code>#leaders</code> (13 rows, summed MW), and <code>#portfolios</code> (61 rows, summed MW across first+peak and GEN+LOAD).
+          Summing MW across 45 half-hours prints eye-catching but misleading numbers like <code>CleanCo gas: 3,600 MW summed</code> for a single unit.
+        </p>
+        <p>
+          Entity naming is inconsistent: <strong><code>CleanCo</code> (gas)</strong> and <strong><code>CLEANCO</code> (hydro)</strong> appear as two different portfolios in the same table; raw NEM participant codes (<code>B2PS</code>, <code>NEWGEN</code>, <code>DELTA</code>, <code>SITHE</code>, <code>ERMPOWER</code>, <code>EEQGEN</code>, <code>QGCSALE1</code>, <code>CAPTPL</code>, <code>METPL</code>) sit unlabelled alongside clean names (<code>Origin</code>, <code>Stanwell</code>, <code>AGL</code>).
+          Meanwhile, <code>#tiers</code> dumps <strong>71 rows × 12 columns</strong> (mostly zeros and Dec 10–11 <code>Unavailable</code>), and <code>#reasons</code> lists raw duplicated automated P5 rebid strings instead of grouped themes.
+        </p>
+      </div>
+      <div class="finding-ev">
+        <strong>Concrete cleanup targets</strong>
+        <div>• Consolidate <code>#operators</code> + <code>#leaders</code> + <code>#portfolios</code> into <strong>one interactive portfolio view</strong> defaulting to <strong>Mean MW / spike delivery</strong> (with an optional toggle for MWh-equivalent or summed MW).</div>
+        <div>• Normalise participant casing (<code>CLEANCO → CleanCo</code>) and add a display-name map with raw code in muted mono (e.g. <code>Braemar 2 (B2PS)</code>, <code>Vales Point (DELTA)</code>).</div>
+        <div>• Replace the 71-row <code>#tiers</code> dump with a compact <strong>14-row severity matrix</strong> (or stacked bar chart) showing hits across <code>&gt;$300 / ≥$1k / ≥$5k / ≥95% MPC</code>.</div>
+      </div>
+    </article>
+
+    <!-- Finding 7 -->
+    <article class="finding">
+      <div>
+        <div class="finding-title">
+          <span class="badge b-high">High · Explorer UX &amp; Performance</span>
+          <h3>7. <code>explorer.html</code> is a 16.8 MB raw database browser — slow to load, hard to filter, zero overview</h3>
+        </div>
+        <p>
+          <code>explorer.html</code> inlines <strong>16.84 MB of raw JSON</strong> inside a single <code>&lt;script&gt;</code> tag (and <code>price_check/explorer.html</code> is an astonishing <strong>45.2 MB</strong>!).
+          On page load, <code>desk.js</code> parses the full 16.8 MB JSON synchronously and runs <code>flatMap</code> on 4,355 bid stacks to create <strong>43,550 JS objects in memory</strong>.
+          It then presents <strong>16 flat tab buttons</strong> and dropdown-only filters — no text search, no column sorting, no "Spikes Only" toggle, no supply-stack chart, and no side-by-side delivery workbench.
+        </p>
+      </div>
+      <div class="finding-ev">
+        <strong>Exact byte breakdown of explorer.html (16.84 MB)</strong>
+        <div>• <code>movements</code> (7,862 rows): <strong>5.85 MB</strong> (35%)</div>
+        <div>• <code>trajectory</code> (11,299 rows): <strong>2.80 MB</strong> (17%)</div>
+        <div>• <code>links</code> (496 rows w/ nested native arrays): <strong>1.75 MB</strong> (10%)</div>
+        <div>• <code>revisions</code> (3,668 rows): <strong>1.57 MB</strong> (9%)</div>
+        <div>• <code>blocks</code> (672 rows): <strong>1.45 MB</strong> (9%) · <code>stacks</code>: <strong>1.43 MB</strong> (8%)</div>
+        <div>• <strong>Fix:</strong> Columnar JSON encoding + dropping unused audit keys + lazy stack expansion cuts payload by <strong>~75–80%</strong> (down to ~2.5–3.5 MB) with zero loss of analytical data.</div>
+      </div>
+    </article>
+
+    <!-- Finding 8 -->
+    <article class="finding">
+      <div>
+        <div class="finding-title">
+          <span class="badge b-med">Medium · Coverage Clarity</span>
+          <h3>8. Data gaps are described in prose walls instead of a Day × Product coverage matrix</h3>
+        </div>
+        <p>
+          The study rightly refuses to fabricate missing December files (<code>pd 104, p5 177, dispatch 72</code> missing; <code>5,568</code> ambiguous battery/bidirectional offer comparisons; missing Dec 11 VRE UIGF).
+          However, burying those gaps in prose bullets and a 27-row <code>#sources</code> error log makes it hard to tell <em>which days are rock-solid</em> (5–8 Dec) versus <em>which days have partial revision/VRE coverage</em> (10–11 Dec).
+        </p>
+      </div>
+      <div class="finding-ev">
+        <strong>Why BESS invisibility matters (measured from movements.csv)</strong>
+        <div>• <strong>NSW1 (18 BESS):</strong> Cleared surged <code>933.5 → 1,478.6 MW</code> (<strong>+545.1 MW</strong>); Interval-6 stack has <strong>2,255 MW</strong> priced &lt;$300 (led by Orana +370 MW, Waratah +336 MW, Eraring +74 MW).</div>
+        <div>• <strong>QLD1 (16 BESS):</strong> Cleared surged <code>569.7 → 798.9 MW</code> (<strong>+229.2 MW</strong>); Interval-6 stack has <strong>1,551 MW</strong> priced &lt;$300 (led by Supernode +99 MW, Brendale +71 MW, Ulinda Park +61 MW).</div>
+        <div>• All 34 batteries were hidden because <code>before_status = ambiguous_tracker_direction</code> blocked PD offer bands — even though Interval-6 stacks &amp; PD→Dispatch cleared targets exist today!</div>
+        <div class="cov-grid" aria-label="Proposed coverage matrix" style="margin-top:0.55rem">
+          <div class="cov-cell cov-hdr">Product</div>
+          <div class="cov-cell cov-hdr">05</div><div class="cov-cell cov-hdr">06</div><div class="cov-cell cov-hdr">07</div><div class="cov-cell cov-hdr">08</div><div class="cov-cell cov-hdr">09</div><div class="cov-cell cov-hdr">10</div><div class="cov-cell cov-hdr">11</div>
+
+          <div class="cov-cell cov-hdr" style="text-align:left">1st PD &amp; Disp</div>
+          <div class="cov-cell cov-ok">100%</div><div class="cov-cell cov-ok">100%</div><div class="cov-cell cov-ok">100%</div><div class="cov-cell cov-ok">100%</div><div class="cov-cell cov-ok">100%</div><div class="cov-cell cov-ok">100%</div><div class="cov-cell cov-ok">100%</div>
+
+          <div class="cov-cell cov-hdr" style="text-align:left">PD Revisions</div>
+          <div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-par">38/48</div><div class="cov-cell cov-gap">Gap</div><div class="cov-cell cov-gap">Gap</div>
+
+          <div class="cov-cell cov-hdr" style="text-align:left">P5 / VRE</div>
+          <div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-ok">Full</div><div class="cov-cell cov-gap">122/288</div>
+
+          <div class="cov-cell cov-hdr" style="text-align:left">BESS Offers</div>
+          <div class="cov-cell cov-par">Excl.</div><div class="cov-cell cov-par">Excl.</div><div class="cov-cell cov-par">Excl.</div><div class="cov-cell cov-par">Excl.</div><div class="cov-cell cov-par">Excl.</div><div class="cov-cell cov-par">Excl.</div><div class="cov-cell cov-par">Excl.</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SECTION 3: LIVE INTERACTIVE PROTOTYPES -->
+<section id="prototypes">
+  <div class="sec-head">
+    <h2><span class="sec-num">03</span>Proposed Chart Suite — Live Prototypes Using Real December 2026 Data</h2>
+  </div>
+  <p class="sec-sub">
+    Rather than describing abstractly what "better charts" look like, every chart below is rendered live from the actual <code>20261205_20261211</code> evidence CSVs and explorer trajectory. Hover over bars, cells, and markers to see the exact interaction pattern we should build into <code>report.py</code> and <code>desk.js</code>.
+  </p>
+
+  <!-- PROTOTYPE 1: DAILY SCALE COMPARISON -->
+  <div class="proto-card">
+    <div class="proto-header">
+      <div>
+        <div class="proto-tag">Prototype 1 · Fixes #daily (the only 2 charts in the current report)</div>
+        <h3>Daily Price &amp; Implied Cap Gap: Broken Linear Axis vs. Symlog + Cap Payout Pair</h3>
+        <p class="proto-desc">
+          Toggle between <strong>Current Linear Scale</strong> (watch dispatch prices &amp; quiet days vanish into 3 px slivers) and <strong>Proposed Symlog + Shared Scale</strong> alongside a dedicated <strong>$300 Cap Payout Gap</strong> strip.
+        </p>
+      </div>
+      <div class="seg" id="p1-scale" role="group" aria-label="Daily chart scale">
+        <button type="button" data-mode="symlog" class="active">Proposed: Symlog Scale</button>
+        <button type="button" data-mode="linear">Current: Linear Scale (Crushed)</button>
+      </div>
+    </div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="swatch" style="background:#176c54"></span>First Complete PD Avg ($/MWh)</span>
+      <span class="legend-item"><span class="swatch" style="background:#c2410c"></span>Realised Dispatch Avg ($/MWh)</span>
+      <span class="legend-item"><span class="swatch" style="background:#1d4ed8"></span>Vanished $300 Cap Payout ($/MW)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#b42318"></span>$300/MWh Cap Strike</span>
+    </div>
+    <div class="grid-2" id="proto-daily"></div>
+  </div>
+
+  <!-- PROTOTYPE 2: HEATMAP -->
+  <div class="proto-card">
+    <div class="proto-header">
+      <div>
+        <div class="proto-tag">Prototype 2 · New Headline Visual (Replaces 71-row #tiers dump)</div>
+        <h3>When &amp; Where Spikes Hit: Evening-Peak Washout Heatmap (All 52 First-Run Spikes)</h3>
+        <p class="proto-desc">
+          Instantly reveals that <strong>100% of first-run spikes occurred between 16:00 and 22:30 NEM</strong> (concentrated 18:00–21:30), that <strong>every single cell finished &lt;$250/MWh</strong> in dispatch, and flags <strong>10–11 Dec</strong> revision gaps with diagonal striping. Hover any cell for First PD → Realised Max &amp; Cap Gap.
+        </p>
+      </div>
+      <div class="seg" id="p2-region" role="group" aria-label="Heatmap region">
+        <button type="button" data-reg="BOTH" class="active">Both Regions</button>
+        <button type="button" data-reg="QLD1">QLD1 (37 spikes)</button>
+        <button type="button" data-reg="NSW1">NSW1 (15 spikes)</button>
+      </div>
+    </div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="swatch" style="background:#eef2ee;border:1px solid #d4dcd5"></span>&le;$300 (Quiet)</span>
+      <span class="legend-item"><span class="swatch" style="background:#fde68a"></span>$300–$999</span>
+      <span class="legend-item"><span class="swatch" style="background:#f97316"></span>$1,000–$4,999</span>
+      <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>$5,000–$21,999</span>
+      <span class="legend-item"><span class="swatch" style="background:#7f1d1d"></span>&ge;$22,000 (Near MPC)</span>
+      <span class="legend-item"><span class="swatch" style="background:repeating-linear-gradient(45deg,#fff,#fff 3px,#122a27 3px,#122a27 5px);border:1px solid #999"></span>Incomplete revision path</span>
+    </div>
+    <div id="proto-heatmap"></div>
+  </div>
+
+  <!-- PROTOTYPE 3: TRAJECTORY -->
+  <div class="proto-card">
+    <div class="proto-header">
+      <div>
+        <div class="proto-tag">Prototype 3 · Fixes Explorer Trajectory &amp; Adds Case-Study Visuals to #cases</div>
+        <h3>Price Decay Trajectory with Event Markers: <code>NSW1 · 2026-12-06 19:00</code> (Real 66 Observations)</h3>
+        <p class="proto-desc">
+          Compare the current explorer’s <strong>linear unconnected dot-cloud</strong> with a <strong>symlog step-line trajectory</strong> showing the $300 strike, the evening crash from $21,932 → $275 (5 Dec 19:02), overnight $9,998 rebound, <strong>520 MW downward bid crossing (08:00:52)</strong>, <strong>durable washout (10:01:18)</strong>, and the 6 realised 5-minute dispatch prices ($157–$195).
+        </p>
+      </div>
+      <div class="seg" id="p3-scale" role="group" aria-label="Trajectory scale">
+        <button type="button" data-mode="symlog" class="active">Proposed: Symlog + Markers</button>
+        <button type="button" data-mode="linear">Current Explorer: Linear Dots Only</button>
+      </div>
+    </div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="swatch-line" style="background:#176c54"></span>30-min Pre-Dispatch (PD)</span>
+      <span class="legend-item"><span class="swatch" style="background:#b42318;border-radius:50%"></span>Realised 5-min Dispatch (6 intervals)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#dc2626"></span>$300/MWh Cap Strike</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#1d4ed8"></span>First Downward Bid Crossing (08:00:52 · 520 MW)</span>
+      <span class="legend-item"><span class="swatch-line" style="background:#6d28d9"></span>Durable Washout &lt;$300 (10:01:18)</span>
+    </div>
+    <div id="proto-traj"></div>
+  </div>
+
+  <!-- PROTOTYPE 4: TIMING DUMBBELL -->
+  <div class="proto-card">
+    <div class="proto-header">
+      <div>
+        <div class="proto-tag">Prototype 4 · Replaces 22-Row Raw Timestamp Table in #timing</div>
+        <h3>Did Bid Crossings Precede the Price Reversal? Lead-Time Dumbbell Chart (22 Timed Washouts)</h3>
+        <p class="proto-desc">
+          Plots <strong>hours before delivery</strong> for both the durable price reversal (circle) and first downward bid crossing (diamond), connected by a line showing exact lag/lead minutes. Immediately exposes two patterns invisible in the raw table: <em>(a)</em> every washout collapsed <strong>9–20 hours ahead of delivery</strong>, and <em>(b)</em> NSW1’s two $21k spikes on 6 Dec had bids move <strong>before</strong> reversal, whereas QLD1’s 6 Dec spikes moved <strong>after</strong> (and only 40 MW).
+        </p>
+      </div>
+      <div class="seg" id="p4-sort" role="group" aria-label="Timing sort">
+        <button type="button" data-sort="chrono" class="active">Chronological</button>
+        <button type="button" data-sort="delta">Sort by Lead / Lag (min)</button>
+      </div>
+    </div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="swatch" style="background:#122a27;border-radius:50%"></span>Durable Price Reversal (&lt;$300)</span>
+      <span class="legend-item"><span class="swatch" style="background:#176c54;transform:rotate(45deg)"></span>Bid Crossing BEFORE Reversal (5)</span>
+      <span class="legend-item"><span class="swatch" style="background:#c2410c;transform:rotate(45deg)"></span>Bid Crossing AFTER Reversal (17)</span>
+    </div>
+    <div id="proto-timing"></div>
+  </div>
+
+  <!-- PROTOTYPE 5: DRIVERS & PORTFOLIOS -->
+  <div class="proto-card">
+    <div class="proto-header">
+      <div>
+        <div class="proto-tag">Prototype 5 · Fixes 15-Column #drivers Table &amp; Consolidates 3 Portfolio Tables</div>
+        <h3>What Eased Each Event Day — and Which Portfolios Actually Moved Supply?</h3>
+        <p class="proto-desc">
+          Switch tabs to see <strong>(A) Event-Day Supply vs. Fundamentals Decomposition</strong> (green = easing, red = tightening, separating repricing from availability changes) and <strong>(B) Unified Portfolio Leaderboard</strong> (mean MW/spike delivery, normalized names like <code>CleanCo</code> merged, raw codes decoded).
+        </p>
+      </div>
+      <div class="seg" id="p5-tab" role="group" aria-label="Driver or portfolio view">
+        <button type="button" data-tab="drivers" class="active">A. Event-Day Drivers</button>
+        <button type="button" data-tab="qld">B. QLD1 Portfolios (37 spikes)</button>
+        <button type="button" data-tab="nsw">C. NSW1 Portfolios (15 spikes)</button>
+      </div>
+    </div>
+    <div id="proto-drivers"></div>
+  </div>
+
+  <!-- PROTOTYPE 6: GAS, BESS & PORTFOLIO STACK SHIFTS + WASHOUT CONTRIBUTION -->
+  <div class="proto-card" id="proto-stacks-card">
+    <div class="proto-header">
+      <div>
+        <div class="proto-tag">Prototype 6 · New Dedicated Visual (Gas, Batteries &amp; Portfolio Stack Shifts)</div>
+        <h3>How Spike-Period Offer Stacks Shifted — Gas, Batteries (BESS) &amp; Portfolio Washout Contributions</h3>
+        <p class="proto-desc">
+          Directly answers <em>how supply stacks moved between First PD and Dispatch Interval 6</em> for <strong>Gas</strong>, <strong>Batteries (BESS)</strong>, and <strong>individual portfolios</strong> across all 52 spike half-hours (37 QLD1, 15 NSW1), separating units that <strong>eased supply (helped washout)</strong> from those that <strong>tightened/withdrew</strong>.
+        </p>
+      </div>
+      <div class="seg" id="p6-view" role="group" aria-label="Stack shift view">
+        <button type="button" data-view="gas" class="active">1. Gas &amp; Fleet Stacks</button>
+        <button type="button" data-view="bess">2. Batteries (BESS)</button>
+        <button type="button" data-view="portfolios">3. Portfolio Contributions</button>
+      </div>
+    </div>
+    <div class="sub-controls">
+      <div class="seg" id="p6-reg" role="group" aria-label="Stack shift region">
+        <button type="button" data-reg="QLD1" class="active">QLD1 (37 spike HHs)</button>
+        <button type="button" data-reg="NSW1">NSW1 (15 spike HHs)</button>
+      </div>
+      <span style="font:0.78rem var(--mono);color:var(--muted)" id="p6-meta">Mean MW per first-run spike half-hour · First PD → Interval 6</span>
+    </div>
+    <div id="proto-stacks"></div>
+  </div>
+</section>
+
+<!-- SECTION 4: BEFORE VS AFTER ARCHITECTURE -->
+<section id="architecture">
+  <div class="sec-head">
+    <h2><span class="sec-num">04</span>Information Architecture: 14 Cluttered Sections → 6 Intuitive Chapters</h2>
+  </div>
+  <p class="sec-sub">
+    Readers shouldn’t have to jump across 14 overlapping links or hunt through 3 separate portfolio tables. Restructure <code>index.html</code> into a progressive-disclosure narrative where executive visuals sit on top and detailed audit tables live behind clean drawers or links to the upgraded explorer.
+  </p>
+
+  <div class="grid-2">
+    <div class="arch-col">
+      <h4>Current index.html (14 sections · 60 tables · 2 SVGs)</h4>
+      <ul class="arch-list">
+        <li><span>1. Run status (184-word warning wall)</span><span class="arch-pill">Blocks story</span></li>
+        <li><span>2. What changed over the week (9 dense paragraphs)</span><span class="arch-pill">0 KPIs · 0 charts</span></li>
+        <li><span>3. What changed during first-run spikes</span><span class="arch-pill">15-col wide table</span></li>
+        <li><span>4. Did the bid change precede reversal?</span><span class="arch-pill">22 raw timestamps</span></li>
+        <li><span>5. Generator portfolios (mean MW)</span><span class="arch-pill">Portfolio table #1</span></li>
+        <li><span>6. How bids differed from quiet periods</span><span class="arch-pill">2-row table only</span></li>
+        <li><span>7. Which portfolios moved supply (summed MW)</span><span class="arch-pill">Portfolio table #2</span></li>
+        <li><span>8. Daily price &amp; cap payout</span><span class="arch-pill">Only 2 SVGs (crushed)</span></li>
+        <li><span>9. Price exceedances</span><span class="arch-pill">71×12 sparse grid</span></li>
+        <li><span>10. Delivery cases &amp; timing (9,721 words!)</span><span class="arch-pill">47 tbls · 319 JSONs</span></li>
+        <li><span>11. Portfolio offers &amp; BESS (61×16)</span><span class="arch-pill">Portfolio table #3</span></li>
+        <li><span>12. Rebid reasons &amp; 65 retained controls</span><span class="arch-pill">Raw ungrouped text</span></li>
+        <li><span>13. Source coverage &amp; 27 issue rows</span><span class="arch-pill">Raw error log</span></li>
+        <li><span>14. Method &amp; limitations</span><span class="arch-pill">Fine (keep concise)</span></li>
+      </ul>
+    </div>
+
+    <div class="arch-col after">
+      <h4>Proposed index.html (6 chapters · 7+ interactive charts · 0 raw JSON)</h4>
+      <ul class="arch-list">
+        <li><span><strong>1. Executive Brief &amp; KPI Strip</strong> + compact coverage status pill</span><span class="arch-pill">5 KPIs + 3 takeaways</span></li>
+        <li><span><strong>2. When &amp; Where Spikes Washed Out</strong> (Heatmap + Symlog Daily/Cap pair)</span><span class="arch-pill">Replaces #daily + #tiers</span></li>
+        <li><span><strong>3. Why They Washed Out: Bids vs. Fundamentals</strong> (Bridge chart + Quiet-Control lift)</span><span class="arch-pill">Replaces #drivers + #comparison</span></li>
+        <li><span><strong>4. Timing &amp; Price Decay Case Studies</strong> (22-row Dumbbell + 4–6 visual Case Cards w/ symlog trajectory &amp; labeled bid-stack bars)</span><span class="arch-pill">Replaces #timing + 9,721-word #cases</span></li>
+        <li><span><strong>5. Stack Shifts, Portfolios &amp; BESS Contribution</strong> (Before→After Gas/Coal/Hydro stacks + BESS Interval-6 stacks &amp; cleared surge + Portfolio washout scoreboard + grouped rebid themes)</span><span class="arch-pill">Merges #operators, #leaders, #portfolios, #reasons + exposes BESS</span></li>
+        <li><span><strong>6. Coverage Matrix, Methods &amp; Audit Drawer</strong> (Visual Day×Product grid + collapsible raw audit tables &amp; archive links)</span><span class="arch-pill">Replaces #status + #sources + #methods</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: EXPLORER FIX -->
+<section id="explorer-fix">
+  <div class="sec-head">
+    <h2><span class="sec-num">05</span>Redesigning <code>explorer.html</code>: From 16.8 MB Table Dump to Fast Delivery Workbench</h2>
+  </div>
+  <p class="sec-sub">
+    Right now, <code>explorer.html</code> tries to be a flat 16-tab CSV viewer while stuffing 16.8 MB of redundant JSON keys into a single HTML page (and <code>price_check/explorer.html</code> hits 45.2 MB). Here is how to make it fast, visual, and genuinely useful for investigating any spike.
+  </p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>1. Default "Delivery Inspector" Workbench</h3>
+      <p style="font-size:0.88rem;color:var(--muted);">
+        When opening <code>explorer.html</code> (or clicking from a case card), default to a <strong>two-panel visual workbench</strong> for the selected delivery (starting with <code>QLD1 2026-12-11 19:00</code> or <code>NSW1 2026-12-06 19:00</code>):
+      </p>
+      <ul style="font-size:0.86rem;padding-left:1.1rem;margin:0.4rem 0 0;">
+        <li><strong>Top-left:</strong> Symlog/Linear PD + P5 + Dispatch trajectory with $300 strike &amp; bid/washout markers.</li>
+        <li><strong>Top-right:</strong> Regional Fundamentals &amp; Interconnector Relief mini-bars + binding constraint pills (zero raw JSON!).</li>
+        <li><strong>Bottom:</strong> Top-10 Unit Offer Ladder comparison (Before vs. Interval-6 stacked MW bars with interactive tooltips &amp; search).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>2. Payload Diet: 16.8 MB → &lt; 3 MB</h3>
+      <p style="font-size:0.88rem;color:var(--muted);">
+        Shrink the inline JSON without dropping analytical power:
+      </p>
+      <ul style="font-size:0.86rem;padding-left:1.1rem;margin:0.4rem 0 0;">
+        <li><strong>Columnar encoding</strong> (<code>{cols:[...], rows:[[...]]}</code>) removes millions of repeated key names across 7,862 movement &amp; 11,299 trajectory rows (<strong>~60% reduction immediately</strong>).</li>
+        <li><strong>Round floats to 2 dp</strong> (currently 15-digit floats like <code>131.79853833333334</code> bloat every row).</li>
+        <li><strong>Strip duplicated <code>native</code> 6-interval JSON arrays</strong> from <code>links</code>/<code>constraints</code> summary views (keep in <code>evidence.zip</code>).</li>
+        <li><strong>Lazy-expand <code>stacks</code></strong> only for the selected delivery instead of creating 43,550 rows on page load!</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3. Modern Table Ergonomics</h3>
+      <p style="font-size:0.88rem;color:var(--muted);">
+        Keep the raw table views under a secondary <strong>"Raw Tables"</strong> drawer/mode, upgraded with:
+      </p>
+      <ul style="font-size:0.86rem;padding-left:1.1rem;margin:0.4rem 0 0;">
+        <li><strong>Quick filter chips:</strong> <code>Spikes &gt;$300 Only</code>, <code>Timed Washouts Only</code>, <code>QLD1</code> / <code>NSW1</code>, <code>Peak vs. First Anchor</code>.</li>
+        <li><strong>Live text search</strong> across DUID, portfolio, constraint equation, and rebid reason text.</li>
+        <li><strong>Click-to-sort columns</strong> (sort by Cap Impact, Released MW, Avail Δ, or Lead Minutes).</li>
+        <li><strong>Deep links</strong> from any row straight into the Delivery Inspector chart.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: PHASED FIX PLAN -->
+<section id="roadmap">
+  <div class="sec-head">
+    <h2><span class="sec-num">06</span>Phased Engineering Fix Plan (Mapped to <code>pd_washouts</code> Modules)</h2>
+  </div>
+  <p class="sec-sub">
+    Ordered by impact-to-effort ratio. Phases 1–3 require <strong>zero re-downloading or re-parsing of NEMWEB ZIPs</strong> — they iterate directly off cached evidence using <code>python -m pd_washouts.run --stage report</code>.
+  </p>
+
+  <div class="phase-grid">
+    <div class="phase">
+      <div class="phase-top">
+        <h3>Phase 1 · Information Architecture, Table Hygiene &amp; Zero-JSON Cleanup</h3>
+        <span class="phase-meta">Files: report.py, desk.css · Rebuild: --stage report · Est: 1 day</span>
+      </div>
+      <ul>
+        <li><strong>Restructure <code>index.html</code> into 6 chapters:</strong> Move KPI strip to Section 1 with headline market numbers (<code>52/52 washed out</code>, <code>$191.7k/MW vanished</code>, <code>$250 max</code>, <code>17/22 after reversal</code>); collapse <code>#status</code> warnings into a compact top banner linking to Section 6’s coverage matrix.</li>
+        <li><strong>Eliminate all 319 raw JSON cells:</strong> Replace nested <code>native</code> and <code>before</code> JSON blobs in <code>#cases</code> Interconnectors &amp; Constraints (and <code>REPORT.md</code>) with 4–5 parsed scalar columns (PD limit, dispatch mean/tight limit, PD marginal, count of binding dispatch intervals).</li>
+        <li><strong>Consolidate redundant portfolio tables:</strong> Merge <code>#operators</code>, <code>#leaders</code>, and <code>#portfolios</code> into one clean mean-per-spike table (plus optional anchor/sum toggle), normalise <code>CLEANCO → CleanCo</code>, and attach human-readable plant/portfolio labels alongside NEM participant codes.</li>
+        <li><strong>Compute lead/lag deltas in <code>#timing</code>:</strong> Add explicit <code>Washout Lead (hrs)</code> and <code>Bid vs. Reversal (min)</code> columns, color-coded <code>Before</code> (teal) vs. <code>After</code> (amber/orange), and collapse the 71-row <code>#tiers</code> table into a compact 14-row severity table.</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-top">
+        <h3>Phase 2 · Interactive Offline SVG Chart Suite in <code>report.py</code> &amp; <code>desk.js</code></h3>
+        <span class="phase-meta">Files: report.py, desk.js, desk.css · Rebuild: --stage report · Est: 2 days</span>
+      </div>
+      <ul>
+        <li><strong>Upgrade <code>#daily</code> charts:</strong> Implement symlog (with linear toggle) on a shared y-axis across QLD1 &amp; NSW1, clean rounded ticks (<code>$0, $100, $300, $1k, $3k+</code>), <code>$300</code> reference line, direct value labels, and paired <code>$300</code> Cap Payout Gap bars.</li>
+        <li><strong>Add Week-at-a-Glance Spike Heatmap:</strong> Day × Half-Hour (15:30–23:30 focus window) grid for QLD1 &amp; NSW1 with severity color scale, revision-gap hatch overlay, and hover cards.</li>
+        <li><strong>Add Washout Timing Dumbbell Chart:</strong> Plot all timed exceedances by hours-before-delivery with exact lead/lag minute labels and released-MW context.</li>
+        <li><strong>Add Supply vs. Fundamentals Diverging Chart &amp; Portfolio Butterfly Chart:</strong> Decompose Coal/Gas/Hydro repricing + Availability Δ vs. Demand/VRE/Import relief (color-coded easing vs. tightening), plus a paired Event-vs-Quiet-Control lift chart.</li>
+        <li><strong>Add Dedicated Gas, BESS &amp; Portfolio Stack-Shift Visual (Prototype 6):</strong> Render paired Before (First PD) → After (Interval 6) price-band stacks (<code>&lt;$300</code> vs <code>&gt;$300–95% MPC</code> vs <code>Near-Cap</code>) for Gas, Coal, Hydro, and each Portfolio with explicit washout-role badges (<em>Eased: Repriced + Added</em> vs <em>Repriced Down</em> vs <em>Tightened/Withdrew</em>). Immediately surface the 34 BESS units already present in <code>movements.csv</code> via a dedicated <strong>BESS Interval-6 Stack &amp; Cleared Dispatch Surge</strong> panel (clearly flagging that PD before-bands await Phase 4 disambiguation).</li>
+        <li><strong>Embed Symlog Price Trajectory + Labeled Bid-Stack Cards in <code>#cases</code>:</strong> Upgrade the 8 featured case studies with an inline symlog trajectory SVG (connected PD line, P5/Dispatch points, $300 line, bid-crossing &amp; washout vertical markers) and properly scaled, legend-equipped before/after offer stack bars.</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-top">
+        <h3>Phase 3 · Explorer Workbench Redesign &amp; Payload Compression (16.8 MB → &lt; 3 MB)</h3>
+        <span class="phase-meta">Files: report.py, desk.js, publish.py · Rebuild: --stage report · Est: 2 days</span>
+      </div>
+      <ul>
+        <li><strong>Columnar JSON + 2 dp float rounding:</strong> Pack tabular arrays as <code>{cols, rows}</code> in <code>explorer.html</code> (and apply the same to <code>price_check/explorer.html</code> so 45.2 MB drops under 5 MB).</li>
+        <li><strong>Build the Delivery Inspector default view:</strong> One dropdown/picker for any of the 65 marked deliveries renders the symlog trajectory, 5-minute dispatch bar strip, fundamentals relief cards, and unit-level bid stack shifts on a single screen.</li>
+        <li><strong>Upgrade raw-table mode:</strong> Add instant text search, sortable column headers, quick-filter chips (<code>Spikes &gt;$300</code>, <code>Before Reversal</code>, <code>Complete Paths</code>), and lazy stack expansion.</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-top">
+        <h3>Phase 4 · Upstream Data &amp; Taxonomy Polish (Optional Next Run)</h3>
+        <span class="phase-meta">Files: summary.py, bids.py · Rebuild: --stage finish / all · Est: 1–2 days</span>
+      </div>
+      <ul>
+        <li><strong>Portfolio display registry:</strong> Standardise participant ID → controller display name in <code>summary.py</code> (eliminating <code>CleanCo</code>/<code>CLEANCO</code> splits and decoding <code>B2PS</code>, <code>NEWGEN</code>, <code>DELTA</code>, <code>SITHE</code>, <code>ERMPOWER</code>).</li>
+        <li><strong>Categorise rebid reasons:</strong> Map raw AEMO rebid strings into 6 clean categories (<code>Plant / Outage</code>, <code>PD Price Response</code>, <code>P5 / Auto-Market</code>, <code>Ambient / Fuel</code>, <code>Contract / Portfolio</code>, <code>Other</code>) while retaining exact verbatim text in drill-down.</li>
+        <li><strong>Priority: Resolve BESS bidirectional PD matching in <code>bids.py</code>:</strong> Fix the 5,568 <code>ambiguous_tracker_direction</code> records across the 34 QLD1/NSW1 batteries (<code>ORABESS1</code>, <code>WTAHB1</code>, <code>ERB01</code>, <code>SNB01/02</code>, <code>TARBESS1</code>, etc.) by disambiguating <code>BIDTYPE</code>/<code>DIRECTION</code> in PD unit tracking. Because BESS drove <strong>+545 MW (NSW1)</strong> and <strong>+229 MW (QLD1)</strong> of extra cleared discharge on spikes, unlocking full Before → After BESS offer-ladder diffs turns the BESS panel from an Interval-6 snapshot into a true stack-shift comparison.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.2rem;">
+    <h3>Acceptance &amp; Verification Gates Before Publishing the Fixed Report</h3>
+    <div class="table-wrap" style="margin-top:0.65rem;box-shadow:none;">
+      <table>
+        <thead>
+          <tr><th>Gate</th><th>Current State</th><th>Target Passing Criterion</th><th>Verification Command / Check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Chart Coverage</strong></td><td class="neg">2 SVGs (linear crushed)</td><td class="pos">&ge; 7 data-backed SVGs (symlog + tooltips)</td><td>Automated HTML DOM count + manual visual check</td></tr>
+          <tr><td><strong>Raw JSON Hygiene</strong></td><td class="neg">319 JSON cells in HTML</td><td class="pos">0 raw JSON blobs in HTML &amp; REPORT.md</td><td>Regex assert on rendered <code>index.html</code> &amp; <code>REPORT.md</code></td></tr>
+          <tr><td><strong>Explorer Payload</strong></td><td class="neg">16.8 MB (45.2 MB price_check)</td><td class="pos">&lt; 3.5 MB main / &lt; 6 MB price_check</td><td>File size check in <code>publish.py</code> + load &lt; 300 ms</td></tr>
+          <tr><td><strong>Offline &amp; Tests</strong></td><td class="pos">Offline, stdlib-only</td><td class="pos">Zero external URLs/CDNs; all tests green</td><td><code>python -m pd_washouts.run --stage report</code> &amp; <code>python -m pytest -q</code></td></tr>
+          <tr><td><strong>Responsive Layout</strong></td><td class="warn">22-col scroll tables</td><td class="pos">Clean desktop (1440px) &amp; mobile (390px)</td><td>Browser check across viewport widths</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="shell">
+    Prepared directly from local study evidence in <code>reports/pd_washouts/20261205_20261211/</code> (all figures verified against <code>manifest.json</code>, <code>evidence/daily.csv</code>, <code>evidence/blocks.csv</code>, <code>evidence/exceedances.csv</code>, <code>evidence/event_days.csv</code>, <code>evidence/event_portfolios.csv</code>, and <code>explorer.html</code>). Self-contained offline HTML — no external scripts or fonts.
+  </div>
+</footer>
+
+<script>
+// === REAL DECEMBER 5-11, 2026 STUDY DATA (VERIFIED FROM LOCAL EVIDENCE) ===
+const DAILY = [
+  {day:"12-05", full:"2026-12-05", qldPd:98.52, qldDisp:83.66, qldCap:72.50, nswPd:86.95, nswDisp:98.80, nswCap:0},
+  {day:"12-06", full:"2026-12-06", qldPd:954.58, qldDisp:74.54, qldCap:20811.01, nswPd:1012.13, nswDisp:101.24, nswCap:22070.60},
+  {day:"12-07", full:"2026-12-07", qldPd:112.97, qldDisp:104.59, qldCap:287.94, nswPd:99.13, nswDisp:108.61, nswCap:0},
+  {day:"12-08", full:"2026-12-08", qldPd:68.51, qldDisp:53.12, qldCap:0, nswPd:67.38, nswDisp:55.36, nswCap:0},
+  {day:"12-09", full:"2026-12-09", qldPd:150.76, qldDisp:82.29, qldCap:611.39, nswPd:115.96, nswDisp:72.01, nswCap:0},
+  {day:"12-10", full:"2026-12-10", qldPd:181.12, qldDisp:114.87, qldCap:736.69, nswPd:130.15, nswDisp:106.50, nswCap:0},
+  {day:"12-11", full:"2026-12-11", qldPd:3261.14, qldDisp:140.92, qldCap:74424.18, nswPd:3183.29, nswDisp:135.99, nswCap:72706.59}
+];
+
+const SPIKES = [
+  ["12-05","QLD1","19:00",445,158.81,72.5,"early"],
+  ["12-06","QLD1","18:30",986.11,174.73,343.06,"transient"],
+  ["12-06","QLD1","19:00",20000,174.73,9850,"transient"],
+  ["12-06","QLD1","19:30",20000,163.03,9850,"transient"],
+  ["12-06","QLD1","20:00",986.11,150.82,343.06,"early"],
+  ["12-06","QLD1","20:30",950,146.84,325,"transient"],
+  ["12-06","QLD1","21:00",499.79,149.45,99.9,"transient"],
+  ["12-06","NSW1","18:30",1003.67,184.39,351.83,"transient"],
+  ["12-06","NSW1","19:00",21440.38,195.19,10570.19,"transient"],
+  ["12-06","NSW1","19:30",20927.57,174.72,10313.79,"transient"],
+  ["12-06","NSW1","20:00",1028.03,160,364.01,"early"],
+  ["12-06","NSW1","20:30",1012.03,156.99,356.02,"transient"],
+  ["12-06","NSW1","21:00",529.52,156.99,114.76,"transient"],
+  ["12-07","QLD1","19:00",676.08,174.73,188.04,"transient"],
+  ["12-07","QLD1","19:30",499.79,181.44,99.9,"transient"],
+  ["12-09","QLD1","19:00",499.79,130.87,99.9,"transient"],
+  ["12-09","QLD1","19:30",950,117.55,325,"transient"],
+  ["12-09","QLD1","20:00",499.79,119.3,99.9,"transient"],
+  ["12-09","QLD1","20:30",333.94,121.12,16.97,"transient"],
+  ["12-09","QLD1","21:00",329.25,119.79,14.62,"transient"],
+  ["12-09","QLD1","21:30",332.9,117.55,16.45,"transient"],
+  ["12-09","QLD1","22:00",338.16,116.15,19.08,"transient"],
+  ["12-09","QLD1","22:30",338.96,115.57,19.48,"transient"],
+  ["12-10","QLD1","18:30",445,234.47,72.5,"incomplete"],
+  ["12-10","QLD1","19:00",670.27,192.06,185.13,"incomplete"],
+  ["12-10","QLD1","19:30",950,237.95,325,"incomplete"],
+  ["12-10","QLD1","20:00",499.79,192.54,99.9,"incomplete"],
+  ["12-10","QLD1","20:30",334.94,223.33,17.47,"incomplete"],
+  ["12-10","QLD1","21:00",325.7,219.88,12.85,"incomplete"],
+  ["12-10","QLD1","22:00",304.41,198.56,2.2,"incomplete"],
+  ["12-10","QLD1","22:30",343.26,209.94,21.63,"incomplete"],
+  ["12-11","QLD1","16:00",330.73,173.97,15.37,"incomplete"],
+  ["12-11","QLD1","17:30",445,223.5,72.5,"incomplete"],
+  ["12-11","QLD1","18:00",986.11,221.85,343.06,"incomplete"],
+  ["12-11","QLD1","18:30",20212.18,194.04,9956.09,"incomplete"],
+  ["12-11","QLD1","19:00",23200,230.81,11450,"incomplete"],
+  ["12-11","QLD1","19:30",22999,250,11349.5,"incomplete"],
+  ["12-11","QLD1","20:00",22999,239.06,11349.5,"incomplete"],
+  ["12-11","QLD1","20:30",20212.18,230.8,9956.09,"incomplete"],
+  ["12-11","QLD1","21:00",20212.18,225.79,9956.09,"incomplete"],
+  ["12-11","QLD1","21:30",20000,224.16,9850,"incomplete"],
+  ["12-11","QLD1","22:00",523.96,230.8,111.98,"incomplete"],
+  ["12-11","QLD1","22:30",328.02,220,14.01,"incomplete"],
+  ["12-11","NSW1","18:00",620.03,195.19,160.01,"incomplete"],
+  ["12-11","NSW1","18:30",17867.84,174.72,8783.92,"incomplete"],
+  ["12-11","NSW1","19:00",23000,205.27,11350,"incomplete"],
+  ["12-11","NSW1","19:30",22762.73,229,11231.36,"incomplete"],
+  ["12-11","NSW1","20:00",23000,224.95,11350,"incomplete"],
+  ["12-11","NSW1","20:30",20781.21,213.19,10240.61,"incomplete"],
+  ["12-11","NSW1","21:00",20111.11,210,9905.56,"incomplete"],
+  ["12-11","NSW1","21:30",19483.85,229,9591.92,"incomplete"],
+  ["12-11","NSW1","22:00",486.4,238.01,93.2,"incomplete"]
+];
+
+// Real 2026-12-06 19:00 NSW1 trajectory (hours from 2026-12-05 12:00 NEM)
+const TRAJ_PD = [
+  ["12-05 12:33",0.55,21440.38],["12-05 13:02",1.05,21256.68],["12-05 13:32",1.55,22087.1],
+  ["12-05 14:02",2.04,23000],["12-05 14:32",2.54,21530.77],["12-05 15:02",3.04,21939.9],
+  ["12-05 15:32",3.54,21938.68],["12-05 16:02",4.04,21797.43],["12-05 16:32",4.54,21824.93],
+  ["12-05 17:02",5.04,21518.63],["12-05 17:32",5.54,21654.69],["12-05 18:02",6.04,21655.82],
+  ["12-05 18:32",6.54,21931.72],["12-05 19:02",7.04,275.24],["12-05 19:32",7.54,266.47],
+  ["12-05 20:02",8.04,511.79],["12-05 20:32",8.54,264.66],["12-05 21:02",9.04,421.76],
+  ["12-05 21:32",9.54,509.57],["12-05 22:02",10.04,506.27],["12-05 22:32",10.54,983.98],
+  ["12-05 23:02",11.04,425.38],["12-05 23:32",11.54,274.24],["12-06 00:02",12.04,429.53],
+  ["12-06 00:32",12.54,959.53],["12-06 01:02",13.04,1008.77],["12-06 01:32",13.54,9998.2],
+  ["12-06 02:01",14.03,1064.79],["12-06 02:32",14.54,1068.49],["12-06 03:01",15.03,646.5],
+  ["12-06 03:32",15.54,517.86],["12-06 04:02",16.04,538.1],["12-06 04:32",16.54,452.28],
+  ["12-06 05:01",17.03,564.12],["12-06 05:31",17.53,465.09],["12-06 06:01",18.03,420],
+  ["12-06 06:31",18.53,284.02],["12-06 07:01",19.03,293.31],["12-06 07:31",19.53,293.32],
+  ["12-06 08:01",20.03,479.19],["12-06 08:31",20.53,300.05],["12-06 09:01",21.03,294.9],
+  ["12-06 09:31",21.53,309.85],["12-06 10:01",22.02,294.9],["12-06 10:31",22.52,224.95],
+  ["12-06 11:01",23.02,210],["12-06 11:31",23.52,210],["12-06 12:01",24.02,200.83],
+  ["12-06 12:32",24.55,190],["12-06 13:02",25.05,207.69],["12-06 13:32",25.54,208.62],
+  ["12-06 14:02",26.05,224.95],["12-06 14:32",26.54,190],["12-06 15:02",27.04,176.51],
+  ["12-06 15:32",27.55,176.47],["12-06 16:02",28.04,200.46],["12-06 16:32",28.54,199.99],
+  ["12-06 17:02",29.04,195.19],["12-06 17:32",29.54,195.19],["12-06 18:02",30.04,186.95],
+  ["12-06 18:32",30.54,195.19]
+];
+const TRAJ_DISP = [
+  ["12-06 18:35",30.58,191.78],["12-06 18:40",30.67,174.72],["12-06 18:45",30.75,195.19],
+  ["12-06 18:50",30.83,156.99],["12-06 18:55",30.92,156.99],["12-06 19:00",31.0,190]
+];
+
+const TIMING = [
+  {reg:"QLD1", del:"12-06 18:30", pd:986, wLead:12.47, bLead:9.74, diff:163.8, ord:"after", mw:40, cap:343},
+  {reg:"QLD1", del:"12-06 19:00", pd:20000, wLead:10.47, bLead:10.24, diff:14.0, ord:"after", mw:40, cap:9850},
+  {reg:"QLD1", del:"12-06 19:30", pd:20000, wLead:10.97, bLead:10.74, diff:14.0, ord:"after", mw:40, cap:9850},
+  {reg:"QLD1", del:"12-06 20:00", pd:986, wLead:12.97, bLead:11.24, diff:103.8, ord:"after", mw:40, cap:343},
+  {reg:"QLD1", del:"12-06 20:30", pd:950, wLead:11.97, bLead:11.74, diff:14.0, ord:"after", mw:10, cap:325},
+  {reg:"QLD1", del:"12-06 21:00", pd:500, wLead:14.97, bLead:12.24, diff:163.8, ord:"after", mw:10, cap:100},
+  {reg:"NSW1", del:"12-06 18:30", pd:1004, wLead:12.47, bLead:10.49, diff:119.2, ord:"after", mw:720, cap:352},
+  {reg:"NSW1", del:"12-06 19:00", pd:21440, wLead:8.98, bLead:10.99, diff:-120.4, ord:"before", mw:520, cap:10570},
+  {reg:"NSW1", del:"12-06 19:30", pd:20928, wLead:10.97, bLead:11.49, diff:-30.7, ord:"before", mw:520, cap:10314},
+  {reg:"NSW1", del:"12-06 20:00", pd:1028, wLead:12.97, bLead:11.99, diff:59.1, ord:"after", mw:520, cap:364},
+  {reg:"NSW1", del:"12-06 20:30", pd:1012, wLead:11.97, bLead:10.76, diff:72.9, ord:"after", mw:400, cap:356},
+  {reg:"NSW1", del:"12-06 21:00", pd:530, wLead:14.47, bLead:12.99, diff:89.1, ord:"after", mw:520, cap:115},
+  {reg:"QLD1", del:"12-07 19:00", pd:676, wLead:15.97, bLead:10.54, diff:325.4, ord:"after", mw:173, cap:188},
+  {reg:"QLD1", del:"12-07 19:30", pd:500, wLead:15.97, bLead:11.04, diff:295.3, ord:"after", mw:153, cap:100},
+  {reg:"QLD1", del:"12-09 19:00", pd:500, wLead:16.46, bLead:9.31, diff:429.3, ord:"after", mw:390, cap:100},
+  {reg:"QLD1", del:"12-09 19:30", pd:950, wLead:16.96, bLead:9.81, diff:429.3, ord:"after", mw:390, cap:325},
+  {reg:"QLD1", del:"12-09 20:00", pd:500, wLead:11.47, bLead:10.31, diff:69.9, ord:"after", mw:390, cap:100},
+  {reg:"QLD1", del:"12-09 20:30", pd:334, wLead:16.46, bLead:10.81, diff:339.5, ord:"after", mw:390, cap:17},
+  {reg:"QLD1", del:"12-09 21:00", pd:329, wLead:20.46, bLead:26.71, diff:-374.9, ord:"before", mw:500, cap:15},
+  {reg:"QLD1", del:"12-09 21:30", pd:333, wLead:18.96, bLead:27.21, diff:-494.9, ord:"before", mw:560, cap:16},
+  {reg:"QLD1", del:"12-09 22:00", pd:338, wLead:19.46, bLead:27.71, diff:-494.9, ord:"before", mw:1073, cap:19},
+  {reg:"QLD1", del:"12-09 22:30", pd:339, wLead:16.46, bLead:13.68, diff:166.9, ord:"after", mw:973, cap:19}
+];
+
+const EVENT_DAYS = [
+  {label:"12-05 QLD1 (1 HH)", cap:73, rel:0, coal:0, gas:0, hydro:0, lowAvail:462, avail:484, dem:18, vre:280, imp:-696},
+  {label:"12-06 NSW1 (6 HH)", cap:22071, rel:533, coal:433, gas:0, hydro:100, lowAvail:-305, avail:-860, dem:-18, vre:-86, imp:-75},
+  {label:"12-06 QLD1 (6 HH)", cap:20811, rel:30, coal:30, gas:0, hydro:0, lowAvail:457, avail:490, dem:-142, vre:346, imp:-163},
+  {label:"12-07 QLD1 (2 HH)", cap:288, rel:163, coal:70, gas:93, hydro:0, lowAvail:-328, avail:-239, dem:-156, vre:21, imp:-104},
+  {label:"12-09 QLD1 (8 HH)", cap:611, rel:583, coal:54, gas:530, hydro:0, lowAvail:873, avail:971, dem:-297, vre:185, imp:-595},
+  {label:"12-10 QLD1 (8 HH)", cap:737, rel:492, coal:65, gas:361, hydro:66, lowAvail:350, avail:25, dem:-47, vre:-269, imp:-111},
+  {label:"12-11 NSW1 (9 HH)", cap:72707, rel:300, coal:10, gas:290, hydro:0, lowAvail:254, avail:-220, dem:141, vre:null, imp:-333},
+  {label:"12-11 QLD1 (12 HH)", cap:74424, rel:396, coal:144, gas:252, hydro:0, lowAvail:483, avail:295, dem:-207, vre:null, imp:-14}
+];
+
+const PORTFOLIOS = {
+  qld: [
+    {name:"Origin (Gas)", code:"3 units", rel:36.2, low:179.2, clr:180.4},
+    {name:"CS Energy (Coal)", code:"9 units", rel:27.6, low:105.1, clr:25.6},
+    {name:"Braemar 2 · B2PS (Gas)", code:"3 units", rel:86.8, low:82.2, clr:6.5},
+    {name:"CleanCo (Gas)", code:"1 unit · Swanbank", rel:77.8, low:73.5, clr:72.6},
+    {name:"Braemar 1 · NEWGEN (Gas)", code:"3 units", rel:37.9, low:37.9, clr:-114.6},
+    {name:"Stanwell (Coal)", code:"9 units", rel:46.0, low:31.5, clr:1.3},
+    {name:"Oakey · ERMPOWER (Gas)", code:"2 units", rel:18.7, low:16.8, clr:-23.6},
+    {name:"EEQGEN (Gas)", code:"1 unit", rel:13.0, low:13.0, clr:13.0},
+    {name:"CleanCo (Hydro) [was CLEANCO]", code:"8 units", rel:14.2, low:-54.6, clr:-190.3}
+  ],
+  nsw: [
+    {name:"Origin (Gas)", code:"4 units", rel:161.5, low:142.0, clr:96.8},
+    {name:"Snowy Hydro (Hydro)", code:"4 units", rel:0, low:113.7, clr:101.2},
+    {name:"Vales Point · DELTA (Coal)", code:"2 units", rel:75.3, low:75.3, clr:44.7},
+    {name:"EnergyAustralia (Coal)", code:"2 units", rel:104.0, low:68.7, clr:-70.9},
+    {name:"Smithfield · SITHE (Gas)", code:"1 unit", rel:12.7, low:10.1, clr:10.1},
+    {name:"Origin (Hydro)", code:"1 unit", rel:40.0, low:8.0, clr:3.7},
+    {name:"EnergyAustralia (Gas)", code:"2 units", rel:0, low:-21.0, clr:-21.0},
+    {name:"Origin (Coal)", code:"4 units", rel:0, low:-105.3, clr:-106.9},
+    {name:"AGL (Coal)", code:"4 units", rel:0, low:-264.0, clr:-264.0}
+  ]
+};
+
+// === TOOLTIP HELPER ===
+const tip = document.getElementById("tooltip");
+function showTip(evt, title, html) {
+  tip.innerHTML = `<strong>${title}</strong>${html}`;
+  tip.style.display = "block";
+  const x = Math.min(window.innerWidth - tip.offsetWidth - 14, evt.clientX + 14);
+  const y = Math.min(window.innerHeight - tip.offsetHeight - 14, evt.clientY + 14);
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+const fmt = (n, d=0) => Number(n).toLocaleString("en-AU", {minimumFractionDigits:d, maximumFractionDigits:d});
+const sgn = (n, d=0) => (n > 0 ? "+" : "") + fmt(n, d);
+
+// Symlog helper: linear below threshold C, log above
+function symlog(v, C = 100) {
+  return Math.sign(v) * Math.log10(1 + Math.abs(v) / C);
+}
+
+// === PROTOTYPE 1: DAILY PRICE + CAP PAYOUT ===
+function renderProto1(mode) {
+  const host = document.getElementById("proto-daily");
+  host.innerHTML = "";
+  const regions = [
+    {id:"QLD1", pdKey:"qldPd", dispKey:"qldDisp", capKey:"qldCap", totalCap:"$96,944/MW"},
+    {id:"NSW1", pdKey:"nswPd", dispKey:"nswDisp", capKey:"nswCap", totalCap:"$94,777/MW"}
+  ];
+  const maxPrice = 3500;
+  const maxCap = 78000;
+  const ticks = mode === "symlog" ? [0, 100, 300, 1000, 3500] : [0, 1630.57, 3261.14];
+
+  for (const r of regions) {
+    const W = 540, H = 290, L = 60, R = 16, T = 20, B1 = 172, T2 = 202, B2 = 262;
+    const mapY = v => {
+      if (mode === "symlog") {
+        const s = symlog(v, 100) / symlog(maxPrice, 100);
+        return B1 - s * (B1 - T);
+      }
+      return B1 - (v / 3300) * (B1 - T);
+    };
+    let svg = `<svg class="viz" viewBox="0 0 ${W} ${H}">`;
+    // Gridlines
+    for (const tk of ticks) {
+      const y = mapY(tk);
+      const is300 = tk === 300;
+      svg += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${is300 ? '#b42318' : '#dde4de'}" stroke-width="${is300 ? 1.4 : 1}" ${is300 ? 'stroke-dasharray="4 3"' : ''}/>`;
+      svg += `<text x="${L-7}" y="${y+3.5}" text-anchor="end" font-size="10" fill="${is300 ? '#b42318' : '#526661'}">$${tk >= 1000 ? fmt(tk, mode==='linear'?2:0) : tk}</text>`;
+    }
+    svg += `<text x="${L}" y="${T2-7}" font-size="9.5" fill="#1d4ed8" font-weight="700">VANISHED $300 CAP PAYOUT ($/MW) · WEEK TOTAL ${r.totalCap}</text>`;
+    svg += `<line x1="${L}" x2="${W-R}" y1="${B2}" y2="${B2}" stroke="#cdd6cf"/>`;
+
+    const step = (W - L - R) / DAILY.length;
+    DAILY.forEach((d, i) => {
+      const cx = L + step * (i + 0.5);
+      const bw = 18;
+      const yPd = mapY(d[r.pdKey]);
+      const yDp = mapY(d[r.dispKey]);
+      const capH = (d[r.capKey] / maxCap) * (B2 - T2);
+      svg += `<rect x="${cx-bw-1}" y="${yPd}" width="${bw}" height="${Math.max(1, B1-yPd)}" rx="2" fill="#176c54" class="p1-bar" data-t="${r.id} · ${d.full}" data-b="First PD Avg: $${fmt(d[r.pdKey],2)}/MWh<br>Dispatch Avg: $${fmt(d[r.dispKey],2)}/MWh<br>Cap Gap: $${fmt(d[r.capKey],2)}/MW"/>`;
+      svg += `<rect x="${cx+1}" y="${yDp}" width="${bw}" height="${Math.max(1, B1-yDp)}" rx="2" fill="#c2410c" class="p1-bar" data-t="${r.id} · ${d.full}" data-b="First PD Avg: $${fmt(d[r.pdKey],2)}/MWh<br>Dispatch Avg: $${fmt(d[r.dispKey],2)}/MWh<br>Cap Gap: $${fmt(d[r.capKey],2)}/MW"/>`;
+      if (mode === "symlog" && d[r.pdKey] > 500) {
+        svg += `<text x="${cx-bw/2}" y="${yPd-5}" text-anchor="middle" font-size="9" fill="#122a27" font-weight="700">$${fmt(d[r.pdKey],0)}</text>`;
+      }
+      if (d[r.capKey] > 0) {
+        svg += `<rect x="${cx-12}" y="${B2-Math.max(2,capH)}" width="24" height="${Math.max(2,capH)}" rx="2" fill="#1d4ed8" opacity="0.85" class="p1-bar" data-t="${r.id} · ${d.full} Cap Gap" data-b="Implied PD Cap: $${fmt(d[r.capKey],2)}/MW<br>Realised Cap: $0.00/MW"/>`;
+        if (d[r.capKey] > 5000) {
+          svg += `<text x="${cx}" y="${B2-capH-4}" text-anchor="middle" font-size="9" fill="#1d4ed8" font-weight="700">$${(d[r.capKey]/1000).toFixed(1)}k</text>`;
+        }
+      }
+      svg += `<text x="${cx}" y="${B2+16}" text-anchor="middle" font-size="10">${d.day}</text>`;
+    });
+    svg += `</svg>`;
+    const box = document.createElement("div");
+    box.className = "card soft";
+    box.style.padding = "0.9rem 1rem";
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.35rem;"><strong>${r.id} Daily Price &amp; Cap Gap</strong><span style="font:600 0.74rem var(--mono);color:var(--muted)">${mode==='symlog'?'Shared Symlog Y-Axis':'Crushed Linear Y-Axis'}</span></div>` + svg;
+    host.appendChild(box);
+  }
+  host.querySelectorAll(".p1-bar").forEach(el => {
+    el.style.cursor = "pointer";
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.t, el.dataset.b));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// === PROTOTYPE 2: EVENING PEAK HEATMAP ===
+function renderProto2(regFilter) {
+  const host = document.getElementById("proto-heatmap");
+  const days = ["12-05","12-06","12-07","12-08","12-09","12-10","12-11"];
+  const slots = ["16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30"];
+  const regs = regFilter === "BOTH" ? ["QLD1", "NSW1"] : [regFilter];
+  const lookup = new Map();
+  for (const s of SPIKES) lookup.set(`${s[1]}|${s[0]}|${s[2]}`, s);
+
+  const colorFor = p => {
+    if (!p) return "#eef2ee";
+    if (p >= 22000) return "#7f1d1d";
+    if (p >= 5000) return "#dc2626";
+    if (p >= 1000) return "#f97316";
+    return "#fde68a";
+  };
+
+  const cellW = 52, cellH = 26, L = 66, T = 28;
+  const W = L + slots.length * (cellW + 3) + 12;
+  const panelH = T + days.length * (cellH + 3) + 14;
+  const H = regs.length * panelH + (regs.length > 1 ? 18 : 0);
+
+  let svg = `<svg class="viz" viewBox="0 0 ${W} ${H}">
+    <defs>
+      <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+      </pattern>
+    </defs>`;
+
+  regs.forEach((reg, ri) => {
+    const oy = ri * (panelH + 18);
+    svg += `<text x="2" y="${oy+16}" font-size="11.5" font-weight="700" fill="#122a27">${reg}</text>`;
+    slots.forEach((sl, si) => {
+      const x = L + si * (cellW + 3);
+      svg += `<text x="${x + cellW/2}" y="${oy+16}" text-anchor="middle" font-size="9.5">${sl}</text>`;
+    });
+    days.forEach((day, di) => {
+      const y = oy + T + di * (cellH + 3);
+      svg += `<text x="${L-8}" y="${y+16}" text-anchor="end" font-size="10">${day}</text>`;
+      slots.forEach((sl, si) => {
+        const x = L + si * (cellW + 3);
+        const rec = lookup.get(`${reg}|${day}|${sl}`);
+        const fill = rec ? colorFor(rec[3]) : "#eef2ee";
+        const txtCol = rec && rec[3] >= 1000 ? "#fff" : "#122a27";
+        const label = rec ? (rec[3] >= 1000 ? `$${(rec[3]/1000).toFixed(rec[3]>=10000?0:1)}k` : `$${Math.round(rec[3])}`) : "";
+        const tipTitle = `${reg} · 2026-${day} ${sl}`;
+        const tipBody = rec
+          ? `First PD: <strong>$${fmt(rec[3],2)}/MWh</strong><br>Realised Max (6×5m): $${fmt(rec[4],2)}/MWh<br>Cap Gap: $${fmt(rec[5],2)}/MW<br>Revision status: ${rec[6]}`
+          : `Quiet half-hour (First PD &le; $300/MWh)`;
+        svg += `<g class="hm-cell" data-t="${tipTitle}" data-b="${tipBody}" style="cursor:pointer">`;
+        svg += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="4" fill="${fill}" stroke="${rec ? 'rgba(0,0,0,0.12)' : '#e2e8e3'}"/>`;
+        if (rec && rec[6] === "incomplete") {
+          svg += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="4" fill="url(#hatch)"/>`;
+        }
+        if (label) svg += `<text x="${x+cellW/2}" y="${y+16.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${txtCol}">${label}</text>`;
+        svg += `</g>`;
+      });
+    });
+  });
+  svg += `</svg>`;
+  host.innerHTML = svg;
+  host.querySelectorAll(".hm-cell").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.t, el.dataset.b));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// === PROTOTYPE 3: DEC 6 19:00 NSW1 TRAJECTORY ===
+function renderProto3(mode) {
+  const host = document.getElementById("proto-traj");
+  const W = 980, H = 310, L = 66, R = 24, T = 26, B = 268;
+  const maxHr = 31.2;
+  const maxP = 23500;
+  const x = h => L + (h / maxHr) * (W - L - R);
+  const y = p => {
+    if (mode === "symlog") {
+      const s = symlog(p, 100) / symlog(maxP, 100);
+      return B - s * (B - T);
+    }
+    return B - (p / maxP) * (B - T);
+  };
+  const ticks = mode === "symlog" ? [0, 100, 300, 1000, 5000, 23200] : [0, 11600, 23200];
+
+  let svg = `<svg class="viz" viewBox="0 0 ${W} ${H}">`;
+  for (const tk of ticks) {
+    const yy = y(tk);
+    const is300 = tk === 300;
+    svg += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${is300 ? '#dc2626' : '#e2e8e3'}" stroke-width="${is300 ? 1.6 : 1}" ${is300 ? 'stroke-dasharray="5 4"' : ''}/>`;
+    svg += `<text x="${L-8}" y="${yy+3.5}" text-anchor="end" font-size="10" fill="${is300 ? '#dc2626' : '#526661'}">$${fmt(tk)}</text>`;
+  }
+
+  // X-axis ticks every 4h
+  const xLabels = [[0,"5 Dec 12:00"],[6,"5 Dec 18:00"],[12,"6 Dec 00:00"],[18,"6 Dec 06:00"],[24,"6 Dec 12:00"],[30,"6 Dec 18:00"]];
+  for (const [hr, lbl] of xLabels) {
+    const xx = x(hr);
+    svg += `<line x1="${xx}" x2="${xx}" y1="${T}" y2="${B}" stroke="#edf1ee"/>`;
+    svg += `<text x="${xx}" y="${B+18}" text-anchor="middle" font-size="10">${lbl}</text>`;
+  }
+
+  if (mode === "symlog") {
+    // Event markers: Bid crossing 12-06 08:00:52 (hr 20.01), Durable washout 12-06 10:01:18 (hr 22.02)
+    const xb = x(20.01), xw = x(22.02);
+    svg += `<line x1="${xb}" x2="${xb}" y1="${T}" y2="${B}" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    svg += `<text x="${xb-5}" y="${T+12}" text-anchor="end" font-size="9.5" font-weight="700" fill="#1d4ed8">08:00 Bid Crossing (520 MW)</text>`;
+    svg += `<line x1="${xw}" x2="${xw}" y1="${T}" y2="${B}" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    svg += `<text x="${xw+5}" y="${T+26}" text-anchor="start" font-size="9.5" font-weight="700" fill="#6d28d9">10:01 Durable Washout</text>`;
+
+    // Annotations for dramatic swings
+    svg += `<text x="${x(7.04)+6}" y="${y(275)+14}" font-size="9" fill="#176c54" font-weight="700">19:02 crash → $275</text>`;
+    svg += `<text x="${x(13.54)+7}" y="${y(9998)+3}" font-size="9" fill="#b45309" font-weight="700">01:32 rebound $9,998</text>`;
+
+    // Connected step/line path for PD
+    const pts = TRAJ_PD.map(d => `${x(d[1]).toFixed(1)},${y(d[2]).toFixed(1)}`).join(" ");
+    svg += `<polyline fill="none" stroke="#176c54" stroke-width="2.2" points="${pts}"/>`;
+  } else {
+    svg += `<text x="${L+12}" y="${B-14}" font-size="10.5" font-weight="700" fill="#b42318">Notice: On a linear $23k scale, $300 strike, $275 crash, $1,068 rebound, and $190 dispatch are ALL smashed flat on the floor!</text>`;
+  }
+
+  for (const d of TRAJ_PD) {
+    svg += `<circle cx="${x(d[1])}" cy="${y(d[2])}" r="${mode==='symlog'?3.3:3.1}" fill="#176c54" class="t-pt" data-t="PD Issue · ${d[0]}" data-b="Forecast Price: <strong>$${fmt(d[2],2)}/MWh</strong><br>Target: NSW1 2026-12-06 19:00"/>`;
+  }
+  for (const d of TRAJ_DISP) {
+    svg += `<circle cx="${x(d[1])}" cy="${y(d[2])}" r="4.2" fill="#b42318" stroke="#fff" stroke-width="1" class="t-pt" data-t="Realised 5-min Dispatch · ${d[0]}" data-b="Actual Price: <strong>$${fmt(d[2],2)}/MWh</strong>"/>`;
+  }
+  svg += `</svg>`;
+  host.innerHTML = svg;
+  host.querySelectorAll(".t-pt").forEach(el => {
+    el.style.cursor = "pointer";
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.t, el.dataset.b));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// === PROTOTYPE 4: TIMING DUMBBELL ===
+function renderProto4(sortBy) {
+  const host = document.getElementById("proto-timing");
+  const rows = [...TIMING];
+  if (sortBy === "delta") rows.sort((a,b) => a.diff - b.diff);
+  const W = 960, rowH = 24, L = 165, R = 175, T = 26, H = T + rows.length * rowH + 26;
+  const maxLead = 29; // hours before delivery
+  const x = hr => L + ((maxLead - hr) / maxLead) * (W - L - R);
+
+  let svg = `<svg class="viz" viewBox="0 0 ${W} ${H}">`;
+  for (const hr of [28, 24, 20, 16, 12, 8, 4, 0]) {
+    const xx = x(hr);
+    svg += `<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-22}" stroke="${hr===0?'#122a27':'#e4eae5'}" stroke-width="${hr===0?1.5:1}"/>`;
+    svg += `<text x="${xx}" y="${H-6}" text-anchor="middle" font-size="10">-${hr}h</text>`;
+  }
+  svg += `<text x="${x(14)}" y="13" text-anchor="middle" font-size="10" fill="#526661" font-weight="700">HOURS BEFORE DELIVERY (LEFT = EARLIER · RIGHT = DELIVERY TIME 0h)</text>`;
+
+  rows.forEach((r, i) => {
+    const cy = T + i * rowH + rowH / 2;
+    const xw = x(r.wLead), xb = x(r.bLead);
+    const col = r.ord === "before" ? "#176c54" : "#c2410c";
+    const bg = i % 2 === 0 ? "rgba(0,0,0,0.018)" : "transparent";
+    const diffTxt = r.diff < 0 ? `${Math.abs(Math.round(r.diff))}m BEFORE` : `+${Math.round(r.diff)}m AFTER`;
+    const tipBody = `First PD: $${fmt(r.pd)}/MWh (Cap gap $${fmt(r.cap)}/MW)<br>Durable washout: -${r.wLead.toFixed(1)}h before delivery<br>First bid crossing: -${r.bLead.toFixed(1)}h (${diffTxt})<br>Released volume: <strong>${fmt(r.mw)} MW</strong>`;
+
+    svg += `<g class="tm-row" data-t="${r.reg} · ${r.del}" data-b="${tipBody}" style="cursor:pointer">`;
+    svg += `<rect x="0" y="${cy-rowH/2}" width="${W}" height="${rowH}" fill="${bg}"/>`;
+    svg += `<text x="${L-10}" y="${cy+3.5}" text-anchor="end" font-size="10" fill="#122a27" font-weight="${r.pd>=10000?'700':'400'}">${r.reg} ${r.del}${r.pd>=10000?' ★':''}</text>`;
+    svg += `<line x1="${xw}" x2="${xb}" y1="${cy}" y2="${cy}" stroke="${col}" stroke-width="2.5" opacity="0.75"/>`;
+    svg += `<circle cx="${xw}" cy="${cy}" r="4.5" fill="#122a27"/>`;
+    svg += `<polygon points="${xb},${cy-5.2} ${xb+5.2},${cy} ${xb},${cy+5.2} ${xb-5.2},${cy}" fill="${col}"/>`;
+    svg += `<text x="${W-R+10}" y="${cy+3.5}" font-size="9.5" font-weight="700" fill="${col}">${diffTxt}</text>`;
+    svg += `<text x="${W-8}" y="${cy+3.5}" text-anchor="end" font-size="9.5" fill="#526661">${fmt(r.mw)} MW</text>`;
+    svg += `</g>`;
+  });
+  svg += `</svg>`;
+  host.innerHTML = svg;
+  host.querySelectorAll(".tm-row").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.t, el.dataset.b));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// === PROTOTYPE 5: DRIVERS & PORTFOLIOS ===
+function renderProto5(tab) {
+  const host = document.getElementById("proto-drivers");
+  if (tab === "drivers") {
+    const W = 960, rowH = 44, L = 155, R = 20, T = 36, H = T + EVENT_DAYS.length * rowH + 26;
+    const mid = L + (W - L - R) * 0.48;
+    const maxMW = 1050;
+    const scale = ((W - L - R) * 0.46) / maxMW;
+    const sx = v => mid + v * scale;
+
+    let svg = `<div class="legend-row">
+      <span class="legend-item"><span class="swatch" style="background:#176c54"></span>Net Low-Priced Supply Δ (&lt;$300 Avail)</span>
+      <span class="legend-item"><span class="swatch" style="background:#0ea5e9"></span>Repriced &gt;$300→&lt;$300 (Coal+Gas+Hydro)</span>
+      <span class="legend-item"><span class="swatch" style="background:#7c3aed"></span>Demand + VRE + Import Net Relief (where complete)</span>
+      <span class="legend-item" style="color:#b42318">Left of 0 = Tightening / Reduction · Right of 0 = Easing / Added Supply</span>
+    </div>`;
+    svg += `<svg class="viz" viewBox="0 0 ${W} ${H}">`;
+    for (const tk of [-800, -400, 0, 400, 800]) {
+      const xx = sx(tk);
+      svg += `<line x1="${xx}" x2="${xx}" y1="${T-8}" y2="${H-20}" stroke="${tk===0?'#122a27':'#e4eae5'}" stroke-width="${tk===0?1.6:1}"/>`;
+      svg += `<text x="${xx}" y="${H-5}" text-anchor="middle" font-size="10">${sgn(tk)} MW</text>`;
+    }
+    svg += `<text x="${mid}" y="15" text-anchor="middle" font-size="10" font-weight="700" fill="#526661">MEAN MW PER SPIKE HALF-HOUR (FIRST PD → DISPATCH INTERVAL 6)</text>`;
+
+    EVENT_DAYS.forEach((d, i) => {
+      const y0 = T + i * rowH;
+      const fundSum = (d.dem ?? 0) + (d.vre ?? 0) + (d.imp ?? 0);
+      const fundNote = d.vre === null ? `Dem ${sgn(d.dem)}, Imp ${sgn(d.imp)} (VRE unavail)` : `Dem ${sgn(d.dem)}, VRE ${sgn(d.vre)}, Imp ${sgn(d.imp)}`;
+      const tipB = `Cap Gap: $${fmt(d.cap)}/MW<br>Repriced &gt;$300→&lt;$300: <strong>+${fmt(d.rel)} MW</strong> (Coal ${d.coal}, Gas ${d.gas}, Hydro ${d.hydro})<br>Availability Δ: ${sgn(d.avail)} MW → Net &lt;$300 Avail Δ: <strong>${sgn(d.lowAvail)} MW</strong><br>Fundamentals: ${fundNote}`;
+
+      svg += `<g class="dr-row" data-t="${d.label}" data-b="${tipB}" style="cursor:pointer">`;
+      svg += `<rect x="0" y="${y0}" width="${W}" height="${rowH-4}" fill="${i%2===0?'rgba(0,0,0,0.018)':'transparent'}"/>`;
+      svg += `<text x="${L-8}" y="${y0+17}" text-anchor="end" font-size="10.5" font-weight="700" fill="#122a27">${d.label}</text>`;
+      svg += `<text x="${L-8}" y="${y0+31}" text-anchor="end" font-size="9" fill="#526661">Cap $${fmt(d.cap)}/MW</text>`;
+
+      // Bar 1: Net <$300 Avail Δ
+      const x1 = Math.min(mid, sx(d.lowAvail)), w1 = Math.abs(sx(d.lowAvail) - mid);
+      svg += `<rect x="${x1}" y="${y0+4}" width="${Math.max(2,w1)}" height="10" rx="2" fill="${d.lowAvail>=0?'#176c54':'#b42318'}"/>`;
+      svg += `<text x="${d.lowAvail>=0 ? x1+w1+5 : x1-5}" y="${y0+12.5}" text-anchor="${d.lowAvail>=0?'start':'end'}" font-size="9" font-weight="700" fill="${d.lowAvail>=0?'#176c54':'#b42318'}">${sgn(d.lowAvail)}</text>`;
+
+      // Bar 2: Repriced MW
+      const w2 = Math.abs(sx(d.rel) - mid);
+      svg += `<rect x="${mid}" y="${y0+16}" width="${Math.max(1,w2)}" height="9" rx="2" fill="#0ea5e9"/>`;
+      if (d.rel > 0) svg += `<text x="${mid+w2+5}" y="${y0+23.5}" font-size="8.8" fill="#0369a1">+${d.rel} repriced</text>`;
+
+      // Bar 3: Fundamentals net relief
+      const xf = Math.min(mid, sx(fundSum)), wf = Math.abs(sx(fundSum) - mid);
+      svg += `<rect x="${xf}" y="${y0+27}" width="${Math.max(2,wf)}" height="8" rx="2" fill="#7c3aed" opacity="${d.vre===null?0.45:0.8}"/>`;
+      svg += `<text x="${fundSum>=0 ? xf+wf+5 : xf-5}" y="${y0+34}" text-anchor="${fundSum>=0?'start':'end'}" font-size="8.5" fill="#6d28d9">${sgn(fundSum)}${d.vre===null?' (no VRE)':''}</text>`;
+      svg += `</g>`;
+    });
+    svg += `</svg>`;
+    host.innerHTML = svg;
+    host.querySelectorAll(".dr-row").forEach(el => {
+      el.addEventListener("mousemove", e => showTip(e, el.dataset.t, el.dataset.b));
+      el.addEventListener("mouseleave", hideTip);
+    });
+  } else {
+    const list = PORTFOLIOS[tab];
+    const W = 960, rowH = 34, L = 250, R = 24, T = 34, H = T + list.length * rowH + 24;
+    const mid = L + (W - L - R) * 0.47;
+    const maxV = 290;
+    const scale = ((W - L - R) * 0.45) / maxV;
+    const sx = v => mid + v * scale;
+
+    let svg = `<div class="legend-row">
+      <span class="legend-item"><span class="swatch" style="background:#176c54"></span>Available &lt;$300 Δ (Mean MW/spike)</span>
+      <span class="legend-item"><span class="swatch" style="background:#0ea5e9"></span>Repriced &gt;$300→&lt;$300 (Mean MW/spike)</span>
+      <span class="legend-item"><span class="swatch" style="background:#64748b"></span>Cleared Dispatch Target Δ (Mean MW/spike)</span>
+    </div>`;
+    svg += `<svg class="viz" viewBox="0 0 ${W} ${H}">`;
+    for (const tk of [-250, -150, -50, 0, 50, 150, 250]) {
+      const xx = sx(tk);
+      svg += `<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-20}" stroke="${tk===0?'#122a27':'#e4eae5'}" stroke-width="${tk===0?1.5:1}"/>`;
+      svg += `<text x="${xx}" y="${H-5}" text-anchor="middle" font-size="10">${sgn(tk)} MW</text>`;
+    }
+    svg += `<text x="${mid}" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#526661">${tab.toUpperCase()} PORTFOLIOS · MEAN MW PER FIRST-RUN SPIKE DELIVERY (REPLACES 3 REDUNDANT TABLES)</text>`;
+
+    list.forEach((p, i) => {
+      const y0 = T + i * rowH;
+      const tipB = `${p.code}<br>Repriced &gt;$300→&lt;$300: <strong>+${fmt(p.rel,1)} MW</strong><br>Available &lt;$300 Δ: <strong>${sgn(p.low,1)} MW</strong><br>Cleared Target Δ: ${sgn(p.clr,1)} MW`;
+      svg += `<g class="pf-row" data-t="${p.name}" data-b="${tipB}" style="cursor:pointer">`;
+      svg += `<rect x="0" y="${y0}" width="${W}" height="${rowH-3}" fill="${i%2===0?'rgba(0,0,0,0.018)':'transparent'}"/>`;
+      svg += `<text x="${L-10}" y="${y0+15}" text-anchor="end" font-size="10.5" font-weight="700" fill="#122a27">${p.name}</text>`;
+      svg += `<text x="${L-10}" y="${y0+27}" text-anchor="end" font-size="8.8" fill="#526661">${p.code}</text>`;
+
+      const xl = Math.min(mid, sx(p.low)), wl = Math.abs(sx(p.low) - mid);
+      svg += `<rect x="${xl}" y="${y0+4}" width="${Math.max(1.5,wl)}" height="9" rx="2" fill="${p.low>=0?'#176c54':'#b42318'}"/>`;
+      svg += `<text x="${p.low>=0 ? xl+wl+5 : xl-5}" y="${y0+12}" text-anchor="${p.low>=0?'start':'end'}" font-size="9" font-weight="700" fill="${p.low>=0?'#176c54':'#b42318'}">${sgn(p.low,1)}</text>`;
+
+      const wr = Math.abs(sx(p.rel) - mid);
+      if (p.rel > 0) svg += `<rect x="${mid}" y="${y0+14.5}" width="${Math.max(1.5,wr)}" height="7" rx="2" fill="#0ea5e9"/>`;
+
+      const xc = Math.min(mid, sx(p.clr)), wc = Math.abs(sx(p.clr) - mid);
+      svg += `<rect x="${xc}" y="${y0+23}" width="${Math.max(1.5,wc)}" height="6" rx="2" fill="#64748b" opacity="0.75"/>`;
+      svg += `</g>`;
+    });
+    svg += `</svg>`;
+    host.innerHTML = svg;
+    host.querySelectorAll(".pf-row").forEach(el => {
+      el.addEventListener("mousemove", e => showTip(e, el.dataset.t, el.dataset.b));
+      el.addEventListener("mouseleave", hideTip);
+    });
+  }
+}
+
+// === WIRE UP SEGMENTED CONTROLS ===
+function bindSeg(id, cb) {
+  const wrap = document.getElementById(id);
+  wrap.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      wrap.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      cb(btn.dataset.mode || btn.dataset.reg || btn.dataset.sort || btn.dataset.tab || btn.dataset.view);
+    });
+  });
+}
+
+bindSeg("p1-scale", renderProto1);
+bindSeg("p2-region", renderProto2);
+bindSeg("p3-scale", renderProto3);
+bindSeg("p4-sort", renderProto4);
+bindSeg("p5-tab", renderProto5);
+
+renderProto1("symlog");
+renderProto2("BOTH");
+renderProto3("symlog");
+renderProto4("chrono");
+renderProto5("drivers");
+
+// === PROTOTYPE 6 DATA (REAL SPIKE-PERIOD STACKS FROM movements.csv) ===
+const FLEET_STACKS = {
+  QLD1: [
+    {tech:"Gas", u:17, bAv:1699, aAv:1982, bLow:529, aLow:941, bOffLow:973, aOffLow:1252, bOffHi:916, aOffHi:778, bOffCap:1291, aOffCap:1149, rel:279, bT:743, aT:886, role:"ease", roleTxt:"Major Contributor · Repriced + Added Avail"},
+    {tech:"Coal", u:22, bAv:5811, aAv:5924, bLow:5536, aLow:5670, bOffLow:8003, aOffLow:8074, bOffHi:924, aOffHi:870, bOffCap:1342, aOffCap:1325, rel:81, bT:5519, aT:5541, role:"ease", roleTxt:"Contributor · +113 MW Avail, +81 MW Repriced"},
+    {tech:"Hydro", u:8, bAv:685, aAv:679, bLow:649, aLow:594, bOffLow:676, aOffLow:619, bOffHi:48, aOffHi:100, bOffCap:0, aOffCap:6, rel:14, bT:604, aT:414, role:"tight", roleTxt:"Tightened · Shifted 55 MW Above $300"},
+    {tech:"Liquid", u:3, bAv:388, aAv:388, bLow:0, aLow:0, bOffLow:0, aOffLow:0, bOffHi:0, aOffHi:0, bOffCap:443, aOffCap:443, rel:0, bT:1, aT:0, role:"mix", roleTxt:"Static · 100% Parked Near Cap"}
+  ],
+  NSW1: [
+    {tech:"Gas", u:13, bAv:1183, aAv:1137, bLow:21, aLow:152, bOffLow:501, aOffLow:654, bOffHi:1442, aOffHi:1281, bOffCap:1148, aOffCap:1156, rel:174, bT:66, aT:152, role:"ease", roleTxt:"Major Contributor · 7× Cheap Supply (+131 MW)"},
+    {tech:"Hydro", u:6, bAv:2487, aAv:2450, bLow:1751, aLow:1875, bOffLow:1904, aOffLow:2058, bOffHi:220, aOffHi:240, bOffCap:2688, aOffCap:2648, rel:40, bT:994, aT:1101, role:"ease", roleTxt:"Contributor · +124 MW <$300, +107 MW Cleared"},
+    {tech:"Coal", u:12, bAv:6575, aAv:6183, bLow:6227, aLow:6002, bOffLow:7778, aOffLow:7958, bOffHi:60, aOffHi:60, bOffCap:697, aOffCap:517, rel:179, bT:6251, aT:5854, role:"mix", roleTxt:"Mixed · +179 MW Repriced, but -393 MW Avail Loss"},
+    {tech:"Liquid", u:1, bAv:20, aAv:20, bLow:0, aLow:0, bOffLow:0, aOffLow:0, bOffHi:21, aOffHi:0, bOffCap:28, aOffCap:28, rel:0, bT:17, aT:0, role:"mix", roleTxt:"Static · 0 MW Offered <$300"}
+  ]
+};
+
+const GAS_DAYS = {
+  QLD1: [
+    {lbl:"All 37 Spikes", bLow:529, aLow:941, rel:279, bT:743, aT:886},
+    {lbl:"6 Dec (6 HH)", bLow:317, aLow:719, rel:0, bT:567, aT:609},
+    {lbl:"11 Dec (12 HH)", bLow:546, aLow:914, rel:252, bT:984, aT:905}
+  ],
+  NSW1: [
+    {lbl:"All 15 Spikes", bLow:21, aLow:152, rel:174, bT:66, aT:152},
+    {lbl:"6 Dec (6 HH)", bLow:0, aLow:0, rel:0, bT:7, aT:0},
+    {lbl:"11 Dec (9 HH)", bLow:35, aLow:254, rel:290, bT:106, aT:254}
+  ]
+};
+
+const BESS_SUMMARY = {
+  QLD1: {units:16, aAv:2370, aLow:1551, aHi:819, aCap:514, bT:569.7, aT:798.9, dT:229.2, d6dT:141, d11dT:55, loadAv:2322, loadT:5.8},
+  NSW1: {units:18, aAv:2962, aLow:2255, aHi:707, aCap:143, bT:933.5, aT:1478.6, dT:545.1, d6dT:394, d11dT:646, loadAv:2726, loadT:2.0}
+};
+
+const BESS_UNITS = {
+  QLD1: [
+    {duid:"SNB02", name:"Supernode BESS 2", part:"SNODE1", aAv:258.4, aLow:223.8, aHi:34.6, bT:50.5, aT:149.3, dT:98.8},
+    {duid:"BRNDBES1", name:"Brendale BESS", part:"BRNDBESS", aAv:179.6, aLow:170.7, aHi:8.9, bT:0.6, aT:71.1, dT:70.5},
+    {duid:"ULPBESS1", name:"Ulinda Park BESS", part:"ULPBESS1", aAv:141.2, aLow:133.6, aHi:7.6, bT:0.5, aT:61.9, dT:61.4},
+    {duid:"BRDDBES1", name:"Broadsound BESS", part:"BBPEM", aAv:154.7, aLow:126.0, aHi:28.7, bT:29.2, aT:66.7, dT:37.6},
+    {duid:"GREENB1", name:"Greenbank BESS", part:"CSENERGY", aAv:189.9, aLow:109.3, aHi:80.6, bT:22.6, aT:56.1, dT:33.5},
+    {duid:"SNB01", name:"Supernode BESS 1", part:"SNODE1", aAv:260.0, aLow:210.8, aHi:49.2, bT:48.3, aT:74.3, dT:26.0},
+    {duid:"CHBESS1", name:"Chinchilla BESS", part:"CSENERGY", aAv:93.8, aLow:36.3, aHi:57.5, bT:2.7, aT:21.2, dT:18.5},
+    {duid:"TARBESS1", name:"Tarong BESS", part:"STANWELL", aAv:289.7, aLow:78.6, aHi:211.1, bT:67.8, aT:75.9, dT:8.2},
+    {duid:"WDBESS2", name:"Western Downs BESS 2", part:"WDOWBESS", aAv:250.3, aLow:90.6, aHi:159.7, bT:47.6, aT:47.6, dT:0.0},
+    {duid:"WDBESS1", name:"Western Downs BESS 1", part:"WDOWBESS", aAv:219.4, aLow:130.4, aHi:89.0, bT:121.2, aT:80.8, dT:-40.4},
+    {duid:"SWANBBF1", name:"Swanbank BESS", part:"CLEANCO", aAv:165.1, aLow:163.3, aHi:1.8, bT:158.7, aT:53.0, dT:-105.8}
+  ],
+  NSW1: [
+    {duid:"ORABESS1", name:"Orana BESS", part:"ORANBESS", aAv:415.0, aLow:389.0, aHi:26.0, bT:1.7, aT:371.4, dT:369.7},
+    {duid:"WTAHB1", name:"Waratah Super Battery", part:"WTAHBESS", aAv:850.0, aLow:596.7, aHi:253.3, bT:3.5, aT:339.6, dT:336.1},
+    {duid:"ERB01", name:"Eraring BESS 1", part:"OEBESS", aAv:460.0, aLow:425.6, aHi:34.4, bT:230.4, aT:304.4, dT:74.0},
+    {duid:"LIMBESS1", name:"Limondale BESS", part:"LIMBESS", aAv:50.0, aLow:50.0, aHi:0.0, bT:26.7, aT:49.5, dT:22.8},
+    {duid:"CAPBES1", name:"Capital BESS", part:"CAPBESS", aAv:100.0, aLow:35.3, aHi:64.7, bT:10.7, aT:31.2, dT:20.5},
+    {duid:"WILLBES1", name:"Williamsdale BESS", part:"WILLBESS", aAv:214.3, aLow:212.2, aHi:2.1, bT:94.9, aT:89.9, dT:-5.0},
+    {duid:"SMTHBES1", name:"Smithfield BESS", part:"SMTHBESS", aAv:65.0, aLow:57.9, aHi:7.1, bT:30.3, aT:20.5, dT:-9.8},
+    {duid:"RIVNB2", name:"Riverina BESS 2", part:"DPNTBESS", aAv:13.0, aLow:13.0, aHi:0.0, bT:65.0, aT:13.0, dT:-52.0},
+    {duid:"NESBESS1", name:"New England BESS 1", part:"NESBESS", aAv:100.0, aLow:56.0, aHi:44.0, bT:86.7, aT:26.8, dT:-59.9},
+    {duid:"NESBESS2", name:"New England BESS 2", part:"NESBESS", aAv:100.0, aLow:56.0, aHi:44.0, bT:86.7, aT:26.8, dT:-59.9},
+    {duid:"LDBESS1", name:"Liddell BESS", part:"AGLLBESS", aAv:465.1, aLow:263.3, aHi:201.8, bT:238.4, aT:150.4, dT:-88.0}
+  ]
+};
+
+const PORT_STACKS = {
+  QLD1: [
+    {name:"Origin", tech:"Gas", u:3, bLow:336.8, aLow:516.0, bHi:44.4, aHi:37.2, dAv:171.9, rel:36.2, bT:336.5, aT:516.8, role:"ease", roleTxt:"Helped · Added Avail (+172) + Repriced"},
+    {name:"CS Energy", tech:"Coal", u:9, bLow:1803.2, aLow:1908.4, bHi:87.8, aHi:84.3, dAv:101.6, rel:27.6, bT:1783.9, aT:1809.5, role:"ease", roleTxt:"Helped · Added Avail (+102) + Repriced"},
+    {name:"Braemar 2 (B2PS)", tech:"Gas", u:3, bLow:0.0, aLow:82.2, bHi:472.4, aHi:382.0, dAv:-8.2, rel:86.8, bT:77.4, aT:83.9, role:"ease", roleTxt:"Helped · Pure Repricing (+87 MW)"},
+    {name:"CleanCo (Swanbank)", tech:"Gas", u:1, bLow:91.4, aLow:164.9, bHi:0.0, aHi:0.0, dAv:73.5, rel:77.8, bT:91.4, aT:163.9, role:"ease", roleTxt:"Helped · Repriced + Added (+74 MW)"},
+    {name:"Braemar 1 (NEWGEN)", tech:"Gas", u:3, bLow:101.1, aLow:139.0, bHi:415.1, aHi:376.9, dAv:-0.2, rel:37.9, bT:209.0, aT:94.4, role:"ease", roleTxt:"Helped · Repriced (+38 MW, less disp)"},
+    {name:"Stanwell", tech:"Coal", u:9, bLow:2494.7, aLow:2526.2, bHi:152.7, aHi:138.1, dAv:16.9, rel:45.9, bT:2496.0, aT:2497.3, role:"ease", roleTxt:"Helped · Modest Repricing (+46 MW)"},
+    {name:"Oakey (ERMPOWER)", tech:"Gas", u:2, bLow:0.0, aLow:16.8, bHi:237.5, aHi:245.7, dAv:25.0, rel:18.7, bT:28.4, aT:4.9, role:"ease", roleTxt:"Helped · Small Repricing (+19 MW)"},
+    {name:"EEQGEN + QGCSALE1", tech:"Gas", u:2, bLow:0.0, aLow:21.9, bHi:0.0, aHi:0.0, dAv:21.9, rel:21.9, bT:0.0, aT:21.9, role:"ease", roleTxt:"Helped · Added Cheap Gas (+22 MW)"},
+    {name:"CleanCo [CLEANCO]", tech:"Hydro", u:8, bLow:648.7, aLow:594.1, bHi:36.4, aHi:85.0, dAv:-6.0, rel:14.2, bT:604.1, aT:413.8, role:"tight", roleTxt:"Tightened · Shifted -55 MW Above $300"}
+  ],
+  NSW1: [
+    {name:"Origin", tech:"Gas", u:4, bLow:0.0, aLow:142.0, bHi:349.5, aHi:153.3, dAv:-54.3, rel:161.5, bT:45.2, aT:142.0, role:"ease", roleTxt:"Helped · Major Repricing (+162 MW)"},
+    {name:"Snowy Hydro", tech:"Hydro", u:4, bLow:1705.1, aLow:1818.7, bHi:648.2, aHi:548.2, dAv:13.7, rel:0.0, bT:948.1, aT:1049.3, role:"ease", roleTxt:"Helped · +114 MW <$300, +101 MW Clr"},
+    {name:"Vales Point (DELTA)", tech:"Coal", u:2, bLow:1064.0, aLow:1139.3, bHi:256.0, aHi:180.7, dAv:0.0, rel:75.3, bT:1088.0, aT:1132.7, role:"ease", roleTxt:"Helped · Pure Repricing (+75 MW)"},
+    {name:"EnergyAustralia", tech:"Coal", u:2, bLow:1356.0, aLow:1424.7, bHi:92.0, aHi:0.0, dAv:-23.3, rel:104.0, bT:1356.0, aT:1285.1, role:"ease", roleTxt:"Helped · Repriced +104 MW (0 >$300 left)"},
+    {name:"Smithfield (SITHE)", tech:"Gas", u:1, bLow:0.0, aLow:10.1, bHi:0.0, aHi:0.0, dAv:10.1, rel:12.7, bT:0.0, aT:10.1, role:"ease", roleTxt:"Helped · Small Cheap Gas (+10 MW)"},
+    {name:"Origin", tech:"Hydro", u:1, bLow:24.0, aLow:32.0, bHi:88.0, aHi:26.7, dAv:-53.3, rel:40.0, bT:24.0, aT:27.7, role:"mix", roleTxt:"Mixed · +40 MW Repriced, -53 MW Avail"},
+    {name:"EnergyAustralia", tech:"Gas", u:2, bLow:21.0, aLow:0.0, bHi:294.0, aHi:315.0, dAv:0.0, rel:0.0, bT:21.0, aT:0.0, role:"tight", roleTxt:"Tightened · Moved 21 MW Above $300"},
+    {name:"Origin", tech:"Coal", u:4, bLow:2173.3, aLow:2068.0, bHi:0.0, aHi:0.0, dAv:-105.3, rel:0.0, bT:2173.3, aT:2066.4, role:"tight", roleTxt:"Tightened · -105 MW Availability Drop"},
+    {name:"AGL", tech:"Coal", u:4, bLow:1634.0, aLow:1370.0, bHi:0.0, aHi:0.0, dAv:-264.0, rel:0.0, bT:1634.0, aT:1370.0, role:"tight", roleTxt:"Tightened · -264 MW Availability Drop"}
+  ]
+};
+
+let p6State = {view:"gas", reg:"QLD1"};
+
+function renderProto6() {
+  const host = document.getElementById("proto-stacks");
+  const {view, reg} = p6State;
+  const hh = reg === "QLD1" ? 37 : 15;
+  document.getElementById("p6-meta").textContent = view === "bess"
+    ? `${reg} · ${BESS_SUMMARY[reg].units} BESS units across ${hh} spike HHs · Interval-6 Stacks + PD→Dispatch Cleared Surge`
+    : `${reg} · Mean MW per first-run spike HH (n=${hh}) · First PD → Dispatch Interval 6`;
+
+  if (view === "gas") {
+    const rows = FLEET_STACKS[reg];
+    const gas = rows[0];
+    const gDays = GAS_DAYS[reg];
+    const maxAvail = Math.max(...rows.map(r => Math.max(r.bAv, r.aAv)));
+    const W = 960, rowH = 68, L = 128, R = 250, T = 26, H = T + rows.length * rowH + 24;
+    const plotW = W - L - R;
+    const sx = mw => (mw / maxAvail) * plotW;
+
+    let html = `<div class="mini-kpi-row">
+      <div class="mini-kpi"><div class="mk-l">${reg} Gas Cheap (&lt;$300) Avail</div><div class="mk-v">${fmt(gas.bLow)} → ${fmt(gas.aLow)} MW <span class="pos">(${sgn(gas.aLow-gas.bLow)})</span></div><div class="mk-s">${gas.u} matched gas units · ${reg==='QLD1'?'+78% jump':'7× jump'} in &lt;$300 capacity</div></div>
+      <div class="mini-kpi"><div class="mk-l">${reg} Gas Repriced &gt;$300→&lt;$300</div><div class="mk-v pos">+${fmt(gas.rel)} MW</div><div class="mk-s">Total availability Δ: ${sgn(gas.aAv-gas.bAv)} MW (${fmt(gas.bAv)}→${fmt(gas.aAv)} MW)</div></div>
+      <div class="mini-kpi"><div class="mk-l">${reg} Gas Cleared Dispatch</div><div class="mk-v">${fmt(gas.bT)} → ${fmt(gas.aT)} MW <span class="pos">(${sgn(gas.aT-gas.bT)})</span></div><div class="mk-s">6 Dec: ${sgn(gDays[1].aLow-gDays[1].bLow)} &lt;$300 · 11 Dec: ${sgn(gDays[2].aLow-gDays[2].bLow)} &lt;$300</div></div>
+      <div class="mini-kpi"><div class="mk-l">${reg} BESS Cleared (Hidden Today!)</div><div class="mk-v pos">${sgn(BESS_SUMMARY[reg].dT,0)} MW</div><div class="mk-s">Switch to Tab 2: ${fmt(BESS_SUMMARY[reg].aLow)} MW priced &lt;$300 at Int 6</div></div>
+    </div>`;
+
+    html += `<div class="legend-row">
+      <span class="legend-item"><span class="swatch" style="background:#176c54"></span>Available Priced &lt;$300/MWh</span>
+      <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span>Available Priced &gt;$300/MWh (incl. Near-Cap)</span>
+      <span class="legend-item"><span class="swatch" style="background:#122a27;border-radius:50%"></span>Cleared Dispatch Target (MW)</span>
+      <span class="legend-item" style="color:var(--muted)">Top bar = First PD (Day-Ahead) · Bottom bar = Dispatch Interval 6</span>
+    </div>`;
+
+    let svg = `<svg class="viz" viewBox="0 0 ${W} ${H}">`;
+    const step = maxAvail > 4000 ? 1000 : 500;
+    for (let tk = 0; tk <= maxAvail; tk += step) {
+      const xx = L + sx(tk);
+      svg += `<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-20}" stroke="#e4eae5"/>`;
+      svg += `<text x="${xx}" y="${H-5}" text-anchor="middle" font-size="9.5">${fmt(tk)} MW</text>`;
+    }
+
+    rows.forEach((r, i) => {
+      const y0 = T + i * rowH;
+      const bHiAv = Math.max(0, r.bAv - r.bLow);
+      const aHiAv = Math.max(0, r.aAv - r.aLow);
+      const badgeCol = r.role === "ease" ? "#065f46" : (r.role === "tight" ? "#991b1b" : "#92400e");
+      const badgeBg = r.role === "ease" ? "#d1fae5" : (r.role === "tight" ? "#fee2e2" : "#fef3c7");
+      const tipB = `<strong>First PD → Int 6 (Mean MW/spike)</strong><br>Avail: ${fmt(r.bAv)} → ${fmt(r.aAv)} (${sgn(r.aAv-r.bAv)} MW)<br>&lt;$300 Avail: ${fmt(r.bLow)} → ${fmt(r.aLow)} (<strong>${sgn(r.aLow-r.bLow)} MW</strong>)<br>&gt;$300 Avail: ${fmt(bHiAv)} → ${fmt(aHiAv)} MW<br>Repriced &gt;$300→&lt;$300: +${fmt(r.rel)} MW<br>Cleared Target: ${fmt(r.bT)} → ${fmt(r.aT)} (${sgn(r.aT-r.bT)} MW)<br><em>Full Offered Ladder: Near-Cap ${fmt(r.bOffCap)}→${fmt(r.aOffCap)} MW</em>`;
+
+      svg += `<g class="s6-row" data-t="${reg} ${r.tech} (${r.u} units)" data-b="${tipB}" style="cursor:pointer">`;
+      svg += `<rect x="0" y="${y0}" width="${W}" height="${rowH-6}" rx="5" fill="${i===0?'rgba(23,108,84,0.06)':(i%2===0?'rgba(0,0,0,0.015)':'transparent')}"/>`;
+      svg += `<text x="${L-12}" y="${y0+22}" text-anchor="end" font-size="11.5" font-weight="700" fill="#122a27">${r.tech}</text>`;
+      svg += `<text x="${L-12}" y="${y0+37}" text-anchor="end" font-size="9" fill="#526661">${r.u} units</text>`;
+
+      // Before bar (First PD)
+      svg += `<text x="${L+3}" y="${y0+13}" font-size="8.2" fill="#526661">1st PD</text>`;
+      svg += `<rect x="${L}" y="${y0+16}" width="${Math.max(1,sx(r.bLow))}" height="14" rx="2" fill="#176c54" opacity="0.52"/>`;
+      if (bHiAv > 0) svg += `<rect x="${L+sx(r.bLow)}" y="${y0+16}" width="${Math.max(1,sx(bHiAv))}" height="14" rx="2" fill="#f59e0b" opacity="0.52"/>`;
+      svg += `<circle cx="${L+sx(r.bT)}" cy="${y0+23}" r="3.6" fill="#fff" stroke="#122a27" stroke-width="1.8"/>`;
+
+      // After bar (Int 6)
+      svg += `<rect x="${L}" y="${y0+34}" width="${Math.max(1,sx(r.aLow))}" height="16" rx="2" fill="#176c54"/>`;
+      if (aHiAv > 0) svg += `<rect x="${L+sx(r.aLow)}" y="${y0+34}" width="${Math.max(1,sx(aHiAv))}" height="16" rx="2" fill="#f59e0b"/>`;
+      svg += `<circle cx="${L+sx(r.aT)}" cy="${y0+42}" r="4.2" fill="#122a27" stroke="#fff" stroke-width="1.2"/>`;
+      svg += `<text x="${L+sx(Math.max(r.bAv,r.aAv))+7}" y="${y0+46}" font-size="9" font-weight="700" fill="${(r.aLow-r.bLow)>=0?'#176c54':'#b42318'}">&lt;$300 ${sgn(r.aLow-r.bLow)}</text>`;
+
+      // Right-hand contribution pill
+      svg += `<rect x="${W-R+16}" y="${y0+14}" width="${R-24}" height="34" rx="6" fill="${badgeBg}"/>`;
+      svg += `<text x="${W-R+24}" y="${y0+29}" font-size="8.7" font-weight="700" fill="${badgeCol}">${r.roleTxt}</text>`;
+      svg += `<text x="${W-R+24}" y="${y0+42}" font-size="8.4" fill="#334155">Cleared: ${fmt(r.bT)} → ${fmt(r.aT)} MW (${sgn(r.aT-r.bT)})</text>`;
+      svg += `</g>`;
+    });
+    svg += `</svg>`;
+    host.innerHTML = html + svg;
+  } else if (view === "bess") {
+    const s = BESS_SUMMARY[reg];
+    const units = BESS_UNITS[reg];
+    let html = `<div class="bess-banner">
+      <strong>Critical Audit Finding — Why Batteries Were Missing from the Current Report:</strong>
+      All <strong>${s.units} ${reg} batteries</strong> (${fmt(s.aAv)} MW available at Interval 6) were excluded from portfolio totals because <code>before_status = ambiguous_tracker_direction</code> couldn't split PD GEN vs. LOAD offers.
+      Yet <code>movements.csv</code> <strong>already contains</strong> every battery’s <strong>Interval-6 dispatch offer stack</strong> AND its <strong>First-PD vs. Dispatch cleared target</strong> — showing a <strong>${sgn(s.dT,1)} MW</strong> average discharge surge during spikes (<strong>${sgn(s.d6dT)} MW</strong> on 6 Dec, <strong>${sgn(s.d11dT)} MW</strong> on 11 Dec)!
+    </div>`;
+    html += `<div class="mini-kpi-row">
+      <div class="mini-kpi"><div class="mk-l">${reg} BESS Int-6 Available (GEN)</div><div class="mk-v">${fmt(s.aAv)} MW</div><div class="mk-s">${s.units} batteries · Load side cleared only ${s.loadT.toFixed(1)} MW</div></div>
+      <div class="mini-kpi"><div class="mk-l">Int-6 Priced &lt;$300/MWh</div><div class="mk-v pos">${fmt(s.aLow)} MW (${Math.round(100*s.aLow/s.aAv)}%)</div><div class="mk-s">Only ${fmt(s.aCap)} MW parked near cap (&ge;95% MPC)</div></div>
+      <div class="mini-kpi"><div class="mk-l">Cleared Surge (PD → Dispatch)</div><div class="mk-v pos">${fmt(s.bT,0)} → ${fmt(s.aT,0)} MW (${sgn(s.dT,0)})</div><div class="mk-s">${reg==='NSW1'?'Larger than Gas (+86) + Hydro (+107) combined!':'Larger than Gas (+143) + Coal (+22) combined!'}</div></div>
+      <div class="mini-kpi"><div class="mk-l">PD Before Offer Stack</div><div class="mk-v" style="color:#b45309">Blocked (Phase 4)</div><div class="mk-s">Fix <code>bids.py</code> direction disambiguation for true Before→After diff</div></div>
+    </div>`;
+
+    html += `<div class="legend-row">
+      <span class="legend-item"><span class="swatch" style="background:#176c54"></span>Left Panel: Int-6 Avail Priced &lt;$300/MWh</span>
+      <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span>Left Panel: Int-6 Avail Priced &gt;$300/MWh</span>
+      <span class="legend-item"><span class="swatch" style="background:#0ea5e9"></span>Right Panel: Cleared Surge &gt;0 (Helped Washout)</span>
+      <span class="legend-item"><span class="swatch" style="background:#b42318"></span>Right Panel: Cleared Drop &lt;0 (Dispatched Less than PD)</span>
+    </div>`;
+
+    const W = 960, rowH = 32, L = 195, midGap = 36, R = 20, T = 30, H = T + units.length * rowH + 24;
+    const leftW = 315, rightX = L + leftW + midGap, rightW = W - rightX - R;
+    const maxAv = Math.max(...units.map(u => u.aAv));
+    const maxDT = Math.max(...units.map(u => Math.abs(u.dT)));
+    const sxAv = v => (v / maxAv) * leftW;
+    const midDT = rightX + rightW * 0.34;
+    const scaleDT = (rightW * 0.60) / maxDT;
+    const sxDT = v => midDT + v * scaleDT;
+
+    let svg = `<svg class="viz" viewBox="0 0 ${W} ${H}">`;
+    svg += `<text x="${L}" y="16" font-size="9.5" font-weight="700" fill="#122a27">INTERVAL-6 DISPATCH STACK (MEAN MW/SPIKE)</text>`;
+    svg += `<text x="${rightX}" y="16" font-size="9.5" font-weight="700" fill="#122a27">CLEARED DISPATCH SHIFT (ACTUAL − FIRST PD)</text>`;
+    svg += `<line x1="${midDT}" x2="${midDT}" y1="${T-6}" y2="${H-18}" stroke="#122a27" stroke-width="1.3"/>`;
+
+    units.forEach((u, i) => {
+      const y0 = T + i * rowH;
+      const tipB = `<strong>${u.duid} · ${u.name} (${u.part})</strong><br>Int-6 Avail: ${fmt(u.aAv,1)} MW (<strong>${fmt(u.aLow,1)} MW &lt;$300</strong> · ${fmt(u.aHi,1)} MW &gt;$300)<br>First PD Cleared: ${fmt(u.bT,1)} MW → Actual Cleared: <strong>${fmt(u.aT,1)} MW</strong><br>Net Cleared Shift: <strong>${sgn(u.dT,1)} MW</strong>`;
+      svg += `<g class="s6-row" data-t="${u.duid} · ${u.name}" data-b="${tipB}" style="cursor:pointer">`;
+      svg += `<rect x="0" y="${y0}" width="${W}" height="${rowH-3}" fill="${i%2===0?'rgba(0,0,0,0.018)':'transparent'}"/>`;
+      svg += `<text x="${L-8}" y="${y0+13}" text-anchor="end" font-size="10" font-weight="700" fill="#122a27">${u.name}</text>`;
+      svg += `<text x="${L-8}" y="${y0+24}" text-anchor="end" font-size="8.3" fill="#526661">${u.duid} · ${u.part}</text>`;
+
+      // Left: Int-6 stack bar
+      svg += `<rect x="${L}" y="${y0+7}" width="${Math.max(1,sxAv(u.aLow))}" height="15" rx="2" fill="#176c54"/>`;
+      if (u.aHi > 0.5) svg += `<rect x="${L+sxAv(u.aLow)}" y="${y0+7}" width="${Math.max(1,sxAv(u.aHi))}" height="15" rx="2" fill="#f59e0b"/>`;
+      svg += `<text x="${L+sxAv(u.aAv)+5}" y="${y0+18}" font-size="8.6" fill="#526661">${fmt(u.aLow,0)}/${fmt(u.aAv,0)}</text>`;
+
+      // Right: Cleared delta bar
+      const x1 = Math.min(midDT, sxDT(u.dT)), w1 = Math.abs(sxDT(u.dT) - midDT);
+      const col = u.dT >= 0 ? "#0ea5e9" : "#b42318";
+      svg += `<rect x="${x1}" y="${y0+7}" width="${Math.max(2,w1)}" height="15" rx="2" fill="${col}"/>`;
+      svg += `<text x="${u.dT>=0 ? x1+w1+5 : x1-5}" y="${y0+18}" text-anchor="${u.dT>=0?'start':'end'}" font-size="9" font-weight="700" fill="${col}">${sgn(u.dT,1)} MW</text>`;
+      svg += `</g>`;
+    });
+    svg += `</svg>`;
+    host.innerHTML = html + svg;
+  } else {
+    const list = PORT_STACKS[reg];
+    const easedSum = list.filter(p => (p.aLow - p.bLow) > 0).reduce((s,p) => s + (p.aLow - p.bLow), 0);
+    const tightSum = list.filter(p => (p.aLow - p.bLow) < 0).reduce((s,p) => s + (p.aLow - p.bLow), 0);
+    const maxStack = Math.max(...list.map(p => Math.max(p.bLow + p.bHi, p.aLow + p.aHi)));
+
+    let html = `<div class="mini-kpi-row">
+      <div class="mini-kpi"><div class="mk-l">Portfolios Adding &lt;$300 Supply</div><div class="mk-v pos">+${fmt(easedSum,0)} MW</div><div class="mk-s">Gross &lt;$300 expansion among easing ${reg} portfolios</div></div>
+      <div class="mini-kpi"><div class="mk-l">Portfolios Tightening / Withdrawing</div><div class="mk-v neg">${fmt(tightSum,0)} MW</div><div class="mk-s">${reg==='NSW1'?'AGL Coal (-264) + Origin Coal (-105) + EA Gas (-21)':'CleanCo Hydro (-55 MW shifted above $300)'}</div></div>
+      <div class="mini-kpi"><div class="mk-l">Net Validated Portfolio &lt;$300 Δ</div><div class="mk-v ${(easedSum+tightSum)>=0?'pos':'neg'}">${sgn(easedSum+tightSum,0)} MW</div><div class="mk-s">Excludes 34 BESS units (+${Math.round(BESS_SUMMARY[reg].dT)} MW cleared!)</div></div>
+    </div>`;
+
+    html += `<div class="table-wrap" style="box-shadow:none;margin-top:0.2rem;"><table>
+      <thead><tr>
+        <th>Portfolio &amp; Fuel</th>
+        <th style="min-width:250px">Available Stack Shift: Top = 1st PD · Bottom = Int 6 (<span style="color:#176c54">&lt;$300</span> vs <span style="color:#d97706">&gt;$300</span>)</th>
+        <th class="num">&lt;$300 Δ MW</th>
+        <th class="num">Repriced MW</th>
+        <th class="num">Avail Δ MW</th>
+        <th class="num">Cleared Δ MW</th>
+        <th>Washout Contribution</th>
+      </tr></thead><tbody>`;
+
+    for (const p of list) {
+      const dLow = p.aLow - p.bLow;
+      const dT = p.aT - p.bT;
+      const bLowPct = (p.bLow / maxStack) * 100, bHiPct = (p.bHi / maxStack) * 100;
+      const aLowPct = (p.aLow / maxStack) * 100, aHiPct = (p.aHi / maxStack) * 100;
+      const cls = p.role === "ease" ? "role-ease" : (p.role === "tight" ? "role-tight" : "role-mix");
+      html += `<tr>
+        <td><strong>${p.name}</strong><div style="font:0.74rem var(--mono);color:var(--muted)">${p.tech} · ${p.u}u</div></td>
+        <td>
+          <div style="display:grid;gap:3px;">
+            <div title="First PD: ${fmt(p.bLow,1)} MW <$300, ${fmt(p.bHi,1)} MW >$300" style="display:flex;height:9px;background:#eef2ee;border-radius:2px;overflow:hidden;">
+              <span style="width:${bLowPct.toFixed(2)}%;background:#176c54;opacity:0.48"></span>
+              <span style="width:${bHiPct.toFixed(2)}%;background:#f59e0b;opacity:0.48"></span>
+            </div>
+            <div title="Interval 6: ${fmt(p.aLow,1)} MW <$300, ${fmt(p.aHi,1)} MW >$300" style="display:flex;height:11px;background:#eef2ee;border-radius:2px;overflow:hidden;">
+              <span style="width:${aLowPct.toFixed(2)}%;background:#176c54"></span>
+              <span style="width:${aHiPct.toFixed(2)}%;background:#f59e0b"></span>
+            </div>
+          </div>
+          <div style="font:0.71rem var(--mono);color:var(--muted);margin-top:2px">&lt;$300: ${fmt(p.bLow,0)}→${fmt(p.aLow,0)} · &gt;$300: ${fmt(p.bHi,0)}→${fmt(p.aHi,0)} MW</div>
+        </td>
+        <td class="num ${dLow>=0?'pos':'neg'}">${sgn(dLow,1)}</td>
+        <td class="num">${p.rel>0 ? '+'+fmt(p.rel,1) : '0'}</td>
+        <td class="num ${p.dAv>0?'pos':(p.dAv<0?'neg':'')}">${sgn(p.dAv,1)}</td>
+        <td class="num ${dT>0?'pos':(dT<0?'neg':'')}">${sgn(dT,1)}</td>
+        <td><span class="role-badge ${cls}">${p.roleTxt}</span></td>
+      </tr>`;
+    }
+    html += `</tbody></table></div>
+    <p style="font-size:0.78rem;color:var(--muted);margin:0.6rem 0 0;"><em>Methodological note:</em> Classification reflects directional supply-stack and cleared-dispatch movements between First PD and Dispatch Interval 6 on identical matched units; causal dollar attribution still requires a dispatch counterfactual.</p>`;
+    host.innerHTML = html;
+  }
+
+  host.querySelectorAll(".s6-row").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.t, el.dataset.b));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+bindSeg("p6-view", v => { p6State.view = v; renderProto6(); });
+bindSeg("p6-reg", r => { p6State.reg = r; renderProto6(); });
+renderProto6();
+</script>
+</body>
+</html>

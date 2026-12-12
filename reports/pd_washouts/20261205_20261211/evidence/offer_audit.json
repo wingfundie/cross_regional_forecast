@@ -1,0 +1,194 @@
+[
+  {
+    "day": "2026-12-05",
+    "artifact": "offers-2026-12-05-51c298351a3159116a6e0435c41b9dc378afafd19938106a5ac9e315265ee428.json.gz",
+    "sha256": "4be44013d5dab96cc3fe7e15f18b76b639b8b0f3f64ab1e47ef2fdc6df1de82a",
+    "count": {
+      "movements": 2892,
+      "revisions": 121232,
+      "stacks": 4338,
+      "issues": 3936
+    },
+    "matches": 1308,
+    "validated": 1308,
+    "before": {
+      "missing_tracker": 600,
+      "ambiguous_tracker_direction": 984,
+      "matched": 1308
+    },
+    "after": {
+      "missing_tracker": 600,
+      "bidmove_matched_direction": 984,
+      "matched": 1308
+    },
+    "reconciliation": {
+      "missing": 600,
+      "matched": 2292
+    }
+  },
+  {
+    "day": "2026-12-06",
+    "artifact": "offers-2026-12-06-388004d419945abd21856f0a2f10976ef1a7160e585fb95191ef7091967348e4.json.gz",
+    "sha256": "7c8d725420f9bcc506870d63c4ca54ce327fa2a5a32bc99ad9ca1ec8b8db23f8",
+    "count": {
+      "movements": 2892,
+      "revisions": 124860,
+      "stacks": 4338,
+      "issues": 3936
+    },
+    "matches": 1308,
+    "validated": 1308,
+    "before": {
+      "missing_tracker": 600,
+      "ambiguous_tracker_direction": 984,
+      "matched": 1308
+    },
+    "after": {
+      "missing_tracker": 600,
+      "bidmove_matched_direction": 984,
+      "matched": 1308
+    },
+    "reconciliation": {
+      "missing": 600,
+      "matched": 2292
+    }
+  },
+  {
+    "day": "2026-12-07",
+    "artifact": "offers-2026-12-07-c69ede46435d959b45d286299ca597096555f4ba490134877da2768b57c04e9b.json.gz",
+    "sha256": "5cd87fadf4464b5040aa03333a200628aacf4336aaeb66818e23baf6175f3c30",
+    "count": {
+      "movements": 612,
+      "revisions": 18422,
+      "stacks": 918,
+      "issues": 720
+    },
+    "matches": 312,
+    "validated": 312,
+    "before": {
+      "matched": 312,
+      "ambiguous_tracker_direction": 180,
+      "missing_tracker": 120
+    },
+    "after": {
+      "matched": 312,
+      "bidmove_matched_direction": 180,
+      "missing_tracker": 120
+    },
+    "reconciliation": {
+      "matched": 492,
+      "missing": 120
+    }
+  },
+  {
+    "day": "2026-12-08",
+    "artifact": "offers-2026-12-08-6343d3f2d206f7741db65788abf0d53a2b6b0cf724b7e6e8836e193ee8da3707.json.gz",
+    "sha256": "67490767dd1e33c774a958bf0a5d9f793e78fe4e03b6c3ac70c564fa43e28c3a",
+    "count": {
+      "movements": 2964,
+      "revisions": 114184,
+      "stacks": 4446,
+      "issues": 3792
+    },
+    "matches": 1416,
+    "validated": 1416,
+    "before": {
+      "matched": 1416,
+      "ambiguous_tracker_direction": 948,
+      "missing_tracker": 600
+    },
+    "after": {
+      "matched": 1416,
+      "bidmove_matched_direction": 948,
+      "missing_tracker": 600
+    },
+    "reconciliation": {
+      "matched": 2364,
+      "missing": 600
+    }
+  },
+  {
+    "day": "2026-12-09",
+    "artifact": "offers-2026-12-09-806775d8985510bc9ed5ef9b84eaa402f4945f128769c3d45f9cea20addbb268.json.gz",
+    "sha256": "2595895874f1cdcb8d6437b7266a606d3b79626afa2ae3b9276059e41787ff7c",
+    "count": {
+      "movements": 4476,
+      "revisions": 185813,
+      "stacks": 6714,
+      "issues": 5922
+    },
+    "matches": 2016,
+    "validated": 2016,
+    "before": {
+      "matched": 2016,
+      "ambiguous_tracker_direction": 1458,
+      "missing_tracker": 900,
+      "missing_anchor_run": 102
+    },
+    "after": {
+      "matched": 2068,
+      "bidmove_matched_direction": 1488,
+      "missing_tracker": 920
+    },
+    "reconciliation": {
+      "matched": 3556,
+      "missing": 920
+    }
+  },
+  {
+    "day": "2026-12-10",
+    "artifact": "offers-2026-12-10-270f8a863e75e25c5779bdf310ef1fb599276a792201a2acb0c582de05f78fb5.json.gz",
+    "sha256": "d2e4a95c0959c4b2a9b70cc7a163a3087f8372324e99f9dbd3a4fc1b6147d271",
+    "count": {
+      "movements": 2244,
+      "revisions": 77526,
+      "stacks": 3366,
+      "issues": 2310
+    },
+    "matches": 572,
+    "validated": 572,
+    "before": {
+      "matched": 572,
+      "missing_anchor_run": 1122,
+      "ambiguous_tracker_direction": 330,
+      "missing_tracker": 220
+    },
+    "after": {
+      "matched": 1144,
+      "bidmove_matched_direction": 660,
+      "missing_tracker": 440
+    },
+    "reconciliation": {
+      "matched": 1804,
+      "missing": 440
+    }
+  },
+  {
+    "day": "2026-12-11",
+    "artifact": "offers-2026-12-11-40b7b804d432681ebf76e97d0893342ac01f53648c63a537ad3c964b496714ac.json.gz",
+    "sha256": "c2ff842a3193a343e33c20f9e497247f9e7af2c41ce6af15a868459eb8389b66",
+    "count": {
+      "movements": 4068,
+      "revisions": 169687,
+      "stacks": 6102,
+      "issues": 4788
+    },
+    "matches": 930,
+    "validated": 930,
+    "before": {
+      "matched": 930,
+      "missing_anchor_run": 2034,
+      "ambiguous_tracker_direction": 684,
+      "missing_tracker": 420
+    },
+    "after": {
+      "matched": 1860,
+      "bidmove_matched_direction": 1368,
+      "missing_tracker": 840
+    },
+    "reconciliation": {
+      "matched": 3228,
+      "missing": 840
+    }
+  }
+]

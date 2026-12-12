@@ -1,0 +1,83 @@
+{
+  "week": [
+    {
+      "region": "QLD1",
+      "first": 689.6577545535714,
+      "realised": 93.42903460813491,
+      "reduction": 596.2287199454365,
+      "payout": 96943.69826500001,
+      "actual": 0.0,
+      "lost": 96943.69826500001,
+      "hits": 37,
+      "full_fades": 37,
+      "maximum": 250.0,
+      "interval_count": 2016,
+      "days_6_11": 95235.18398500001
+    },
+    {
+      "region": "NSW1",
+      "first": 670.7137791369048,
+      "realised": 96.92938789186508,
+      "reduction": 573.7843912450397,
+      "payout": 94777.18462,
+      "actual": 0.0,
+      "lost": 94777.18462,
+      "hits": 15,
+      "full_fades": 15,
+      "maximum": 238.01287,
+      "interval_count": 2016,
+      "days_6_11": 94777.18462
+    }
+  ],
+  "contrast": [
+    {
+      "region": "QLD1",
+      "n": 45,
+      "controls": 22,
+      "release": 369.3333333333333,
+      "control_release": 183.77777777777777,
+      "low": 273.4222222222222,
+      "control_low": 133.55555555555554,
+      "available": 461.6666666666667,
+      "control_available": 159.35555555555555,
+      "difference": 302.31111111111113
+    },
+    {
+      "region": "NSW1",
+      "n": 20,
+      "controls": 16,
+      "release": 322.1,
+      "control_release": 90.5,
+      "low": 388.6,
+      "control_low": -1.95,
+      "available": -8.5,
+      "control_available": -111.2,
+      "difference": 102.7
+    }
+  ],
+  "notes": {
+    "start": "2026-12-05",
+    "end": "2026-12-11",
+    "status": "partial",
+    "mpc": 23200,
+    "floor": -1000,
+    "notes": [
+      "16 regional checkpoint forecasts are withheld because a newer pre-dispatch issue was missing before the cutoff. Observed runs remain in the evidence.",
+      "Daily comparisons cover all 14 region-days. 212 of 672 half-hours have an incomplete revision path. A missing later run does not change the first-run comparison.",
+      "Unavailable source files by product — pd 104, p5 177, dispatch 72. Event counts based on any forecast can be undercounts. No washout time is assigned to a gapped path.",
+      "5,568 comparisons have ambiguous pre-dispatch bid direction, including battery records. These are excluded from portfolio totals. A missing battery contribution cannot be interpreted as zero.",
+      "21 of 103 selected first-run comparisons lack at least one demand, renewable or interchange observation across PD, P5 and dispatch. Each reported change requires a complete matched pair of endpoints."
+    ]
+  },
+  "findings": [
+    "Across 672 regional half-hours, 52 first forecasts exceeded $300/MWh. In 52 of those half-hours all six dispatch prices finished below $300. The highest of the 4,032 realised prices was $250.00/MWh.",
+    "6 and 11 December accounted for 99.1% of the two regions’ combined cap difference, giving each region one MW of exposure. The day-ahead estimate applies the strike to each half-hour forecast. The realised comparison applies it to each five-minute price before summing. The difference is a forecast error per MW. It excludes trading costs and premiums.",
+    "Both regions use the first complete pre-dispatch run for the next trading day, issued shortly after 12:30 NEM on the preceding day. Header creation times are historical publication proxies. No contemporaneous receipt log was available, so this is a retrospective reconstruction.",
+    "Across the 37 QLD1 first-run spikes, matched generators moved at least 375 MW per delivery from above to below $300 on average, including 81 MW of coal, 279 MW of gas and 14 MW of hydro. Maximum availability changed by +391 MW and available volume below $300 by +490 MW between the opening offer and interval six.",
+    "Across the 15 NSW1 first-run spikes, matched generators moved at least 393 MW per delivery from above to below $300 on average, including 179 MW of coal, 174 MW of gas and 40 MW of hydro. Maximum availability changed by -476 MW and available volume below $300 by +30 MW between the opening offer and interval six.",
+    "Among 22 first-run exceedances with a sustained reversal and timed changes for every matched generator with a net release, the first submitted downward crossing preceded the reversal in 5 and followed it in 17. The ordering describes submission times. It does not identify what drove a forecast revision.",
+    "QLD1 averaged +462 MW in available generation below $300 versus +159 MW in quiet periods across 45 pairs. NSW1 averaged -8 MW in available generation below $300 versus -111 MW in quiet periods across 20 pairs. These changes compare identical units within each pair. They cannot determine how many dollars a particular rebid caused.",
+    "Of 20,148 attempted unit, side and anchor comparisons, 7,862 have both participant matches, matched offer ladders and an independent sixth-interval bid-movement check. Only these enter the portfolio totals. Controllers come from historical registers. The coverage is limited to mapped coal, gas, batteries, hydro and liquid fuel. No current ownership, trading intent or physical output is inferred.",
+    "Near cap means at least 95% of $23,200/MWh. Floor volume is also included below $300, and near-cap volume above $300. Price bands use submitted prices. Cleared targets are distinct from metered generation. AEMO link limits reflect the dispatch solution, not secure transfer capability. The archive includes the full revision histories and all six unit intervals in the day files."
+  ]
+}

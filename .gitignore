@@ -71,9 +71,37 @@ packages/nemic-regimes/dist/
 packages/nemic-regimes/src/*.egg-info/
 node_modules/
 
-# Local task inputs and line outage reports.
+# Local task inputs, line outage reports and large washout archives/explorers.
 .codex-attachments/
 reports/line_outage_risk_v1/
+reports/pd_washouts/*
+!reports/pd_washouts/20261205_20261211/
+reports/pd_washouts/20261205_20261211/*
+!reports/pd_washouts/20261205_20261211/NEM_PD_Washouts_20261205_20261211_Desk_Report.html
+!reports/pd_washouts/20261205_20261211/NEM_PD_Washouts_20261205_20261211_Report.md
+!reports/pd_washouts/20261205_20261211/REPORT_CRITIQUE_AND_FIX_PLAN.html
+!reports/pd_washouts/20261205_20261211/manifest.json
+!reports/pd_washouts/20261205_20261211/evidence/
+reports/pd_washouts/20261205_20261211/evidence/*
+!reports/pd_washouts/20261205_20261211/evidence/week.csv
+!reports/pd_washouts/20261205_20261211/evidence/daily.csv
+!reports/pd_washouts/20261205_20261211/evidence/event_days.csv
+!reports/pd_washouts/20261205_20261211/evidence/event_portfolios.csv
+!reports/pd_washouts/20261205_20261211/evidence/exceedances.csv
+!reports/pd_washouts/20261205_20261211/evidence/contrast.csv
+!reports/pd_washouts/20261205_20261211/evidence/pairs.csv
+!reports/pd_washouts/20261205_20261211/evidence/portfolios.csv
+!reports/pd_washouts/20261205_20261211/evidence/portfolio_stacks.csv
+!reports/pd_washouts/20261205_20261211/evidence/bess_units.csv
+!reports/pd_washouts/20261205_20261211/evidence/tiers.csv
+!reports/pd_washouts/20261205_20261211/evidence/controls.csv
+!reports/pd_washouts/20261205_20261211/evidence/findings.json
+!reports/pd_washouts/20261205_20261211/evidence/offer_audit.json
+!reports/pd_washouts/20261205_20261211/evidence/network_audit.json
+!reports/pd_washouts/20261205_20261211/evidence/ledger.json
+!reports/pd_washouts/20261205_20261211/evidence/missing.json
+!reports/pd_washouts/20261205_20261211/evidence/CONTRACT.md
+!reports/pd_washouts/20261205_20261211/evidence/RUN.md
 
 # Local browser captures from the valuation study.
 reports/interregional_valuation_research_v3/qa/
