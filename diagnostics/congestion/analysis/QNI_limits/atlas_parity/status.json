@@ -1,0 +1,5 @@
+{
+  "IFC": "UNTESTED",
+  "public_AEMO_passed": true,
+  "tolerance_MW": 1e-06
+}
