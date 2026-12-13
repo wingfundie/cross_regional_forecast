@@ -34,3 +34,10 @@ station_modelling/nem_coal_prices_reviewed.csv text eol=lf
 
 # Self-contained report contains an embedded chart runtime and bitmap fallbacks.
 reports/congestion_attribution_v1/report.html -diff
+
+# Keep the offline PD briefing and its recorded checksums identical on Windows.
+reports/pd_washouts/20261214_forward/** -text
+reports/pd_washouts/20261214_forward/index.html -diff
+pd_washouts/forward/** text eol=lf
+scripts/pd_forward_brief.py text eol=lf
+scripts/pd_brief.* text eol=lf

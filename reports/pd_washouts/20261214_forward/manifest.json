@@ -1,0 +1,169 @@
+{
+  "target": "2026-12-14",
+  "seq": "2026121324",
+  "header": "2026-12-13 15:39:47",
+  "receipt": "2026-12-13 15:45:10",
+  "asof": "2026-12-13 16:03:59",
+  "references": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+  ],
+  "paired_runs": 7,
+  "pending_sequences": [
+    "2026121325"
+  ],
+  "missing_slots": [],
+  "source_count": 816,
+  "paired_sources": [
+    {
+      "kind": "sens",
+      "file": "PUBLIC_PREDISPATCH_SENSITIVITIES_20261213123911_0000000553755885.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Predispatch_Sensitivities/PUBLIC_PREDISPATCH_SENSITIVITIES_20261213123911_0000000553755885.zip",
+      "sha256": "f5d46f3d01d7f7a73b3de4c1ca6b694b3e2df5d1d6e505fed1afd79e825bc6fb",
+      "issue": "2026-12-13 12:39:11",
+      "receipt": "2026-12-13 15:26:19",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "sens",
+      "file": "PUBLIC_PREDISPATCH_SENSITIVITIES_20261213131058_0000000553760089.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Predispatch_Sensitivities/PUBLIC_PREDISPATCH_SENSITIVITIES_20261213131058_0000000553760089.zip",
+      "sha256": "1d3eefee49fe08e95c72c0b17bda02a092559199ea395504494f07bb10969367",
+      "issue": "2026-12-13 13:10:58",
+      "receipt": "2026-12-13 15:26:15",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "sens",
+      "file": "PUBLIC_PREDISPATCH_SENSITIVITIES_20261213134108_0000000553763986.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Predispatch_Sensitivities/PUBLIC_PREDISPATCH_SENSITIVITIES_20261213134108_0000000553763986.zip",
+      "sha256": "cc56aa80db27bab1c24e72bca3709c658e0242eb5f1be11f8b6d28d1542881e2",
+      "issue": "2026-12-13 13:41:08",
+      "receipt": "2026-12-13 15:26:15",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "sens",
+      "file": "PUBLIC_PREDISPATCH_SENSITIVITIES_20261213141024_0000000553767957.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Predispatch_Sensitivities/PUBLIC_PREDISPATCH_SENSITIVITIES_20261213141024_0000000553767957.zip",
+      "sha256": "d08ae05b92e64d95170a0d19c37be2215f51ec4681feeced5b37bfad167d7488",
+      "issue": "2026-12-13 14:10:24",
+      "receipt": "2026-12-13 15:26:13",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "sens",
+      "file": "PUBLIC_PREDISPATCH_SENSITIVITIES_20261213144043_0000000553771952.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Predispatch_Sensitivities/PUBLIC_PREDISPATCH_SENSITIVITIES_20261213144043_0000000553771952.zip",
+      "sha256": "b702441837f026c5679632a44fac7860fac07d73e5a233e4249d0e1f18efec73",
+      "issue": "2026-12-13 14:40:43",
+      "receipt": "2026-12-13 15:26:12",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "sens",
+      "file": "PUBLIC_PREDISPATCH_SENSITIVITIES_20261213151001_0000000553775878.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Predispatch_Sensitivities/PUBLIC_PREDISPATCH_SENSITIVITIES_20261213151001_0000000553775878.zip",
+      "sha256": "c8fbbb25dd11018625822c7ffddd8ed643d287dcff5f601ae52d6efced290339",
+      "issue": "2026-12-13 15:10:01",
+      "receipt": "2026-12-13 15:26:11",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "sens",
+      "file": "PUBLIC_PREDISPATCH_SENSITIVITIES_20261213153947_0000000553779718.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/Predispatch_Sensitivities/PUBLIC_PREDISPATCH_SENSITIVITIES_20261213153947_0000000553779718.zip",
+      "sha256": "76a303bf5b128a7f862b719bc86c32b8294fdcdedab82dd01db250e72514b8c7",
+      "issue": "2026-12-13 15:39:47",
+      "receipt": "2026-12-13 15:45:10",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "pd",
+      "file": "PUBLIC_PREDISPATCHIS_202612131300_20261213123217.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/PredispatchIS_Reports/PUBLIC_PREDISPATCHIS_202612131300_20261213123217.zip",
+      "sha256": "fe9fcc8b8b7f0e821594d7e7133d15f0bf1b36c254a724a23332d0c22f12a1b6",
+      "issue": "2026-12-13 12:32:17",
+      "receipt": "2026-12-13 15:26:20",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "pd",
+      "file": "PUBLIC_PREDISPATCHIS_202612131330_20261213130217.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/PredispatchIS_Reports/PUBLIC_PREDISPATCHIS_202612131330_20261213130217.zip",
+      "sha256": "49d098546d03621ff5b4fad29cdd67edfeeae8778f18d7dd21e98ed4029d94f9",
+      "issue": "2026-12-13 13:02:17",
+      "receipt": "2026-12-13 15:26:15",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "pd",
+      "file": "PUBLIC_PREDISPATCHIS_202612131400_20261213133218.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/PredispatchIS_Reports/PUBLIC_PREDISPATCHIS_202612131400_20261213133218.zip",
+      "sha256": "c9a007e33a42379673b26d945df9572d6e488b80788ae6e3a6d3eaba3776ff28",
+      "issue": "2026-12-13 13:32:18",
+      "receipt": "2026-12-13 15:26:15",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "pd",
+      "file": "PUBLIC_PREDISPATCHIS_202612131430_20261213140204.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/PredispatchIS_Reports/PUBLIC_PREDISPATCHIS_202612131430_20261213140204.zip",
+      "sha256": "527b69f66960851a92c6121cad0ce62ab0d0a6b4086d36103f2826829fe2b536",
+      "issue": "2026-12-13 14:02:04",
+      "receipt": "2026-12-13 15:26:14",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "pd",
+      "file": "PUBLIC_PREDISPATCHIS_202612131500_20261213143203.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/PredispatchIS_Reports/PUBLIC_PREDISPATCHIS_202612131500_20261213143203.zip",
+      "sha256": "da375e3589600d9aa260acc2d0024e6148bfe9b319fefe79ee301ee21a2830f2",
+      "issue": "2026-12-13 14:32:03",
+      "receipt": "2026-12-13 15:26:13",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "pd",
+      "file": "PUBLIC_PREDISPATCHIS_202612131530_20261213150204.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/PredispatchIS_Reports/PUBLIC_PREDISPATCHIS_202612131530_20261213150204.zip",
+      "sha256": "0c9ae3b2f6bf3294b5c4f825ba69f0fb15fe75e5b6a601e3ea32bc680999650e",
+      "issue": "2026-12-13 15:02:04",
+      "receipt": "2026-12-13 15:26:13",
+      "origin": "NEMWEB"
+    },
+    {
+      "kind": "pd",
+      "file": "PUBLIC_PREDISPATCHIS_202612131600_20261213153205.zip",
+      "url": "https://nemweb.com.au/Reports/CURRENT/PredispatchIS_Reports/PUBLIC_PREDISPATCHIS_202612131600_20261213153205.zip",
+      "sha256": "4a2f9537b85a4e4be7805df8303135a62aecd79e3e4f5a9f9ee72795c06df456",
+      "issue": "2026-12-13 15:32:05",
+      "receipt": "2026-12-13 15:38:47",
+      "origin": "NEMWEB"
+    }
+  ],
+  "unit_map_sha256": "6e28fcce6a0729b830e2665e762b94dc1c02ce218360627c1f4297117054b82f",
+  "snapshot": "2026121324-7ddbbd91a9fb0b",
+  "snapshot_manifest_sha256": "ae986970337721513febfda18645ecf594836d44442dc74fcb3a1dfe04a262ae",
+  "inputs": {
+    "latest.csv": "eff3846ddd3ed98bb3145da13cfffe61774014174d1e7c9da519b12a439752d1",
+    "runs.csv": "a2dc8e3765d2d0414dfbbd7fa2c8c9b5d911955d8d351aba3497150c40843036",
+    "scores.csv": "f0d95b88ac4eadfd7a55edaf73d415cc205b7e6dd27ce7d91d8ab904e815fc38",
+    "evidence.json.gz": "3ac455991d002e6edf0b0d0b1a1000d1ad51366f56d42ce395792e44936bb1cb"
+  },
+  "generator": {
+    "pd_forward_brief.py": "50d9b12911a346d7d7380334aac57c2cca85c861d11d683c5e74b2c29409279d",
+    "pd_brief.css": "d086c51a30166fa54f666aaa3de0a0bae2ad3a92980fc828ceadce5126d58c12",
+    "pd_brief.js": "636db17d54ef379288e4fa336a587d135288d8328746305c781a38c1ea7078b1",
+    "report_theme.py": "31e202b2d6a82f776adff8f485cc93d77b86233f64958bfe5b351cb24b37cc99",
+    "report.css": "0b8cb66a46d2492315caa18f77f044bc8e0430cb5d13a1dcef1afe9f103c8a06"
+  },
+  "theme": "1.0",
+  "python": "3.11.9",
+  "rebuild": "python -m scripts.pd_forward_brief --snapshot local_exports/pd_forward/2026-12-14/2026121324-7ddbbd91a9fb0b",
+  "outputs": {
+    "index.html": "7c46f2fae7422f902b2d183fc3140ae289b70dbe726380afdc3f742f184adc22",
+    "REPORT.md": "103777b646a30c881d60de7603247dd88bc2ab63f212a8b9c1d03daf6dd10947"
+  }
+}

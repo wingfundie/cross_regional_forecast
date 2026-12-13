@@ -6,6 +6,10 @@ Local research dashboard and reproducible three-year conditional backtest for QN
 
 Run `python app.py`, then open [the local dashboard](http://127.0.0.1:8050). `start_dashboard.ps1` is an equivalent launcher.
 
+For the separate [QLD and NSW forward PD washout monitor](execution/pd_washouts/FORWARD.md), run `start_pd_washout_monitor.cmd`. The [local monitor](http://127.0.0.1:8066) replays historical generator offer shifts against each AEMO price and interconnector sensitivity run.
+
+Download the [14 December 2026 offline briefing](reports/pd_washouts/20261214_forward/index.html) and open it in a browser. Select any half-hour to see the two MW estimates, contributing units, sensitivity curves and four link flows. The [Markdown summary](reports/pd_washouts/20261214_forward/REPORT.md) is readable directly on GitHub.
+
 ## Reproduce
 
 Install the packages in `requirements.txt`. Run `python run_pipeline.py` from this directory. The pipeline caches NEMWEB ZIPs and Open-Meteo responses, preserves five-minute observations, fits models, calibrates on validation, evaluates every half-hour origin and lead through seven days, matches original AEMO forecast vintages, runs a scenario and verifies completion. `--from-step N` resumes a specific stage.
