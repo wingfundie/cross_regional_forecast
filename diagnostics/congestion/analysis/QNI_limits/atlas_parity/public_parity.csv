@@ -1,0 +1,5 @@
+link,direction,expected,paired,matches,share,within_1MW,max_abs_mw,setter_share
+NSW1-QLD1,export,35136,35136,35136,1,1,0,1
+NSW1-QLD1,import,35136,35136,35136,1,1,0,1
+N-Q-MNSP1,export,35136,35136,35136,1,1,0,1
+N-Q-MNSP1,import,35136,35136,35136,1,1,0,1

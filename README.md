@@ -18,6 +18,8 @@ Read `BUILD_PLAN.md` for the agreed specification and `BACKTEST_REPORT.md` for e
 
 ## Documentation
 
+- [Q3 border forecasts for NSW](diagnostics/congestion/analysis/QNI_limits/QNI_limits_report.md) compares QNI and Terranora limits and VNI flow for Q3 2024, 2025 and 2026. The archive replay uses AEMO dispatch records. IFC parity and historical receipt times remain unverified. Download the [offline report](diagnostics/congestion/analysis/QNI_limits/QNI_limits_report.html) or the [CSV evidence](diagnostics/congestion/analysis/QNI_limits/evidence.zip). The report includes the rerun order and input requirements.
+
 - [Cross-regional congestion and SRA explorer](execution/congestion_drivers/README.md) connects explicit five-region operating-day scenarios to joint spread and physical flow paths, dated dispatch replays, structural-change tests and quarterly directional SRA distributions. Launch with `python -m nemic.congestion serve --open` or read the [offline research report](reports/congestion_drivers/report.html).
 
 - [NEM Interconnector Congestion Drivers and SRA Attribution v2 (Flagship Edition)](reports/nem_congestion_drivers_and_attribution_v2/NEM_Congestion_Drivers_and_SRA_Attribution_v2.html) ([Markdown](reports/nem_congestion_drivers_and_attribution_v2/NEM_Congestion_Drivers_and_SRA_Attribution_v2.md) · [Package guide](reports/nem_congestion_drivers_and_attribution_v2/README.md) · [v1-to-v2 upgrade plan](reports/congestion_attribution_v1_upgrade_plan.html)). Directional incentive, restriction-release replay, feasible dispatch, binding evidence and instrument cash are treated separately. Includes common-definition spell counts, incomplete-border cash, split-balanced driver tests and route-quarter evidence.

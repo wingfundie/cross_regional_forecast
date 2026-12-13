@@ -41,3 +41,9 @@ reports/pd_washouts/20261214_forward/index.html -diff
 pd_washouts/forward/** text eol=lf
 scripts/pd_forward_brief.py text eol=lf
 scripts/pd_brief.* text eol=lf
+
+# Keep the Q3 study and its source hashes stable across checkouts.
+diagnostics/congestion/analysis/QNI_limits/** -text whitespace=cr-at-eol
+diagnostics/congestion/analysis/QNI_limits/*.html -diff
+scripts/qni_q3_*.py text eol=lf
+scripts/qni_public_inputs.py text eol=lf
