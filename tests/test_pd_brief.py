@@ -1,5 +1,5 @@
 import unittest
-from scripts.pd_forward_brief import compose_shift
+from scripts.pd_forward_brief import cap_rate, compose_shift, observed_stack
 
 
 def profiles():
@@ -22,6 +22,28 @@ def profiles():
 
 
 class ContributionChecks(unittest.TestCase):
+    def test_cap_rate_handles_saved_cash_and_current_rates(self):
+        self.assertEqual(cap_rate({"cap": "300"}), 600)
+        self.assertEqual(cap_rate({"cap": "300", "n": "48"}), 12.5)
+        self.assertEqual(
+            cap_rate({"cap": "12.5", "n": "48", "cap_unit": "$/MWh"}), 12.5
+        )
+        with self.assertRaises(ValueError):
+            cap_rate({"cap": "40", "cap_unit": "ambiguous"})
+
+    def test_observed_stack_keeps_opposing_units(self):
+        p = dict(
+            seq="42",
+            A=15,
+            B=0,
+            units=[["A", 0, 2, 15, 10], ["B", 1, 3, 0, -10], ["C", 2, 4, 0, 0]],
+        )
+        stack = observed_stack("2026-12-09", p)
+        self.assertEqual(stack["units"], [["A", 15, 10], ["B", 0, -10]])
+        self.assertEqual(stack["matched"], 3)
+        with self.assertRaises(ValueError):
+            observed_stack("2026-12-09", {**p, "B": -1})
+
     def test_regional_median_selects_one_actual_day(self):
         self.assertEqual(
             compose_shift(profiles(), "slot", "A"), (["09"], {"U": 70, "V": 30}, 100)

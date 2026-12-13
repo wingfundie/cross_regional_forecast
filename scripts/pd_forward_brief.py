@@ -16,6 +16,7 @@ from pd_washouts.forward.feed import sha, save, pack
 from scripts.report_theme import report_theme as theme
 
 HERE = Path(__file__).parent
+SHARED = HERE.parent / "pd_washouts" / "forward"
 REGIONS = ["QLD1", "NSW1"]
 CASES = ["A", "B"]
 GRID = [-1000, -500, -200, -100, 0, 100, 200, 500]
@@ -28,6 +29,15 @@ def dollars(x, places=0):
 
 def signed(x):
     return f"{x:+,.1f}"
+
+
+def cap_rate(row):
+    """Convert earlier monitor cash totals using the hours in the covered profile."""
+    if row.get("cap_unit") == "$/MWh":
+        return float(row["cap"])
+    if "cap_unit" in row:
+        raise ValueError("Unknown cap unit")
+    return float(row["cap"]) / (0.5 * int(row.get("n", 1)))
 
 
 def compose_shift(history, key, case):
@@ -50,6 +60,22 @@ def compose_shift(history, key, case):
 def read_rows(folder, name):
     with (folder / name).open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def observed_stack(day, profile):
+    """Preserve offsetting units, even when a region's net movement is zero."""
+    units = [[u, a, b] for u, _, _, a, b in profile["units"] if a or b]
+    for i, m in enumerate(CASES, 1):
+        if not isclose(sum(u[i] for u in units), profile[m], abs_tol=1e-6):
+            raise ValueError(f"Unreconciled {m} generator contributions on {day}")
+    return dict(
+        date=day,
+        seq=profile["seq"],
+        matched=len(profile["units"]),
+        units=units,
+        A=profile["A"],
+        B=profile["B"],
+    )
 
 
 def assemble(folder):
@@ -85,7 +111,14 @@ def assemble(folder):
             base = point["z"][0][i]
             key = f"{reg}/{j}/{run['k']}"
             out = dict(
-                region=reg, j=j, base=base, curve=[point["z"][ids[n]] for n in IDS[i]]
+                region=reg,
+                j=j,
+                base=base,
+                curve=[point["z"][ids[n]] for n in IDS[i]],
+                observed=[
+                    observed_stack(d, data["history"][d]["series"][key])
+                    for d in data["refs"]
+                ],
             )
             for c in CASES:
                 x = latest[reg, j, c, join]
@@ -100,15 +133,23 @@ def assemble(folder):
                 out["end"] = x["end"]
                 out["need"] = float(x["required_300"]) if x["required_300"] else None
                 profiles = []
-                for d in data["refs"]:
+                for stack in out["observed"]:
+                    d = stack["date"]
                     row = latest[reg, j, c, d]
+                    if (
+                        row["seq"] != run["seq"]
+                        or row["run"] != run["run"]
+                        or not isclose(float(row["mw"]), stack[c], abs_tol=1e-6)
+                        or not isclose(float(row["base"]), base, abs_tol=1e-6)
+                    ):
+                        raise ValueError(f"Historical replay mismatch at {key} on {d}")
                     profiles.append(
                         [float(row["mw"]), float(row["price"]), row["kind"]]
                     )
                 out[c] = dict(
                     mw=amount,
                     price=float(x["price"]),
-                    cap=float(x["cap"]),
+                    cap=cap_rate(x),
                     kind=x["kind"],
                     stress=float(x["stress"]) if x["stress"] else None,
                     matched=[
@@ -141,19 +182,19 @@ def assemble(folder):
         entry = dict(issue=u["issue"], seq=u["seq"], pd=u["pd"], sens=u["sens"])
         for r in REGIONS:
             entry[r] = [
-                float(summary[u["seq"], u["issue"], r, m]["cap"])
-                for m in ["PD", *CASES]
+                cap_rate(summary[u["seq"], u["issue"], r, m]) for m in ["PD", *CASES]
             ]
         vintages.append(entry)
     for r in REGIONS:
         for i, m in enumerate(["PD", *CASES]):
-            calc = sum(
-                max(x["base"] - 300, 0) / 2 if m == "PD" else x[m]["cap"]
+            prices = [
+                x["base"] if m == "PD" else x[m]["price"]
                 for x in records
                 if x["region"] == r
-            )
+            ]
+            calc = sum(max(p - 300, 0) for p in prices) / len(prices)
             if abs(vintages[-1][r][i] - calc) > 0.0001:
-                raise ValueError("Cap totals do not reconcile")
+                raise ValueError("Daily cap rates do not reconcile")
     scores = [
         x
         for x in read_rows(folder, "scores.csv")
@@ -163,7 +204,7 @@ def assemble(folder):
         and x["range"] == "All"
     ]
     units = data["history"][data["refs"][0]]["units"]
-    used = {u for x in records for m in CASES for u in x[m]["parts"]}
+    used = {u for x in records for stack in x["observed"] for u, _, _ in stack["units"]}
     return (
         dict(
             day=day,
@@ -185,14 +226,6 @@ def assemble(folder):
         man,
         inputs,
     )
-
-
-def totals(rows, c):
-    result = defaultdict(float)
-    for x in rows:
-        for unit, n in x[c]["parts"].items():
-            result[unit] += n / len(rows)
-    return sorted(result.items(), key=lambda x: (-abs(x[1]), x[0]))
 
 
 def table(head, rows):
@@ -273,25 +306,12 @@ def price_chart(rows):
     )
 
 
-def leaders(rows, units, c):
-    ranked = totals(rows, c)
-    mean = sum(x[c]["mw"] for x in rows) / len(rows)
-    scale = max([abs(v) for _, v in ranked] + [1])
-    items = []
-    for u, v in ranked[:6]:
-        fuel, owner, plant = units[u]
-        color = "neg" if v < 0 else "pos"
-        items.append(
-            f'<div class="bar"><div><b>{escape(u)}</b> <span>{escape(owner or "Unverified")} · {escape(fuel)}</span></div><div class="track"><i class="{color}" style="width:{abs(v)*50/scale:.2f}%"></i></div><strong>{signed(v)}</strong></div>'
-        )
-    other = sum(v for _, v in ranked[6:])
-    return (
-        '<article class="board"><h3>'
-        + ("A · Repriced MW" if c == "A" else "B · Net available MW")
-        + "</h3>"
-        + "".join(items)
-        + f'<p class="small">Remaining units {signed(other)} MW · All matched units <b>{signed(mean)} MW</b></p></article>'
+def unit_summary(stack, measure):
+    i = CASES.index(measure) + 1
+    ranked = sorted(
+        (u for u in stack["units"] if u[i]), key=lambda u: (-abs(u[i]), u[0])
     )
+    return ", ".join(f"{u[0]} {signed(u[i])}" for u in ranked[:3]) or "No shift"
 
 
 def findings(b):
@@ -336,17 +356,16 @@ def render(b, man):
     current = b["vintages"][-1]
     day = date.fromisoformat(b["day"]).strftime("%A %d %B %Y")
     names = {r: r[:3] for r in REGIONS}
-    a, b0 = current["QLD1"], current["NSW1"]
-    title = "QLD and NSW · Forward PD washout"
+    title = "QLD and NSW · Half-hourly PD washout"
     dek = (
-        f"QLD’s implied cap exposure moves from {dollars(a[0])} to {dollars(a[1])} per MW under repricing and {dollars(a[2])} under net available supply. "
-        f"In NSW the same two tests move {dollars(b0[0])} to {dollars(b0[1])} and {dollars(b0[2])} per MW."
+        "Each date shows the offer shift observed from the matching historical PD run to the sixth dispatch interval. "
+        "The adjusted price applies those MW to the selected day's sensitivity curve. Tomorrow’s generator actions remain unknown."
     )
     parts = [
         theme.hero(
             "INTERFLOW    /    NEM ELECTRICITY    /    DAY AHEAD",
-            "What changes when offers move?",
-            "QLD and NSW pre-dispatch",
+            "Half-hourly MW shifts",
+            "QLD and NSW",
             dek,
             [
                 day,
@@ -373,7 +392,8 @@ def render(b, man):
         + "".join(
             f'<a href="#{name}">{text}</a>'
             for name, text in [
-                ("overview", "Outlook"),
+                ("periods", "Unit shifts"),
+                ("overview", "Day totals"),
                 ("QLD1", "Queensland"),
                 ("NSW1", "New South Wales"),
                 ("inspect", "Interval explorer"),
@@ -385,7 +405,6 @@ def render(b, man):
     )
     group = {r: [x for x in b["rows"] if x["region"] == r] for r in REGIONS}
     comparison = []
-    cards = []
     for r, rows in group.items():
         for i, m in enumerate(["PD", "A", "B"]):
             prices = [x["base"] if i == 0 else x[m]["price"] for x in rows]
@@ -399,19 +418,14 @@ def render(b, man):
                     dollars(max(prices), 2),
                     sum(x > 300 for x in prices),
                     dollars(current[r][i], 2),
-                    signed(current[r][i] - current[r][0]) if i else "—",
+                    f"{current[r][i] - current[r][0]:+,.2f}" if i else "—",
                     sum(x[m]["kind"] == "edge" for x in rows) if i else "—",
                 ]
             )
-            if i:
-                cards.append(
-                    theme.metric(
-                        names[r] + "  /  " + name,
-                        dollars(avg, 2),
-                        f"Average $/MWh · {sum(x>300 for x in prices)} above $300",
-                    )
-                )
-    parts.append('<div id="overview" class="metrics">' + "".join(cards) + "</div>")
+    parts.append(
+        '<div id="periods"><noscript>Enable JavaScript for the individual historical stacks and generator details. The tables below show the median cases.</noscript></div>'
+    )
+    parts.append('<section id="overview"><h2>Median scenarios and daily totals</h2>')
     intro = (
         "Each case replays the median MW still to come at the same forecast lead on "
         + ", ".join(b["refs"])
@@ -422,7 +436,7 @@ def render(b, man):
         [
             intro,
             "## Daily estimates",
-            "|Region|Case|Mean $/MWh|Peak $/MWh|Above $300|Cap $/MW|Cap change|Edge rows|\n|---|---|---:|---:|---:|---:|---:|---:|\n"
+            "|Region|Case|Mean $/MWh|Peak $/MWh|Above $300|Cap $/MWh|Δ cap $/MWh|Edge rows|\n|---|---|---:|---:|---:|---:|---:|---:|\n"
             + "\n".join("|" + "|".join(map(str, x)) + "|" for x in comparison),
         ]
     )
@@ -441,13 +455,13 @@ def render(b, man):
                 "Mean $/MWh",
                 "Peak $/MWh",
                 "Above $300",
-                "Cap $/MW",
-                "Δ cap $/MW",
+                "Cap $/MWh",
+                "Δ cap $/MWh",
                 "Edge rows",
             ],
             comparison,
         )
-        + '<p class="note">Edge rows use the final published sensitivity when the shift exceeds the grid. The interval explorer separates the additional extrapolated stress. Cap exposure assumes one MW and excludes premiums and costs.</p>'
+        + '<p class="note">Edge rows use the final published sensitivity when the shift exceeds the grid. The interval explorer separates the additional extrapolated stress. Daily cap is the average of all 48 interval caps, including zeros, before premiums and costs.</p></section>'
     )
     for i, (r, rows) in enumerate(group.items()):
         spikes = [x for x in rows if x["base"] > 300]
@@ -455,23 +469,7 @@ def render(b, man):
         name = ["Queensland", "New South Wales"][i]
         summary = f"{len(spikes)} half-hours above $300"
         top = max(rows, key=lambda x: x["base"])
-        movers = []
-        for m in CASES:
-            rank = totals(window, m)
-            if rank:
-                u, v = rank[0]
-                plant = b["units"][u][2]
-                if plant.isupper() and " " in plant:
-                    plant = plant.title()
-                movers.append(f"{u} ({plant}) at {signed(v)} MW in case {m}")
-        scope = f"the {len(spikes)} spike intervals" if spikes else "all 48 intervals"
         text = f"Raw PD first reaches its peak of {dollars(top['base'],2)}/MWh at {top['end']}."
-        if movers:
-            text += (
-                f" Across {scope}, the largest average unit shifts are "
-                + " and ".join(movers)
-                + "."
-            )
         parts.append(
             f'<section id="{r}"><div class="section-kicker">0{i+1} &nbsp; / &nbsp; {summary.upper()}</div><h2>{name}</h2><p>{escape(text)}</p>'
         )
@@ -483,19 +481,19 @@ def render(b, man):
                 "Select any half-hour on the chart to inspect its curve and contributors. The labels mark the time axis. Each step ends at the interval timestamp.",
             )
         )
-        basis = (
-            "half-hours where raw PD exceeds $300"
-            if spikes
-            else "half-hours in the full day"
+        md.extend(
+            [
+                "### Historical shifts at the raw PD peak",
+                "|Stack|Measure|Shift MW|Adjusted $/MWh|Change $/MWh|Main unit shifts (MW)|\n|---|---|---:|---:|---:|---|\n"
+                + "\n".join(
+                    f"|{stack['date']}|{m}|{signed(stack[m])}|{dollars(x[1],2)}|{x[1]-top['base']:+,.2f}|{unit_summary(stack,m)}|"
+                    for m in CASES
+                    for stack, x in zip(top["observed"], top[m]["profiles"])
+                ),
+            ]
         )
         parts.append(
-            f"<h3>Which historical offers account for the shift?</h3><p>Mean MW across the {len(window)} {basis}. A positive bar adds cheap supply. A negative bar removes it. The unit mix can change between half-hours.</p>"
-            + '<div class="boards">'
-            + "".join(leaders(window, b["units"], m) for m in CASES)
-            + "</div>"
-        )
-        parts.append(
-            "<h3>Shifted prices and easing sensitivities</h3>"
+            "<h3>Median shifts and easing sensitivities</h3>"
             + table(
                 [
                     "End",
@@ -526,7 +524,7 @@ def render(b, man):
             + '<p class="small">Prices in $/MWh. The final column estimates equality with $300 by interpolation. A full washout requires a lower price. No cross means no published relief point through +500 MW fell below $300.</p></section>'
         )
     parts.append("""<section id="inspect"><div class="section-kicker">03 &nbsp; / &nbsp; ALL 96 DELIVERIES</div>
-    <h2>Follow the MW through a single half-hour</h2>
+    <h2>Median cases and curve history</h2>
     <p>Choose the region receiving the supply shift. The other region’s price and all four link flows come from the same shock.</p>
     <div class="tools"><label>Region <select id="reg"><option>QLD1</option><option>NSW1</option></select></label>
     <label>Interval ending <select id="end"></select></label><button id="prev">Previous</button><button id="next">Next</button>
@@ -540,7 +538,7 @@ def render(b, man):
         first = b["vintages"][0][r][0]
         latest = current[r][0]
         evolution.append(
-            f"{names[r]} moved from {dollars(first)} to {dollars(latest)} per MW across the available pairs."
+            f"{names[r]} raw PD cap moved from {dollars(first,2)} to {dollars(latest,2)}/MWh across the available pairs."
         )
     md.extend(["## Run history", " ".join(evolution)])
     parts.append(
@@ -554,7 +552,7 @@ def render(b, man):
                 for v in b["vintages"]
             ],
         )
-        + '<p class="small">AUD per MW, all 48 deliveries held fixed. Historical shifts are recalculated at the matching lead for every run.</p></section>'
+        + '<p class="small">AUD/MWh, all 48 deliveries held fixed. Historical shifts are recalculated at the matching lead for every run.</p></section>'
     )
     parts.append(
         '<section id="methods"><div class="section-kicker">05 &nbsp; / &nbsp; CHECKS &amp; LIMITATIONS</div><h2>How much weight to give the replay</h2>'
@@ -596,7 +594,7 @@ def render(b, man):
         "For each case, delivery and region we select the day with the middle regional total. If days tie we average their unit contributions. Counts and names refer to matched historical offers. They cannot establish what a participant will do tomorrow or allocate causal price effects.",
         "One additional MW of cheap supply is approximated by one MW less local demand. AEMO solves network flows under each shock. Adding import movements again would double count them. Flows do not measure secure physical transfer capability.",
         "We interpolate linearly between neighbouring published points. Relief beyond 500 MW and tightening beyond 1,000 MW use the last published point. The separate relief stress extends the final slope to at most 1,000 MW, bounded by −$1,000 and $23,200. Actual price changes may be discontinuous.",
-        "The cap is half the positive excess over $300 for each half-hour. A realised washout requires all six dispatch prices below $300. These three historical replays show possible outcomes. They cannot establish their likelihood.",
+        "Interval cap in $/MWh is the price above $300/MWh, floored at zero. Daily cap averages all 48 interval caps. Realised half-hour cap averages the six five-minute caps after applying the strike to each price. A realised washout requires all six dispatch prices below $300. These three historical replays show possible outcomes. They cannot establish their likelihood.",
     ]
     md.extend(["## Method", *method])
     parts.append(
@@ -615,7 +613,11 @@ def render(b, man):
     css = HERE / "pd_brief.css"
     script = HERE / "pd_brief.js"
     html = theme.render_page(title, "".join(parts), plotly=False).replace(
-        "</style>", css.read_text(encoding="utf8") + "</style>", 1
+        "</style>",
+        css.read_text(encoding="utf8")
+        + (SHARED / "intervals.css").read_text(encoding="utf8")
+        + "</style>",
+        1,
     )
     payload = pack(b).decode().replace("<", r"\u003c")
     html = html.replace(
@@ -623,6 +625,9 @@ def render(b, man):
         '<script type="application/json" id="data">'
         + payload
         + "</script><script>"
+        + (SHARED / "engine.js").read_text(encoding="utf8")
+        + (SHARED / "intervals.js").read_text(encoding="utf8")
+        + "\n"
         + script.read_text(encoding="utf8")
         + "</script></body>",
     )
@@ -642,6 +647,9 @@ def build(folder, out):
         Path(__file__),
         HERE / "pd_brief.css",
         HERE / "pd_brief.js",
+        SHARED / "engine.js",
+        SHARED / "intervals.js",
+        SHARED / "intervals.css",
         Path(theme.__file__),
         Path(theme.__file__).with_name("report.css"),
     ]
@@ -651,6 +659,7 @@ def build(folder, out):
             json.dumps(
                 dict(
                     target=b["day"],
+                    cap_unit="$/MWh",
                     seq=b["seq"],
                     header=b["issue"],
                     receipt=b["receipt"],

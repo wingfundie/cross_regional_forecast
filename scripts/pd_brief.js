@@ -2,6 +2,9 @@
   'use strict';
   const id = name => document.getElementById(name);
   const b = JSON.parse(id('data').textContent);
+  IntervalView.mount(id('periods'),{
+    day:b.day,seq:b.seq,issued:b.issue,dates:b.refs,units:b.units,rows:b.rows,mode:'Remaining'
+  });
   const number = n => n.toLocaleString('en-AU',{minimumFractionDigits:2, maximumFractionDigits:2});
   const money = v => v == null ? '—' : '$' + number(v);
   const mw = v => (v>0?'+':'') + v.toLocaleString('en-AU',{maximumFractionDigits:2});
@@ -67,7 +70,7 @@
     });
     const direction=x.base<300?'Already below $300':x.need===null?'No published crossing below $300':number(x.need)+' MW to $300';
     id('focus').innerHTML='<div class="callout"><strong>'+x.region+' · '+x.end+' ending</strong> &nbsp; Raw PD '+money(x.base)+'/MWh &nbsp; · &nbsp; '+direction+'</div>'+
-      table(['Case','Median day','Shift MW','Pricing','Price $/MWh','Cap $/MW','Stress price','Other region'],estimate)+
+      table(['Case','Median day','Shift MW','Pricing','Price $/MWh','Cap $/MWh','Stress price','Other region'],estimate)+
       '<p class="small">An edge price uses the nearest published point. Only a shift above +500 MW has a separate stress price. Matched MW use the sixth dispatch offer on the historical date.</p>'+
       curveChart(x)+'<div class="boards">'+units+'</div><h3>What if each reference day repeated?</h3>'+
       table(['Stack date','A MW','A price','A basis','B MW','B price','B basis'],
@@ -79,7 +82,7 @@
       table(['Paired issue',...b.grid.map(n=>n===0?'Raw PD':mw(n)+' MW')],x.path.map((a,i)=>[b.vintages[i].issue.slice(11),...a.map(money)]));
   }
   id('end').replaceChildren(...b.rows.slice(0,48).map(r=>new Option(r.end,r.j)));
-  id('end').value='30';
+  id('end').value=b.rows.filter(x=>x.region===id('reg').value).reduce((a,x)=>a.base>=x.base?a:x).j;
   for(const name of ['end','reg'])id(name).onchange=render;
   window.matchMedia('(max-width:600px)').addEventListener('change',render);
   for(const [name,step] of [['prev',-1],['next',1]])id(name).onclick=()=>{
@@ -98,7 +101,7 @@
     setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   }
   id('save').onclick=()=>download('intervals',[
-    ['trading_day','end_NEM','region','seq','case','PD','shift_MW','grid_price','basis','stress_price','cap_per_MW','median_dates','QNI','Directlink','VNI','PEC',...b.grid.map(n=>'local_price_relief_'+n)],
+    ['trading_day','end_NEM','region','seq','case','PD','shift_MW','grid_price','basis','stress_price','cap_per_MWh','median_dates','QNI','Directlink','VNI','PEC',...b.grid.map(n=>'local_price_relief_'+n)],
     ...b.rows.flatMap(x=>cases.map(m=>[b.day,x.end,x.region,b.seq,m,x.base,x[m].mw,x[m].price,x[m].kind,x[m].stress,x[m].cap,x[m].dates.join(' / '),...x[m].flows,...x.curve.map(v=>v[x.region==='QLD1'?0:1])]))]);
   id('units').onclick=()=>download('contributors',[
     ['trading_day','end_NEM','region','seq','case','median_dates','DUID','technology','portfolio','plant','MW'],

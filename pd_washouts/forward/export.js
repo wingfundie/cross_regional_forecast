@@ -14,12 +14,13 @@ const f=x=>x==null?'—':x.toLocaleString('en-AU',{minimumFractionDigits:2,maxim
 const target=D.days[D.target], latest=target.runs.at(-1);
 const stats=[],forward=[],valid=[],history=[],performance=[];
 const md=['# QLD and NSW · PD washout monitor', '',
-  'Trading day **'+D.target+'** · NEM time (UTC+10) · Interval ending · AUD/MWh and AUD per MW',
+  'Trading day **'+D.target+'** · NEM time (UTC+10) · Interval ending · Prices and caps in AUD/MWh',
   '', 'Run **'+latest.seq+'** · Paired publication proxy '+latest.issue+' · Local receipt '+latest.receipt+'.',
   '', 'Reference stacks are '+D.refs.join(', ')+'. Both cases use the offer effective at interval six. A is the minimum repriced from above to below $300. B is the signed change in supply below $300 after maximum availability. The columns are independent scenarios.',
   '', '## Latest outlook', '',
   'The table covers '+latest.points.length+' forecast half-hours. Edge values use the last published point. The separate stress replaces those prices only where relief exceeds 500 MW. Each regional shock is independent.',
-  '', '| Region | Case | Average | Peak | Above $300 | Cap | Edge rows | Stress cap |',
+  '', 'Cap is the positive excess over $300/MWh averaged across every covered interval, including zeros. Realised cap uses the six five-minute excesses separately.',
+  '', '| Region | Case | Average | Peak | Above $300 | Cap $/MWh | Edge rows | Stress cap $/MWh |',
   '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |'];
 for(const [day,obj] of Object.entries(D.days)) {
   for(const run of obj.runs) {
@@ -33,16 +34,15 @@ for(const [day,obj] of Object.entries(D.days)) {
       for(const region of E.regions) {
         const sub=rows.filter(x=>x.region===region);
         const avg=field=>E.mean(sub.map(field));
-        const sum=field=>{const m=avg(field);return m==null?null:m*sub.length};
         const labels=type==='A'&&!frozen?['PD',type]:[type];
         for(const label of labels) {
           const raw=label==='PD',pr=x=>raw?x.base:x.price;
           const average=avg(pr), peak=average==null?null:Math.max(...sub.map(pr));
           const spikes=average==null?null:sub.filter(x=>pr(x)>300).length;
-          const cap=sum(x=>E.cap(pr(x))),edge=raw?0:sub.filter(x=>x.kind==='edge').length;
-          const stress=sum(x=>E.cap(raw?x.base:x.stress??x.price));
+          const cap=E.capRate(sub.map(pr)),edge=raw?0:sub.filter(x=>x.kind==='edge').length;
+          const stress=E.capRate(sub.map(x=>raw?x.base:x.stress??x.price));
           stats.push({day,seq:run.seq,issued:run.issue,region,measure:label,mode:rows[0].mode,n:sub.length,
-            average,peak,spikes,cap,edge,stress_cap:stress});
+            average,peak,spikes,cap_unit:E.capUnit,cap,edge,stress_cap:stress});
           if(run===latest&&!frozen)md.push('| '+[region,label,f(average),f(peak),spikes??'—',f(cap),edge,f(stress)].join(' | ')+' |');
         }
       }
@@ -51,7 +51,7 @@ for(const [day,obj] of Object.entries(D.days)) {
 }
 md.push('','## Historical checks','',
  'Each reference day uses its own remaining MW in hindsight. The holdout uses available prior days at the paired issue. Header creation is a historical publication proxy. Error measures weight each paired run and delivery once, so observations repeat across runs. Only complete sets of six dispatch prices are scored.',
- '', '| Day | Region | Case | Pairs | PD MAE | Adjusted MAE | Cap MAE | False alerts |',
+ '', '| Day | Region | Case | Pairs | PD MAE | Adjusted MAE | Cap MAE $/MWh | False alerts |',
  '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |');
 for(const day of Object.keys(D.days)) for(const region of E.regions) for(const type of ['A','B']) {
   const selected=valid.filter(x=>x.day===day&&x.region===region&&x.measure===type);

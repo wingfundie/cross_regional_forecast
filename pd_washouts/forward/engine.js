@@ -2,8 +2,11 @@
 const Engine = (() => {
   const regions = ['QLD1','NSW1'], grid = [-1000,-500,-200,-100,0,100,200,500];
   const names = ['QLD','NSW','QNI','Directlink','VNI','EnergyConnect'];
-  const cap = p => p == null ? null : Math.max(0,p-300)/2;
+  const capUnit = '$/MWh';
+  const cap = p => Number.isFinite(p) ? Math.max(0,p-300) : null;
   const mean = a => a.length && a.every(Number.isFinite) ? a.reduce((x,y)=>x+y,0)/a.length : null;
+  // Equal-duration deliveries. Apply the strike before averaging, including zeros.
+  const capRate = prices => mean(prices.map(cap));
   function median(a) {
     if (!a.length || !a.every(Number.isFinite)) return null;
     const v = [...a].sort((x,y)=>x-y);
@@ -71,7 +74,7 @@ const Engine = (() => {
   }
   function settled(arr) {
     if(arr?.length!==6 || !arr.every(Number.isFinite)) return null;
-    return {price:mean(arr),max:Math.max(...arr),cap:arr.reduce((s,x)=>s+cap(x)/6,0),below:arr.every(x=>x<300)};
+    return {price:mean(arr),max:Math.max(...arr),cap:capRate(arr),below:arr.every(x=>x<300)};
   }
   function clock(j) {
     const m=(j*30+240)%1440;
@@ -93,7 +96,7 @@ const Engine = (() => {
         received:run.receipt,ready,basis,gate:p.gate,nominal_lead_hours:lead,band:bands[lead>=24?0:lead>=12?1:lead>=6?2:lead>=2?3:4],
         reference:ref||refs(data,day,run).join(' / '),measure:type,mode:frozen?'Frozen':'Remaining',base,
         mw:s?.mw??null,kind:s?.kind||'missing',excess:s?.excess,unpriced:s?.unpriced,price:v,
-        stress,clipped:s?.clipped,raw_cap:cap(base),cap:cap(v),stress_cap:cap(stress),
+        stress,clipped:s?.clipped,cap_unit:capUnit,raw_cap:cap(base),cap:cap(v),stress_cap:cap(stress),
         required_300:t.mw,tested_300:t.test,required_1000:threshold(local,r,1000).mw,
         required_5000:threshold(local,r,5000).mw,nonmonotone:t.nonmono,
         margin:s&&t.mw!==null&&!t.already?s.mw-t.mw:null,
@@ -118,12 +121,12 @@ const Engine = (() => {
     const calls=spikes.filter(x=>price(x)<300).length;
     const washed=spikes.filter(x=>x.washed).length;
     const mv=fn=>mean(valid.map(fn));
-    return {n:valid.length,rawMAE:mv(x=>Math.abs(x.base-x.actual)),mae:mv(x=>Math.abs(price(x)-x.actual)),
+    return {n:valid.length,cap_unit:capUnit,rawMAE:mv(x=>Math.abs(x.base-x.actual)),mae:mv(x=>Math.abs(price(x)-x.actual)),
       bias:mv(x=>price(x)-x.actual),capMAE:mv(x=>Math.abs(cap(price(x))-x.actual_cap)),
       rawCapMAE:mv(x=>Math.abs(cap(x.base)-x.actual_cap)),spikes:spikes.length,hits,calls,washed,
       recall:washed?hits/washed:null,precision:calls?hits/calls:null,falseAlerts:calls-hits};
   }
-  return {regions,names,grid,cap,mean,median,curve,evaluate,threshold,joint,refs,profile,scenario,
+  return {regions,names,grid,capUnit,cap,capRate,mean,median,curve,evaluate,threshold,joint,refs,profile,scenario,
           settled,clock,bands,rows,metrics};
 })();
 if(typeof module!=='undefined') module.exports=Engine;
