@@ -22,14 +22,24 @@ def profiles():
 
 
 class ContributionChecks(unittest.TestCase):
-    def test_cap_rate_handles_saved_cash_and_current_rates(self):
-        self.assertEqual(cap_rate({"cap": "300"}), 600)
-        self.assertEqual(cap_rate({"cap": "300", "n": "48"}), 12.5)
-        self.assertEqual(
-            cap_rate({"cap": "12.5", "n": "48", "cap_unit": "$/MWh"}), 12.5
+    def test_quarter_contribution_converts_legacy_intervals_once(self):
+        day = "2026-12-14"
+        self.assertAlmostEqual(cap_rate({"cap": "300"}, day, 1), 300 / 2208)
+        self.assertAlmostEqual(
+            cap_rate({"cap": "600", "cap_unit": "$/MWh"}, day, 1), 300 / 2208
         )
+        row = dict(
+            cap="0.5",
+            cap_unit="$/MWh",
+            cap_basis="quarter_contribution",
+            quarter="Q4 2026",
+            quarter_intervals="26496",
+        )
+        self.assertEqual(cap_rate(row, day, 1), 0.5)
         with self.assertRaises(ValueError):
-            cap_rate({"cap": "40", "cap_unit": "ambiguous"})
+            cap_rate(row, "2027-01-01", 1)
+        with self.assertRaises(ValueError):
+            cap_rate({"cap": "40", "cap_unit": "ambiguous"}, day, 1)
 
     def test_observed_stack_keeps_opposing_units(self):
         p = dict(

@@ -5,12 +5,12 @@ const curve=[22000,14000,5000,1200,900,500,300,0].map((x,i)=>[x,x/2,i*100,-i,0,3
 const p={j:30,z:[curve[4],...curve.filter((x,i)=>i!==4),...curve.filter((x,i)=>i!==4).map(x=>x.map(v=>v+5))]};
 assert.deepEqual(E.curve(p,0),curve);
 assert.equal(E.curve(p,1)[6][0],305);
-assert.equal(E.threshold(curve,0).mw,200);
+assert.equal(E.threshold(curve,0).mw,500);
 assert.equal(E.threshold(curve,0).test,500);
 assert.equal(E.threshold(curve,0,1000).mw,0);
 assert.equal(E.evaluate(curve,-200,lim).value[0],5000);
-assert.equal(E.evaluate(curve,150,lim).value[0],400);
-assert.equal(E.evaluate(curve,150,lim).value[2],550);
+assert.equal(E.evaluate(curve,150,lim).value[0],500);
+assert.equal(E.evaluate(curve,150,lim).value[2],500);
 assert.equal(E.evaluate(curve,100,lim).kind,'published');
 assert.equal(E.evaluate(curve,1200,lim).excess,700);
 assert.equal(E.evaluate(curve,1200,lim).unpriced,200);
@@ -28,16 +28,22 @@ assert.equal(E.joint(curve[4],curve[0],curve[0],0,lim).add[0],null);
 assert.equal(E.median([40,60]),50);
 assert.equal(E.median([4,1,5]),4);
 assert.equal(E.median([4,1,null]),null);
-assert.equal(E.settled([1,2,3,5,5,null]),null);
-assert.equal(E.settled([1,2,3,4,5,300]).below,false);
-assert.equal(E.settled([1,2,3,4,5,900]).cap,100);
-assert.equal(E.cap(900),600);
-assert.equal(E.cap(300),0);
-assert.equal(E.cap(-50),0);
-assert.equal(E.capRate([900,300,-100]),200);
-assert.equal(E.capRate([900,...Array(47).fill(10)]),12.5);
-assert.equal(E.capRate([900,null]),null);
-assert.equal(E.capRate([]),null);
+const day='2026-12-14', Q=E.quarter(day);
+assert.equal(Q.intervals,26496);
+assert.equal(E.quarter('2027-01-03').intervals,25920);
+assert.equal(E.quarter('2028-02-29').intervals,26208);
+assert.equal(E.quarter('2026-12-31').pd(23200,41),0);
+assert.equal(E.quarter('2026-12-31').pd(23200,40),Q.pd(23200,1));
+assert.equal(E.settled([1,2,3,5,5,null],day,1),null);
+assert.equal(E.settled([1,2,3,4,5,300],day,1).below,false);
+assert.equal(E.settled([1,2,3,4,5,23200],day,1).cap,22900/26496);
+assert.equal(Q.pd(23200,1),6*(22900/26496));
+assert.equal(Q.single(300,1),0);
+assert.equal(Q.single(-50,1),0);
+assert.equal(Q.profile([900,300,-100],[1,2,3]),600/4416);
+assert.equal(Q.profile([900,...Array(47).fill(10)],Array.from({length:48},(_,i)=>i+1)),600/4416);
+assert.equal(Q.profile([900,null],[1,2]),null);
+assert.equal(Q.profile([],[]),null);
 assert.equal(E.clock(48),'04:00');
 const D={refs:['09','10','11'],hold:'12',history:{},limits:lim};
 D.refs.forEach((d,i)=>D.history[d]={published:['10','11','12 04:57'][i],series:{
@@ -51,13 +57,13 @@ assert.equal(E.scenario(D,'11',run,p,0,'A').mw,70);
 run.issue='12 05:10';
 assert.equal(E.scenario(D,'12',run,p,0,'A').mw,60);
 const errors=[{basis:'late backfill',price:10,actual:100,base:310,actual_cap:0,washed:true},
-  {basis:'received before block',price:180,actual:170,base:500,actual_cap:0,washed:true},
-  {basis:'received before block',price:190,actual:220,base:500,actual_cap:2,washed:false}];
+  {basis:'received before block',price:180,actual:170,base:500,actual_cap:0,cap:0,raw_cap:200/4416,washed:true},
+  {basis:'received before block',price:190,actual:220,base:500,actual_cap:2/4416,cap:0,raw_cap:200/4416,washed:false}];
 assert.equal(E.metrics(errors).mae,20);
 assert.equal(E.metrics(errors).falseAlerts,1);
 assert.equal(E.metrics(errors).precision,.5);
-assert.equal(E.metrics(errors).rawCapMAE,(200+198)/2);
-assert.equal(E.metrics(errors).capMAE,1);
+assert(Math.abs(E.metrics(errors).rawCapMAE-199/4416)<1e-12);
+assert.equal(E.metrics(errors).capMAE,1/4416);
 
 const I=require('../pd_washouts/forward/intervals.js');
 const dayProfiles=[
@@ -65,23 +71,32 @@ const dayProfiles=[
   {date:'10',seq:'12',A:150,B:-100,units:[['V',150,-100]]},
   {date:'11',seq:'13',A:60,B:-100,units:[['W',60,-100]]}
 ];
-const period={j:30,end:'19:00',base:900,curve,region:'QLD1',observed:dayProfiles};
+const period={day,j:30,end:'19:00',base:900,curve,region:'QLD1',observed:dayProfiles};
 const table=I.compare([period],['09','10','11']);
 const [repriced,net]=table[0].cases;
 assert.deepEqual(repriced.map(s=>s.shift),[600,150,60,150]);
 assert.equal(repriced[0].at,500);
 assert.equal(repriced[0].excess,100);
 assert.deepEqual(repriced[1].points,[[100,500],[200,300]]);
-assert.equal(repriced[1].price,400);
-assert.equal(repriced[1].cap,100);
-assert.equal(I.exportsFor(table,{units:{}},false)[1].cap_per_MWh,100);
-assert.equal(repriced[1].delta,-500);
+assert.equal(repriced[1].price,500);
+assert.equal(repriced[1].cap,200/4416);
+assert.equal(I.exportsFor(table,{units:{}},false)[1].cap_per_MWh,200/4416);
+assert.equal(repriced[1].delta,-400);
 assert.equal(net[0].price,900);
 assert.equal(net[0].parts.length,2);
 assert.equal(net[1].delta,300);
 assert.deepEqual(net[3].parts,[['V',-50],['W',-50]]);
 assert.deepEqual(I.replay({...period,observed:dayProfiles.slice(0,2)},'A',-1).parts,[['U',300],['V',75]]);
 assert.equal(I.replay({...period,observed:[undefined]},'B',-1),null);
-assert.equal(I.replay({...period,region:'NSW1'},'A',1).price,200);
+assert.equal(I.replay({...period,region:'NSW1'},'A',1).price,250);
 assert.equal(I.exportsFor(table,{units:{}},false).length,8);
 assert.equal(I.exportsFor(table,{units:{}},true).length,10);
+
+const step=[23200,23200,23200,23200,23200,125,110,90].map(x=>[x]);
+assert.deepEqual(E.threshold(step,0).bracket,[0,100]);
+assert.deepEqual(E.evaluate(step,26,lim).bracket,[0,100]);
+assert.equal(E.evaluate(step,26,lim).value[0],23200);
+assert.equal(E.evaluate(step,-175,lim).at,-100);
+assert.equal(E.evaluate(step,26,lim).excess,0);
+assert.equal(E.evaluate(step,26,lim).kind,'bracket');
+assert.equal(E.evaluate(step,750,lim).excess,250);
