@@ -77,10 +77,13 @@ def prepare(target, refs, offline, log):
 def page(folder):
     template = (HERE / "desk.html").read_text(encoding="utf8")
     assets = {
-        "STYLE": (HERE / "desk.css").read_text(encoding="utf8"),
+        "STYLE": (HERE / "desk.css").read_text(encoding="utf8")
+        + (HERE / "intervals.css").read_text(encoding="utf8"),
         "INPUT": base64.b64encode((folder / "evidence.json.gz").read_bytes()).decode(),
         "ENGINE": (HERE / "engine.js").read_text(encoding="utf8"),
-        "SCRIPT": (HERE / "desk.js").read_text(encoding="utf8"),
+        "SCRIPT": (HERE / "intervals.js").read_text(encoding="utf8")
+        + "\n"
+        + (HERE / "desk.js").read_text(encoding="utf8"),
         "PLOTLY": get_plotlyjs(),
     }
     for marker, body in assets.items():
@@ -126,6 +129,7 @@ def publish(target=MON, refs=DAYS, offline=False, log=print):
                 seq=latest["seq"],
                 run=latest["run"],
                 time="NEM UTC+10",
+                cap_unit="$/MWh",
                 native_scenarios=market.IDS,
                 coverage={
                     d: dict(pairs=len(v["runs"]), pending=v["pending"], gaps=v["gaps"])

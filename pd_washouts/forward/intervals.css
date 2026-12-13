@@ -1,0 +1,38 @@
+.iv{font:14px/1.42 "Segoe UI",system-ui,sans-serif;color:#183449;font-variant-numeric:tabular-nums;scroll-margin-top:14px}
+.iv-controls,.iv-detailhead{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:10px 0}
+.iv label{display:grid;gap:3px;font-size:12px;font-weight:600;color:#495c6d}
+.iv select,.iv-controls button,.iv-detail button{min-height:34px;border:1px solid #c8d4df;border-radius:6px;background:#fff;padding:6px 9px;font:600 13px "Segoe UI",system-ui;color:#22475e}
+.iv-controls button{background:#204560;color:#fff;border-color:#204560}
+.iv-count{margin-right:auto;font-size:12px;color:#506679;align-self:center}
+.iv .iv-key{font-size:13px;margin:10px 0 14px;color:#4b6070}
+.iv-window,.iv-overflow{overflow:auto;border:1px solid #d5dee7;border-radius:9px;background:white}
+.iv-window{max-height:clamp(410px,63vh,860px);position:relative;scrollbar-width:thin;scroll-padding-top:44px}
+.iv-window>p{margin:20px}
+.iv-header,.iv-row{display:grid;grid-template-columns:128px repeat(var(--iv-cols),minmax(0,1fr))}
+.iv-header{position:sticky;top:0;z-index:2;background:#223f57;color:white;font-weight:600;font-size:13px}
+.iv-header span{padding:10px 12px}
+.iv-period+.iv-period{border-top:2px solid #d4dfe7}
+.iv-row+.iv-row{border-top:1px solid #e3eaf1}
+.iv-base,.iv .iv-cell,.iv-missing{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:1px;min-width:0;padding:9px 11px}
+.iv .iv-cell{border:none;border-left:1px solid #e1e8ee;white-space:normal;border-radius:0;font:inherit;background:white;color:inherit;line-height:1.36}
+.iv .iv-cell.iv-mid{background:#f2f5fb}
+.iv .iv-cell:hover,.iv .iv-selected,.iv .iv-cell:focus-visible,.iv .iv-cell.iv-selected{background:#e5f4f2;box-shadow:inset 0 0 0 2px #16837a;outline:none}
+.iv-base{background:#f6f8fa;font-size:14px}
+.iv-base b{font-size:15px}.iv-base span{font-weight:650;font-size:12px}
+.iv-case0,.iv-down,.iv-below{color:#006e62}.iv-case1,.iv-up{color:#a3451b}
+.iv-delta{font-size:12px}.iv-unit{font-size:12px;color:#526577;overflow-wrap:anywhere}
+.iv-line{font-size:14px;letter-spacing:-.1px}.iv-mobile{display:none}
+.iv-detail{background:white;border:1px solid #cddce6;border-radius:10px;padding:16px 20px;margin:16px 0;scroll-margin-top:14px}
+.iv-detailhead{justify-content:space-between;align-items:center;margin:0 0 12px;font-size:17px}
+.iv-info{display:grid;grid-template-columns:4fr 6fr;gap:24px}
+.iv-info h3{font-size:22px;letter-spacing:-.4px;margin:0}
+.iv-info p{margin:10px 0;color:#354e61}
+.iv-unitrow{display:grid;grid-template-columns:1.5fr 1fr minmax(80px,auto);gap:8px;align-items:center;padding:8px 0;border-top:1px solid #e3eaf0;font-size:13px}
+.iv-unitrow small{display:block;color:#617287;font-size:12px}.iv-unitrow>b{text-align:right}
+.iv-track{position:relative;height:13px;background:#edf2f5}.iv-track i{position:absolute;height:100%;background:#128079}
+.iv-detail details{margin:12px 0 0}.iv-detail summary{color:#18567e;cursor:pointer;font-weight:650}
+.iv-overflow{margin-top:10px}.iv-overflow tbody tr:last-child td{background:#e0f3f0;font-weight:700}
+@media(max-width:1100px){.iv-header,.iv-row{grid-template-columns:112px repeat(var(--iv-cols),minmax(0,1fr))}.iv-base,.iv .iv-cell{padding:7px}.iv-line{font-size:13px}}
+@media(max-width:900px){.iv-header{display:none}.iv-row{grid-template-columns:repeat(2,minmax(0,1fr))}.iv-base{grid-column:1/-1;flex-direction:row;gap:10px;align-items:center;justify-content:start;background:#243f56;color:white}.iv-base span{color:#fff;margin-left:auto}.iv-mobile{display:block;font-weight:650;color:#45627c;font-size:12px}.iv .iv-cell{border-bottom:1px solid #e1e8ee}.iv-info{grid-template-columns:1fr;gap:6px}.iv-window{max-height:72vh}.iv-controls{gap:7px}.iv-count{display:none}}
+@media(max-width:520px){.iv-controls select,.iv-controls button{font-size:12px;padding:5px}.iv .iv-cell{padding:8px 6px}.iv-unit{font-size:11px}.iv-line b{display:block}.iv-detail{padding:12px}.iv-unitrow{grid-template-columns:1.6fr .6fr 72px}.iv-info h3{font-size:18px}}
+@media print{.iv-window{overflow:visible;max-height:none}.iv-controls,.iv-detail button{display:none}.iv-period{break-inside:avoid}}

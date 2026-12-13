@@ -93,9 +93,9 @@ function interval() {
   return '<div id="interval">'+panel(region(r)+' · '+E.clock(j)+' ending',
     '<div class="cards">'+field('Raw PD',money(base,2))+lev.map((t,i)=>field('MW to $'+[300,'1k','5k'][i],thresholdText(t))).join('')+
     headline.join('')+(a?field('Dispatch mean',money(a.price,2))+field('All six < $300',a.below?'Yes':'No'):'')+'</div>'+
-    table(['Measure','Stack','Shift MW','MW points','Price','Drop $','Drop %','Margin MW','Cap / MW','Stress price','Stress cap','Unpriced MW'],rows)+
+    table(['Measure','Stack','Shift MW','MW points','Price','Drop $','Drop %','Margin MW','Cap $/MWh','Stress price','Stress cap $/MWh','Unpriced MW'],rows)+
     overview('Positive MW means more cheap supply. Margin is relief less the interpolated $300 crossing. Agreement counts are scenarios, not probabilities. * Non-monotonic curve. † Stress price clipped. Edge uses the final published point.')+
-    (a?overview('Dispatch · '+D.days[day].actual[j][r].map(x=>money(x,2)).join('  /  ')+' · Actual cap '+money(a.cap,2)+'/MW'):''),
+    (a?overview('Dispatch · '+D.days[day].actual[j][r].map(x=>money(x,2)).join('  /  ')+' · Actual cap '+money(a.cap,2)+'/MWh'):''),
     code(1)+code(2)+code(3))+'</div>';
 }
 function outlook() {
@@ -104,8 +104,8 @@ function outlook() {
     const series=[run.points.map(pt=>pt.z[0][reg]),...['A','B'].map(t=>run.points.map(pt=>lookup(run,pt,reg,t)?.value[reg]??null))];
     const titles=['Raw PD','A · Repriced','B · Net cheap'];
     const traces=series.map((ys,i)=>line(x,ys,titles[i],i,{text:x.map(E.clock),hovertemplate:'%{text} · $%{y:,.2f}<extra>'+titles[i]+'</extra>'}));
-    const totals=series.map((ys,i)=>'<div><b class="'+['raw','a','b'][i]+'">'+titles[i]+'</b><div class="hero">'+money(sum(ys.map(E.cap)))+'</div><small>'+money(E.mean(ys),2)+' avg · '+ys.filter(y=>y>300).length+' high</small></div>').join('');
-    return panel(region(reg)+' <span class="kicker"> &nbsp; Cap $/MW</span>',
+    const totals=series.map((ys,i)=>'<div><b class="'+['raw','a','b'][i]+'">'+titles[i]+'</b><div class="hero">'+money(E.capRate(ys),2)+'</div><small>'+money(E.mean(ys),2)+' avg · '+ys.filter(y=>y>300).length+' high</small></div>').join('');
+    return panel(region(reg)+' <span class="kicker"> &nbsp; Cap $/MWh</span>',
       '<div class="totals">'+totals+'</div>'+
       plot(traces,{xaxis:timeAxis,yaxis:{tickprefix:'$',tickformat:',.0f'},shapes:[{type:'line',x0:1,x1:48,y0:300,y1:300,line:{dash:'dot',color:'#7890a2',width:1}}]},q=>pick(q.x,reg),218)+
       legend(titles)+overview('Peak PD '+money(Math.max(...series[0]),2)+' · '+x.length+' half-hours · Click the price curve to inspect a delivery.'),
@@ -119,18 +119,19 @@ function outlook() {
   for(const t of ['A','B']) for(const ref of [...refs,null]){
     const list=xrows(t,ref);
     detail.push([label(t),ref?short(ref):'Median MW',money(E.mean(list.map(x=>x.price)),2),
-       money(Math.max(...list.map(x=>x.price??NaN))),list.filter(x=>x.price>300).length,money(sum(list.map(x=>x.cap)),2),
-       list.filter(x=>x.kind==='edge').length,money(sum(list.map(x=>x.stress_cap??x.cap)),2)]);
+       money(Math.max(...list.map(x=>x.price??NaN))),list.filter(x=>x.price>300).length,money(E.mean(list.map(x=>x.cap)),2),
+       list.filter(x=>x.kind==='edge').length,money(E.mean(list.map(x=>x.stress_cap??x.cap)),2)]);
   }
-  return grid(...cards)+panel(region(r)+' · Delivery ledger',overview('Click a row to inspect both views. High means above $300/MWh. Edge marks a shift outside the published grid.')+
-    table(['End','Raw PD','A MW','A price','A cap','B MW','B price','B cap','MW to $300','Edge','Actual mean'],ledger,run.points.map(pt=>pt.j)),code(4))+
+  return panel(region(r)+' · MW shifts by half-hour','<div id="periods"></div>')+
+    grid(...cards)+panel(region(r)+' · Median by delivery',overview('Click a row to inspect both views. High means above $300/MWh. Edge marks a shift outside the published grid.')+
+    table(['End','Raw PD','A MW','A price','A cap $/MWh','B MW','B price','B cap $/MWh','MW to $300','Edge','Actual mean'],ledger,run.points.map(pt=>pt.j)),code(4))+
     interval()+grid(...['A','B'].map(t=>{
       const lines=['Base',...refs.map(short),'Median'];
       const profiles=[a.map(x=>x.base),...[...refs,null].map(ref=>xrows(t,ref).map(x=>x.price))];
       return panel(region(r)+' · '+label(t),plot(profiles.map((values,i)=>line(a.map(x=>x.period),values,lines[i],i,
         i===lines.length-1?{line:{width:3,color:colors[i],dash:'dot'}}:{})),
         {xaxis:timeAxis,yaxis:{tickprefix:'$'}},q=>pick(q.x))+legend(lines));
-    }))+panel(region(r)+' · Whole profile',table(['Case','Repeat','Avg price','Peak','Above $300','Cap / MW','Edge rows','Stress cap'],detail)+
+    }))+panel(region(r)+' · Whole profile',table(['Case','Repeat','Avg price','Peak','Above $300','Cap $/MWh','Edge rows','Stress cap $/MWh'],detail)+
       overview('Stress replaces edge prices only for relief beyond 500 MW and stops at 1,000 MW. Scenarios use the same clock time on all three dates, including quiet periods.'));
 }
 function evolution() {
@@ -156,7 +157,7 @@ function evolution() {
   }),thresholdText(E.threshold(E.curve(pt,r),r))]);
   const common=runs.at(-1).points.map(t=>t.j);
   const capLines=['PD','A','B'].map((t,i)=>line(runs.map(u=>u.issue.slice(5,16)),runs.map(u=>
-    sum(u.points.filter(v=>common.includes(v.j)).map(pt=>E.cap(i?lookup(u,pt,r,t)?.value[r]:pt.z[0][r])))),t,i));
+    E.capRate(u.points.filter(v=>common.includes(v.j)).map(pt=>i?lookup(u,pt,r,t)?.value[r]:pt.z[0][r]))),t,i));
   const byRun=hist.map(({u,pt})=>{
     const dyn=lookup(u,pt,r,state.type,null,false)?.value[r], fixed=lookup(u,pt,r,state.type,null,true)?.value[r];
     const first=hist[0], v0=lookup(first.u,first.pt,r,state.type,null,true)?.value[r], delta=pt.z[0][r]-first.pt.z[0][r];
@@ -166,7 +167,7 @@ function evolution() {
     sel('metric','Colour by',[[0,'Raw price'],[1,'MW to $300']]))+
     grid(panel(E.clock(j)+' · Price response',overview('X is local supply relief in MW. Y is the regional price.')+
       plot(curves,{yaxis:{tickprefix:'$'},xaxis:{tickvals:E.grid,tickangle:-40}})+legend(labels)),
-    panel('Cap across issues',overview('Same '+common.length+' deliveries still forward at the latest issue. AUD per MW.')+
+    panel('Cap across issues',overview('Same '+common.length+' deliveries still forward at the latest issue. Average cap in AUD/MWh, including zeros.')+
       plot(capLines,{yaxis:{tickprefix:'$'},xaxis:{type:'category',nticks:6}})+legend(['Raw PD','A','B'])))+
     panel('Remaining versus frozen',table(['Issue','Raw PD','A MW','A dynamic','A frozen','B MW','B dynamic','B frozen','MW to $300'],selected.reverse()))+
     panel('Price change since opening',overview('Hold the opening shift constant to isolate changes in curve shape. The remaining difference comes from updated MW.')+
@@ -265,7 +266,7 @@ function custom(){
   const cards=[0,1].map(reg=>{
     const X=run.points.map(pt=>pt.j),s=run.points.map(pt=>customValue(pt,reg));
     const ys=run.points.map(pt=>pt.z[0][reg]),v=s.map(z=>z?.value[reg]),w=s.map(z=>z?.stress?.[reg]??z?.value[reg]);
-    return panel(region(reg)+' · Local shock','<div class="cards">'+[ys,v,w].map((a,i)=>field(['PD cap','Custom cap','Stress cap'][i],money(sum(a.map(E.cap))))).join('')+'</div>'+
+    return panel(region(reg)+' · Local shock','<div class="cards">'+[ys,v,w].map((a,i)=>field(['PD cap','Custom cap','Stress cap'][i]+' $/MWh',money(E.capRate(a),2))).join('')+'</div>'+
       plot([ys,v,w].map((a,i)=>line(X,a,['PD','Custom','Stress'][i],i,i===2?{line:{dash:'dot',color:colors[2]}}:{})),{xaxis:timeAxis,yaxis:{tickprefix:'$'}},x=>pick(x.x,reg))+legend(['PD','Custom','Stress']));
   });
   const detail=jointPanel(customValue(p,0),customValue(p,1),false);
@@ -290,7 +291,7 @@ function validation(){
   const head=panel('Dispatch comparisons',overview(desc)+overview('Choose a trading day above. A washout requires an original PD above $300 and all six dispatch prices below $300. Each available run and delivery counts once.'),
     controlsType()+sel('range','Coverage',['All','Grid','Edge','Stress'].map(x=>[x,x])));
   if(!sub.length)return head+panel('No settled observations','<p>For the historical checks choose '+D.refs.map(short).join(', ')+(D.hold?' or '+short(D.hold):'')+' in Trading day.</p>');
-  const columns=['Group','Pairs','PD MAE','Case MAE','Bias','Cap MAE','Spikes','Recall','Precision','False calls'];
+  const columns=['Group','Pairs','PD MAE','Case MAE','Bias','Cap MAE $/MWh','Spikes','Recall','Precision','False calls'];
   const score=(s,a)=>{
     const x=E.metrics(a,state.range==='Stress');
     return [s,x.n,money(x.rawMAE,2),money(x.mae,2),signed(x.bias,2),money(x.capMAE,2),x.spikes,
@@ -306,7 +307,7 @@ function validation(){
     panel('Flow MAE · MW',table(['Link','Pairs','Raw','Grid case'],ic)+overview('Each dip or rise is compared with the mean of six native flow observations. Flow errors always use published-range estimates.')))+
     panel('Lead to block start',table(columns,[score('All leads',sub),...E.bands.map(b=>score(b,sub.filter(x=>x.band===b)))]))+
     panel('Delivery periods',table(columns,points.map(n=>score(E.clock(n),sub.filter(x=>x.period===n)))))+
-    panel('Observed outcomes · selected run',table(['End','PD','MW','Adjusted','Actual','Highest','Actual cap','All six < $300','Ref. days'],half.map(x=>[x.end,money(x.base,2),signed(x.mw),money(x.price,2),money(x.actual,2),money(x.actual_max,2),money(x.actual_cap,2),x.washed==null?'—':x.washed?'Yes':'No',x.reference])));
+    panel('Observed outcomes · selected run',table(['End','PD','MW','Adjusted','Actual','Highest','Actual cap $/MWh','All six < $300','Ref. days'],half.map(x=>[x.end,money(x.base,2),signed(x.mw),money(x.price,2),money(x.actual,2),money(x.actual_max,2),money(x.actual_cap,2),x.washed==null?'—':x.washed?'Yes':'No',x.reference])));
 }
 function sources(){
   tabRows=D.sources;
@@ -314,7 +315,7 @@ function sources(){
     '<p>One MW of additional cheap generation is modelled as one MW less local demand. Actual generators have different locations, ramp rates and constraints. These scenarios do not solve dispatch or estimate a calibrated probability.</p>'+
     '<p>Case A counts the minimum within-unit volume moved from strictly above to strictly below $300. Case B subtracts original supply below $300 from final supply below $300, applying each offer’s maximum availability. Never sum the cases. Reference offers use the same clock period and native forecast lead, compared with interval six. Batteries are excluded.</p>'+
     '<p>Published scenario IDs in order of −1,000 to +500 MW relief are 35, 33, 31, 29, base, 30, 32, 34 for QLD and 7, 5, 3, 1, base, 2, 4, 6 for NSW. Between points the model uses linear interpolation. A threshold marks equality, so strict washout needs a price below it. Curves can reverse.</p>'+
-    '<p>Cap is half the positive excess over $300 for a half-hour scenario. Actual cap sums one twelfth of each positive five-minute excess. Prices are bounded in the separate extrapolated stress only, from −$1,000 to $23,200. A single shock changes both regional prices and all four flows. Joint estimates may double-count common scarcity.</p>'+
+    '<p>Cap in $/MWh is the positive excess over $300/MWh. Realised cap averages all six five-minute excesses. Run summaries average all covered half-hours, including zeros. Prices are bounded in the separate extrapolated stress only, from −$1,000 to $23,200. A single shock changes both regional prices and all four flows. Joint estimates may double-count common scarcity.</p>'+
     '<p>Historical issues use file creation times as publication proxies. Local receipt records ingestion here. Only runs received before delivery and with all required inputs available qualify for forward use. The time selector shows the later of the two file headers. The monitor retains earlier backfilled runs separately from realised outcomes.</p>'+
     table(['Day','Use','Run pairs','Missing slots','Pending','Stack published'],Object.entries(D.days).map(([d,v])=>[d,d===D.target?'Target':d===D.hold?'Holdout':'Hindsight',v.runs.length,v.gaps.join(', ')||'None',v.pending.length,D.history[d]?.published||'—']))+
     '<p>'+D.conflicts+' conflicting keys · '+D.errors.length+' source errors. Native scenario results use the pricing run, intervention 0.</p>'+
@@ -343,7 +344,7 @@ function render() {
     '<div class="right"><button class="download" id="csv">↓ Export CSV</button></div>';
   const issue=D.days[day];
   const brief=D.refs.includes(day)?'Hindsight · own observed MW replay':day===D.hold?'Holdout by publication time · '+refs.map(short).join(' / '):
-    refs.length?'Median of '+refs.map(short).join('  /  ')+' · Independent regional shocks':'No complete reference set had been published at this issue';
+    refs.length?'Observed offer shifts on '+refs.map(short).join('  /  ')+' · Replayed independently against the selected PD run':'No complete reference set had been published at this issue';
   const late=xrows('A').filter(x=>x.basis==='late backfill').length;
   $('alerts').innerHTML=(issue.gaps.length||issue.pending.length||D.errors.length?'<div class="warn">'+issue.gaps.length+' missing slots · '+issue.pending.length+' incomplete pairs · '+D.errors.length+' source errors. Last complete pair shown by default.</div>':'')+
     (late?'<div class="warn">'+late+' backfilled periods were received after gate and are excluded from forward scores.</div>':'')+
@@ -351,6 +352,10 @@ function render() {
      (run.points.length<48?'Remaining half-hours only.':'')+'</div>';
   tabRows=['A','B'].flatMap(t=>[null,...refs].flatMap(d=>E.rows(D,day,run,t,!!state.freeze,d)));
   $('main').innerHTML=[outlook,evolution,stacks,interconnectors,custom,validation,sources][state.tab]();
+  if(state.tab===0)IntervalView.mount($('periods'),{
+    day,seq:run.seq,issued:run.issue,period:j,dates:refs,units:D.history[D.refs[0]].units,
+    mode:state.freeze?'Frozen':'Remaining',rows:IntervalView.liveRows(D,day,run,r,!!state.freeze)
+  });
   $('csv').onclick=()=>csv(tabRows,day+'-'+run.seq+'-'+tabs[state.tab]);
   paint();
   const picked=document.querySelector('tr.sel');
