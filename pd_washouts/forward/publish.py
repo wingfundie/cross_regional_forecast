@@ -9,6 +9,7 @@ import subprocess
 from plotly.offline import get_plotlyjs
 from .. import bids, prices, sources
 from . import feed, history, market
+from .cap import quarter
 from .feed import DAYS, HOLD, MON, inventory, key, now, pack, save, sha, sync, start
 
 HERE = Path(__file__).parent
@@ -115,7 +116,10 @@ def publish(target=MON, refs=DAYS, offline=False, log=print):
             folder / "evidence.json.gz",
             gzip.compress(pack(data), compresslevel=3, mtime=0),
         )
-        subprocess.run(["node", str(HERE / "export.js"), str(folder)], check=True)
+        available = feed.CAPACITY - feed.storage()
+        subprocess.run(
+            ["node", str(HERE / "export.js"), str(folder), str(available)], check=True
+        )
         page(folder)
         outputs = {
             p.name: sha(p) for p in folder.iterdir() if p.is_file() and p != manifest
@@ -130,6 +134,7 @@ def publish(target=MON, refs=DAYS, offline=False, log=print):
                 run=latest["run"],
                 time="NEM UTC+10",
                 cap_unit="$/MWh",
+                cap_contract=quarter(target).metadata(),
                 native_scenarios=market.IDS,
                 coverage={
                     d: dict(pairs=len(v["runs"]), pending=v["pending"], gaps=v["gaps"])

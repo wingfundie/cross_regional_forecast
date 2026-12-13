@@ -7,6 +7,7 @@ import json
 import os
 import re
 import time
+import threading
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
@@ -17,6 +18,9 @@ from ..prices import NEM
 from ..sources import _PRODUCTS, _header_time
 
 ROOT = Path("data/pd_forward")
+STUDY_ROOTS = (ROOT, Path("local_exports/pd_forward"), Path("reports/pd_washouts"))
+CAPACITY = 2_000_000_000
+_writer = threading.Lock()
 RAW = ROOT / "raw"
 DAYS = ("2026-12-09", "2026-12-10", "2026-12-11")
 HOLD = "2026-12-12"
@@ -55,11 +59,26 @@ def pack(obj):
     ).encode()
 
 
+def storage():
+    return sum(
+        entry.stat().st_size
+        for root in STUDY_ROOTS
+        for base, _, _ in os.walk(root)
+        for entry in os.scandir(base)
+        if entry.is_file()
+    )
+
+
 def save(path, data):
-    path.parent.mkdir(exist_ok=True, parents=True)
-    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.tmp")
-    tmp.write_bytes(data if isinstance(data, bytes) else pack(data))
-    tmp.replace(path)
+    payload = data if isinstance(data, bytes) else pack(data)
+    with _writer:
+        # The previous file still exists while the replacement is written.
+        if storage() + len(payload) > CAPACITY:
+            raise ValueError("2 GB study limit reached. Last complete snapshot retained.")
+        path.parent.mkdir(exist_ok=True, parents=True)
+        tmp = path.with_suffix(path.suffix + f".{os.getpid()}.tmp")
+        tmp.write_bytes(payload)
+        tmp.replace(path)
 
 
 def fetch(url):

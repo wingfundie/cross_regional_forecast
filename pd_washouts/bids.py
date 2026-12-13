@@ -123,11 +123,16 @@ class Evidence:
     dispatch_solutions: dict
 
 
-def _versions(day, paths, units, endpoints, issues):
+def _versions(day, paths, units, endpoints, issues, *, offer_times=None):
     headers, sparse, bidmove = {}, {}, {}
     day_key = day.isoformat()
     tables = {"BIDDAYOFFER", "BIDOFFERPERIOD_SPARSE", "BIDPEROFFER_D"}
-    for row in sources.rows(paths, sources.Selection(tables, DUID=units, BIDTYPE={"ENERGY"})):
+    selection = sources.Selection(tables, DUID=units, BIDTYPE={"ENERGY"})
+    if offer_times is not None:
+        # The sparse table calls this OFFERDATETIME. Keep all bidmove records
+        # so conflicting dispatch versions still fail reconciliation.
+        selection.filters["OFFERDATETIME"] = offer_times
+    for row in sources.rows(paths, selection):
         duid = row.get("DUID")
         if duid not in units or row.get("BIDTYPE") != "ENERGY":
             continue
@@ -137,6 +142,8 @@ def _versions(day, paths, units, endpoints, issues):
             delivery = _date_time(row.get("INTERVAL_DATETIME"))
             if delivery in endpoints and _date_text(row.get("BIDSETTLEMENTDATE")) == day_key:
                 _insert(bidmove, (delivery, duid, direction), row)
+            continue
+        if table == "BIDDAYOFFER" and offer_times is not None and row.get("OFFERDATE") not in offer_times:
             continue
         bid_day_field = "SETTLEMENTDATE" if table == "BIDDAYOFFER" else "TRADINGDATE"
         if _date_text(row.get(bid_day_field)) != day_key:
