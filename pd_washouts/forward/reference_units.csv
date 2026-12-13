@@ -1,0 +1,160 @@
+DUID,REGIONID,PARTICIPANTID,technology,controller,plant
+APPIN,NSW1,EDLGRPOP,gas,EDLGRPOP,Appin Power Plant
+BARCALDN,QLD1,EEQGEN,gas,EEQGEN,Barcaldine Power Station
+BBATTERY1,QLD1,BOULBESS,battery,BOULBESS,Bouldercombe Battery Project
+BHB1,NSW1,MACQGEN,battery,AGL,Broken Hill Battery Energy Storage System
+BPLANDF1,QLD1,EDLLFGQ,gas,EDLLFGQ,Browns Plains Landfill Gas PS
+BRAEMAR1,QLD1,NEWGEN,gas,NEWGEN,Braemar A
+BRAEMAR2,QLD1,NEWGEN,gas,NEWGEN,Braemar A
+BRAEMAR3,QLD1,NEWGEN,gas,NEWGEN,Braemar A
+BRAEMAR5,QLD1,B2PS,gas,B2PS,Braemar B
+BRAEMAR6,QLD1,B2PS,gas,B2PS,Braemar B
+BRAEMAR7,QLD1,B2PS,gas,B2PS,Braemar B
+BRDDBES1,QLD1,BBPEM,battery,BBPEM,Broadsound Energy Park
+BRNDBES1,QLD1,BRNDBESS,battery,BRNDBESS,Brendale BESS
+BW01,NSW1,MACQGEN,coal,AGL,Bayswater
+BW02,NSW1,MACQGEN,coal,AGL,Bayswater
+BW03,NSW1,MACQGEN,coal,AGL,Bayswater
+BW04,NSW1,MACQGEN,coal,AGL,Bayswater
+CALLNL1,QLD1,CSENERGY,coal,CS Energy,Callide B
+CALL_B_1,QLD1,CSENERGY,coal,CS Energy,Callide B
+CALL_B_2,QLD1,CSENERGY,coal,CS Energy,Callide B
+CAPBES1,NSW1,CAPBESS,battery,CAPBESS,Capital Battery
+CG1,NSW1,SNOWY,gas,Snowy Hydro,Colongra
+CG2,NSW1,SNOWY,gas,Snowy Hydro,Colongra
+CG3,NSW1,SNOWY,gas,Snowy Hydro,Colongra
+CG4,NSW1,SNOWY,gas,Snowy Hydro,Colongra
+CHBESS1,QLD1,CSENERGY,battery,CS Energy,Chinchilla BESS
+CPP_3,QLD1,CAPTPL,coal,CAPTPL,Callide C
+CPP_4,QLD1,CAPTPL,coal,CAPTPL,Callide C
+CPSA,QLD1,QGCSALE1,gas,QGCSALE1,Condamine Power Station A
+DDPS1,QLD1,BORAL,gas,Origin,Darling Downs
+DPNTB1,NSW1,DPNTBESS,battery,DPNTBESS,Darlington Point Energy Storage System
+EASTCRK,NSW1,EDLLFGN,gas,EDLLFGN,Eastern Creek LFG PS Units 1-4
+EASTCRK2,NSW1,LMSENE,gas,LMSENE,Eastern Creek 2 Gas Utilisation Facility
+ER01,NSW1,OERARING,coal,Origin,Eraring
+ER02,NSW1,OERARING,coal,Origin,Eraring
+ER03,NSW1,OERARING,coal,Origin,Eraring
+ER04,NSW1,OERARING,coal,Origin,Eraring
+ERB01,NSW1,OEBESS,battery,OEBESS,Eraring Battery Energy Storage System
+ERB02,NSW1,OEBESS,battery,OEBESS,Eraring Battery Energy Storage System 2
+ERGT01,NSW1,OERARING,coal,Origin,Eraring Power Station
+ERNL1,NSW1,OERARING,coal,Origin,Eraring
+GB01,NSW1,TRANSGBH,gas,TRANSGBH,Broken Hill Gas Turbines
+GERMCRK,QLD1,EDLCSMQ,gas,EDLCSMQ,German Creek Power Station
+GLADNL1,QLD1,CSENERGY,coal,CS Energy,Gladstone
+GLENNCRK,NSW1,ENVOAKY,gas,ENVOAKY,Glennies Creek Power Station
+GRANGEAV,NSW1,EDLLFGN,gas,EDLLFGN,Grange Avenue Landfill Gas Power Station
+GREENB1,QLD1,CSENERGY,battery,CS Energy,Greenbank BESS
+GROSV1,QLD1,MBAHNTH,gas,MBAHNTH,Grosvenor 1 Waste Coal Mine Gas Power Station
+GROSV2,QLD1,MBAHNTH,gas,MBAHNTH,Grosvenor 2
+GSTONE1,QLD1,CSENERGY,coal,CS Energy,Gladstone
+GSTONE2,QLD1,CSENERGY,coal,CS Energy,Gladstone
+GSTONE3,QLD1,CSENERGY,coal,CS Energy,Gladstone
+GSTONE4,QLD1,CSENERGY,coal,CS Energy,Gladstone
+GSTONE5,QLD1,CSENERGY,coal,CS Energy,Gladstone
+GSTONE6,QLD1,CSENERGY,coal,CS Energy,Gladstone
+HUNTER1,NSW1,SNOWY,gas,Snowy Hydro,Hunter Power Station
+HUNTER2,NSW1,SNOWY,gas,Snowy Hydro,Hunter Power Station
+JACKSGUL,NSW1,EDLLFGN,gas,EDLLFGN,Jacks Gully Landfill Gas Power Station
+KEPBG1,QLD1,KENNEDYE,battery,KENNEDYE,Kennedy Energy Park
+KEPBL1,QLD1,KENNEDYE,battery,KENNEDYE,Kennedy Energy Park
+KPP_1,QLD1,CSENERGY,coal,CS Energy,Kogan Creek
+LDBESS1,NSW1,AGLLBESS,battery,AGLLBESS,Liddell Battery Energy Storage System
+LIDDNL1,NSW1,MACQGEN,coal,AGL,Liddell Power Station
+LIMBESS1,NSW1,LIMBESS,battery,LIMBESS,Limondale Battery
+LUCAS2S2,NSW1,LMSENE,gas,LMSENE,Lucas Heights 2 Power Station
+LUCASHGT,NSW1,LMSENE,gas,LMSENE,Lucas Heights 2 Power Station
+MBAHNTH,QLD1,MBAHNTH,gas,MBAHNTH,Moranbah North Waste Coal Mine Gas Power Station
+MORANBAH,QLD1,MORANBAH,gas,MORANBAH,Moranbah Generation Project
+MP1,NSW1,TRUDW,coal,EnergyAustralia,Mount Piper
+MP2,NSW1,TRUDW,coal,EnergyAustralia,Mount Piper
+MPNL1,NSW1,TRUDW,coal,EnergyAustralia,Mount Piper
+MPP_1,QLD1,METPL,coal,METPL,Millmerran
+MPP_2,QLD1,METPL,coal,METPL,Millmerran
+NESBESS1,NSW1,NESBESS,battery,NESBESS,New England BESS
+NESBESS2,NSW1,NESBESS,battery,NESBESS,New England BESS
+OAKEY1,QLD1,ERMPOWER,gas,ERMPOWER,OAKEY POWER STATION
+OAKEY2,QLD1,ERMPOWER,gas,ERMPOWER,OAKEY POWER STATION
+OAKY2,QLD1,EDLOCI,gas,EDLOCI,Oaky Creek 2
+OAKYCREK,QLD1,EDLOCI,gas,EDLOCI,Oaky Creek Power Station
+ORABESS1,NSW1,ORANBESS,battery,ORANBESS,ORANA BESS
+QBYNB1,NSW1,BERBANK,battery,BERBANK,Queanbeyan BESS
+QPSFB2,NSW1,QUORNPSF,battery,QUORNPSF,Quorn Park Solar Hybrid
+RESS1,NSW1,RIVEBESS,battery,RIVEBESS,Riverina BESS 1
+RIVNB2,NSW1,DPNTBESS,battery,DPNTBESS,Riverina Energy Storage System 2
+ROMA_7,QLD1,BORAL,gas,Origin,Roma Gas Turbine Station
+ROMA_8,QLD1,BORAL,gas,Origin,Roma Gas Turbine Station
+SHOAL1,NSW1,SHOAL,gas,SHOAL,Shoalhaven Starches Cogeneration Plant
+SITHE01,NSW1,SITHE,gas,SITHE,SMITHFIELD ENERGY FACILITY
+SMTHBES1,NSW1,SMTHBESS,battery,SMTHBESS,Smithfield Battery Energy Storage System
+SNB01,QLD1,SNODE1,battery,SNODE1,Supernode BESS
+SNB02,QLD1,SNODE1,battery,SNODE1,Supernode BESS
+STABESS1,QLD1,STANWELL,battery,Stanwell,Stanwell Battery Energy Storage System
+STAN-1,QLD1,STANWELL,coal,Stanwell,Stanwell
+STAN-2,QLD1,STANWELL,coal,Stanwell,Stanwell
+STAN-3,QLD1,STANWELL,coal,Stanwell,Stanwell
+STAN-4,QLD1,STANWELL,coal,Stanwell,Stanwell
+STANNL1,QLD1,STANWELL,coal,Stanwell,Stanwell
+STAPYLTON1,QLD1,LMSENE,gas,LMSENE,Stapylton Renewable Energy Facility
+SWANBBF1,QLD1,CLEANCO,battery,CleanCo,Swanbank BESS
+SWAN_E,QLD1,CLEANCO,gas,CleanCo,Swanbank E
+TAHMOOR1,NSW1,EDLTT,gas,EDLTT,Tahmoor Waste Coal Mine Gas Power Station
+TALWA1,NSW1,TALL,gas,EnergyAustralia,Tallawarra
+TALWB1,NSW1,TALL,gas,EnergyAustralia,Tallawarra
+TARBESS1,QLD1,STANWELL,battery,Stanwell,Tarong BESS
+TARNL1,QLD1,STANWELL,coal,Stanwell,Tarong
+TARONG#1,QLD1,STANWELL,coal,Stanwell,Tarong
+TARONG#2,QLD1,STANWELL,coal,Stanwell,Tarong
+TARONG#3,QLD1,STANWELL,coal,Stanwell,Tarong
+TARONG#4,QLD1,STANWELL,coal,Stanwell,Tarong
+TITREE,QLD1,VESTTGEN,gas,VESTTGEN,Veolia Ti Tree Bio Reactor
+TNPS1,QLD1,STANWELL,coal,Stanwell,Tarong North
+TOWER,NSW1,EDLGRPOP,gas,EDLGRPOP,Tower Power Plant
+ULPBESS1,QLD1,ULPBESS1,battery,ULPBESS1,Ulinda Park BESS
+URANQ11,NSW1,BORAL,gas,Origin,Uranquinty
+URANQ12,NSW1,BORAL,gas,Origin,Uranquinty
+URANQ13,NSW1,BORAL,gas,Origin,Uranquinty
+URANQ14,NSW1,BORAL,gas,Origin,Uranquinty
+VP5,NSW1,DELTA,coal,DELTA,Vales Point
+VP6,NSW1,DELTA,coal,DELTA,Vales Point
+VPNL1,NSW1,DELTA,coal,DELTA,Vales Point
+WALGRV1,NSW1,WALGBESS,battery,WALGBESS,Wallgrove BESS 1
+WANDB1,QLD1,AGLWBESS,battery,AGLWBESS,Wandoan BESS
+WDBESS1,QLD1,WDOWBESS,battery,WDOWBESS,Western Downs Battery Energy Storage System (BESS)
+WDBESS2,QLD1,WDOWBESS,battery,WDOWBESS,Western Downs Battery Energy Storage System (BESS)
+WDLNGN01,NSW1,EASTENGY,gas,EASTENGY,Woodlawn Bioreactor Energy Generation Station
+WILGAPK,NSW1,NARRABRI,gas,NARRABRI,Wilga Park Power Station
+WILGB01,NSW1,NARRABRI,gas,NARRABRI,Wilga Park B
+WILLBES1,NSW1,WILLBESS,battery,WILLBESS,Williamsdale BESS
+WOOLES1,QLD1,WOOLBESS,battery,WOOLBESS,Woolooga BESS
+WTAHB1,NSW1,WTAHBESS,battery,WTAHBESS,Waratah Super Battery
+YABULU,QLD1,RATCHTOW,gas,RATCHTOW,Townsville Gas Turbine
+YABULU2,QLD1,RATCHTOW,gas,RATCHTOW,Townsville Gas Turbine
+YARWUN_1,QLD1,YARWUN,gas,YARWUN,Yarwun Power Station
+BARRON-1,QLD1,CLEANCO,hydro,CLEANCO,BARRON
+BARRON-2,QLD1,CLEANCO,hydro,CLEANCO,BARRON
+BLOWERNG,NSW1,SNOWY,hydro,Snowy Hydro,SNOWY6
+GUTHEGA,NSW1,SNOWY,hydro,Snowy Hydro,SNOWY3
+HEZ1,NSW1,SNOWY,liquid,Snowy Hydro,HEZ1
+HUMENSW,NSW1,GSPOWER,hydro,GSPOWER,HUMENSW
+KAREEYA1,QLD1,CLEANCO,hydro,CLEANCO,KAREEYA
+KAREEYA2,QLD1,CLEANCO,hydro,CLEANCO,KAREEYA
+KAREEYA3,QLD1,CLEANCO,hydro,CLEANCO,KAREEYA
+KAREEYA4,QLD1,CLEANCO,hydro,CLEANCO,KAREEYA
+KIDSPHG1,QLD1,KIDSPHES,hydro,EnergyAustralia,KIDSPHES
+KIDSPHG2,QLD1,KIDSPHES,hydro,EnergyAustralia,KIDSPHES
+KIDSPHL1,QLD1,KIDSPHES,hydro,EnergyAustralia,KIDSPHES
+KIDSPHL2,QLD1,KIDSPHES,hydro,EnergyAustralia,KIDSPHES
+MSTUART1,QLD1,BORAL,liquid,Origin,MSTUART
+MSTUART2,QLD1,BORAL,liquid,Origin,MSTUART
+MSTUART3,QLD1,BORAL,liquid,Origin,MSTUART
+PUMP1,QLD1,CLEANCO,hydro,CLEANCO,WIVENHOE
+PUMP2,QLD1,CLEANCO,hydro,CLEANCO,WIVENHOE
+SHGEN,NSW1,BORAL,hydro,Origin,SHOALHAV
+SHPUMP,NSW1,BORAL,hydro,Origin,SHOALHAV
+SNOWYP,NSW1,SNOWY,hydro,Snowy Hydro,SNOWY
+TUMUT3,NSW1,SNOWY,hydro,Snowy Hydro,SNOWY1
+UPPTUMUT,NSW1,SNOWY,hydro,Snowy Hydro,SNOWY2
+W/HOE#1,QLD1,CLEANCO,hydro,CLEANCO,WIVENHOE
+W/HOE#2,QLD1,CLEANCO,hydro,CLEANCO,WIVENHOE

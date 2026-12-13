@@ -75,6 +75,11 @@ node_modules/
 .codex-attachments/
 reports/line_outage_risk_v1/
 reports/pd_washouts/*
+!reports/pd_washouts/20261214_forward/
+reports/pd_washouts/20261214_forward/*
+!reports/pd_washouts/20261214_forward/index.html
+!reports/pd_washouts/20261214_forward/REPORT.md
+!reports/pd_washouts/20261214_forward/manifest.json
 !reports/pd_washouts/20261205_20261211/
 reports/pd_washouts/20261205_20261211/*
 !reports/pd_washouts/20261205_20261211/NEM_PD_Washouts_20261205_20261211_Desk_Report.html
