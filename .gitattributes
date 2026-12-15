@@ -47,3 +47,8 @@ diagnostics/congestion/analysis/QNI_limits/** -text whitespace=cr-at-eol
 diagnostics/congestion/analysis/QNI_limits/*.html -diff
 scripts/qni_q3_*.py text eol=lf
 scripts/qni_public_inputs.py text eol=lf
+
+# Reproducible offline bid stack design and evidence.
+reports/bidstack_design/** text eol=lf
+scripts/build_bidstack_design.py text eol=lf
+scripts/bidstack_design.css text eol=lf
