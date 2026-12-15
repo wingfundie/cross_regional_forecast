@@ -1,0 +1,192 @@
+{
+  "common_gen": 491,
+  "same_ladder": 444,
+  "same_ladder_moved_50mw_at_100_vs_day1": 124,
+  "measurement": "GEN ENERGY at interval end 19:00 UTC+10. Cumulative nominal MW capped by MAXAVAIL, followed by declared availability.",
+  "fields": [
+    "mw_le_0",
+    "mw_le_100",
+    "mw_le_300",
+    "maxavail_mw"
+  ],
+  "pyarrow": "21.0.0",
+  "days": [
+    {
+      "day": "20261209",
+      "archive": "PUBLIC_BIDMOVE_COMPLETE_20261209_0000000553145880.zip",
+      "sha256": "2ad2b9762ffbe321be899eb97a913f7f2020f7ec87ee22eab7e0329a751004d2",
+      "issue_nem": "2026-12-10 04:43:19",
+      "local_import_nem": "2026-12-13 15:26:09",
+      "archive_bytes": 9676749,
+      "energy_parquet_bytes": 665900,
+      "gen_mw_1900": {
+        "BW02": [
+          685,
+          685,
+          685,
+          685
+        ],
+        "MP1": [
+          350,
+          400,
+          730,
+          730
+        ],
+        "KPP_1": [
+          720,
+          720,
+          720,
+          720
+        ],
+        "STAN-1": [
+          185,
+          325,
+          360,
+          365
+        ],
+        "DDPS1": [
+          442,
+          442,
+          442,
+          442
+        ],
+        "BRAEMAR1": [
+          0,
+          0,
+          110,
+          172
+        ],
+        "TUMUT3": [
+          500,
+          500,
+          1235,
+          1795
+        ],
+        "WTAHB1": [
+          0,
+          200,
+          847,
+          847
+        ]
+      }
+    },
+    {
+      "day": "20261210",
+      "archive": "PUBLIC_BIDMOVE_COMPLETE_20261210_0000000553329346.zip",
+      "sha256": "3597c9d476da3d1c51cecff5bbef07024e6b1b49e2a6eeff9be4a3da5d153cfe",
+      "issue_nem": "2026-12-11 04:41:49",
+      "local_import_nem": "2026-12-13 15:26:08",
+      "archive_bytes": 9595977,
+      "energy_parquet_bytes": 405263,
+      "gen_mw_1900": {
+        "BW02": [
+          685,
+          685,
+          685,
+          685
+        ],
+        "MP1": [
+          350,
+          400,
+          730,
+          730
+        ],
+        "KPP_1": [
+          320,
+          320,
+          320,
+          320
+        ],
+        "STAN-1": [
+          185,
+          325,
+          350,
+          350
+        ],
+        "DDPS1": [
+          453,
+          453,
+          453,
+          453
+        ],
+        "BRAEMAR1": [
+          110,
+          138,
+          166,
+          173
+        ],
+        "TUMUT3": [
+          250,
+          500,
+          1225,
+          1800
+        ],
+        "WTAHB1": [
+          0,
+          0,
+          844,
+          845
+        ]
+      }
+    },
+    {
+      "day": "20261211",
+      "archive": "PUBLIC_BIDMOVE_COMPLETE_20261211_0000000553518910.zip",
+      "sha256": "17f46a3f024aa20157773fd6b8f7b87707dd2d24f5ed0d57ba58ad25af1194ec",
+      "issue_nem": "2026-12-12 04:41:49",
+      "local_import_nem": "2026-12-13 15:26:08",
+      "archive_bytes": 9657189,
+      "energy_parquet_bytes": 427175,
+      "gen_mw_1900": {
+        "BW02": [
+          685,
+          685,
+          685,
+          685
+        ],
+        "MP1": [
+          650,
+          650,
+          730,
+          730
+        ],
+        "KPP_1": [
+          320,
+          320,
+          320,
+          320
+        ],
+        "STAN-1": [
+          185,
+          325,
+          345,
+          365
+        ],
+        "DDPS1": [
+          595,
+          595,
+          595,
+          595
+        ],
+        "BRAEMAR1": [
+          110,
+          110,
+          166,
+          173
+        ],
+        "TUMUT3": [
+          750,
+          750,
+          1375,
+          1785
+        ],
+        "WTAHB1": [
+          0,
+          0,
+          850,
+          850
+        ]
+      }
+    }
+  ]
+}

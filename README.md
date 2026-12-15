@@ -18,6 +18,8 @@ Read `BUILD_PLAN.md` for the agreed specification and `BACKTEST_REPORT.md` for e
 
 ## Documentation
 
+- [Forecasting the NEM bid stack from forward conditions](reports/bidstack_design/README.md) · [Download the offline HTML](reports/bidstack_design/index.html). A research proposal covering individual generators, fuel types, gentailer portfolios and regional curves, with a three-day offer comparison, a 5 GB storage budget and a proposed evaluation plan. No model has been fitted.
+
 - [Q3 border forecasts for NSW](diagnostics/congestion/analysis/QNI_limits/QNI_limits_report.md) compares QNI and Terranora limits and VNI flow for Q3 2024, 2025 and 2026. The archive replay uses AEMO dispatch records. IFC parity and historical receipt times remain unverified. Download the [offline report](diagnostics/congestion/analysis/QNI_limits/QNI_limits_report.html) or the [CSV evidence](diagnostics/congestion/analysis/QNI_limits/evidence.zip). The report includes the rerun order and input requirements.
 
 - [Cross-regional congestion and SRA explorer](execution/congestion_drivers/README.md) connects explicit five-region operating-day scenarios to joint spread and physical flow paths, dated dispatch replays, structural-change tests and quarterly directional SRA distributions. Launch with `python -m nemic.congestion serve --open` or read the [offline research report](reports/congestion_drivers/report.html).

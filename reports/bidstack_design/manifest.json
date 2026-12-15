@@ -1,0 +1,22 @@
+{
+  "edition": "2026-12-15",
+  "trading_days": [
+    "20261209",
+    "20261210",
+    "20261211"
+  ],
+  "rebuild": "python scripts/build_bidstack_design.py",
+  "dependencies": {
+    "Markdown": "3.10.3",
+    "beautifulsoup4": "4.13.4"
+  },
+  "sha256_utf8_lf": {
+    "reports/bidstack_design/README.md": "b321cae27128668276ceb31463222d2036e02506f0d23befd454bd78cfea37c9",
+    "reports/bidstack_design/evidence.json": "7a353281102b3dc4b1e3da293074e8d318e2d5aabfc497b519c275c98bf9fc31",
+    "scripts/bidstack_design.css": "2ea4f1b93bee19b5bbc26b7f6f7dad90b545fe87c4c15115e0823804460cd14b",
+    "scripts/build_bidstack_design.py": "c02975b30f98182d629b3d31511071557e73b4faf761b77b2aedc43c664cb0d6",
+    "scripts/report_theme/report_theme.py": "31532daf9f5e9893497056184321832536c384f2b10745690a6df58a6a4748bd",
+    "scripts/report_theme/report.css": "21154b0cbe5801ef67d55ac09d487a5bbf143739050655e83efbd6c03b722af1",
+    "reports/bidstack_design/index.html": "146f99d9c3ed60d75848676dc9e3e25dea884c14dfe25c7b37273332ce49828e"
+  }
+}

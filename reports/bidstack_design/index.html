@@ -1,0 +1,1213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><meta name="report-theme" content="editorial-html-report/1.0"><title>Forecasting the NEM bid stack from forward conditions</title><style>:root{--ink:#282b30;--muted:#636870;--blue:#4c94df;--teal:#268a87;--accent:#7658c9;--line:#dfe3eb;--panel:#ececf3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;border-top:5px solid var(--blue);background:#f5f6f9;color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1344px;margin:auto;padding:50px 32px 70px}.eyebrow,.section-kicker{font-size:12px;letter-spacing:.14em;font-weight:750;color:#3977b7}.section-kicker{margin-bottom:10px}
+h1{font-size:clamp(38px,5vw,65px);line-height:1.08;letter-spacing:-.045em;margin:17px 0 22px}h1 span{color:var(--accent)}.dek{font-size:20px;max-width:1080px;color:var(--muted);margin-bottom:26px}.tags{display:flex;gap:9px;flex-wrap:wrap}.tags span{font-size:12px;border:1px solid var(--line);background:white;border-radius:20px;padding:6px 12px}
+nav{display:flex;flex-wrap:wrap;gap:21px;margin:22px 0 30px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}a{color:#276bae;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible,select:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric{background:white;border:1px solid var(--line);border-radius:10px;padding:21px;min-width:0}.metric span,.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:30px;line-height:1.25;letter-spacing:-.035em;display:block;margin:5px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.callout{background:#eaf3f5;border-left:4px solid var(--teal);padding:19px 23px;margin:25px 0;font-size:15px}.scope-note{background:#fff8e8;border-left-color:#c29330}
+section,.section{margin-top:52px;scroll-margin-top:20px}h2{font-size:29px;line-height:1.25;letter-spacing:-.025em;margin:38px 0 16px}h3{font-size:19px;line-height:1.3;margin:25px 0 13px}
+.connector-section{background:white;border:1px solid var(--line);border-radius:10px;padding:28px 30px}.connector-section+.connector-section{margin-top:24px}.connector-section h2{margin-top:5px}.connector-section p{max-width:1120px}.connector-section p strong{color:#1f516f}.connector-section code{white-space:normal}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.finding{background:white;border:1px solid var(--line);border-radius:10px;padding:23px;min-width:0}.finding h3{margin-top:11px}.finding p{margin:0;font-size:14px;color:var(--muted)}.index{font-size:12px;font-weight:750;color:var(--teal)}
+.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:10px;max-width:100%;overscroll-behavior-x:contain;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #edf0f4;vertical-align:top}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}thead{background:var(--panel);font-size:12px;color:#4f545b}tbody tr:nth-child(even){background:#fafbfc}tbody tr:hover{background:#f0f6fc}
+.small,.note,.meta{font-size:13px;color:var(--muted)}figure{margin:26px 0 8px;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}figcaption{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;border-bottom:1px solid #edf0f4;color:var(--muted);font-size:12px;font-weight:650}.figure-links{display:flex;gap:20px;flex-shrink:0}figure img{display:block;width:100%;height:auto}.figure-note{padding:0 18px 13px;margin:0;color:var(--muted);font-size:12px}.chart-scroll{overflow-x:auto}.chart-scroll .plotly-graph-div{min-width:680px;border-top:2px solid var(--blue)}
+.method,details{padding:27px;background:white;border:1px solid var(--line);border-radius:10px}details{margin-top:24px}summary{cursor:pointer;font-weight:650}pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}li{margin:12px 0}.sources{font-size:14px}.sources a{overflow-wrap:anywhere}footer{margin-top:45px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}code{background:#f0f2f7;padding:2px 5px;border-radius:3px;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:900px){main{padding:32px 20px 55px}.metrics{grid-template-columns:repeat(2,1fr)}.findings{grid-template-columns:1fr}.dek{font-size:18px}section,.section{margin-top:40px}nav{gap:14px}}
+@media(max-width:520px){main{padding:28px 15px 45px}.metrics{gap:10px}.metric{padding:15px}.metric strong{font-size:24px}.metric small{font-size:11px}h2{font-size:25px}figcaption{padding:11px 12px;align-items:flex-start}.figure-links{gap:12px}.method,details{padding:20px}.callout{padding:17px 18px}.connector-section{padding:21px 18px}}
+@media print{body{background:white}nav,figcaption a{display:none}main{max-width:none;padding:15px}figure,.metrics,.finding{break-inside:avoid}h2{break-after:avoid}.chart-scroll{overflow:visible}.chart-scroll .plotly-graph-div{min-width:0}}
+
+:root{--teal:#15746e;--accent:#654eb4;--muted:#555e6b;--ink:#232b38}
+body{background:#f6f7fa}
+main{max-width:1280px;padding-top:42px}
+h1{font-size:clamp(38px,5.35vw,65px)}
+header .dek{line-height:1.52;max-width:1000px;margin:18px 0 22px}
+.eyebrow,.section-kicker{color:#316aa0}
+.snapshot,.rail>b{font-size:11px;font-weight:740;letter-spacing:.105em;color:#526782}
+.snapshot{margin:32px 0 10px}
+.metric strong{color:#203a59;font-size:32px}
+.metric:last-child strong{color:var(--accent)}
+.metric small{line-height:1.5}
+.callout{margin:18px 0 36px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:clamp(28px,4vw,64px);border-top:1px solid #d3dae5;padding-top:32px}
+.layout article,aside{min-width:0}
+nav{display:grid;grid-template-columns:1fr;gap:2px;padding:0;border:0;font-size:13px}
+.rail{position:sticky;top:18px;margin:0;max-height:calc(100vh - 36px);overflow:auto}
+.rail>b{margin:0 0 9px 10px}
+nav a{display:flex;align-items:center;padding:5px 9px;gap:9px;border-radius:5px;color:#47586b}
+nav span{font-size:11px;min-width:17px;color:#5a7995;font-weight:700;font-variant-numeric:tabular-nums}
+nav a:hover,nav a[aria-current]{background:#e3eaf5;text-decoration:none;color:#153f73}
+.rail a[aria-current]{font-weight:650}
+.mobile{display:none}
+.progress{position:fixed;top:0;left:0;z-index:4;height:4px;background:var(--accent);width:0}
+.up{border:1px solid #ced6e5;background:white;position:fixed;right:12px;bottom:12px;border-radius:50%;width:36px;height:36px;text-align:center;line-height:32px;font-size:19px}
+section{border-top:1px solid #d5dce7;padding-top:40px;margin-top:46px;scroll-margin-top:10px}
+section:first-child{margin-top:0;border:0;padding:0}
+h2{margin:0 0 18px;font-size:clamp(26px,2.4vw,34px)}
+h3{margin:28px 0 12px;letter-spacing:-.015em}
+section p,li{max-width:86ch}
+p a,td a{text-decoration:underline;text-underline-offset:3px}
+.finding{padding:20px}
+.finding h3{font-size:18px}
+blockquote,.equation,#decisions p:last-child{border-left:4px solid var(--accent);background:#eeebf7;margin:22px 0;padding:16px 20px}
+blockquote p{margin:0;font-weight:550}
+.equation{font-family:Cambria,Georgia,serif;font-size:20px;line-height:1.8}
+table{font-size:14px;line-height:1.5;white-space:normal}
+th,td{padding:12px;text-align:left;overflow-wrap:anywhere}
+th:first-child{width:27%}
+table.numeric{font-variant-numeric:tabular-nums}
+.numeric td:not(:first-child),.numeric th:not(:first-child){text-align:right}
+.numeric td:not(:first-child){white-space:nowrap}
+#observations table th:nth-child(2),#observations table td:nth-child(2){text-align:left}
+#observations th:first-child{width:19%}
+#storage table tr:last-child td{font-weight:650}
+#storage table td:first-child,#storage table th:first-child{width:auto}
+#storage .table-wrap:last-of-type td{font-weight:400}
+#storage .table-wrap:last-of-type tr:last-child td{font-weight:700;background:#e8f4f0}
+#scenario th:first-child{width:60%}
+#sample td:nth-child(2){width:37%}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 0;color:#27496a;font-size:14px;font-weight:650}
+.flow span{background:#e7edf6;padding:8px 12px;border-radius:6px}
+.flow span+span:before{content:"→";margin-right:10px;color:#496784}
+figure{margin:20px 0 14px;break-inside:avoid}
+figcaption{color:#394965;font-size:13px;flex-wrap:wrap}
+.chart-scroll{border-top:2px solid var(--blue)}
+.figure-note{max-width:none;margin:0;padding:13px 16px}
+.controls,.key{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px}
+.controls button{cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;line-height:1.5;border:1px solid #d1dae7;border-radius:6px;color:#354460;background:white;padding:7px 14px}
+.controls button[aria-pressed=true]{background:#254f80;border-color:#254f80;color:white}
+button:focus-visible{outline:3px solid #438ddd;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr repeat(3,1.5fr);gap:2px 6px;background:var(--panel);padding:12px 18px 2px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.grid>strong{color:#525d74;font-size:12px}
+.unit{font-weight:700;font-size:13px;line-height:1.35;padding:6px 0}
+.unit small{display:block;font-weight:400;color:#566076;font-size:11px}
+.bar{position:relative;background:white;border-radius:3px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:#b4d3f5}
+.bar:nth-child(4n+3) i{background:#d1c5ed}
+.bar:nth-child(4n) i{background:#a7deda}
+.bar b{display:block;position:relative;padding:4px 7px;text-align:right}
+.scale{font-size:12px;background:var(--panel);padding:8px 16px;color:#455571}
+.stacked{background:var(--panel);padding:16px 20px 23px}
+.key{padding:0 0 14px;gap:8px 20px;font-size:13px}
+.key i{display:inline-block;height:10px;width:10px;border-radius:2px;margin-right:7px}
+.stackline{display:grid;grid-template-columns:104px auto;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.stackline>div{display:flex;color:white;line-height:35px;font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
+.stackline>div>div+div{border-left:1px solid white}
+.fill0{background:#335e98}.fill1{background:#18746f}.fill2{background:#7251a8}.fill3{background:#a25915}
+footer{display:flex;justify-content:space-between;padding-right:30px}
+.section-kicker a{display:none}
+@media(max-width:1360px){.up{display:none}}
+@media(max-width:950px){
+  #contents{scroll-margin-top:15px}
+  .section-kicker a{display:block;margin-left:auto;white-space:nowrap;letter-spacing:0;font-weight:500}
+  .section-kicker{display:flex;align-items:start;gap:4px}
+  .layout{display:block;border:0;padding-top:28px}aside{display:none}
+  .mobile{display:block;padding:14px 18px;margin-top:0;background:white}
+  .mobile nav{grid-template-columns:1fr 1fr;margin:12px 0 0}
+  .callout{margin:15px 0}
+}
+@media(max-width:620px){
+  main{padding-top:25px}.eyebrow,.snapshot{font-size:10px}
+  header .dek{font-size:17px}.metric{padding:13px}.metric span{line-height:1.32}
+  .tags{gap:6px}.tags span{padding:4px 9px}
+  .mobile nav{grid-template-columns:1fr}
+  section{padding-top:26px;margin-top:32px}
+  table{font-size:13px}th,td{padding:9px 8px}th:first-child{width:31%}
+  .comparison thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .comparison,.comparison tbody,.comparison tr,.comparison td{display:block}
+  .comparison td,.comparison td:first-child,#sample .comparison td:nth-child(2){width:100%;border:0}
+  .comparison td:first-child{padding:9px 12px;background:var(--panel);font-size:14px}
+  .comparison td+td{padding:8px 12px}
+  .comparison td+td:before{display:block;content:attr(data-label);color:#416488;font-size:11px;font-weight:650}
+  .comparison tr{padding-bottom:6px}
+  .numeric th,.numeric td{padding:8px 5px;font-size:12px}
+  #observations table td:nth-child(2){white-space:normal}
+  #observations table th:first-child{width:auto}
+  #observations table td:first-child{white-space:nowrap}
+  .grid{padding:8px 7px 2px;grid-template-columns:88px repeat(3,minmax(0,1fr));font-size:12px;column-gap:4px}
+  .unit{font-size:12px}.unit small{font-size:10px}
+  .stackline{grid-template-columns:1fr;gap:4px;font-size:12px}
+  .stacked{padding:12px}.key{gap:5px 12px;font-size:12px}
+  .controls{padding:10px;gap:6px}.controls button{font-size:12px;padding:6px 9px}
+  .equation{font-size:17px;padding:10px 12px}
+  .flow{gap:5px}.flow span{font-size:12px;padding:6px}
+  ol,ul{padding-left:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  *{print-color-adjust:exact}
+  body{font-size:11pt;border:0}
+  .layout{display:block;padding-top:12px}
+  aside,.progress,.up,.controls,.mobile,.figure-links,footer a,.section-kicker a{display:none}
+  h2,h3,.section-kicker{break-after:avoid}
+  table,table.numeric{font-size:9pt;min-width:0!important}
+  th,td{padding:6px}
+  tr,.metric,.finding{break-inside:avoid}
+  .table-wrap{overflow:visible}
+  .chart-scroll{overflow:visible}
+  section{padding-top:16px;margin-top:24px}
+  .grid{font-size:12px}
+}
+</style></head><body><main><div class="progress"></div><div id="top"></div><header><div class="eyebrow">INTERFLOW   /   NEM RESEARCH DESIGN</div><h1>Forecasting the NEM bid stack<br><span>from forward conditions</span></h1><p class="dek">How much capacity will a generator offer, at which prices, and how might those volumes move before dispatch? Start with the generator’s own bidding history. Test how much more we can explain with demand, renewables, fuel costs, network limits and the position of the wider portfolio.</p><div class="tags"><span>15 December 2026</span><span>Intraday to 90 days</span><span>Five-minute offers</span><span>Research proposal</span></div></header><div class="snapshot">HISTORICAL CHECK &nbsp; / &nbsp; 9–11 DEC 2026 &nbsp; + &nbsp; DESIGN LIMIT</div><div class="metrics"><article class="metric"><span>Generation DUIDs</span><strong>491</strong><small>Present on all three days</small></article><article class="metric"><span>Unchanged ladders</span><strong>444</strong><small>All ten prices held across dates</small></article><article class="metric"><span>Moved at least 50 MW</span><strong>124</strong><small>At or below $100 within the unchanged group</small></article><article class="metric"><span>Project storage limit</span><strong>5 GB</strong><small>Includes temporary files and models</small></article></div><p class="callout">This is a proposal for a conditional, probabilistic model. The only measured results are a three-day inspection of historical offers and a storage test. No model has been trained or evaluated. The starting assumption is that we want the final energy offers used in dispatch, including effective rebids. Opening offers and later revisions are separate targets. All times use fixed NEM time (UTC+10). Prices are Australian dollars per MWh unless specified.</p><details class="mobile" id="contents"><summary>Contents · 15 chapters and evidence</summary><nav><a href="#scenario"><span>01</span>The forward question</a><a href="#observations"><span>02</span>Three days of offers</a><a href="#architecture"><span>03</span>Five modelling steps</a><a href="#gentailers"><span>04</span>Gentailers &amp; retail</a><a href="#conditions"><span>05</span>Market conditions</a><a href="#models"><span>06</span>Model competition</a><a href="#technologies"><span>07</span>Technology differences</a><a href="#sample"><span>08</span>DUID testing universe</a><a href="#sources"><span>09</span>Data &amp; prior research</a><a href="#storage"><span>10</span>Storage budget</a><a href="#tests"><span>11</span>Evaluation plan</a><a href="#timing"><span>12</span>Forward information</a><a href="#interface"><span>13</span>Proposed interface</a><a href="#roadmap"><span>14</span>Research sequence</a><a href="#decisions"><span>15</span>Open decisions</a><a href="#evidence"><span>A</span>Evidence &amp; rebuild</a></nav></details><div class="layout"><aside><nav class="rail"><b>CONTENTS</b><a href="#scenario"><span>01</span>The forward question</a><a href="#observations"><span>02</span>Three days of offers</a><a href="#architecture"><span>03</span>Five modelling steps</a><a href="#gentailers"><span>04</span>Gentailers &amp; retail</a><a href="#conditions"><span>05</span>Market conditions</a><a href="#models"><span>06</span>Model competition</a><a href="#technologies"><span>07</span>Technology differences</a><a href="#sample"><span>08</span>DUID testing universe</a><a href="#sources"><span>09</span>Data &amp; prior research</a><a href="#storage"><span>10</span>Storage budget</a><a href="#tests"><span>11</span>Evaluation plan</a><a href="#timing"><span>12</span>Forward information</a><a href="#interface"><span>13</span>Proposed interface</a><a href="#roadmap"><span>14</span>Research sequence</a><a href="#decisions"><span>15</span>Open decisions</a><a href="#evidence"><span>A</span>Evidence &amp; rebuild</a></nav></aside><article><section id="scenario"><div class="section-kicker">01   /   THE FORWARD QUESTION<a href="#contents">Contents ↑</a></div><h2>What the forecast would answer</h2><p>Imagine a hot February weekday. You have a view on renewables, demand, fuel and outages. You want to know how much low-priced supply might remain available across the evening peak, and which generators could change that picture.</p>
+<h3>A February weekday scenario</h3>
+<div aria-label="A February weekday scenario" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Forward assumption</th>
+<th scope="col">Illustrative input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NSW peak demand</td>
+<td>13,500 MW</td>
+</tr>
+<tr>
+<td>Queensland peak demand</td>
+<td>10,200 MW</td>
+</tr>
+<tr>
+<td>NSW midday solar</td>
+<td>5,500 MW</td>
+</tr>
+<tr>
+<td>NSW evening wind</td>
+<td>650 MW</td>
+</tr>
+<tr>
+<td>Queensland gas</td>
+<td>A$16/GJ</td>
+</tr>
+<tr>
+<td>Newcastle coal</td>
+<td>US$135/t</td>
+</tr>
+<tr>
+<td>NSW coal outages</td>
+<td>1,400 MW</td>
+</tr>
+<tr>
+<td>QNI southbound import assumption</td>
+<td>600 MW</td>
+</tr>
+<tr>
+<td>VNI northbound import assumption</td>
+<td>900 MW</td>
+</tr>
+<tr>
+<td>Origin retail exposure</td>
+<td>High</td>
+</tr>
+<tr>
+<td>AGL portfolio availability</td>
+<td>Reduced</td>
+</tr>
+<tr>
+<td>NSW maximum temperature</td>
+<td>39°C</td>
+</tr>
+</tbody>
+</table></div>
+<p>These values describe one hypothetical day. A full query would supply time profiles or an explicit rule for constructing them. The two interconnector assumptions describe the scenario. AEMO’s reported dispatch limits depend on the solution and cannot establish maximum secure transfer capability.</p>
+<p>Start with Eraring Unit 2, identified by its dispatchable unit identifier (DUID). Inspect its expected offers, then switch to NSW black coal, Origin’s NSW portfolio or the entire regional supply curve. Trace how those curves change over 288 five-minute intervals. Which generators could shift the most MW? How much capacity sits above $300? What changes if another 700 MW coal unit becomes unavailable?</p>
+<h3>Three outputs for each query</h3>
+<div class="findings"><article class="finding"><span class="index">01</span><h3>Historical analogues</h3><p>Show actual dates, the observed stacks and why those days match. Highlight any forward assumption outside the historical range.</p></article><article class="finding"><span class="index">02</span><h3>Modelled bid stack</h3><p>Give a representative ten-band configuration for each unit and interval, plus curves by station, fuel, bidding portfolio and region.</p></article><article class="finding"><span class="index">03</span><h3>Distribution of possible stacks</h3><p>Supply coherent alternative paths, ranges for MW at selected prices and probabilities of material changes. For a future month or quarter, show typical days, stress days and their frequency rather than relying on a single average day.</p></article></div></section><section id="observations"><div class="section-kicker">02   /   THREE DAYS OF OFFERS<a href="#contents">Contents ↑</a></div><h2>What three days of offers reveal</h2><p><strong>Observed · 9–11 December 2026.</strong> Across the 491 generation DUIDs present on all three days, 444 kept the same ten prices. Among those 444, 124 still moved at least 50 MW at or below $100 in at least one matched interval. The comparison uses 9 December as the reference and checks each of the next two days at the same time.</p>
+<figure><figcaption><span>Observed  /  Interval ending 19:00 NEM  ·  9–11 December 2026</span><span class="figure-links"><a download="bidstack-1900.csv" href="data:text/csv;base64,dHJhZGluZ19kYXksaW50ZXJ2YWxfZW5kX25lbSxkdWlkLHRlY2hub2xvZ3ksbXdfbGVfMCxtd19sZV8xMDAsbXdfbGVfMzAwLG1heGF2YWlsX213DQoyMDI2MTIwOSwxOTowMCxCVzAyLENvYWwsNjg1LDY4NSw2ODUsNjg1DQoyMDI2MTIxMCwxOTowMCxCVzAyLENvYWwsNjg1LDY4NSw2ODUsNjg1DQoyMDI2MTIxMSwxOTowMCxCVzAyLENvYWwsNjg1LDY4NSw2ODUsNjg1DQoyMDI2MTIwOSwxOTowMCxNUDEsQ29hbCwzNTAsNDAwLDczMCw3MzANCjIwMjYxMjEwLDE5OjAwLE1QMSxDb2FsLDM1MCw0MDAsNzMwLDczMA0KMjAyNjEyMTEsMTk6MDAsTVAxLENvYWwsNjUwLDY1MCw3MzAsNzMwDQoyMDI2MTIwOSwxOTowMCxLUFBfMSxDb2FsLDcyMCw3MjAsNzIwLDcyMA0KMjAyNjEyMTAsMTk6MDAsS1BQXzEsQ29hbCwzMjAsMzIwLDMyMCwzMjANCjIwMjYxMjExLDE5OjAwLEtQUF8xLENvYWwsMzIwLDMyMCwzMjAsMzIwDQoyMDI2MTIwOSwxOTowMCxTVEFOLTEsQ29hbCwxODUsMzI1LDM2MCwzNjUNCjIwMjYxMjEwLDE5OjAwLFNUQU4tMSxDb2FsLDE4NSwzMjUsMzUwLDM1MA0KMjAyNjEyMTEsMTk6MDAsU1RBTi0xLENvYWwsMTg1LDMyNSwzNDUsMzY1DQoyMDI2MTIwOSwxOTowMCxERFBTMSxHYXMsNDQyLDQ0Miw0NDIsNDQyDQoyMDI2MTIxMCwxOTowMCxERFBTMSxHYXMsNDUzLDQ1Myw0NTMsNDUzDQoyMDI2MTIxMSwxOTowMCxERFBTMSxHYXMsNTk1LDU5NSw1OTUsNTk1DQoyMDI2MTIwOSwxOTowMCxCUkFFTUFSMSxHYXMsMCwwLDExMCwxNzINCjIwMjYxMjEwLDE5OjAwLEJSQUVNQVIxLEdhcywxMTAsMTM4LDE2NiwxNzMNCjIwMjYxMjExLDE5OjAwLEJSQUVNQVIxLEdhcywxMTAsMTEwLDE2NiwxNzMNCjIwMjYxMjA5LDE5OjAwLFRVTVVUMyxIeWRybyw1MDAsNTAwLDEyMzUsMTc5NQ0KMjAyNjEyMTAsMTk6MDAsVFVNVVQzLEh5ZHJvLDI1MCw1MDAsMTIyNSwxODAwDQoyMDI2MTIxMSwxOTowMCxUVU1VVDMsSHlkcm8sNzUwLDc1MCwxMzc1LDE3ODUNCjIwMjYxMjA5LDE5OjAwLFdUQUhCMSxCYXR0ZXJ5IGRpc2NoYXJnZSwwLDIwMCw4NDcsODQ3DQoyMDI2MTIxMCwxOTowMCxXVEFIQjEsQmF0dGVyeSBkaXNjaGFyZ2UsMCwwLDg0NCw4NDUNCjIwMjYxMjExLDE5OjAwLFdUQUhCMSxCYXR0ZXJ5IGRpc2NoYXJnZSwwLDAsODUwLDg1MA0K">CSV ↓</a></span></figcaption><div class="chart-scroll"><div aria-label="Price threshold in dollars per MWh or declared maximum availability" class="controls" role="group"><button aria-controls="view0" aria-pressed="false" data-series="0" type="button">≤ $0</button><button aria-controls="view1" aria-pressed="true" data-series="1" type="button">≤ $100</button><button aria-controls="view2" aria-pressed="false" data-series="2" type="button">≤ $300</button><button aria-controls="view3" aria-pressed="false" data-series="3" type="button">Max availability</button></div><div aria-live="polite"><div class="series" hidden="" id="view0"><div class="grid"><strong>MW</strong><strong>9 Dec</strong><strong>10 Dec</strong><strong>11 Dec</strong><div class="unit">BW02<small>Coal</small></div><div class="bar"><i style="width:91.333%"></i><b>685</b></div><div class="bar"><i style="width:91.333%"></i><b>685</b></div><div class="bar"><i style="width:91.333%"></i><b>685</b></div><div class="unit">MP1<small>Coal</small></div><div class="bar"><i style="width:46.667%"></i><b>350</b></div><div class="bar"><i style="width:46.667%"></i><b>350</b></div><div class="bar"><i style="width:86.667%"></i><b>650</b></div><div class="unit">KPP_1<small>Coal</small></div><div class="bar"><i style="width:96.000%"></i><b>720</b></div><div class="bar"><i style="width:42.667%"></i><b>320</b></div><div class="bar"><i style="width:42.667%"></i><b>320</b></div><div class="unit">STAN-1<small>Coal</small></div><div class="bar"><i style="width:24.667%"></i><b>185</b></div><div class="bar"><i style="width:24.667%"></i><b>185</b></div><div class="bar"><i style="width:24.667%"></i><b>185</b></div><div class="unit">DDPS1<small>Gas</small></div><div class="bar"><i style="width:58.933%"></i><b>442</b></div><div class="bar"><i style="width:60.400%"></i><b>453</b></div><div class="bar"><i style="width:79.333%"></i><b>595</b></div><div class="unit">BRAEMAR1<small>Gas</small></div><div class="bar"><i style="width:0.000%"></i><b>0</b></div><div class="bar"><i style="width:14.667%"></i><b>110</b></div><div class="bar"><i style="width:14.667%"></i><b>110</b></div><div class="unit">TUMUT3<small>Hydro</small></div><div class="bar"><i style="width:66.667%"></i><b>500</b></div><div class="bar"><i style="width:33.333%"></i><b>250</b></div><div class="bar"><i style="width:100.000%"></i><b>750</b></div><div class="unit">WTAHB1<small>Battery discharge</small></div><div class="bar"><i style="width:0.000%"></i><b>0</b></div><div class="bar"><i style="width:0.000%"></i><b>0</b></div><div class="bar"><i style="width:0.000%"></i><b>0</b></div></div><div class="scale">Common scale for this view · 0 to 750 MW</div></div><div class="series" id="view1"><div class="grid"><strong>MW</strong><strong>9 Dec</strong><strong>10 Dec</strong><strong>11 Dec</strong><div class="unit">BW02<small>Coal</small></div><div class="bar"><i style="width:91.333%"></i><b>685</b></div><div class="bar"><i style="width:91.333%"></i><b>685</b></div><div class="bar"><i style="width:91.333%"></i><b>685</b></div><div class="unit">MP1<small>Coal</small></div><div class="bar"><i style="width:53.333%"></i><b>400</b></div><div class="bar"><i style="width:53.333%"></i><b>400</b></div><div class="bar"><i style="width:86.667%"></i><b>650</b></div><div class="unit">KPP_1<small>Coal</small></div><div class="bar"><i style="width:96.000%"></i><b>720</b></div><div class="bar"><i style="width:42.667%"></i><b>320</b></div><div class="bar"><i style="width:42.667%"></i><b>320</b></div><div class="unit">STAN-1<small>Coal</small></div><div class="bar"><i style="width:43.333%"></i><b>325</b></div><div class="bar"><i style="width:43.333%"></i><b>325</b></div><div class="bar"><i style="width:43.333%"></i><b>325</b></div><div class="unit">DDPS1<small>Gas</small></div><div class="bar"><i style="width:58.933%"></i><b>442</b></div><div class="bar"><i style="width:60.400%"></i><b>453</b></div><div class="bar"><i style="width:79.333%"></i><b>595</b></div><div class="unit">BRAEMAR1<small>Gas</small></div><div class="bar"><i style="width:0.000%"></i><b>0</b></div><div class="bar"><i style="width:18.400%"></i><b>138</b></div><div class="bar"><i style="width:14.667%"></i><b>110</b></div><div class="unit">TUMUT3<small>Hydro</small></div><div class="bar"><i style="width:66.667%"></i><b>500</b></div><div class="bar"><i style="width:66.667%"></i><b>500</b></div><div class="bar"><i style="width:100.000%"></i><b>750</b></div><div class="unit">WTAHB1<small>Battery discharge</small></div><div class="bar"><i style="width:26.667%"></i><b>200</b></div><div class="bar"><i style="width:0.000%"></i><b>0</b></div><div class="bar"><i style="width:0.000%"></i><b>0</b></div></div><div class="scale">Common scale for this view · 0 to 750 MW</div></div><div class="series" hidden="" id="view2"><div class="grid"><strong>MW</strong><strong>9 Dec</strong><strong>10 Dec</strong><strong>11 Dec</strong><div class="unit">BW02<small>Coal</small></div><div class="bar"><i style="width:49.818%"></i><b>685</b></div><div class="bar"><i style="width:49.818%"></i><b>685</b></div><div class="bar"><i style="width:49.818%"></i><b>685</b></div><div class="unit">MP1<small>Coal</small></div><div class="bar"><i style="width:53.091%"></i><b>730</b></div><div class="bar"><i style="width:53.091%"></i><b>730</b></div><div class="bar"><i style="width:53.091%"></i><b>730</b></div><div class="unit">KPP_1<small>Coal</small></div><div class="bar"><i style="width:52.364%"></i><b>720</b></div><div class="bar"><i style="width:23.273%"></i><b>320</b></div><div class="bar"><i style="width:23.273%"></i><b>320</b></div><div class="unit">STAN-1<small>Coal</small></div><div class="bar"><i style="width:26.182%"></i><b>360</b></div><div class="bar"><i style="width:25.455%"></i><b>350</b></div><div class="bar"><i style="width:25.091%"></i><b>345</b></div><div class="unit">DDPS1<small>Gas</small></div><div class="bar"><i style="width:32.145%"></i><b>442</b></div><div class="bar"><i style="width:32.945%"></i><b>453</b></div><div class="bar"><i style="width:43.273%"></i><b>595</b></div><div class="unit">BRAEMAR1<small>Gas</small></div><div class="bar"><i style="width:8.000%"></i><b>110</b></div><div class="bar"><i style="width:12.073%"></i><b>166</b></div><div class="bar"><i style="width:12.073%"></i><b>166</b></div><div class="unit">TUMUT3<small>Hydro</small></div><div class="bar"><i style="width:89.818%"></i><b>1,235</b></div><div class="bar"><i style="width:89.091%"></i><b>1,225</b></div><div class="bar"><i style="width:100.000%"></i><b>1,375</b></div><div class="unit">WTAHB1<small>Battery discharge</small></div><div class="bar"><i style="width:61.600%"></i><b>847</b></div><div class="bar"><i style="width:61.382%"></i><b>844</b></div><div class="bar"><i style="width:61.818%"></i><b>850</b></div></div><div class="scale">Common scale for this view · 0 to 1,375 MW</div></div><div class="series" hidden="" id="view3"><div class="grid"><strong>MW</strong><strong>9 Dec</strong><strong>10 Dec</strong><strong>11 Dec</strong><div class="unit">BW02<small>Coal</small></div><div class="bar"><i style="width:38.056%"></i><b>685</b></div><div class="bar"><i style="width:38.056%"></i><b>685</b></div><div class="bar"><i style="width:38.056%"></i><b>685</b></div><div class="unit">MP1<small>Coal</small></div><div class="bar"><i style="width:40.556%"></i><b>730</b></div><div class="bar"><i style="width:40.556%"></i><b>730</b></div><div class="bar"><i style="width:40.556%"></i><b>730</b></div><div class="unit">KPP_1<small>Coal</small></div><div class="bar"><i style="width:40.000%"></i><b>720</b></div><div class="bar"><i style="width:17.778%"></i><b>320</b></div><div class="bar"><i style="width:17.778%"></i><b>320</b></div><div class="unit">STAN-1<small>Coal</small></div><div class="bar"><i style="width:20.278%"></i><b>365</b></div><div class="bar"><i style="width:19.444%"></i><b>350</b></div><div class="bar"><i style="width:20.278%"></i><b>365</b></div><div class="unit">DDPS1<small>Gas</small></div><div class="bar"><i style="width:24.556%"></i><b>442</b></div><div class="bar"><i style="width:25.167%"></i><b>453</b></div><div class="bar"><i style="width:33.056%"></i><b>595</b></div><div class="unit">BRAEMAR1<small>Gas</small></div><div class="bar"><i style="width:9.556%"></i><b>172</b></div><div class="bar"><i style="width:9.611%"></i><b>173</b></div><div class="bar"><i style="width:9.611%"></i><b>173</b></div><div class="unit">TUMUT3<small>Hydro</small></div><div class="bar"><i style="width:99.722%"></i><b>1,795</b></div><div class="bar"><i style="width:100.000%"></i><b>1,800</b></div><div class="bar"><i style="width:99.167%"></i><b>1,785</b></div><div class="unit">WTAHB1<small>Battery discharge</small></div><div class="bar"><i style="width:47.056%"></i><b>847</b></div><div class="bar"><i style="width:46.944%"></i><b>845</b></div><div class="bar"><i style="width:47.222%"></i><b>850</b></div></div><div class="scale">Common scale for this view · 0 to 1,800 MW</div></div></div></div><p class="figure-note">Select a nominal price ceiling ($/MWh) or maximum availability. Each bar shows MW. Source · AEMO BIDMOVE_COMPLETE, generation direction only.</p></figure><h3>Available MW offered at or below $100/MWh</h3>
+<div aria-label="Available MW offered at or below $100/MWh" class="table-wrap" role="region" tabindex="0"><table class="numeric">
+<thead>
+<tr>
+<th scope="col">DUID</th>
+<th scope="col">Technology</th>
+<th scope="col" style="text-align: right;">9 Dec</th>
+<th scope="col" style="text-align: right;">10 Dec</th>
+<th scope="col" style="text-align: right;">11 Dec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BW02</td>
+<td>Coal</td>
+<td style="text-align: right;">685</td>
+<td style="text-align: right;">685</td>
+<td style="text-align: right;">685</td>
+</tr>
+<tr>
+<td>MP1</td>
+<td>Coal</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">650</td>
+</tr>
+<tr>
+<td>KPP_1</td>
+<td>Coal</td>
+<td style="text-align: right;">720</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">320</td>
+</tr>
+<tr>
+<td>STAN-1</td>
+<td>Coal</td>
+<td style="text-align: right;">325</td>
+<td style="text-align: right;">325</td>
+<td style="text-align: right;">325</td>
+</tr>
+<tr>
+<td>DDPS1</td>
+<td>Gas</td>
+<td style="text-align: right;">442</td>
+<td style="text-align: right;">453</td>
+<td style="text-align: right;">595</td>
+</tr>
+<tr>
+<td>BRAEMAR1</td>
+<td>Gas</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">110</td>
+</tr>
+<tr>
+<td>TUMUT3</td>
+<td>Hydro</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">750</td>
+</tr>
+<tr>
+<td>WTAHB1</td>
+<td>Battery discharge</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table uses the interval ending at 19:00. Each entry sums generation MW offered at nominal prices up to and including the threshold, capped by that unit’s declared maximum availability. This measures offered supply. Dispatch, actual production and a financial position are different quantities.</p>
+<p><strong>Mount Piper 1 (MP1).</strong> Maximum availability held at 730 MW. All ten prices were unchanged. Between 9 and 11 December, volume at or below $100 rose from 400 to 650 MW. The unit moved MW between existing bands.</p>
+<p><strong>Kogan Creek (KPP_1).</strong> At the same delivery time, all ten prices and all raw band volumes stayed the same. Maximum availability fell from 720 to 320 MW. This alone cut the available volume at or below $100 by 400 MW.</p>
+<p>A forecast that only tracks prices would miss both movements. These three dates motivate a test across seasons and operating conditions. They are too few to estimate how often each pattern occurs over a year.</p>
+<p>The distinction also follows the market timetable. Prices for the next trading day lock at 12:30 NEM time on the preceding day. Later rebids can change quantities and other permitted parameters. A locked price need not be public at the forecast origin. See the <a href="https://www.aemo.com.au/-/media/files/electricity/nem/market-operations/dispatch-information/spot-market-operations-timetable.pdf">AEMO spot market operations timetable</a>.</p></section><section id="architecture"><div class="section-kicker">03   /   FIVE MODELLING STEPS<a href="#contents">Contents ↑</a></div><h2>Five connected modelling problems</h2><p>Combine forward fundamentals, network conditions and portfolio information to find comparable days. For each DUID, estimate availability, the daily ladder, MW by band and the likely path of revisions. Carry common shocks through the units before aggregating their curves. Portfolio conditions inform each step.</p>
+<div class="flow"><span>Market inputs</span><span>Similar days</span><span>Unit offers</span><span>Rebids</span><span>Joint stacks</span></div><h3>3.1 Availability and operating state</h3>
+<p>First classify a unit as unavailable, partly derated or available. Estimate the probability of starting, shutting down or remaining near minimum load. Conditional on that state, predict maximum available MW and ramp capability. An availability reduction alone cannot establish the technical cause.</p>
+<p>Inputs would include short- and medium-term projected assessment of system adequacy (ST PASA and MT PASA), planned outages, recent availability, ambient temperature, the previous operating state and outages at the same station. <a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/projected-assessment-of-system-adequacy-pasa">AEMO PASA outputs</a> include daily scheduled-unit MT PASA availability over roughly two years. Treat it as an input with its own vintage. Actual bid availability can differ.</p>
+<h3>3.2 Daily price ladder</h3>
+<p>Measure how many distinct ten-price ladders each DUID uses, how often individual bands change and how long a ladder persists. Investigate gradual changes and large resets, concurrent shifts across sister units, fuel prices, contract periods and market conditions.</p>
+<p>Start by estimating the probability that the most recently observable ladder persists. If it changes, choose the most plausible historical alternative and test adjustments to economically relevant bands. Give particular attention to bands that usually carry volume.</p>
+<p><strong>Simplified thermal cost in A$/MWh</strong> = delivered fuel price in A$/GJ × heat rate in GJ/MWh + variable operating and maintenance cost in A$/MWh.</p>
+<p>At a heat rate of 10 GJ/MWh, a $3/GJ gas increase adds $30/MWh to the fuel-cost estimate. Measure how much passes through to each active price band and how long it takes. For coal, test domestic contract terms, mine ownership, coal quality, freight and inventory where observable. A Newcastle benchmark is only a proxy for an individual station’s delivered cost.</p>
+<h3>3.3 Allocation of MW across bands</h3>
+<p>For a generation unit, sum the quantities in every band priced at or below a threshold. Preserve that raw sum. For the availability-limited curve, take the smaller of the sum and declared maximum availability.</p>
+<p class="equation">Q<sub>i,t</sub>(p) = min { A<sub>i,t</sub>, Σ<sub>b=1…10</sub> V<sub>i,t,b</sub> × 1[P<sub>i,d,b</sub> ≤ p] }</p>
+<p>Here i identifies the DUID, t the interval ending, d the trading day and b the band. A is declared maximum availability, V the band volume, P its daily price and p the chosen threshold. The indicator counts only qualifying bands. This lets two generators be compared even when they use different prices.</p>
+<h3>One 700 MW coal unit under three illustrative conditions</h3>
+<figure><figcaption><span>Illustration  /  Where the same 700 MW sits on the price ladder</span></figcaption><div class="chart-scroll"><div class="stacked"><div class="key"><span><i class="fill0"></i>≤ $0</span><span><i class="fill1"></i>&gt; $0 to $100</span><span><i class="fill2"></i>&gt; $100 to $300</span><span><i class="fill3"></i>&gt; $300</span></div><div class="stackline"><b>High VRE</b><div><div class="fill0" style="width:42.857%" title="≤ $0 · 300">300</div><div class="fill1" style="width:14.286%" title="&gt; $0 to $100 · 100">100</div><div class="fill2" style="width:21.429%" title="&gt; $100 to $300 · 150">150</div><div class="fill3" style="width:21.429%" title="&gt; $300 · 150">150</div></div></div><div class="stackline"><b>Normal</b><div><div class="fill0" style="width:48.571%" title="≤ $0 · 340">340</div><div class="fill1" style="width:30.000%" title="&gt; $0 to $100 · 210">210</div><div class="fill2" style="width:14.286%" title="&gt; $100 to $300 · 100">100</div><div class="fill3" style="width:7.143%" title="&gt; $300 · 50">50</div></div></div><div class="stackline"><b>Scarcity</b><div><div class="fill0" style="width:50.000%" title="≤ $0 · 350">350</div><div class="fill1" style="width:7.143%" title="&gt; $0 to $100 · 50">50</div><div class="fill2" style="width:14.286%" title="&gt; $100 to $300 · 100">100</div><div class="fill3" style="width:28.571%" title="&gt; $300 · 200">200</div></div></div></div></div><p class="figure-note">Segments show MW in distinct price ranges. The table below gives cumulative MW. These scenarios are hypothetical.</p></figure><div aria-label="One 700 MW coal unit under three illustrative conditions" class="table-wrap" role="region" tabindex="0"><table class="numeric">
+<thead>
+<tr>
+<th scope="col">Cumulative threshold</th>
+<th scope="col" style="text-align: right;">High VRE</th>
+<th scope="col" style="text-align: right;">Normal</th>
+<th scope="col" style="text-align: right;">Scarcity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≤ −$500</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">350</td>
+</tr>
+<tr>
+<td>≤ $0</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">350</td>
+</tr>
+<tr>
+<td>≤ $50</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">350</td>
+</tr>
+<tr>
+<td>≤ $100</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">400</td>
+</tr>
+<tr>
+<td>≤ $150</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">450</td>
+</tr>
+<tr>
+<td>≤ $300</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">650</td>
+<td style="text-align: right;">500</td>
+</tr>
+<tr>
+<td>≤ $1,000</td>
+<td style="text-align: right;">650</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">550</td>
+</tr>
+<tr>
+<td>All available MW</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">700</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are hypothetical MW. At $100, both the high variable renewable energy (VRE) and scarcity examples have 400 MW. At $300 they differ by 50 MW. Evaluating the curve at several prices exposes differences a single threshold would hide.</p>
+<p>Predict cumulative quantities on a common grid and compare them with direct forecasts of the ten volumes. Enforce increasing prices, non-negative band volumes and non-decreasing cumulative supply. When mapping a curve back to ten bands, use an observed ladder as a starting point and report the reconstruction error. Thresholds alone cannot uniquely identify the original bands. Keep uncapped offers separate from availability-limited quantities.</p>
+<h3>3.4 Rebid behaviour</h3>
+<p>If we include full submission histories, establish an opening snapshot at a fixed cut-off. Link accepted revisions for the same delivery to the offer actually used in dispatch. A later revision can replace an earlier submission before either becomes effective.</p>
+<p>Predict the probability and timing of a material rebid, MW shifted higher or lower, changes in declared availability, persistence of the revised configuration and the chance that other units in the same portfolio respond. Separate movements between bands from added or removed volume.</p>
+<p>Candidate triggers include predispatch (PD) revisions, demand surprises, wind and solar changes, interconnector constraints, unexpected outages, output shortfalls at related generators, battery state of charge and regional price separation. This extends the PD washout study, which replays historical offer changes against published price sensitivities.</p>
+<h3>3.5 Portfolio behaviour</h3>
+<p>A unit can face the same fuel cost and an entirely different need for replacement generation. Measure how the rest of the bidding portfolio is positioned before estimating the unit’s response. Test this information against a model that sees only the unit and the wider market.</p></section><section id="gentailers"><div class="section-kicker">04   /   GENTAILERS &amp; RETAIL<a href="#contents">Contents ↑</a></div><h2>Gentailers and retail exposure</h2><p>Consider a gentailer that owns generation and serves electricity customers in NSW. Would it tend to place more of the same gas unit below $300 when outages elsewhere in the portfolio leave less capacity to cover the evening peak?</p>
+<h3>Illustrative NSW position at 18:00</h3>
+<div aria-label="Illustrative NSW position at 18:00" class="table-wrap" role="region" tabindex="0"><table class="numeric">
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col" style="text-align: right;">Scenario A</th>
+<th scope="col" style="text-align: right;">Scenario B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forecast retail load</td>
+<td style="text-align: right;">3,500 MW</td>
+<td style="text-align: right;">3,500 MW</td>
+</tr>
+<tr>
+<td>Available coal</td>
+<td style="text-align: right;">3,000 MW</td>
+<td style="text-align: right;">2,200 MW</td>
+</tr>
+<tr>
+<td>Expected renewable production</td>
+<td style="text-align: right;">500 MW</td>
+<td style="text-align: right;">200 MW</td>
+</tr>
+<tr>
+<td>Available gas</td>
+<td style="text-align: right;">600 MW</td>
+<td style="text-align: right;">600 MW</td>
+</tr>
+<tr>
+<td>Available battery discharge</td>
+<td style="text-align: right;">300 MW</td>
+<td style="text-align: right;">300 MW</td>
+</tr>
+<tr>
+<td>Potential generation less retail load</td>
+<td style="text-align: right;">+900 MW</td>
+<td style="text-align: right;">−200 MW</td>
+</tr>
+</tbody>
+</table></div>
+<p>The difference is 1,100 MW. This simplified physical comparison ignores dispatch uncertainty, network restrictions, battery duration and hedge contracts. Neither case reveals the firm’s net financial position.</p>
+<h3>What to measure for each portfolio</h3>
+<div aria-label="What to measure for each portfolio" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Feature</th>
+<th scope="col">Proposed measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Availability ratio</td>
+<td>Available MW relative to the portfolio’s normal capacity</td>
+</tr>
+<tr>
+<td>Retail coverage ratio</td>
+<td>Expected generation divided by estimated retail demand</td>
+</tr>
+<tr>
+<td>Other-unit outages</td>
+<td>Unavailable MW elsewhere in the same portfolio</td>
+</tr>
+<tr>
+<td>Replacement capacity</td>
+<td>Gas, hydro and storage potentially available over the shortfall window</td>
+</tr>
+<tr>
+<td>Regional concentration</td>
+<td>Dependence on generation or customers in one region</td>
+</tr>
+<tr>
+<td>Cross-regional exposure</td>
+<td>Regional imbalances in potential generation and estimated load, with transfer assumptions</td>
+</tr>
+<tr>
+<td>Renewable shortfall</td>
+<td>Expected wind and solar relative to seasonal expectations</td>
+</tr>
+<tr>
+<td>Storage coverage</td>
+<td>Discharge energy available relative to the expected peak energy requirement</td>
+</tr>
+<tr>
+<td>Flexibility</td>
+<td>MW that could change output over the relevant period</td>
+</tr>
+<tr>
+<td>Competitor outages</td>
+<td>Availability changes outside the portfolio</td>
+</tr>
+<tr>
+<td>Residual supply index</td>
+<td>Supply from all other portfolios relative to demand</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compute the features with and without the target DUID. Excluding it helps isolate the position of the other assets. Compare the effect of losing capacity at a sister station with an otherwise comparable outage at a competitor. Similar patterns can have several explanations, so interpret the result as a predictive association.</p>
+<h3>Three levels of evidence</h3>
+<div aria-label="Three levels of evidence" class="table-wrap" role="region" tabindex="0"><table class="comparison">
+<thead>
+<tr>
+<th scope="col">Level</th>
+<th scope="col">Examples</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Level">Observed</td>
+<td data-label="Examples">Dated customer counts, financial disclosures, registered participants and generating assets</td>
+<td data-label="Use">Keep source, period, publication time and effective dates</td>
+</tr>
+<tr>
+<td data-label="Level">Estimated</td>
+<td data-label="Examples">Retail MW profiles, expected generation, physical coverage</td>
+<td data-label="Use">Carry error ranges and test alternative demand shapes</td>
+</tr>
+<tr>
+<td data-label="Level">Assumed</td>
+<td data-label="Examples">Undisclosed power purchase agreements, swap and cap volumes, internal fuel contracts</td>
+<td data-label="Use">Let the user specify scenarios and compare sensitivities</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with <a href="https://www.aer.gov.au/reporting">AER retail reporting</a>, Victorian Essential Services Commission data, <a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/metering-data/load-profiles">AEMO historical load profiles</a> and company disclosures. Customer shares alone do not give a retailer’s five-minute consumption. Separate residential, small business and larger customer assumptions where possible, and use only publications available at the origin.</p>
+<p>Maintain separate records for equity ownership, registered participant, actual bidding control and contractual rights to generation. Leave uncertain control relationships unresolved. Retain estimated retail exposure as a core predictor only if it improves out-of-sample performance. Otherwise keep it as a scenario input.</p></section><section id="conditions"><div class="section-kicker">05   /   MARKET CONDITIONS<a href="#contents">Contents ↑</a></div><h2>Conditions worth testing</h2><div aria-label="Conditions worth testing" class="table-wrap" role="region" tabindex="0"><table class="comparison">
+<thead>
+<tr>
+<th scope="col">Group</th>
+<th scope="col">Candidate variables</th>
+<th scope="col">Initial priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Group">Demand</td>
+<td data-label="Candidate variables">Regional load, daily peak, ramps, forecast revisions, temperature sensitivity</td>
+<td data-label="Initial priority">Very high</td>
+</tr>
+<tr>
+<td data-label="Group">Renewables</td>
+<td data-label="Candidate variables">Wind, utility solar, rooftop PV, past forecast errors, penetration, curtailment risk</td>
+<td data-label="Initial priority">Very high</td>
+</tr>
+<tr>
+<td data-label="Group">Generator state</td>
+<td data-label="Candidate variables">Availability, minimum load, previous output, ramps, hours running, station outages</td>
+<td data-label="Initial priority">Very high</td>
+</tr>
+<tr>
+<td data-label="Group">Market balance</td>
+<td data-label="Candidate variables">Residual demand, reserve margin, competing supply, expected scarcity duration</td>
+<td data-label="Initial priority">Very high</td>
+</tr>
+<tr>
+<td data-label="Group">Network</td>
+<td data-label="Candidate variables">Transfer forecasts, directional restrictions, outages, constraint exposure and price separation</td>
+<td data-label="Initial priority">Very high</td>
+</tr>
+<tr>
+<td data-label="Group">Portfolio</td>
+<td data-label="Candidate variables">Retail coverage, related outages, replacement generation, competitor availability</td>
+<td data-label="Initial priority">High</td>
+</tr>
+<tr>
+<td data-label="Group">Fuel and economics</td>
+<td data-label="Candidate variables">Gas, coal, exchange rates, heat rates, fuel availability and certificate prices</td>
+<td data-label="Initial priority">High</td>
+</tr>
+<tr>
+<td data-label="Group">Calendar and history</td>
+<td data-label="Candidate variables">Time, weekday, holiday, season, recent bidding, financial quarter</td>
+<td data-label="Initial priority">High</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Residual demand and the path into the peak</h3>
+<p>Subtract the relevant utility wind and solar contribution from a consistent operational demand forecast. Rooftop PV already affects operational demand, so subtracting it again would understate the requirement. Reconcile significant non-scheduled generation across products using <a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/operational-demand-data">AEMO’s demand definitions</a>.</p>
+<p>Measure current residual demand, the maximum over the next six hours, the daytime minimum, evening ramp, swing from minimum to peak and expected durations of negative prices and scarcity. Two identical evening peaks can follow quite different midday operating conditions.</p>
+<h3>Imports and competing supply</h3>
+<p><strong>Local residual requirement = residual demand − expected net imports.</strong> Compare NSW with strong import support from Queensland and Victoria against the same demand profile with restricted transfers. Use historical out-of-fold interconnector predictions, genuine forward forecasts or explicit scenarios. Keep the assumptions for links and regions consistent.</p>
+<p>Remove the target DUID, then its station, then its whole bidding portfolio. Ask how tight the remaining regional supply would be in each case. Test whether the observed bidding pattern changes as the asset becomes more important to meeting demand.</p>
+<h3>Opportunity cost and uncertainty</h3>
+<p>For hydro and storage, compare current conditions with the expected evening peak and the next 24–72 hours of prices, scarcity and renewable generation. Include reservoir inflows, initial state of charge and potential frequency control ancillary services (FCAS) opportunities. Energy preserved now may have more value later.</p>
+<p>Also test disagreement between demand forecasts, wind and solar dispersion, recent revisions, temperature uncertainty, uncertain outage return dates and the published regional price response to an extra 100–500 MW. Short-horizon PD sensitivities could identify intervals where small changes to supply matter most.</p></section><section id="models"><div class="section-kicker">06   /   MODEL COMPETITION<a href="#contents">Contents ↑</a></div><h2>Which models should compete?</h2><div aria-label="Which models should compete?" class="table-wrap" role="region" tabindex="0"><table class="comparison">
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">Purpose</th>
+<th scope="col">Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Method">Persistence</td>
+<td data-label="Purpose">Carry forward the latest public configuration</td>
+<td data-label="Order">Benchmark</td>
+</tr>
+<tr>
+<td data-label="Method">Seasonal median</td>
+<td data-label="Purpose">Typical curve for the DUID, season and time</td>
+<td data-label="Order">Benchmark</td>
+</tr>
+<tr>
+<td data-label="Method">K-nearest neighbours</td>
+<td data-label="Purpose">Retrieve comparable historical days</td>
+<td data-label="Order">First</td>
+</tr>
+<tr>
+<td data-label="Method">K-medoids clustering</td>
+<td data-label="Purpose">Choose recurring configurations represented by actual observations</td>
+<td data-label="Order">First</td>
+</tr>
+<tr>
+<td data-label="Method">CatBoost or LightGBM</td>
+<td data-label="Purpose">Predict availability, configuration probabilities and volume adjustments</td>
+<td data-label="Order">First</td>
+</tr>
+<tr>
+<td data-label="Method">Quantile regression</td>
+<td data-label="Purpose">Estimate conditional ranges for offered MW</td>
+<td data-label="Order">High</td>
+</tr>
+<tr>
+<td data-label="Method">Hierarchical regression</td>
+<td data-label="Purpose">Share information across similar units, stations and portfolios</td>
+<td data-label="Order">High</td>
+</tr>
+<tr>
+<td data-label="Method">Hidden Markov models</td>
+<td data-label="Purpose">Estimate transitions between persistent operating and bidding states</td>
+<td data-label="Order">Medium</td>
+</tr>
+<tr>
+<td data-label="Method">Functional principal components or low-rank models</td>
+<td data-label="Purpose">Represent curves with a few shape components</td>
+<td data-label="Order">Medium</td>
+</tr>
+<tr>
+<td data-label="Method">Transformer or temporal neural network</td>
+<td data-label="Purpose">Learn sequences of market and bidding behaviour</td>
+<td data-label="Order">Later</td>
+</tr>
+<tr>
+<td data-label="Method">Agent-based optimisation</td>
+<td data-label="Purpose">Explore how bidding incentives might respond to structural changes</td>
+<td data-label="Order">Later</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Recommended first experiment</h3>
+<ol>
+<li><strong>Build a historical library.</strong> Retain the full day of 288 five-minute observations for each unit, including the daily ladder, band volumes, maximum availability and changes of state.</li>
+<li><strong>Identify recurring profiles.</strong> Cluster historical curves within eligible training data. Inspect representative days before assigning labels such as minimum-load protection, normal daytime operation, high renewables, evening ramp, elevated scarcity pricing, partial availability or return from outage. Treat interpretations of intent as hypotheses.</li>
+<li><strong>Match the forward day.</strong> Compare residual load and VRE trajectories, fuel costs, outages, network and portfolio conditions. Learn the scaling and weights on earlier data. Display distances and flag cases with few credible matches.</li>
+<li><strong>Estimate probabilities.</strong> A CatBoost classifier could predict the likelihood of each recurring profile, with calibration assessed on a later, separate period.</li>
+<li><strong>Adjust matched configurations.</strong> Test regressions for availability, active prices and volumes. Compare this hybrid with unadjusted matching and a model that predicts the curve directly.</li>
+<li><strong>Sample complete paths.</strong> Preserve common shocks and dependencies across consecutive intervals, sister units, stations and portfolios. Add unit curves within each sampled path before taking percentiles. Independent draws can understate simultaneous changes.</li>
+</ol>
+<h3>Example classifier output</h3>
+<div aria-label="Example classifier output" class="table-wrap" role="region" tabindex="0"><table class="numeric">
+<thead>
+<tr>
+<th scope="col">Configuration</th>
+<th scope="col" style="text-align: right;">Illustrative probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal operation</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr>
+<td>High evening demand</td>
+<td style="text-align: right;">35%</td>
+</tr>
+<tr>
+<td>Scarcity positioning</td>
+<td style="text-align: right;">30%</td>
+</tr>
+<tr>
+<td>Portfolio replacement</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr>
+<td>Derated operation</td>
+<td style="text-align: right;">5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>These weights illustrate a possible output only. Class definitions would need to be mutually exclusive for this calculation. A later challenger could combine low-rank representations with sequence forecasting, following <a href="https://doi.org/10.1016/j.apenergy.2024.123053">Tang et al., Applied Energy, 2024</a>, who evaluated individual bid forecasts using Australian market data.</p></section><section id="technologies"><div class="section-kicker">07   /   TECHNOLOGY DIFFERENCES<a href="#contents">Contents ↑</a></div><h2>How behaviour may differ by technology</h2><div aria-label="How behaviour may differ by technology" class="table-wrap" role="region" tabindex="0"><table class="comparison">
+<thead>
+<tr>
+<th scope="col">Technology</th>
+<th scope="col">Behaviour to investigate</th>
+<th scope="col">Extra information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Technology">Black coal</td>
+<td data-label="Behaviour to investigate">Minimum load, capacity repositioning, fuel economics, outages, portfolio coverage</td>
+<td data-label="Extra information">Station availability, coal costs and operating history</td>
+</tr>
+<tr>
+<td data-label="Technology">Brown coal</td>
+<td data-label="Behaviour to investigate">Minimum-load protection, negative pricing, limited operating flexibility</td>
+<td data-label="Extra information">Mine and station conditions, outages</td>
+</tr>
+<tr>
+<td data-label="Technology">Combined-cycle gas (CCGT)</td>
+<td data-label="Behaviour to investigate">Commitment and sustained running</td>
+<td data-label="Extra information">Delivered gas costs, starts, heat rates</td>
+</tr>
+<tr>
+<td data-label="Technology">Open-cycle gas (OCGT)</td>
+<td data-label="Behaviour to investigate">Starting, brief peaks and scarcity response</td>
+<td data-label="Extra information">Gas availability and expected peak duration</td>
+</tr>
+<tr>
+<td data-label="Technology">Hydro</td>
+<td data-label="Behaviour to investigate">Water value, energy conservation and regional substitution</td>
+<td data-label="Extra information">Reservoirs, inflows and future opportunity cost</td>
+</tr>
+<tr>
+<td data-label="Technology">Pumped hydro</td>
+<td data-label="Behaviour to investigate">Pumping opportunities, energy limits, peak discharge</td>
+<td data-label="Extra information">Storage conditions and expected price spreads</td>
+</tr>
+<tr>
+<td data-label="Technology">Batteries</td>
+<td data-label="Behaviour to investigate">Charge and discharge thresholds, state of charge and FCAS</td>
+<td data-label="Extra information">Energy capacity, initial charge and ancillary prices</td>
+</tr>
+<tr>
+<td data-label="Technology">Wind</td>
+<td data-label="Behaviour to investigate">Negative prices, congestion and physical availability</td>
+<td data-label="Extra information">Wind forecasts, constraint risk and certificates</td>
+</tr>
+<tr>
+<td data-label="Technology">Solar</td>
+<td data-label="Behaviour to investigate">Negative prices, midday congestion and curtailment</td>
+<td data-label="Extra information">Irradiance, solar forecasts and certificates</td>
+</tr>
+</tbody>
+</table></div>
+<p>For storage, distinguish charging willingness from discharge offers. Use separate load and generation curves with a common energy trajectory, including direction, efficiency and duration. For semi-scheduled wind and solar, retain separate observations of the offer, available resource and actual dispatch.</p></section><section id="sample"><div class="section-kicker">08   /   DUID TESTING UNIVERSE<a href="#contents">Contents ↑</a></div><h2>Which generators should we test?</h2><p>Start in NSW and Queensland, then use selected Victorian units to test differences in technology. Audit dated registration, fuel, bidding control, operating status and data completeness before freezing the sample.</p>
+<div aria-label="Which generators should we test?" class="table-wrap" role="region" tabindex="0"><table class="comparison">
+<thead>
+<tr>
+<th scope="col">Group</th>
+<th scope="col">Initial candidates</th>
+<th scope="col">Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Group">NSW coal</td>
+<td data-label="Initial candidates">BW01, BW02, ER01, ER02, MP1, VP5</td>
+<td data-label="Comparison">Different portfolios and operating patterns</td>
+</tr>
+<tr>
+<td data-label="Group">Queensland coal</td>
+<td data-label="Initial candidates">KPP_1, STAN-1, GSTONE5, TARONG#2, CALL_B_1</td>
+<td data-label="Comparison">Station structures and regional conditions</td>
+</tr>
+<tr>
+<td data-label="Group">Victorian brown coal</td>
+<td data-label="Initial candidates">LOYYB1 and active Loy Yang A and Yallourn units</td>
+<td data-label="Comparison">Low-cost units with limited flexibility</td>
+</tr>
+<tr>
+<td data-label="Group">Gas</td>
+<td data-label="Initial candidates">DDPS1, BRAEMAR1, CG1, URANQ14, SWAN_E</td>
+<td data-label="Comparison">Different technologies and start patterns</td>
+</tr>
+<tr>
+<td data-label="Group">Hydro</td>
+<td data-label="Initial candidates">TUMUT3, UPPTUMUT, SHGEN</td>
+<td data-label="Comparison">Water value and opportunity cost across regions</td>
+</tr>
+<tr>
+<td data-label="Group">Batteries</td>
+<td data-label="Initial candidates">WTAHB1, BHB1, TARBESS1, SWANBBF1</td>
+<td data-label="Comparison">Storage and volatility</td>
+</tr>
+<tr>
+<td data-label="Group">Wind</td>
+<td data-label="Initial candidates">Three large farms with different constraint exposures</td>
+<td data-label="Comparison">Resource availability and congestion</td>
+</tr>
+<tr>
+<td data-label="Group">Solar</td>
+<td data-label="Initial candidates">Three large farms with different constraint exposures</td>
+<td data-label="Comparison">Negative pricing and curtailment</td>
+</tr>
+</tbody>
+</table></div>
+<p>Score four levels separately. <strong>DUID</strong> tests whether the specific generator’s offers are predictable. <strong>Station</strong> tests whether errors offset across sister units. <strong>Fuel type</strong> measures total regional supply for each technology. <strong>Portfolio</strong> measures collective positioning under verified bidding control.</p>
+<p>For each fuel, compare the sum of individual DUID predictions with a model trained directly on the aggregate curve. The latter may predict total MW well even when the identity of the unit supplying them is uncertain. Use identical membership and delivery intervals in the comparison.</p></section><section id="sources"><div class="section-kicker">09   /   DATA &amp; PRIOR RESEARCH<a href="#contents">Contents ↑</a></div><h2>Data sources and existing research</h2><div aria-label="Data sources and existing research" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col">What it contributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/yesterdays-bid">AEMO bid data</a> and MMSDM</td>
+<td><code>BIDDAYOFFER_D</code> for dispatch-effective daily prices, <code>BIDPEROFFER_D</code> for interval volumes, availability and ramps</td>
+</tr>
+<tr>
+<td>Full <code>NEM_BIDS</code> submissions</td>
+<td>Reconstruct opening snapshots and accepted revisions, then reconcile the offer used in dispatch</td>
+</tr>
+<tr>
+<td><a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/dispatch">AEMO dispatch</a></td>
+<td><code>DISPATCHLOAD</code> for unit conditions, <code>DISPATCHPRICE</code> for prices and <code>DISPATCHREGIONSUM</code> for regional balance</td>
+</tr>
+<tr>
+<td><a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/pre-dispatch">Predispatch and P5MIN</a></td>
+<td>Issued prices, demand, regional conditions and transfer forecasts at eligible horizons</td>
+</tr>
+<tr>
+<td><a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-management-system-mms-data/projected-assessment-of-system-adequacy-pasa">ST PASA and MT PASA</a></td>
+<td>Forward supply conditions and scheduled-unit availability where published</td>
+</tr>
+<tr>
+<td>AEMO operational forecasts and scenario inputs</td>
+<td>Regional demand, wind, utility solar, rooftop PV and weather assumptions, with forecast vintages</td>
+</tr>
+<tr>
+<td>Interconnector forecasts, network outage schedules (NOS) and constraints</td>
+<td>Import and export conditions, restrictions and outage exposure</td>
+</tr>
+<tr>
+<td>Dated AEMO registration and corporate sources</td>
+<td>Map DUIDs to fuel, station, market participant, controller and portfolio</td>
+</tr>
+<tr>
+<td><a href="https://www.aemo.com.au/energy-systems/gas/short-term-trading-market-sttm/data-sttm/daily-sttm-reports">AEMO short-term trading market</a> and Victorian DWGM</td>
+<td>Historical domestic gas conditions and hub price proxies</td>
+</tr>
+<tr>
+<td><a href="https://www.worldbank.org/en/research/commodity-markets">World Bank commodity series</a> and exchange rates</td>
+<td>Newcastle coal cost proxy and currency conversion</td>
+</tr>
+<tr>
+<td>AER, Victorian ESC, AEMO load profiles and company reports</td>
+<td>Customer shares, historical profiles and disclosed generation and retail context</td>
+</tr>
+<tr>
+<td>User-supplied or licensed forward quotes</td>
+<td>Forward fuel and electricity curves with delivery period and observation time</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Work already available in this repository</h3>
+<div aria-label="Work already available in this repository" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Research</th>
+<th scope="col">What to reuse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/wingfundie/cross_regional_forecast/blob/codex/nem-forecast-lab/rebid_mistress/README.md">Rebid Mistress</a></td>
+<td>Accepted offers, same-delivery revisions and dispatch-effective reconciliation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wingfundie/cross_regional_forecast/blob/codex/nem-forecast-lab/execution/pd_washouts/FORWARD.md">PD washout monitor</a></td>
+<td>Historical offer comparisons, supply shifts and sensitivities</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wingfundie/cross_regional_forecast/blob/codex/nem-forecast-lab/execution/congestion_attribution_v1/README.md">Congestion attribution</a></td>
+<td>Unit registry, fuel price history and retail share estimates</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wingfundie/cross_regional_forecast/blob/codex/nem-forecast-lab/execution/congestion_attribution_v1/BID_DATA_PLAN.md">Bid acquisition plan</a></td>
+<td>Archive layouts and bounded extraction, retaining native intervals for this study</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wingfundie/cross_regional_forecast/blob/codex/nem-forecast-lab/execution/conditional_regimes_v1/README.md">Conditional regimes</a></td>
+<td>Historical matching, joint conditions and warnings for extrapolation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wingfundie/cross_regional_forecast/blob/codex/nem-forecast-lab/execution/qni_vni_longrange_v1/README.md">Long-range forecasting</a></td>
+<td>Forecast vintage handling and MT PASA history</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep this research separate from the existing interconnector models. Reuse validated inputs and utilities through a versioned feature contract. Earlier results do not establish that a particular bidding model or live forecast feed will work.</p></section><section id="storage"><div class="section-kicker">10   /   STORAGE BUDGET<a href="#contents">Contents ↑</a></div><h2>Fitting the study into 5 GB</h2><p><strong>Measured in memory.</strong> Three cached NEM-wide daily BIDMOVE archives were filtered to energy offers. Daily prices, interval volumes, availability, ramps and identifiers were retained across directions. The test omitted free-text rebid explanations. Each daily and interval table was encoded separately as Parquet using string columns and Zstandard compression at level 4 with PyArrow 21.0.0.</p>
+<div aria-label="Fitting the study into 5 GB" class="table-wrap" role="region" tabindex="0"><table class="numeric">
+<thead>
+<tr>
+<th scope="col">Trading day</th>
+<th scope="col" style="text-align: right;">Original compressed archive</th>
+<th scope="col" style="text-align: right;">Filtered Parquet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 December 2026</td>
+<td style="text-align: right;">9.68 MB</td>
+<td style="text-align: right;">0.67 MB</td>
+</tr>
+<tr>
+<td>10 December 2026</td>
+<td style="text-align: right;">9.60 MB</td>
+<td style="text-align: right;">0.41 MB</td>
+</tr>
+<tr>
+<td>11 December 2026</td>
+<td style="text-align: right;">9.66 MB</td>
+<td style="text-align: right;">0.43 MB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Multiplying the smallest and largest unrounded daily sizes by 730 gives <strong>0.30–0.49 GB</strong> for two years of dispatch-effective energy offers. Three days provide a preliminary sizing check. Full rebid histories, supporting forecasts, models and temporary files need their own allowances. Start with about 24 months and consider three or more years only after measuring actual peak storage.</p>
+<h3>Proposed allocation in decimal MB</h3>
+<figure><figcaption><span>Proposed allocation  /  Peak storage</span></figcaption><div class="chart-scroll"><div class="stacked"><div class="key"><span><i class="fill0"></i>Source tables</span><span><i class="fill1"></i>Features &amp; models</span><span><i class="fill2"></i>Results &amp; reports</span><span><i class="fill3"></i>Scratch &amp; reserve</span></div><div class="stackline"><b>5,000 MB</b><div><div class="fill0" style="width:58.000%" title="Source tables · 2,900">2,900</div><div class="fill1" style="width:14.000%" title="Features &amp; models · 700">700</div><div class="fill2" style="width:10.000%" title="Results &amp; reports · 500">500</div><div class="fill3" style="width:18.000%" title="Scratch &amp; reserve · 900">900</div></div></div></div></div><p class="figure-note">Decimal MB. Includes 600 MB of temporary space and 300 MB of unallocated contingency.</p></figure><div aria-label="Proposed allocation in decimal MB" class="table-wrap" role="region" tabindex="0"><table class="numeric">
+<thead>
+<tr>
+<th scope="col">Category</th>
+<th scope="col" style="text-align: right;">Maximum MB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical dispatch-effective bid stacks</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr>
+<td>Full rebid histories for selected dates and units</td>
+<td style="text-align: right;">400</td>
+</tr>
+<tr>
+<td>Generator dispatch and operating conditions</td>
+<td style="text-align: right;">450</td>
+</tr>
+<tr>
+<td>Regional demand, VRE and prices</td>
+<td style="text-align: right;">250</td>
+</tr>
+<tr>
+<td>Forward forecast vintages and availability</td>
+<td style="text-align: right;">550</td>
+</tr>
+<tr>
+<td>Network and constraint features</td>
+<td style="text-align: right;">250</td>
+</tr>
+<tr>
+<td>Fuel, portfolio and retail data</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>Engineered features</td>
+<td style="text-align: right;">400</td>
+</tr>
+<tr>
+<td>Fitted models</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td>Backtest predictions and diagnostics</td>
+<td style="text-align: right;">350</td>
+</tr>
+<tr>
+<td>Reports and evidence</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td>Temporary download and processing space</td>
+<td style="text-align: right;">600</td>
+</tr>
+<tr>
+<td>Unallocated contingency</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td>Total hard limit</td>
+<td style="text-align: right;">5,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Apply the 5,000,000,000-byte limit to the entire new project at peak usage. Stream one archive at a time, read compressed members in chunks, select required columns and avoid full CSV extraction. Preserve five-minute timing while encoding repeated configurations compactly. Before each write, reserve enough space for both existing files and the pending operation. Stop before a breach. Verify coverage, hashes and provenance before removing temporary files. Keep large data, fitted models and interval predictions local.</p></section><section id="tests"><div class="section-kicker">11   /   EVALUATION PLAN<a href="#contents">Contents ↑</a></div><h2>How to test forecast skill</h2><p>Use chronological training, model selection, probability calibration, alert tuning and evaluation periods. Refit on expanding or rolling windows. Fit clusters, seasonal references, transformations and event thresholds only on eligible earlier observations. Freeze the rules before the final evaluation and retain out-of-sample predictions.</p>
+<h3>Horizons and questions</h3>
+<div aria-label="Horizons and questions" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Forecast horizon</th>
+<th scope="col">Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intraday</td>
+<td>How do existing offers evolve towards dispatch?</td>
+</tr>
+<tr>
+<td>Day ahead</td>
+<td>What configuration will generators use tomorrow?</td>
+</tr>
+<tr>
+<td>2–7 days</td>
+<td>How does the forecast respond to near-term fundamentals?</td>
+</tr>
+<tr>
+<td>8–14 days</td>
+<td>What remains predictable beyond immediate operational forecasts?</td>
+</tr>
+<tr>
+<td>15–30 days</td>
+<td>Which configurations recur under monthly assumptions?</td>
+</tr>
+<tr>
+<td>31–90 days</td>
+<td>What distribution of daily patterns and extreme outcomes should we expect?</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a calendar month, freeze an origin before the month starts. Compare distributions of complete daily profiles, peak-period depth, the number of stressed days and the duration of tight supply. Keep the monthly test separate from a sequence of newly issued day-ahead predictions.</p>
+<h3>Benchmarks and scorecard</h3>
+<p>Compare the last publicly observable stack, the previous comparable weekday, rolling seven- and 28-day medians, a seasonal median, historical analogue matching and a simple fuel-cost rule. Include comparable AEMO forecast vintages where the same quantity is available. Public bid data arrive after the trading day, so enforce actual availability at each historical origin. See the <a href="https://di-help.docs.public.aemo.com.au/Content/Data_Model/Electricity_Data_Model_Report_57.pdf#page=58">AEMO electricity data model</a>.</p>
+<div aria-label="Benchmarks and scorecard" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Metric</th>
+<th scope="col">What to learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Availability mean absolute error (MAE)</td>
+<td>Was available capacity estimated accurately?</td>
+</tr>
+<tr>
+<td>MW MAE at or below $0, $100 and $300</td>
+<td>Was negative, ordinary and elevated-price supply depth predictable?</td>
+</tr>
+<tr>
+<td>MW MAE above $1,000</td>
+<td>Was the high-price tail correctly positioned?</td>
+</tr>
+<tr>
+<td>Whole-curve distance</td>
+<td>What is the average absolute MW error across a fixed price grid, including economically important ranges?</td>
+</tr>
+<tr>
+<td>Active price-band error</td>
+<td>Were prices carrying meaningful MW forecast correctly?</td>
+</tr>
+<tr>
+<td>Configuration accuracy</td>
+<td>Did the forecast identify the observed pattern?</td>
+</tr>
+<tr>
+<td>Rebid precision, recall and false alerts</td>
+<td>Did alerts identify material shifts without excessive false alarms?</td>
+</tr>
+<tr>
+<td>Probability calibration</td>
+<td>Did outcomes occur as often as predicted?</td>
+</tr>
+<tr>
+<td>Interval coverage and width</td>
+<td>Did forecast ranges cover the intended proportion while remaining useful?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Report MW and share of registered capacity, sample sizes, missing observations and skill relative to the best simple benchmark on the same rows. Break results down by DUID, station, fuel, portfolio, region, horizon, season and delivery period. Select separately where evidence warrants it. Treat repeated intervals on one day as correlated. Good average errors cannot override poor tail performance, calibration or provenance.</p>
+<h3>Difficult conditions and transfer to unseen units</h3>
+<p>Evaluate high VRE with low demand, high demand with weak wind, extreme heat or cold, coal outages, gas shocks, negative prices, elevated PD prices, QNI or VNI restrictions, regional price separation and portfolio shortfalls. Also check weekends, public holidays and structural market changes. Hold out whole units and stations to test whether fuel models generalise.</p>
+<h3>Which features earn their place?</h3>
+<div aria-label="Which features earn their place?" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Experiment</th>
+<th scope="col">Added information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td>Bidding history and calendar</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Demand and VRE</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Generator availability and operating state</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Fuel costs</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Cross-regional market and network conditions</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Physical gentailer portfolio</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Estimated retail exposure</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>Forward prices and forecast revisions</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>All eligible inputs and their interactions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Measure improvements as each group enters. Then remove one group at a time from the combined model. Compare on the same rows and horizons to avoid rewarding a model simply because its inputs are available on easier days.</p></section><section id="timing"><div class="section-kicker">12   /   FORWARD INFORMATION<a href="#contents">Contents ↑</a></div><h2>Scenario analysis and genuine forecasts</h2><p><strong>Conditional analysis.</strong> Supply assumed demand, VRE, fuel prices, availability and network conditions. This estimates the shape of offers if those conditions occur. Historical runs using realised forward inputs belong in this category. Use them to study sensitivity and market structure.</p>
+<p><strong>Forward evaluation.</strong> Restrict each historical prediction to information issued and published or received by the forecast origin. Save source, product, run, issue, receipt, delivery interval, age and hashes. Use consistent vintages across regions. If historical receipt times cannot be verified, disclose the proxy and reserve live reliability claims for a prospective test. Never substitute a later actual for a missing issued forecast.</p>
+<h3>Electricity prices create a circular dependency</h3>
+<p>Offers help determine realised prices. A model using the eventual settlement price to explain the same interval’s bid stack would have information unavailable at forecast time. Valid candidates include lagged prices, eligible PD forecasts, dated forward prices and independently generated out-of-sample price forecasts. Label explicit price assumptions as scenarios.</p>
+<p>For a longer-term extension, predict offers, run a separately validated market-clearing model, update expected price signals and estimate the next bidding response. Check convergence and sensitivity. A regional supply curve alone cannot reproduce dispatch constraints, ramps, losses or FCAS co-optimisation.</p></section><section id="interface"><div class="section-kicker">13   /   PROPOSED INTERFACE<a href="#contents">Contents ↑</a></div><h2>A proposed interface</h2><div aria-label="A proposed interface" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">View</th>
+<th scope="col">What a user could do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario builder</td>
+<td>Specify forward demand, renewables, outages, fuel, transfers and portfolio assumptions</td>
+</tr>
+<tr>
+<td>Bid stack explorer</td>
+<td>Compare historical and predicted curves by DUID, station, fuel, portfolio and region</td>
+</tr>
+<tr>
+<td>Historical analogues</td>
+<td>Inspect matched dates, the differences between them and the relevance of each condition</td>
+</tr>
+<tr>
+<td>Portfolio analysis</td>
+<td>Explore generation, estimated retail coverage and replacement behaviour</td>
+</tr>
+<tr>
+<td>Model laboratory</td>
+<td>Compare benchmarks, forecast skill, uncertainty and the contribution of feature groups</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Remove one Eraring unit, reduce NSW wind by 500 MW and restrict QNI imports by 300 MW. How do NSW coal, gas, hydro and battery offers change between 16:00 and 21:00?</p>
+</blockquote>
+<p>Run the original day and the stressed day with common scenario draws. Change one assumption at a time, then apply all three. Display the DUIDs that account for the difference, separating the availability effect from shifts across prices and showing the interaction between assumptions. This is a proposed workflow. The figures in this document use fixed historical or illustrative values.</p></section><section id="roadmap"><div class="section-kicker">14   /   RESEARCH SEQUENCE<a href="#contents">Contents ↑</a></div><h2>Research sequence</h2><div aria-label="Research sequence" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Phase</th>
+<th scope="col">Question and useful output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Bid stack anatomy</td>
+<td>Measure persistence in prices, volumes and availability for every DUID. Identify units where a simple baseline is hard to beat.</td>
+</tr>
+<tr>
+<td>2. Historical configurations</td>
+<td>Catalogue recurring profiles and the market conditions associated with them.</td>
+</tr>
+<tr>
+<td>3. Historical analogues</td>
+<td>Retrieve comparable days for forward assumptions and flag unsupported conditions.</td>
+</tr>
+<tr>
+<td>4. Predictive models</td>
+<td>Compare statistical and machine learning candidates with the benchmarks on held-out dates.</td>
+</tr>
+<tr>
+<td>5. Portfolio research</td>
+<td>Test whether physical portfolio information and estimated retail load improve accuracy.</td>
+</tr>
+<tr>
+<td>6. Rebid forecasting</td>
+<td>Estimate the change from a frozen opening offer to the dispatch-effective stack.</td>
+</tr>
+<tr>
+<td>7. Forward simulation</td>
+<td>Produce coherent daily, monthly and quarterly scenarios with uncertainty.</td>
+</tr>
+<tr>
+<td>8. Market integration</td>
+<td>Investigate prices, regional spreads and interconnectors using a validated market-clearing model.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each phase should produce evidence that informs the next decision. For example, if observed configurations are highly persistent but volume shifts remain hard to predict, direct the next experiment toward availability, ramps and portfolio conditions.</p></section><section id="decisions"><div class="section-kicker">15   /   OPEN DECISIONS<a href="#contents">Contents ↑</a></div><h2>Decisions before building</h2><h3>Which horizon matters most?</h3>
+<p>Choose between tomorrow and the next week, a particular month in the next quarter, a season or quarter one to two years ahead, or a combination. The proposed initial scorecard runs through 90 days. Longer horizons would require an additional evaluation design and explicit forward assumptions.</p>
+<h3>Which commercial question should lead?</h3>
+<ul>
+<li>What will a particular generator offer, and is the target its opening position, final offer or the change between them?</li>
+<li>How much capacity will sit below selected prices?</li>
+<li>How tight will the supply curve be relative to demand?</li>
+<li>How will gentailers position their portfolios?</li>
+<li>What prices and regional spreads might those configurations produce?</li>
+</ul>
+<h3>How explicitly should we model commercial incentives?</h3>
+<p>Start with observed behaviour. Later, test whether modelling generation costs, retail obligations, risk preferences, opportunity costs and assumed contract positions improves the forecast. Unobserved contracts and motives remain uncertain even when a scenario reproduces a historical stack.</p>
+<p><strong>Recommended first question.</strong> How predictable is each unit’s bid stack from its own observable history, and which additional inputs help on the days when it changes materially?</p></section><section id="evidence"><div class="section-kicker">A   /   EVIDENCE &amp; REBUILD<a href="#contents">Contents ↑</a></div><h2>Evidence and reproduction</h2><p>The December check uses three local AEMO <code>PUBLIC_BIDMOVE_COMPLETE</code> files. Match daily and interval energy records by trading day, DUID, service and direction. Select GEN records, verify 288 unique interval endings from 04:05 to the following 04:00, and compare each daily vector of ten prices exactly. For units with unchanged ladders, check whether the absolute change in availability-limited MW at or below $100 reaches 50 MW in any matched interval versus 9 December. Count each qualifying unit once. The 19:00 table is an eight-unit illustration of the broader check.</p>
+<p>The <a download="bidstack-evidence.json" href="data:application/json;base64,ewogICJjb21tb25fZ2VuIjogNDkxLAogICJzYW1lX2xhZGRlciI6IDQ0NCwKICAic2FtZV9sYWRkZXJfbW92ZWRfNTBtd19hdF8xMDBfdnNfZGF5MSI6IDEyNCwKICAibWVhc3VyZW1lbnQiOiAiR0VOIEVORVJHWSBhdCBpbnRlcnZhbCBlbmQgMTk6MDAgVVRDKzEwLiBDdW11bGF0aXZlIG5vbWluYWwgTVcgY2FwcGVkIGJ5IE1BWEFWQUlMLCBmb2xsb3dlZCBieSBkZWNsYXJlZCBhdmFpbGFiaWxpdHkuIiwKICAiZmllbGRzIjogWwogICAgIm13X2xlXzAiLAogICAgIm13X2xlXzEwMCIsCiAgICAibXdfbGVfMzAwIiwKICAgICJtYXhhdmFpbF9tdyIKICBdLAogICJweWFycm93IjogIjIxLjAuMCIsCiAgImRheXMiOiBbCiAgICB7CiAgICAgICJkYXkiOiAiMjAyNjEyMDkiLAogICAgICAiYXJjaGl2ZSI6ICJQVUJMSUNfQklETU9WRV9DT01QTEVURV8yMDI2MTIwOV8wMDAwMDAwNTUzMTQ1ODgwLnppcCIsCiAgICAgICJzaGEyNTYiOiAiMmFkMmI5NzYyZmZiZTMyMWJlODk5ZWI5N2E5MTNmN2YyMDIwZjdlYzg3ZWUyMmVhYjdlMDMyOWE3NTEwMDRkMiIsCiAgICAgICJpc3N1ZV9uZW0iOiAiMjAyNi0xMi0xMCAwNDo0MzoxOSIsCiAgICAgICJsb2NhbF9pbXBvcnRfbmVtIjogIjIwMjYtMTItMTMgMTU6MjY6MDkiLAogICAgICAiYXJjaGl2ZV9ieXRlcyI6IDk2NzY3NDksCiAgICAgICJlbmVyZ3lfcGFycXVldF9ieXRlcyI6IDY2NTkwMCwKICAgICAgImdlbl9td18xOTAwIjogewogICAgICAgICJCVzAyIjogWwogICAgICAgICAgNjg1LAogICAgICAgICAgNjg1LAogICAgICAgICAgNjg1LAogICAgICAgICAgNjg1CiAgICAgICAgXSwKICAgICAgICAiTVAxIjogWwogICAgICAgICAgMzUwLAogICAgICAgICAgNDAwLAogICAgICAgICAgNzMwLAogICAgICAgICAgNzMwCiAgICAgICAgXSwKICAgICAgICAiS1BQXzEiOiBbCiAgICAgICAgICA3MjAsCiAgICAgICAgICA3MjAsCiAgICAgICAgICA3MjAsCiAgICAgICAgICA3MjAKICAgICAgICBdLAogICAgICAgICJTVEFOLTEiOiBbCiAgICAgICAgICAxODUsCiAgICAgICAgICAzMjUsCiAgICAgICAgICAzNjAsCiAgICAgICAgICAzNjUKICAgICAgICBdLAogICAgICAgICJERFBTMSI6IFsKICAgICAgICAgIDQ0MiwKICAgICAgICAgIDQ0MiwKICAgICAgICAgIDQ0MiwKICAgICAgICAgIDQ0MgogICAgICAgIF0sCiAgICAgICAgIkJSQUVNQVIxIjogWwogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAxMTAsCiAgICAgICAgICAxNzIKICAgICAgICBdLAogICAgICAgICJUVU1VVDMiOiBbCiAgICAgICAgICA1MDAsCiAgICAgICAgICA1MDAsCiAgICAgICAgICAxMjM1LAogICAgICAgICAgMTc5NQogICAgICAgIF0sCiAgICAgICAgIldUQUhCMSI6IFsKICAgICAgICAgIDAsCiAgICAgICAgICAyMDAsCiAgICAgICAgICA4NDcsCiAgICAgICAgICA4NDcKICAgICAgICBdCiAgICAgIH0KICAgIH0sCiAgICB7CiAgICAgICJkYXkiOiAiMjAyNjEyMTAiLAogICAgICAiYXJjaGl2ZSI6ICJQVUJMSUNfQklETU9WRV9DT01QTEVURV8yMDI2MTIxMF8wMDAwMDAwNTUzMzI5MzQ2LnppcCIsCiAgICAgICJzaGEyNTYiOiAiMzU5N2M5ZDQ3NmRhM2QxYzUxY2VjZmY1YmJlZjA3MDI0ZTZiMWI0OWUyYTZlZWZmOWJlNGEzZGE1ZDE1M2NmZSIsCiAgICAgICJpc3N1ZV9uZW0iOiAiMjAyNi0xMi0xMSAwNDo0MTo0OSIsCiAgICAgICJsb2NhbF9pbXBvcnRfbmVtIjogIjIwMjYtMTItMTMgMTU6MjY6MDgiLAogICAgICAiYXJjaGl2ZV9ieXRlcyI6IDk1OTU5NzcsCiAgICAgICJlbmVyZ3lfcGFycXVldF9ieXRlcyI6IDQwNTI2MywKICAgICAgImdlbl9td18xOTAwIjogewogICAgICAgICJCVzAyIjogWwogICAgICAgICAgNjg1LAogICAgICAgICAgNjg1LAogICAgICAgICAgNjg1LAogICAgICAgICAgNjg1CiAgICAgICAgXSwKICAgICAgICAiTVAxIjogWwogICAgICAgICAgMzUwLAogICAgICAgICAgNDAwLAogICAgICAgICAgNzMwLAogICAgICAgICAgNzMwCiAgICAgICAgXSwKICAgICAgICAiS1BQXzEiOiBbCiAgICAgICAgICAzMjAsCiAgICAgICAgICAzMjAsCiAgICAgICAgICAzMjAsCiAgICAgICAgICAzMjAKICAgICAgICBdLAogICAgICAgICJTVEFOLTEiOiBbCiAgICAgICAgICAxODUsCiAgICAgICAgICAzMjUsCiAgICAgICAgICAzNTAsCiAgICAgICAgICAzNTAKICAgICAgICBdLAogICAgICAgICJERFBTMSI6IFsKICAgICAgICAgIDQ1MywKICAgICAgICAgIDQ1MywKICAgICAgICAgIDQ1MywKICAgICAgICAgIDQ1MwogICAgICAgIF0sCiAgICAgICAgIkJSQUVNQVIxIjogWwogICAgICAgICAgMTEwLAogICAgICAgICAgMTM4LAogICAgICAgICAgMTY2LAogICAgICAgICAgMTczCiAgICAgICAgXSwKICAgICAgICAiVFVNVVQzIjogWwogICAgICAgICAgMjUwLAogICAgICAgICAgNTAwLAogICAgICAgICAgMTIyNSwKICAgICAgICAgIDE4MDAKICAgICAgICBdLAogICAgICAgICJXVEFIQjEiOiBbCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDg0NCwKICAgICAgICAgIDg0NQogICAgICAgIF0KICAgICAgfQogICAgfSwKICAgIHsKICAgICAgImRheSI6ICIyMDI2MTIxMSIsCiAgICAgICJhcmNoaXZlIjogIlBVQkxJQ19CSURNT1ZFX0NPTVBMRVRFXzIwMjYxMjExXzAwMDAwMDA1NTM1MTg5MTAuemlwIiwKICAgICAgInNoYTI1NiI6ICIxN2Y0NmEzZjAyNGFhMjAxNTc3NzNmZDZiOGY3Yjg3NzA3ZGQyZDI0ZjVlZDBkNTdiYTU4YWQyNWFmMTE5NGVjIiwKICAgICAgImlzc3VlX25lbSI6ICIyMDI2LTEyLTEyIDA0OjQxOjQ5IiwKICAgICAgImxvY2FsX2ltcG9ydF9uZW0iOiAiMjAyNi0xMi0xMyAxNToyNjowOCIsCiAgICAgICJhcmNoaXZlX2J5dGVzIjogOTY1NzE4OSwKICAgICAgImVuZXJneV9wYXJxdWV0X2J5dGVzIjogNDI3MTc1LAogICAgICAiZ2VuX213XzE5MDAiOiB7CiAgICAgICAgIkJXMDIiOiBbCiAgICAgICAgICA2ODUsCiAgICAgICAgICA2ODUsCiAgICAgICAgICA2ODUsCiAgICAgICAgICA2ODUKICAgICAgICBdLAogICAgICAgICJNUDEiOiBbCiAgICAgICAgICA2NTAsCiAgICAgICAgICA2NTAsCiAgICAgICAgICA3MzAsCiAgICAgICAgICA3MzAKICAgICAgICBdLAogICAgICAgICJLUFBfMSI6IFsKICAgICAgICAgIDMyMCwKICAgICAgICAgIDMyMCwKICAgICAgICAgIDMyMCwKICAgICAgICAgIDMyMAogICAgICAgIF0sCiAgICAgICAgIlNUQU4tMSI6IFsKICAgICAgICAgIDE4NSwKICAgICAgICAgIDMyNSwKICAgICAgICAgIDM0NSwKICAgICAgICAgIDM2NQogICAgICAgIF0sCiAgICAgICAgIkREUFMxIjogWwogICAgICAgICAgNTk1LAogICAgICAgICAgNTk1LAogICAgICAgICAgNTk1LAogICAgICAgICAgNTk1CiAgICAgICAgXSwKICAgICAgICAiQlJBRU1BUjEiOiBbCiAgICAgICAgICAxMTAsCiAgICAgICAgICAxMTAsCiAgICAgICAgICAxNjYsCiAgICAgICAgICAxNzMKICAgICAgICBdLAogICAgICAgICJUVU1VVDMiOiBbCiAgICAgICAgICA3NTAsCiAgICAgICAgICA3NTAsCiAgICAgICAgICAxMzc1LAogICAgICAgICAgMTc4NQogICAgICAgIF0sCiAgICAgICAgIldUQUhCMSI6IFsKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgODUwLAogICAgICAgICAgODUwCiAgICAgICAgXQogICAgICB9CiAgICB9CiAgXQp9Cg==">compact evidence</a> contains the three source archive names, SHA-256 digests, file issue times, local import times, measured sizes, sample counts and selected interval values. The files were imported on 13 December. Import times cannot establish historical first receipt. No raw archives, private positions or trained models are included.</p>
+<p>Rebuild the offline edition from the repository root with <code>python scripts/build_bidstack_design.py</code> using the repository requirements. The renderer reads this Markdown and the compact evidence, and writes the HTML and its companion manifest without downloading market data. External sources and linked repository guides require a connection. The text, charts and evidence downloads work offline.</p></section></article></div><footer>INTERFLOW · Research design &nbsp; / &nbsp; December 2026<a href="#top">Back to top ↑</a></footer><a class="up" href="#top" aria-label="Back to top">↑</a></main><script>
+const controls = document.querySelectorAll('[data-series]');
+controls.forEach(button => button.addEventListener('click', () => {
+  controls.forEach(el => {
+    const chosen = el === button;
+    el.setAttribute('aria-pressed', String(chosen));
+    document.getElementById(el.getAttribute('aria-controls')).hidden = !chosen;
+  });
+}));
+const links = [...document.querySelectorAll('.rail a')];
+const chapters = [...document.querySelectorAll('section')];
+function locate() {
+  let active = chapters.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .33);
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = links.length - 1;
+  links.forEach((a, i) => {
+    if (active === i) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+  document.querySelector('.progress').style.width =
+    (100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) + '%';
+}
+addEventListener('scroll', locate, {passive:true});
+addEventListener('resize', locate);
+locate();
+document.querySelector('.mobile').addEventListener('click', e => {
+  if (e.target.closest('a')) document.querySelector('.mobile').open = false;
+});
+</script></body></html>
