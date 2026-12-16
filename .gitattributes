@@ -48,6 +48,14 @@ diagnostics/congestion/analysis/QNI_limits/*.html -diff
 scripts/qni_q3_*.py text eol=lf
 scripts/qni_public_inputs.py text eol=lf
 
+# Preserve the published battery and Q3 dispatch manifest checksums.
+reports/btm_battery/** -text whitespace=cr-at-eol
+reports/btm_battery/*.html -diff
+diagnostics/congestion/analysis/QNI_dispatch_Q3_2026/** -text whitespace=cr-at-eol
+diagnostics/congestion/analysis/QNI_dispatch_Q3_2026/*.html -diff
+scripts/q3_dispatch*.py -text whitespace=cr-at-eol
+reports/congestion_attribution_v1/evidence/report_source_archives.csv text eol=lf
+
 # Reproducible offline bid stack design and evidence.
 reports/bidstack_design/** text eol=lf
 scripts/build_bidstack_design.py text eol=lf

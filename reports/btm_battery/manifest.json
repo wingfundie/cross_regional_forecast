@@ -1,0 +1,103 @@
+{
+  "version": "v2.0",
+  "generated_utc": "2026-12-15 23:14 UTC",
+  "git_sha": "cc9ee32",
+  "report_file": "reports/btm_battery\\NEM_BTM_Battery_Fleet_Report.html",
+  "report_size_mb": 5.09,
+  "report_sha256": "33dedfb9d3c03c7765076e6c343e201dc2cd398a24923d800976469db0f7b10f",
+  "selected_model": "m1_rule",
+  "selected_forecast_model": "m2_issue_time_mpc",
+  "demand_identity_audit": {
+    "n_5min_rows_checked": 596165,
+    "identity_formula": "DISPATCHABLEGENERATION - NETINTERCHANGE - TOTALDEMAND == DISPATCHABLELOAD",
+    "max_abs_err_mw": 65.01,
+    "p99_abs_err_mw": 0.01,
+    "corr_dispload_bdu_load": 0.9411,
+    "conclusion": "TOTALDEMAND already excludes DISPATCHABLELOAD (including BDU_CLEAREDMW_LOAD); never deduct bdu_load_mw again."
+  },
+  "data_budget": {
+    "hard_limit_mb": 5000.0,
+    "newly_downloaded_mb": 32.12,
+    "on_disk_btm_cache_mb": 249.67,
+    "within_budget": true
+  },
+  "offline_check": {
+    "has_external_script_cdn": false,
+    "plotly_inline_embedded": true,
+    "chart_count": 10
+  },
+  "evidence_csvs": {
+    "aemo_prr_jan_event_audit.csv": {
+      "bytes": 1630,
+      "sha256": "93ae59a1a6c9c92194f40f56eb358766e3ad566d4930bd020474547b3ff81bad"
+    },
+    "backtest_metrics_by_region.csv": {
+      "bytes": 2881,
+      "sha256": "a3a7a3748b8a2286e539803057b41e7fd7dc9fd62b619f8acde2d30c3c608111"
+    },
+    "capacity_scaling_test.csv": {
+      "bytes": 579,
+      "sha256": "dc9d9361c3c1e94479d39df09b0c732fd1f5aca9a96317af8c351a41e58c7210"
+    },
+    "demand_response_function.csv": {
+      "bytes": 137722,
+      "sha256": "e96a56936d12ece2917140e5cfe32cf8852cbefb82e22841955e55eab106ad7f"
+    },
+    "event_aggregation_audit.csv": {
+      "bytes": 483,
+      "sha256": "55cf90b101b9c5f6b31b61ff24963b6c8ec906052a7243d4f9c85db3d12f7f5a"
+    },
+    "event_case_studies.csv": {
+      "bytes": 587,
+      "sha256": "c5df1c97149925db41c689be6e504fbe8e2abcbb543db956b20b528bc36c2bf9"
+    },
+    "fleet_assumption_decomposition.csv": {
+      "bytes": 658,
+      "sha256": "935a3c73512802ebcbb0cc79bdcf37edd98d43df4896cbff77a7d927cfc0ef3b"
+    },
+    "issue_time_mpc_benchmark.csv": {
+      "bytes": 595,
+      "sha256": "896dc82b7618ecf19d523329eba43a1f56806be9439fcce6fccb4d7fdb49e9f8"
+    },
+    "m3_event_study_stats.csv": {
+      "bytes": 583,
+      "sha256": "0ea2ea844c000fb53c948a4638ac74b9b5b56b0704fd723e2dee64135a271d73"
+    },
+    "model_pareto_scorecard.csv": {
+      "bytes": 1287,
+      "sha256": "fb03bcd2cba6631b52fb94d892f96e648e19ecf18738140ace71bd0a8e0afc53"
+    },
+    "monthly_fleet_by_region.csv": {
+      "bytes": 131288,
+      "sha256": "280d226e662aacf3cd7f34af8aed3df576205a558bb36d6357355722299e34f3"
+    },
+    "post_event_rebound.csv": {
+      "bytes": 322,
+      "sha256": "71e20b712686ebc1093e58f26f6688ff7deaa8f7586d0587955c5d50c151226a"
+    },
+    "qed_q2_2026_matched_proxy.csv": {
+      "bytes": 3293,
+      "sha256": "1c04b5d33ad8f4af27ce69b5ec72574f86fb479197d36af186c061eda2cdd20f"
+    },
+    "qed_q3_2026_proxy.csv": {
+      "bytes": 2615,
+      "sha256": "007a5e06ad1a719c23e8d431d92a02f9c066aef70257fd3fa1a73dfef139925e"
+    },
+    "regime_decomposition.csv": {
+      "bytes": 396,
+      "sha256": "7dfc333b5058b243e299e5d7ce139f899ca680889ca2f3224e56b2165e0f69d7"
+    },
+    "sensitivity_sweep.csv": {
+      "bytes": 639,
+      "sha256": "ba34b88b42250092713dffea2854e367e74d6a829bdc0499513387ec559896c1"
+    },
+    "source_reconciliation.csv": {
+      "bytes": 841,
+      "sha256": "f006644b8f02c6c2ee213739c2af7b7a5393034e79f18519f0e7ab974af86aec"
+    },
+    "v1_to_v2_audit_delta.csv": {
+      "bytes": 1813,
+      "sha256": "62936f841fa5f0e63764612a146f2f03611a6759d854253509ad9e22a0c08ff1"
+    }
+  }
+}

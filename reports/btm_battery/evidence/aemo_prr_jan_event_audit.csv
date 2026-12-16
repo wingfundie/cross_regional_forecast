@@ -1,0 +1,13 @@
+event,model,vpp_net_1730_mw,vpp_net_1900_mw,vpp_net_1930_mw,total_net_1900_mw,soc_pct_1900,sustained_at_1900,benchmark_note
+NSW1 2026-01-10,m1_rule,75.3,151.9,110.3,402.3,74.5,True,AEMO FY26 PRR Fig 25: NSW customer exports rise into 19:00
+NSW1 2026-01-10,m2_optim,147.7,147.7,147.7,398.1,72.2,True,AEMO FY26 PRR Fig 25: NSW customer exports rise into 19:00
+NSW1 2026-01-10,m3_stat,-27.7,-128.2,-128.2,-88.6,92.2,False,AEMO FY26 PRR Fig 25: NSW customer exports rise into 19:00
+NSW1 2026-01-10,m4_hybrid,110.4,152.4,127.9,429.5,71.5,True,AEMO FY26 PRR Fig 25: NSW customer exports rise into 19:00
+NSW1 2026-01-10,passive_only,0.0,0.0,0.0,311.7,81.9,False,AEMO FY26 PRR Fig 25: NSW customer exports rise into 19:00
+NSW1 2026-01-10,m2_issue_time_mpc,147.7,0.0,0.0,250.4,68.7,False,AEMO FY26 PRR Fig 25: NSW customer exports rise into 19:00
+SA1 2026-01-26,m1_rule,49.3,112.8,86.4,183.8,76.2,True,AEMO FY26 PRR Fig 26: SA exports sustained into 19:00+ high-price period
+SA1 2026-01-26,m2_optim,-0.0,106.6,127.3,177.6,87.8,True,AEMO FY26 PRR Fig 26: SA exports sustained into 19:00+ high-price period
+SA1 2026-01-26,m3_stat,-19.2,32.2,32.2,16.2,93.4,True,AEMO FY26 PRR Fig 26: SA exports sustained into 19:00+ high-price period
+SA1 2026-01-26,m4_hybrid,26.0,114.5,105.3,200.0,80.4,True,AEMO FY26 PRR Fig 26: SA exports sustained into 19:00+ high-price period
+SA1 2026-01-26,passive_only,0.0,0.0,0.0,86.7,91.2,False,AEMO FY26 PRR Fig 26: SA exports sustained into 19:00+ high-price period
+SA1 2026-01-26,m2_issue_time_mpc,0.0,0.0,0.0,71.0,65.1,False,AEMO FY26 PRR Fig 26: SA exports sustained into 19:00+ high-price period
