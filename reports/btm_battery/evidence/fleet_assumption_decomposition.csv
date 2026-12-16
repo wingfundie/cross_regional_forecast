@@ -1,0 +1,9 @@
+assumption_case,nem_mwh,delta_mwh,nem_mw,delta_mw,nem_vpp_mw,delta_vpp_mw
+Central reconciled (Nov 2026),20033.6,0.0,5848.9,0.0,1348.6,0.0
+No +5% non-SRES C&I uplift (1.00x),19242.8,-790.7,5637.8,-211.1,1300.7,-47.9
+No trailing STC lag adjustment (raw CER),19659.6,-374.0,5746.9,-101.9,1325.3,-23.3
+No Nov 2026 nowcast (through Oct 2026 only),19316.7,-716.9,5649.1,-199.8,1303.5,-45.2
+Inverter P/E curve -10%,20033.6,0.0,5264.0,-584.9,1213.8,-134.9
+Inverter P/E curve +10%,20033.6,0.0,6433.8,584.9,1483.5,134.9
+VPP enrollment share low (0.65x),20033.6,0.0,5848.9,0.0,876.6,-472.0
+VPP enrollment share high (1.40x),20033.6,0.0,5848.9,0.0,1888.1,539.5

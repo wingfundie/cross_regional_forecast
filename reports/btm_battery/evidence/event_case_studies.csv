@@ -1,0 +1,5 @@
+event,fleet_mw,max_rrp_5m,net_mw_at_max_price,peak_net_mw,peak_time,sustained_spike300_mw,peak_incremental_dr_mw,daily_dis_mwh,min_soc_pct
+"NSW1 Heatwave (10 Jan 2026, 41.8°C, PRR Fig 25)",1041.5,11938.0,386.7,390.8,19:00,192.0,118.77,2047.98,37.6
+"SA1 Australia Day (26 Jan 2026, $20.3k/MWh, PRR Fig 26)",533.7,20300.0,179.4,202.07,19:00,107.4,104.51,1016.13,41.0
+"SA1 Winter Dunkelflaute (22 Jun 2026, $20.3k/MWh)",729.4,20300.0,70.7,113.11,19:30,8.4,116.61,1157.34,24.6
+"NSW1 Post-CHBP Peak (12 Oct 2026, $23.1k/MWh)",2168.8,23107.0,282.6,610.89,18:40,232.9,352.06,4202.58,47.5

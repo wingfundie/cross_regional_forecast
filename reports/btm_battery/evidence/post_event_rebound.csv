@@ -1,0 +1,6 @@
+region,n_spike_episodes,total_incremental_dr_mwh,mean_episode_inc_dr_mwh,mean_rebound_6h_mwh,mean_rebound_24h_mwh,rebound_24h_ratio
+NSW1,20,2652.1,132.6,26.1,76.36,0.576
+QLD1,5,155.7,31.13,13.43,21.54,0.692
+VIC1,13,543.0,41.77,3.58,22.51,0.539
+SA1,53,2672.9,50.43,14.79,35.57,0.705
+TAS1,16,16.1,1.01,0.38,0.93,0.924

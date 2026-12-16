@@ -1,0 +1,6 @@
+region,delta_fleet_mw,overnight_drift_mw,revised_midday_shift_mw,revised_evening_shift_mw,evening_boot_se_mw,revised_duck_swing_mw,duck_swing_boot_se_mw,duck_swing_ci95_lo,duck_swing_ci95_hi,placebo_2024_swing_mw,implied_swing_mw_per_fleet_mw
+NSW1,1302.8,170.9,334.2,-123.2,39.0,457.5,49.2,351.7,548.5,83.3,0.351
+QLD1,691.6,132.0,254.3,-96.6,24.8,350.9,36.9,296.1,442.2,150.8,0.507
+VIC1,731.3,311.4,308.8,-45.9,45.2,354.7,40.4,283.3,447.9,-150.1,0.485
+SA1,393.7,-9.4,83.7,-31.4,13.6,115.1,16.5,86.9,150.7,46.9,0.292
+TAS1,31.0,-78.4,7.7,-0.6,6.4,8.2,5.1,-0.7,19.5,9.3,0.266

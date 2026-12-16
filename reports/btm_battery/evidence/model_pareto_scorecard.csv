@@ -1,0 +1,7 @@
+model,nem_daily_dis_mwh,csiro_88rte_rmse,csiro_88rte_corr,vpp_resp_freq_10k,vpp_ratio_300,phys_pass_rate,mean_cycles_day,mean_implied_rte,mean_cons_err_pct,qed_q2_import_mae_kw,qed_q2_import_bias_kw,prr_jan_1900_sustained_rate,prr_jan_1900_vpp_mw_mean,information_regime
+m1_rule,6800.76,0.09586,0.90062,0.75,0.2716,1.0,0.49660000000000004,0.8800399999999999,0.0,0.20975,0.20975,1.0,132.35,Causal simulator (ex-post price)
+m2_issue_time_mpc,6615.14,0.0936,0.9097200000000001,0.25,0.0828,1.0,0.483,0.8800399999999999,6.000000000000001e-05,0.1385,0.1385,0.0,0.0,Strictly forecast-valid MPC (AEMO predispatch)
+m2_optim,7186.88,0.08076,0.9317,1.0,0.5673999999999999,1.0,0.5198,0.88002,0.0,0.1535,0.1535,1.0,127.14999999999999,Ex-post LP upper bound (uses future 7d prices)
+m4_hybrid,7533.14,0.07902,0.9338,1.0,0.3934,1.0,0.5429999999999999,0.8800399999999999,2e-05,0.27725,0.27725,1.0,133.45,Ex-post hybrid (45% future LP + 55% rule)
+passive_only,6476.6,0.10207999999999999,0.8813000000000001,0.0,0.0,1.0,0.47620000000000007,0.88006,0.0,0.21375,0.21375,0.0,0.0,Baseline: 0% VPP / 0% TOU counterfactual
+m3_stat,2803.54,0.16346,0.82338,0.0,-0.0984,0.4,0.16699999999999998,0.5685399999999999,0.23434,0.45375,-0.45375,0.5,-47.99999999999999,Top-down residual diagnostic (non-conservative)

@@ -1,0 +1,16 @@
+[x] Read the Principles section of the poteto-mode skill
+[x] Phase A: Frame
+[x] Phase B: Design the workflow
+[x] Phase C: Run the loop
+[x] Blocking first steps. Search for IFC and Atlas. Neither was located. The IFC gate is unresolved. Require 95% per direction for IFC. Test public daily and monthly releases separately.
+[x] Independent workstreams. Read-only NOS exploration and public release discovery.
+[x] Shared mutable state. One writer for cached observations, one for reports.
+[x] Smallest safe decomposition. One keyed five-minute panel and six-row aggregation for all methods.
+[x] Verify 35,136 pairs per link. Stop public comparison on a failed gate. Never substitute a pass for IFC.
+[x] Test all 32 link-method combinations on three Q3s. Keep 2026 separate. Audit spell evidence.
+[x] Phase D: Keep the audit trail
+[x] Phase E: Verify and hand back
+Ground, Sketch, Agree, Implement. Scrap skipped because the design held.
+Frame, Fan out, Pick, Graft, Verify. Cross-judge skipped as documented below.
+Frame, Fan out, Aggregate, Report
+Rank all sketches on timestamp validity, forced flow handling, reproducibility and simplicity. Skip cross-family judge as neither family is available.

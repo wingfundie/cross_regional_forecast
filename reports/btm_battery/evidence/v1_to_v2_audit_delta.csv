@@ -1,0 +1,11 @@
+item,v1_baseline,v2_repaired,status
+C1. AEMO TOTALDEMAND double BDU deduction,NSW swing -102.8 MW (4/4 mainland inverted),NSW swing +457.5 MW (4/4 mainland positive; identity p99 err 0.01 MW),Resolved
+C2. Query end-date invariance (NSW 12 Oct 09:05),+357.1 MW shift between 1-day and 7-day queries,0.000 MW shift (fixed 7-day canonical shape mean; tested in pytest),Resolved
+C3. Fleet month-end stock alignment,Stamped on 1st of month (+4.8% pull-forward),"Stamped on MonthEnd(0) (Mar 31 = 12.05 GWh, Apr 30 = 15.22 GWh)",Resolved
+C4. Joint cohort share & raw SoC guard,Accepted vpp=0.8+tou=0.6 (133% raw SoC clipped),Rejected at ScenarioSpec & panel boundary; raw SoC asserted pre-format,Resolved
+C5. 30-min seam & 5-min null rows,Missing 2026-09-01 00:00; 55 null 5-min rows,"56,975/region contiguous 30-min; 0 nulls in 596,165 5-min rows (causal asof)",Resolved
+C6. AEMO QED Q2 2026 clock & cohort match,Annual 16:00-20:30 battery output vs Q2 homes,Matched Q2 16:30-21:00 net grid import gap + separate Q3 table + passive baseline,Resolved
+"C7. Composite score, CSIRO 88% RTE & bounds",Fragile composite; CSIRO 1.94/1.92 (>100% RTE),Multi-axis Pareto scorecard; exact 88.0% RTE template; bounds labeled sensitivity ranges,Resolved
+C8. Enrolled VPP vs incremental spike DR,Non-simultaneous 469 MW / 51.7% enrolled VPP,"Shared-time 218.4 MW net, 73.6 MW VPP, 35.9 MW (16.5%) incremental DR + 6h/24h rebound",Resolved
+C9. Early evening depletion vs AEMO PRR Figs 25-26,SA1 26 Jan = 0 MW at 19:00; NSW1 10 Jan dropped to 36 MW,"3-tier VPP sustains 19:00 exports on both events (NSW 151.9 MW, SA 112.8 MW)",Resolved
+C10. Mode B issue-time forecast replay,No issue-time predispatch replay; asymmetric LP test,"87,600 AEMO PREDISPATCHPRICE vintages; MPC captures 27.4%-57.4% of equal-cost PF LP",Resolved

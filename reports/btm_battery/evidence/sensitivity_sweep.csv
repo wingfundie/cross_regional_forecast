@@ -1,0 +1,10 @@
+scenario_label,nem_avg_daily_discharge_mwh,nem_evening_17_21_net_mw,shared_spike_net_mw,shared_spike_vpp_net_mw,shared_spike_incremental_dr_mw,incremental_dr_share_pct
+Baseline (central),6800.8,735.2,218.4,73.6,35.9,16.5
+Fleet Capacity -20%,5440.6,588.2,174.7,58.9,28.8,16.5
+Fleet Capacity +20%,8160.9,882.2,262.1,88.4,43.1,16.5
+VPP Share 0% (Passive+TOU),6965.7,760.0,183.8,0.0,0.0,0.0
+VPP Share 10%,6891.6,748.6,198.3,32.9,14.6,7.4
+VPP Share 35%,6706.2,720.2,234.5,115.0,51.1,21.8
+VPP Share 50%,6595.0,703.2,256.2,164.3,73.0,28.5
+Low RTE (82%),6744.9,733.4,199.6,68.8,35.0,17.6
+High RTE (92%),6832.0,736.1,231.2,76.5,36.6,15.8

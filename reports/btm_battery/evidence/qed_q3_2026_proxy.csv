@@ -1,0 +1,41 @@
+region,model,population,sim_q3_grid_import_gap_kw,sim_q3_net_batt_output_kw
+NSW1,m1_rule_cohort,Jul-Dec 2025 residential cohort (matched),0.919,1.051
+NSW1,passive_only_cohort,Jul-Dec 2025 residential cohort (matched),0.919,0.919
+NSW1,m2_optim_cohort,Jul-Dec 2025 residential cohort (matched),0.858,1.198
+NSW1,m4_hybrid_cohort,Jul-Dec 2025 residential cohort (matched),0.993,1.235
+NSW1,m1_rule,Full fleet (all vintages),0.916,1.041
+NSW1,m2_optim,Full fleet (all vintages),0.858,1.203
+NSW1,m3_stat,Full fleet (all vintages),0.269,0.273
+NSW1,m4_hybrid,Full fleet (all vintages),0.994,1.229
+NSW1,passive_only,Full fleet (all vintages),0.916,0.915
+NSW1,m2_issue_time_mpc,Full fleet (all vintages),0.831,0.963
+QLD1,m1_rule_cohort,Jul-Dec 2025 residential cohort (matched),1.021,1.119
+QLD1,passive_only_cohort,Jul-Dec 2025 residential cohort (matched),1.021,1.021
+QLD1,m2_optim_cohort,Jul-Dec 2025 residential cohort (matched),0.973,1.353
+QLD1,m4_hybrid_cohort,Jul-Dec 2025 residential cohort (matched),1.116,1.355
+QLD1,m1_rule,Full fleet (all vintages),1.017,1.109
+QLD1,m2_optim,Full fleet (all vintages),0.974,1.34
+QLD1,m3_stat,Full fleet (all vintages),0.301,0.287
+QLD1,m4_hybrid,Full fleet (all vintages),1.118,1.341
+QLD1,passive_only,Full fleet (all vintages),1.017,1.017
+QLD1,m2_issue_time_mpc,Full fleet (all vintages),0.929,1.024
+VIC1,m1_rule_cohort,Jul-Dec 2025 residential cohort (matched),0.794,0.945
+VIC1,passive_only_cohort,Jul-Dec 2025 residential cohort (matched),0.809,0.806
+VIC1,m2_optim_cohort,Jul-Dec 2025 residential cohort (matched),0.781,1.149
+VIC1,m4_hybrid_cohort,Jul-Dec 2025 residential cohort (matched),0.868,1.147
+VIC1,m1_rule,Full fleet (all vintages),0.792,0.93
+VIC1,m2_optim,Full fleet (all vintages),0.781,1.099
+VIC1,m3_stat,Full fleet (all vintages),0.407,0.409
+VIC1,m4_hybrid,Full fleet (all vintages),0.865,1.113
+VIC1,passive_only,Full fleet (all vintages),0.807,0.805
+VIC1,m2_issue_time_mpc,Full fleet (all vintages),0.77,0.97
+SA1,m1_rule_cohort,Jul-Dec 2025 residential cohort (matched),0.638,0.726
+SA1,passive_only_cohort,Jul-Dec 2025 residential cohort (matched),0.661,0.643
+SA1,m2_optim_cohort,Jul-Dec 2025 residential cohort (matched),0.582,1.121
+SA1,m4_hybrid_cohort,Jul-Dec 2025 residential cohort (matched),0.697,0.985
+SA1,m1_rule,Full fleet (all vintages),0.639,0.711
+SA1,m2_optim,Full fleet (all vintages),0.575,0.976
+SA1,m3_stat,Full fleet (all vintages),-0.169,-0.196
+SA1,m4_hybrid,Full fleet (all vintages),0.7,0.906
+SA1,passive_only,Full fleet (all vintages),0.662,0.649
+SA1,m2_issue_time_mpc,Full fleet (all vintages),0.527,0.666
