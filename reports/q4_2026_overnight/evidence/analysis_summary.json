@@ -1,0 +1,207 @@
+{
+  "night_rows": 240,
+  "nights": 80,
+  "complete_price": 240,
+  "complete_unit_bid": 240,
+  "partial_tail": 0,
+  "unmatched_generating_records": 0,
+  "fallback_tlf_records": 0,
+  "unidentified_fuel_records": 701976,
+  "unidentified_fuel_generation_share": 1.2095508736820193e-06,
+  "missing_deep_dives": [],
+  "deep_dives": [
+    {
+      "region": "QLD1",
+      "night_date": "2026-11-08",
+      "regime": "Low",
+      "primary_driver": "High coal availability / min-gen",
+      "folder": "deep_dives/QLD1_Low_20261108",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "NSW1",
+      "night_date": "2026-10-16",
+      "regime": "Low",
+      "primary_driver": "Wind / VRE surplus",
+      "folder": "deep_dives/NSW1_Low_20261016",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "VIC1",
+      "night_date": "2026-10-18",
+      "regime": "Low",
+      "primary_driver": "Export-trapped surplus",
+      "folder": "deep_dives/VIC1_Low_20261018",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "QLD1",
+      "night_date": "2026-10-08",
+      "regime": "High",
+      "primary_driver": "Offer stack repricing upward",
+      "folder": "deep_dives/QLD1_High_20261008",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "NSW1",
+      "night_date": "2026-10-08",
+      "regime": "High",
+      "primary_driver": "Coal outage / low thermal availability",
+      "folder": "deep_dives/NSW1_High_20261008",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "VIC1",
+      "night_date": "2026-12-12",
+      "regime": "High",
+      "primary_driver": "High overnight demand / hot night",
+      "folder": "deep_dives/VIC1_High_20261212",
+      "timeline_intervals": 108
+    }
+  ],
+  "sub_85_summary": {
+    "total": 53,
+    "near_low": 17,
+    "all_three_dates": [
+      "2026-10-16",
+      "2026-11-08",
+      "2026-12-01",
+      "2026-12-08",
+      "2026-12-19"
+    ],
+    "by_region": {
+      "NSW1": {
+        "low": 1,
+        "near_low": 4,
+        "total": 5,
+        "primary_drivers": {
+          "Forced IC inflow": 2,
+          "Wind / VRE surplus": 1,
+          "Multi-factor": 1,
+          "High coal availability / min-gen": 1
+        }
+      },
+      "QLD1": {
+        "low": 7,
+        "near_low": 7,
+        "total": 14,
+        "primary_drivers": {
+          "Wind / VRE surplus": 5,
+          "Offer stack repricing": 3,
+          "High coal availability / min-gen": 3,
+          "Low demand": 2,
+          "Multi-factor": 1
+        }
+      },
+      "VIC1": {
+        "low": 28,
+        "near_low": 6,
+        "total": 34,
+        "primary_drivers": {
+          "Export-trapped surplus": 12,
+          "Multi-factor": 8,
+          "High coal availability / min-gen": 7,
+          "Forced IC inflow": 5,
+          "Wind / VRE surplus": 2
+        }
+      }
+    }
+  },
+  "sub_85_spotlights": [
+    {
+      "region": "QLD1",
+      "night_date": "2026-12-08",
+      "regime": "Low",
+      "near_low": false,
+      "rrp_mean": 78.26158552083334,
+      "primary_driver": "Wind / VRE surplus",
+      "n_unit_bid_intervals": 96,
+      "folder": "sub_85_spotlights/QLD1_20261208",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "NSW1",
+      "night_date": "2026-12-08",
+      "regime": "Neutral",
+      "near_low": true,
+      "rrp_mean": 81.91436510416666,
+      "primary_driver": "Forced IC inflow",
+      "n_unit_bid_intervals": 96,
+      "folder": "sub_85_spotlights/NSW1_20261208",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "VIC1",
+      "night_date": "2026-12-08",
+      "regime": "Low",
+      "near_low": false,
+      "rrp_mean": 72.45565354166666,
+      "primary_driver": "Forced IC inflow",
+      "n_unit_bid_intervals": 96,
+      "folder": "sub_85_spotlights/VIC1_20261208",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "QLD1",
+      "night_date": "2026-12-19",
+      "regime": "Low",
+      "near_low": false,
+      "rrp_mean": 76.15914989583332,
+      "primary_driver": "High coal availability / min-gen",
+      "n_unit_bid_intervals": 96,
+      "folder": "sub_85_spotlights/QLD1_20261219",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "NSW1",
+      "night_date": "2026-12-19",
+      "regime": "Neutral",
+      "near_low": true,
+      "rrp_mean": 82.309139375,
+      "primary_driver": "High coal availability / min-gen",
+      "n_unit_bid_intervals": 96,
+      "folder": "sub_85_spotlights/NSW1_20261219",
+      "timeline_intervals": 108
+    },
+    {
+      "region": "VIC1",
+      "night_date": "2026-12-19",
+      "regime": "Low",
+      "near_low": false,
+      "rrp_mean": 60.800842499999995,
+      "primary_driver": "Forced IC inflow",
+      "n_unit_bid_intervals": 96,
+      "folder": "sub_85_spotlights/VIC1_20261219",
+      "timeline_intervals": 108
+    }
+  ],
+  "missing_sub_85_spotlights": [],
+  "regime_counts": {
+    "NSW1": {
+      "High": 49,
+      "Low": 1,
+      "Neutral": 30
+    },
+    "QLD1": {
+      "High": 36,
+      "Low": 7,
+      "Neutral": 37
+    },
+    "VIC1": {
+      "High": 30,
+      "Low": 28,
+      "Neutral": 22
+    }
+  },
+  "limitations": [
+    "Observed dispatch limits are solution outputs. Minimum incident headrooms are not transfer capabilities.",
+    "Non-VRE generation stack. Capped MW averaged at exact RRN prices. Median complete Neutral reference or complete quarter fallback. Endpoint flag marks exhausted supply.",
+    "In-merit offers more than $1/MWh below spot are capped at nonnegative cleared MW per unit and interval. Constrained-off MW is a proxy. Cheap-offer totals and setter matching retain the original availability-capped ladder.",
+    "Shapley and availability counterfactual prices are bounded to [-100.0, 500.0] $/MWh. Spot less model uses the bounded model price. Offer curve snapshots retain unbounded RRN prices.",
+    "Availability changes first at fixed DUID shares. Pure offers are the residual. Rebid contributions compare effective entries, not initial bid history.",
+    "Unit/bid completeness measures temporal coverage. Unmatched generating records and loss-factor substitutions are counted separately.",
+    "Partial nights retain observed statistics and are excluded from complete-night references and separation.",
+    "Setter reconstruction is a proxy. See matched XML validation and interval source labels.",
+    "Descriptive within-quarter associations only. FCAS prices average available services per side."
+  ]
+}

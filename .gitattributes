@@ -60,3 +60,7 @@ reports/congestion_attribution_v1/evidence/report_source_archives.csv text eol=l
 reports/bidstack_design/** text eol=lf
 scripts/build_bidstack_design.py text eol=lf
 scripts/bidstack_design.css text eol=lf
+
+# Preserve exact bytes for the overnight study's SHA-256 report manifest.
+reports/q4_2026_overnight/** -text whitespace=cr-at-eol
+reports/q4_2026_overnight/index.html -diff

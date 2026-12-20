@@ -1,0 +1,898 @@
+{
+  "aggregate": [
+    {
+      "bias": 12.7333333333,
+      "coverage80": 0.0023222514,
+      "crps": 491.7155980958,
+      "evening": 491.163373384,
+      "flat": 503.6535563316,
+      "lead": 1,
+      "lgc": 320.6154940479,
+      "mode": "A",
+      "model": "B1",
+      "shape": 491.7155980958,
+      "solar": 665.903681775,
+      "tightest": 478.5888043913
+    },
+    {
+      "bias": 10.8666666667,
+      "coverage80": 0.0026786739,
+      "crps": 467.4095321621,
+      "evening": 470.5452234031,
+      "flat": 479.3329013669,
+      "lead": 1,
+      "lgc": 585.8271080489,
+      "mode": "A",
+      "model": "B2",
+      "shape": 467.4095321621,
+      "solar": 589.1378294671,
+      "tightest": 471.6994098691
+    },
+    {
+      "bias": 9.1333333333,
+      "coverage80": 0.0026430031,
+      "crps": 464.373671693,
+      "evening": 447.9719677059,
+      "flat": 476.168053724,
+      "lead": 1,
+      "lgc": 563.8063227402,
+      "mode": "A",
+      "model": "B2_independent_none",
+      "shape": 464.373671693,
+      "solar": 607.8694464915,
+      "tightest": 451.5481949376
+    },
+    {
+      "bias": 9.1333333333,
+      "coverage80": 0.0026769877,
+      "crps": 454.4805752923,
+      "evening": 447.7047410546,
+      "flat": 465.9533922994,
+      "lead": 1,
+      "lgc": 563.8063227402,
+      "mode": "A",
+      "model": "B2_independent_tiered",
+      "shape": 454.4805752923,
+      "solar": 576.8307817757,
+      "tightest": 450.7666459991
+    },
+    {
+      "bias": 9.1333333333,
+      "coverage80": 0.000505294,
+      "crps": 453.42470969,
+      "evening": 447.5838573441,
+      "flat": 464.8482430471,
+      "lead": 1,
+      "lgc": 563.8063227402,
+      "mode": "A",
+      "model": "B2_independent_uniform",
+      "shape": 453.42470969,
+      "solar": 576.3716192911,
+      "tightest": 450.4300424779
+    },
+    {
+      "bias": 10.8666666667,
+      "coverage80": 0.0026354301,
+      "crps": 478.6884047268,
+      "evening": 470.7470129094,
+      "flat": 490.7514533385,
+      "lead": 1,
+      "lgc": 585.8271080489,
+      "mode": "A",
+      "model": "B2_shared_none",
+      "shape": 478.6884047268,
+      "solar": 622.7365329237,
+      "tightest": 470.9675425213
+    },
+    {
+      "bias": 10.8,
+      "coverage80": 0.0005700019,
+      "crps": 466.3636223706,
+      "evening": 470.4517275886,
+      "flat": 478.2528171364,
+      "lead": 1,
+      "lgc": 585.8271080489,
+      "mode": "A",
+      "model": "B2_shared_uniform",
+      "shape": 466.3636223706,
+      "solar": 588.9153048739,
+      "tightest": 471.4313972655
+    },
+    {
+      "bias": 13.2,
+      "coverage80": 0.0022836395,
+      "crps": 506.8027960548,
+      "evening": 504.1607586678,
+      "flat": 519.2426970493,
+      "lead": 1,
+      "lgc": 320.6154940479,
+      "mode": "A",
+      "model": "C1",
+      "shape": 506.8027960548,
+      "solar": 708.0232715113,
+      "tightest": 494.8136555793
+    },
+    {
+      "bias": 29.8,
+      "coverage80": 0.002209022,
+      "crps": 674.9700349425,
+      "evening": 743.5056801452,
+      "flat": 680.4861549964,
+      "lead": 1,
+      "lgc": 602.8127160557,
+      "mode": "A",
+      "model": "P0",
+      "shape": 674.9700349425,
+      "solar": 852.3901485866,
+      "tightest": 744.3334864477
+    },
+    {
+      "bias": 12.2666666667,
+      "coverage80": 0.0023285909,
+      "crps": 493.6517270292,
+      "evening": 492.1575541639,
+      "flat": 503.7116460465,
+      "lead": 90,
+      "lgc": 320.6154940479,
+      "mode": "A",
+      "model": "B1",
+      "shape": 493.6517270292,
+      "solar": 666.0283338168,
+      "tightest": 481.3223904981
+    },
+    {
+      "bias": 9.9333333333,
+      "coverage80": 0.0020656015,
+      "crps": 495.1158363466,
+      "evening": 497.820552667,
+      "flat": 502.5668026655,
+      "lead": 90,
+      "lgc": 390.7253772759,
+      "mode": "A",
+      "model": "B2",
+      "shape": 495.1158363466,
+      "solar": 591.2648694784,
+      "tightest": 500.3759717256
+    },
+    {
+      "bias": 8.6666666667,
+      "coverage80": 0.002385638,
+      "crps": 517.415220227,
+      "evening": 482.2793388792,
+      "flat": 526.1939964318,
+      "lead": 90,
+      "lgc": 380.6217999851,
+      "mode": "A",
+      "model": "B2_independent_none",
+      "shape": 517.415220227,
+      "solar": 697.8024026562,
+      "tightest": 483.5294486997
+    },
+    {
+      "bias": 8.6666666667,
+      "coverage80": 0.0024008364,
+      "crps": 488.3331619607,
+      "evening": 482.8599477577,
+      "flat": 495.2397845532,
+      "lead": 90,
+      "lgc": 380.6217999851,
+      "mode": "A",
+      "model": "B2_independent_tiered",
+      "shape": 488.3331619607,
+      "solar": 585.3069946826,
+      "tightest": 485.6879820698
+    },
+    {
+      "bias": 8.6666666667,
+      "coverage80": 0.0004508812,
+      "crps": 486.7621489732,
+      "evening": 482.6210472055,
+      "flat": 493.6242468362,
+      "lead": 90,
+      "lgc": 380.6217999851,
+      "mode": "A",
+      "model": "B2_independent_uniform",
+      "shape": 486.7621489732,
+      "solar": 584.9943629094,
+      "tightest": 485.2649679902
+    },
+    {
+      "bias": 9.9333333333,
+      "coverage80": 0.0020193709,
+      "crps": 524.027089279,
+      "evening": 497.6641611191,
+      "flat": 532.5728288543,
+      "lead": 90,
+      "lgc": 390.7253772759,
+      "mode": "A",
+      "model": "B2_shared_none",
+      "shape": 524.027089279,
+      "solar": 696.4026952317,
+      "tightest": 497.5810303915
+    },
+    {
+      "bias": 9.8666666667,
+      "coverage80": 0.0003881479,
+      "crps": 493.4993396962,
+      "evening": 497.5491690279,
+      "flat": 500.9182141517,
+      "lead": 90,
+      "lgc": 390.7253772759,
+      "mode": "A",
+      "model": "B2_shared_uniform",
+      "shape": 493.4993396962,
+      "solar": 590.9971193735,
+      "tightest": 499.8677420025
+    },
+    {
+      "bias": 13.3333333333,
+      "coverage80": 0.0023081273,
+      "crps": 516.1801302473,
+      "evening": 511.131921775,
+      "flat": 526.3433774296,
+      "lead": 90,
+      "lgc": 320.6154940479,
+      "mode": "A",
+      "model": "C1",
+      "shape": 516.1801302473,
+      "solar": 724.9968891732,
+      "tightest": 505.2093338089
+    },
+    {
+      "bias": 39.5333333333,
+      "coverage80": 0.0015115317,
+      "crps": 865.1118505786,
+      "evening": 942.5357427944,
+      "flat": 867.8348264199,
+      "lead": 90,
+      "lgc": 472.2605213842,
+      "mode": "A",
+      "model": "P0",
+      "shape": 865.1118505786,
+      "solar": 1043.3963900115,
+      "tightest": 932.7737924564
+    },
+    {
+      "bias": 26.1066666667,
+      "coverage80": 0.1930835781,
+      "crps": 641.5556864218,
+      "evening": 892.2869465587,
+      "flat": 764.186011341,
+      "lead": 1,
+      "lgc": 294.1445889174,
+      "mode": "B",
+      "model": "B1",
+      "shape": 757.3964906606,
+      "solar": 590.5456221658,
+      "tightest": 930.6665860619
+    },
+    {
+      "bias": 26.6533333333,
+      "coverage80": 0.3441023665,
+      "crps": 647.5194035369,
+      "evening": 914.0842525646,
+      "flat": 813.6557310095,
+      "lead": 1,
+      "lgc": 536.0627397608,
+      "mode": "B",
+      "model": "B2",
+      "shape": 807.3218943878,
+      "solar": 678.6693621384,
+      "tightest": 957.6837505866
+    },
+    {
+      "bias": 25.8133333333,
+      "coverage80": 0.3340070915,
+      "crps": 652.3271054255,
+      "evening": 919.6363253878,
+      "flat": 817.88054208,
+      "lead": 1,
+      "lgc": 524.4799405726,
+      "mode": "B",
+      "model": "B2_independent_none",
+      "shape": 811.8399821327,
+      "solar": 707.333007489,
+      "tightest": 969.0172756584
+    },
+    {
+      "bias": 25.8666666667,
+      "coverage80": 0.3315568709,
+      "crps": 653.001672987,
+      "evening": 918.8475574801,
+      "flat": 818.6203992308,
+      "lead": 1,
+      "lgc": 524.4799405726,
+      "mode": "B",
+      "model": "B2_independent_tiered",
+      "shape": 812.6727240893,
+      "solar": 698.0708080673,
+      "tightest": 967.6613626904
+    },
+    {
+      "bias": 25.8533333333,
+      "coverage80": 0.3317777682,
+      "crps": 652.2147890391,
+      "evening": 918.8181852939,
+      "flat": 817.7505162018,
+      "lead": 1,
+      "lgc": 524.4799405726,
+      "mode": "B",
+      "model": "B2_independent_uniform",
+      "shape": 811.839809546,
+      "solar": 698.0829617737,
+      "tightest": 967.6967306844
+    },
+    {
+      "bias": 26.64,
+      "coverage80": 0.3501293362,
+      "crps": 646.1193224088,
+      "evening": 915.0862692942,
+      "flat": 812.3932653009,
+      "lead": 1,
+      "lgc": 536.0627397608,
+      "mode": "B",
+      "model": "B2_shared_none",
+      "shape": 805.9146337609,
+      "solar": 684.3816196101,
+      "tightest": 958.7278232272
+    },
+    {
+      "bias": 26.6266666667,
+      "coverage80": 0.3444096371,
+      "crps": 646.791321464,
+      "evening": 914.0086102878,
+      "flat": 812.8370955431,
+      "lead": 1,
+      "lgc": 536.0627397608,
+      "mode": "B",
+      "model": "B2_shared_uniform",
+      "shape": 806.5275846912,
+      "solar": 678.7552637967,
+      "tightest": 957.6635232342
+    },
+    {
+      "bias": 27.1333333333,
+      "coverage80": 0.1898585253,
+      "crps": 646.0369713266,
+      "evening": 888.2724464201,
+      "flat": 767.9100258643,
+      "lead": 1,
+      "lgc": 294.1445889174,
+      "mode": "B",
+      "model": "C1",
+      "shape": 760.6847278909,
+      "solar": 589.3419010648,
+      "tightest": 914.1831300275
+    },
+    {
+      "bias": 51.6266666667,
+      "coverage80": 0.0605370098,
+      "crps": 1148.1122463599,
+      "evening": 1493.8678534974,
+      "flat": 1254.7745149236,
+      "lead": 1,
+      "lgc": 602.8127160557,
+      "mode": "B",
+      "model": "P0",
+      "shape": 1252.9674120804,
+      "solar": 1234.4816458466,
+      "tightest": 1543.972737929
+    },
+    {
+      "bias": 26.8133333333,
+      "coverage80": 0.1779730252,
+      "crps": 661.6691832191,
+      "evening": 905.0720893338,
+      "flat": 775.0802644853,
+      "lead": 90,
+      "lgc": 294.2908563352,
+      "mode": "B",
+      "model": "B1",
+      "shape": 769.9906170144,
+      "solar": 594.64354473,
+      "tightest": 945.2013207449
+    },
+    {
+      "bias": 20.56,
+      "coverage80": 0.3240447221,
+      "crps": 641.7891898246,
+      "evening": 853.4600778136,
+      "flat": 793.7746424089,
+      "lead": 90,
+      "lgc": 312.9864767464,
+      "mode": "B",
+      "model": "B2",
+      "shape": 788.1454915322,
+      "solar": 711.2366298048,
+      "tightest": 886.955672988
+    },
+    {
+      "bias": 21.1466666667,
+      "coverage80": 0.3239497554,
+      "crps": 648.4219211712,
+      "evening": 873.0748879514,
+      "flat": 803.3292170277,
+      "lead": 90,
+      "lgc": 302.8519253928,
+      "mode": "B",
+      "model": "B2_independent_none",
+      "shape": 797.640473915,
+      "solar": 737.1983660401,
+      "tightest": 909.1787564379
+    },
+    {
+      "bias": 21.2133333333,
+      "coverage80": 0.3152863749,
+      "crps": 652.0495891789,
+      "evening": 873.5984762773,
+      "flat": 806.0772216287,
+      "lead": 90,
+      "lgc": 302.8519253928,
+      "mode": "B",
+      "model": "B2_independent_tiered",
+      "shape": 801.1375105988,
+      "solar": 724.3331426138,
+      "tightest": 912.8153239047
+    },
+    {
+      "bias": 21.1733333333,
+      "coverage80": 0.3150842918,
+      "crps": 651.8374969678,
+      "evening": 874.052976336,
+      "flat": 805.7837173363,
+      "lead": 90,
+      "lgc": 302.8519253928,
+      "mode": "B",
+      "model": "B2_independent_uniform",
+      "shape": 800.9115962733,
+      "solar": 724.2930822223,
+      "tightest": 913.6152453888
+    },
+    {
+      "bias": 20.3733333333,
+      "coverage80": 0.3324089462,
+      "crps": 638.5568570378,
+      "evening": 853.4686928188,
+      "flat": 791.0164515215,
+      "lead": 90,
+      "lgc": 312.9864767464,
+      "mode": "B",
+      "model": "B2_shared_none",
+      "shape": 784.9580269764,
+      "solar": 715.2609714016,
+      "tightest": 884.1066237544
+    },
+    {
+      "bias": 20.5466666667,
+      "coverage80": 0.3238546677,
+      "crps": 641.6013626985,
+      "evening": 853.7083789732,
+      "flat": 793.5917887677,
+      "lead": 90,
+      "lgc": 312.9864767464,
+      "mode": "B",
+      "model": "B2_shared_uniform",
+      "shape": 787.9809552035,
+      "solar": 711.1478473968,
+      "tightest": 887.4829472529
+    },
+    {
+      "bias": 26.8666666667,
+      "coverage80": 0.1734093185,
+      "crps": 671.0584009821,
+      "evening": 898.4067272109,
+      "flat": 783.5479628986,
+      "lead": 90,
+      "lgc": 294.2908563352,
+      "mode": "B",
+      "model": "C1",
+      "shape": 777.929083553,
+      "solar": 603.3375507714,
+      "tightest": 922.7499446365
+    },
+    {
+      "bias": 51.0933333333,
+      "coverage80": 0.0788360791,
+      "crps": 1164.3140232526,
+      "evening": 1478.7083906156,
+      "flat": 1237.1764894708,
+      "lead": 90,
+      "lgc": 453.6155471247,
+      "mode": "B",
+      "model": "P0",
+      "shape": 1234.6583136228,
+      "solar": 1213.0855158236,
+      "tightest": 1521.4845405551
+    }
+  ],
+  "confirmation": {
+    "inputs": {
+      "entity_hourly_202607.parquet": "2f9f155a1c3b94b5665890dd4c098d5196ec237cc4247d30dc8c6a216391b698",
+      "entity_hourly_202608.parquet": "1fb9eca4641ab044c8e696e09c46bd7c423e17d0d709cd5c2aa1d301c3146234",
+      "entity_hourly_202609.parquet": "f7b5426eadbe6f8820a5602e4c06bd31a41fc0f36eb77144dc9b875546c674df"
+    },
+    "regions": {
+      "NSW1": {
+        "days": 92,
+        "mae": {
+          "q_0": 886.95240883311,
+          "q_100": 1257.1381836024905,
+          "q_300": 2042.3303379174968
+        },
+        "mean_mw": 1395.4736434510323,
+        "route": "B1"
+      },
+      "QLD1": {
+        "days": 92,
+        "mae": {
+          "q_0": 895.7810701563046,
+          "q_100": 1675.3785799537777,
+          "q_300": 2087.1371353836003
+        },
+        "mean_mw": 1552.7655951645606,
+        "route": "C1"
+      }
+    },
+    "scope": "NSW1+QLD1 only, 2026Q3 quarter-boundary archive proxy, short-lead routes, daily evening block. No 90-day claim.",
+    "sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da"
+  },
+  "folds": {
+    "FY26Q1_1_A.json": "8005f52e6adb576bca47b9256f527243eafc2d368718f9096d3fa087e685db34",
+    "FY26Q1_1_B.json": "dfabfeb3a7b9453e14c5cd9c17a593939ba4a8d082160df5b6267168fd692393",
+    "FY26Q1_90_A.json": "a9567ce4598dcc1e7cb94d7d09d375c5b270fcca24d1e1da40144075969910da",
+    "FY26Q1_90_B.json": "1b7b7b9b572dccc54446c2d01ce1b3512f2de9fdee1760622dac6e60f9d36f65",
+    "FY26Q2_1_A.json": "5d7988cbf845685981ef300f622b76e52452c07c2ee648bc5f9e22040cb67030",
+    "FY26Q2_1_B.json": "3042e83395686c770e30fe9c4f10283e56dbbeb085746d880cddcfc93cc90861",
+    "FY26Q2_90_A.json": "049f5026de7c6eaf32fb13eadd2ee1b221849115d11a97f57ecf9f06619dd6d1",
+    "FY26Q2_90_B.json": "55fec01d32b422202abfcb13bd6de7d40a15428eb8b8f63453a136a8500f3342",
+    "FY26Q3_1_A.json": "e05c6096796d70ea444e9b497db33a72ecb6004661ac1b98d1a7c345f79c96ae",
+    "FY26Q3_1_B.json": "20f44e9cbed0ee7d4c29b6b27d7be30b18f58e72550619c3860b505d6917c141",
+    "FY26Q3_90_A.json": "01c29cdde18b60afc42cae3aa0754d75d0faaa0975010ed85bf96dd3ffe945f3",
+    "FY26Q3_90_B.json": "a4f266a0ddbc044c2867ea061b7f4eb357693e2094c398d77cb91ae9bfef84d3",
+    "FY26Q4_1_A.json": "db103c1852c992d8271cf5b1dff33c5136bd5ee31b47ab493b82de3024fbde11",
+    "FY26Q4_1_B.json": "92bd928866298d8c484af9b3d6c6411e0b5f1c7a378ee9d10c7648d52d30dc7c",
+    "FY26Q4_90_A.json": "8a2bb1dd71e369708eca4c150bc8359906eb907b35914213f51993eae55e9241",
+    "FY26Q4_90_B.json": "eb7bfa54edf02b644e57562650cc5aac12b827a39c622fd3128f86d89303bd7d"
+  },
+  "inputs": {
+    "blocks.parquet": "30370db982b032ffa988b9aee93062994d12624b561f180c4f813593f14a4ef5",
+    "diurnal_library.parquet": "d579b0b9396a43cfb6203bdcb158ef4b8cdd92ebc9e0aab97c17ed01a36437bd",
+    "rolling_scores.csv": "a3cff4a9ee782ccc516a08a482344311279d7476ea1b1e49912a463530aace7e"
+  },
+  "leakage": {
+    "chronology": true,
+    "errors": [
+      "fuel missing issue or publication time",
+      "lgc missing issue or publication time",
+      "missing fuel_received_at",
+      "missing lgc_received_at"
+    ],
+    "strict_receipts": false
+  },
+  "protocol": [
+    "Three equal-weight outer quarters, FY26Q1 excluded diagnostic. Mode A conditional point paths, Mode B five seasonal donor days per delivery day, drawn jointly over the fleet. Archive proxy only.",
+    "No future spot. Mode B fuel, LGC and hydro are latest eligible observations. Constant 0.65 AUD/USD. No corporate, MT PASA or MLF predictor vintages. RRN labels use dated loss factors. Interpolated VRE shares censored past the last completed quarter.",
+    "B1 split on regional evening block squared errors at 0/100/300. Route selection on Mode B equal mean of hourly evening and tightest HH MAE. Require 1% improvement, negative upper paired 95% quarter bootstrap, solar and CRPS degradation <=2%. B2 shared tiered, other cells diagnostic. P0 comparator only.",
+    "Scorecard arrays in fold files follow the labelled knot order. Peak station MAE on observed station-days. Rolling season-slot lift with constant block ceilings. Coupled margin uses pre-origin median directional envelopes, renewable availability and demand. Dispatch limits are conditional outputs. No intertemporal or FCAS correction in this screen.",
+    "Repricing uses compact RRN knot proxies. Pooled duration, incomplete signed receipt history, no exact VRE band sigma, conditional point-path coverage and sparse outer quarters limit inference. No verified issue-time performance."
+  ],
+  "routes": {
+    "1": {
+      "NSW1": "B1",
+      "QLD1": "C1",
+      "SA1": "B1",
+      "TAS1": "C1",
+      "VIC1": "B1"
+    },
+    "90": {
+      "NSW1": "B1",
+      "QLD1": "C1",
+      "SA1": "B1",
+      "TAS1": "B1",
+      "VIC1": "B1"
+    }
+  },
+  "selection": [
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": 93.84026899610664,
+        "lower": -83.8724580907849,
+        "n": 3,
+        "quarters": 3,
+        "upper": 241.75229910621715
+      },
+      "candidate": "B2",
+      "lead": 1,
+      "region": "NSW1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -0.08442794934027613,
+        "lower": -52.12306647973469,
+        "n": 3,
+        "quarters": 3,
+        "upper": 84.01876358131426
+      },
+      "candidate": "C1",
+      "lead": 1,
+      "region": "NSW1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": 175.5277786903282,
+        "lower": -186.63275367764572,
+        "n": 3,
+        "quarters": 3,
+        "upper": 378.15575850216305
+      },
+      "candidate": "B2",
+      "lead": 1,
+      "region": "QLD1"
+    },
+    {
+      "accepted": true,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -70.6319571943837,
+        "lower": -112.04772209340445,
+        "n": 3,
+        "quarters": 3,
+        "upper": -48.73193193569409
+      },
+      "candidate": "C1",
+      "lead": 1,
+      "region": "QLD1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -16.23099334794722,
+        "lower": -42.49305407551759,
+        "n": 3,
+        "quarters": 3,
+        "upper": 23.406097437829487
+      },
+      "candidate": "B2",
+      "lead": 1,
+      "region": "SA1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": 10.161915573203032,
+        "lower": 0.42693572267825175,
+        "n": 3,
+        "quarters": 3,
+        "upper": 21.355089537119397
+      },
+      "candidate": "C1",
+      "lead": 1,
+      "region": "SA1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -21.38226366079009,
+        "lower": -142.43844909035175,
+        "n": 3,
+        "quarters": 3,
+        "upper": 46.79179039571369
+      },
+      "candidate": "B2",
+      "lead": 1,
+      "region": "TAS1"
+    },
+    {
+      "accepted": true,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -8.060968385613307,
+        "lower": -13.021571309400088,
+        "n": 3,
+        "quarters": 3,
+        "upper": -1.7632498106111143
+      },
+      "candidate": "C1",
+      "lead": 1,
+      "region": "TAS1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -109.71861435110334,
+        "lower": -407.3897814753507,
+        "n": 3,
+        "quarters": 3,
+        "upper": 106.80076064905097
+      },
+      "candidate": "B2",
+      "lead": 1,
+      "region": "VIC1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": 17.370547523582598,
+        "lower": 7.852388474138252,
+        "n": 3,
+        "quarters": 3,
+        "upper": 30.28155256768264
+      },
+      "candidate": "C1",
+      "lead": 1,
+      "region": "VIC1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -76.4212181901978,
+        "lower": -150.1313780304763,
+        "n": 3,
+        "quarters": 3,
+        "upper": 53.34755138867217
+      },
+      "candidate": "B2",
+      "lead": 90,
+      "region": "NSW1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -12.246977829447664,
+        "lower": -140.69041706391977,
+        "n": 3,
+        "quarters": 3,
+        "upper": 99.97748775339505
+      },
+      "candidate": "C1",
+      "lead": 90,
+      "region": "NSW1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -27.207793072797585,
+        "lower": -198.67399461813648,
+        "n": 3,
+        "quarters": 3,
+        "upper": 213.79935862369666
+      },
+      "candidate": "B2",
+      "lead": 90,
+      "region": "QLD1"
+    },
+    {
+      "accepted": true,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -87.6515551486209,
+        "lower": -127.2383743343521,
+        "n": 3,
+        "quarters": 3,
+        "upper": -36.946330427302655
+      },
+      "candidate": "C1",
+      "lead": 90,
+      "region": "QLD1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -42.585716095263855,
+        "lower": -106.27617077316779,
+        "n": 3,
+        "quarters": 3,
+        "upper": 30.98582803744523
+      },
+      "candidate": "B2",
+      "lead": 90,
+      "region": "SA1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": 17.12498158809778,
+        "lower": 3.3883073526970975,
+        "n": 3,
+        "quarters": 3,
+        "upper": 41.227681899090044
+      },
+      "candidate": "C1",
+      "lead": 90,
+      "region": "SA1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -1.0095589883405296,
+        "lower": -106.2646170752239,
+        "n": 3,
+        "quarters": 3,
+        "upper": 54.92366811952354
+      },
+      "candidate": "B2",
+      "lead": 90,
+      "region": "TAS1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -5.393254895996837,
+        "lower": -13.911188307161524,
+        "n": 3,
+        "quarters": 3,
+        "upper": 0.11191592649217341
+      },
+      "candidate": "C1",
+      "lead": 90,
+      "region": "TAS1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": -127.41986184598257,
+        "lower": -296.056810580556,
+        "n": 3,
+        "quarters": 3,
+        "upper": -8.08183222931848
+      },
+      "candidate": "B2",
+      "lead": 90,
+      "region": "VIC1"
+    },
+    {
+      "accepted": false,
+      "baseline": "B1",
+      "bootstrap": {
+        "delta": 15.374960707938726,
+        "lower": -18.23552827641288,
+        "n": 3,
+        "quarters": 3,
+        "upper": 41.10053588133542
+      },
+      "candidate": "C1",
+      "lead": 90,
+      "region": "VIC1"
+    }
+  ],
+  "sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da",
+  "variance": {
+    "1": {
+      "complexity_cap": false,
+      "layer1_share": 0.6484524636434307,
+      "max_tree_depth": 4,
+      "mode_a_mse": 478403.9089783143,
+      "mode_b_mse": 1360851.263349707,
+      "n": 4095,
+      "recommendation": "retain standard regularisation"
+    },
+    "90": {
+      "complexity_cap": false,
+      "layer1_share": 0.6576479047149211,
+      "max_tree_depth": 4,
+      "mode_a_mse": 479518.84434786567,
+      "mode_b_mse": 1400659.8789721646,
+      "n": 4095,
+      "recommendation": "retain standard regularisation"
+    }
+  }
+}

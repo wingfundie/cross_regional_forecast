@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "quarter": "2027Q1",
+  "fallback_source": "Illustrative seasonal scenario only. Neutral weather and CF adjustments, indicative fuel and outage priors. Empty maps inherit dated fleet and empirical envelopes.",
+  "weather": {"temperature_delta_c": 0, "demand_factor": 1, "btm_pv_delta_mw": 0, "btm_battery_net_discharge_delta_mw": 0},
+  "vre": {"wind_cf_factor": 1, "solar_cf_factor": 1, "commissioning_mw": {}},
+  "fuel": {"gas_aud_gj": 12, "coal_usd_t": 110, "aud_usd": 0.65, "lgc_aud_mwh": 10, "mlf_factor": 1},
+  "outages": {"mt_pasa_mw": {}, "forced_outage_rate": 0.04},
+  "network": {"lower_mw": {}, "upper_mw": {}},
+  "priors": {"hydro_storage_fraction": 0.5, "corporate_repricing_aud_mwh": {}}
+}

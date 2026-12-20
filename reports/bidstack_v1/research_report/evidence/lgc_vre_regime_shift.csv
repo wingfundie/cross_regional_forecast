@@ -1,0 +1,22 @@
+period,lgc_aud_per_certificate,source_url,s_deep,s_sub_lgc,s_LGC,s_zero,s_pos,offered_mw
+2021Q4,42.4,https://cer.gov.au/document/quarterly-carbon-market-report-december-quarter-2021,,,,,,
+2022Q1,48.0,https://cer.gov.au/document/quarterly-carbon-market-report-march-quarter-2022,,,,,,
+2022Q2,49.5,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-june-quarter-2022/executive-summary,,,,,,
+2022Q3,64.25,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-september-quarter-2022/large-scale-generation-certificates-lgcs,,,,,,
+2022Q4,57.0,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-december-quarter-2022/state-of-total-renewables/large-scale-generation-certificates-lgcs,,,,,,
+2023Q1,49.25,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-march-quarter-2023/large-scale-generation-certificates-lgcs,,,,,,
+2023Q2,54.5,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-june-quarter-2023/large-scale-generation-certificates-lgcs,,,,,,
+2023Q3,51.75,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-september-quarter-2023/executive-summary,,,,,,
+2023Q4,49.5,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-december-quarter-2023/large-scale-generation-certificates-lgcs,,,,,,
+2024Q1,46.75,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-june-quarter-2024/large-scale-generation-certificates-lgcs,,,,,,
+2024Q2,45.5,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-june-quarter-2024/large-scale-generation-certificates-lgcs,,,,,,
+2024Q3,41.5,https://cer.gov.au/markets/reports-and-data/quarterly-carbon-market-reports/quarterly-carbon-market-report-september-quarter-2024/large-scale-generation-certificates-lgcs,0.4623966151664271,0.24198865758380908,0.1910269213447392,0.09610065868216379,0.0084871472228608,312409097.0
+2024Q4,32.25,https://cer.gov.au/document/quarterly-carbon-market-report-december-quarter-2025,0.4709979714503013,0.22854573532524808,0.17741719030830885,0.11184325281074561,0.01119585010539618,489430454.0
+2025Q1,22.5,https://cer.gov.au/document/quarterly-carbon-market-report-march-quarter-2025,0.4803629027027301,0.3000046213798598,0.15195355831615823,0.06051814388932165,0.007160773711930271,505693120.0
+2025Q2,16.5,https://cer.gov.au/document/quarterly-carbon-market-report-june-quarter-2025,0.4396042903833746,0.326899872570317,0.19191005709777414,0.039124176557412425,0.0024616033911217766,536600252.0
+2025Q3,10.8,https://cer.gov.au/document/quarterly-carbon-market-report-september-quarter-2025,0.4076698649191296,0.34753586517070206,0.1994339460997116,0.04035755827005424,0.0050027655404025154,577344666.0
+2025Q4,6.25,https://cer.gov.au/document/quarterly-carbon-market-report-december-quarter-2025,0.3960840167143431,0.3548122967874579,0.18317544226649696,0.05237434349335435,0.013553900738347693,594931906.0
+2026Q1,2.9,https://cer.gov.au/document/quarterly-carbon-market-report-march-quarter-2026,0.4191964535878291,0.3947143958945228,0.12458059075743999,0.051500953056831035,0.010007606703377124,592182944.0
+2026Q2,7.0,https://cer.gov.au/document/quarterly-carbon-market-report-june-quarter-2026,0.4094333654339559,0.3669563270610529,0.1056083304459172,0.11241880152667347,0.005583175532400531,613856215.0
+FY2025 (August to June),,,0.46297402825555434,0.2790371136386897,0.17695729734553414,0.07394253651638755,0.007089024243834293,1844132923.0
+FY2026,,,0.4080968873682314,0.36611568331757377,0.15251207662301755,0.06473755901839931,0.008537793672777922,2378315731.0

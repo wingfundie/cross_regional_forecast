@@ -1,0 +1,42 @@
+{
+  "folds": {
+    "FY26Q1_1_A.json": "8005f52e6adb576bca47b9256f527243eafc2d368718f9096d3fa087e685db34",
+    "FY26Q1_1_B.json": "dfabfeb3a7b9453e14c5cd9c17a593939ba4a8d082160df5b6267168fd692393",
+    "FY26Q1_90_A.json": "a9567ce4598dcc1e7cb94d7d09d375c5b270fcca24d1e1da40144075969910da",
+    "FY26Q1_90_B.json": "1b7b7b9b572dccc54446c2d01ce1b3512f2de9fdee1760622dac6e60f9d36f65",
+    "FY26Q2_1_A.json": "5d7988cbf845685981ef300f622b76e52452c07c2ee648bc5f9e22040cb67030",
+    "FY26Q2_1_B.json": "3042e83395686c770e30fe9c4f10283e56dbbeb085746d880cddcfc93cc90861",
+    "FY26Q2_90_A.json": "049f5026de7c6eaf32fb13eadd2ee1b221849115d11a97f57ecf9f06619dd6d1",
+    "FY26Q2_90_B.json": "55fec01d32b422202abfcb13bd6de7d40a15428eb8b8f63453a136a8500f3342",
+    "FY26Q3_1_A.json": "e05c6096796d70ea444e9b497db33a72ecb6004661ac1b98d1a7c345f79c96ae",
+    "FY26Q3_1_B.json": "20f44e9cbed0ee7d4c29b6b27d7be30b18f58e72550619c3860b505d6917c141",
+    "FY26Q3_90_A.json": "01c29cdde18b60afc42cae3aa0754d75d0faaa0975010ed85bf96dd3ffe945f3",
+    "FY26Q3_90_B.json": "a4f266a0ddbc044c2867ea061b7f4eb357693e2094c398d77cb91ae9bfef84d3",
+    "FY26Q4_1_A.json": "db103c1852c992d8271cf5b1dff33c5136bd5ee31b47ab493b82de3024fbde11",
+    "FY26Q4_1_B.json": "92bd928866298d8c484af9b3d6c6411e0b5f1c7a378ee9d10c7648d52d30dc7c",
+    "FY26Q4_90_A.json": "8a2bb1dd71e369708eca4c150bc8359906eb907b35914213f51993eae55e9241",
+    "FY26Q4_90_B.json": "eb7bfa54edf02b644e57562650cc5aac12b827a39c622fd3128f86d89303bd7d"
+  },
+  "inputs": {
+    "blocks.parquet": "30370db982b032ffa988b9aee93062994d12624b561f180c4f813593f14a4ef5",
+    "diurnal_library.parquet": "d579b0b9396a43cfb6203bdcb158ef4b8cdd92ebc9e0aab97c17ed01a36437bd",
+    "rolling_scores.csv": "a3cff4a9ee782ccc516a08a482344311279d7476ea1b1e49912a463530aace7e"
+  },
+  "routes": {
+    "1": {
+      "NSW1": "B1",
+      "QLD1": "C1",
+      "SA1": "B1",
+      "TAS1": "C1",
+      "VIC1": "B1"
+    },
+    "90": {
+      "NSW1": "B1",
+      "QLD1": "C1",
+      "SA1": "B1",
+      "TAS1": "B1",
+      "VIC1": "B1"
+    }
+  },
+  "sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da"
+}

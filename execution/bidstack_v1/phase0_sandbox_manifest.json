@@ -1,0 +1,635 @@
+{
+  "balance_basis": "balance*.parquet signed scheduled target + SEMISCHEDULE_CLEAREDMW - (DISPATCHABLELOAD - BDU_CLEAREDMW_LOAD) - NETINTERCHANGE - TOTALDEMAND. NEM interval ends, non-intervention dispatch. No volume LF scaling. DISPATCHREGIONSUM TOTALDEMAND is a dispatch demand proxy. The local files contain no independent OPERATIONAL_DEMAND series.",
+  "balance_summary": {
+    "dispatch_balance_below_one_pct": true,
+    "independent_operational_demand_verified": false,
+    "max_abs_error_mw": 0.014299999998911517,
+    "max_abs_error_pct": 0.00041112101808456317,
+    "region_intervals": 52992
+  },
+  "coverage": "NSW1 and QLD1 only. Q3 2026 is reserved for prospective confirmation.",
+  "disk_guard": {
+    "headroom_bytes": 4452131849,
+    "label": "phase0_sandbox_verify",
+    "pending_bytes": 50000000,
+    "projected_bytes": 547868151,
+    "reserve_bytes": 450000000,
+    "used_bytes": 47868151
+  },
+  "phase": "phase0_sandbox",
+  "regional_dispatch_hashes": {
+    "forecast_experiments\\conditional_regimes_v1\\extension\\DISPATCHREGIONSUM\\PUBLIC_ARCHIVE#DISPATCHREGIONSUM#FILE01#202609010000.parquet": "7b06e4ab60d19c5bc6109b15ab250406af377e3b209184bbb8d20d7ba7fa70f3",
+    "forecast_experiments\\conditional_regimes_v1\\extension\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20261001.parquet": "acf7dd3894a255404e8578274ac44199a29b6bd017550e42a1f4b91a27c75f36",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_ARCHIVE#DISPATCHREGIONSUM#FILE01#202607010000.parquet": "ee768d1e91d53596a6cb18e6e509eeb0b88ea6960cc87940401d28045965a5f1",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260801.parquet": "38ed66bf94bd17938c215035ca98d6cea1475677ba9737e31127c0bd138ccf0b",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260802.parquet": "17c4ce62eff2a44c7390e329b6046651f146bbe8feec837d668a38d5f4825e86",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260803.parquet": "51ce28d12f46bd2c62aec693d31cdced41fe33fdebd5beb0293a50abe5690a53",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260804.parquet": "fefd012907b412e35fefdd402c705e268400e41366487cdae4a64e427370ed55",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260805.parquet": "fa18da27c9e8d0d722464fa40e7fda19fb27f6a7d21590014db168377d29b807",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260806.parquet": "9f0f216b22f6ea34fe985de9ca2d06db03b1c5cab0522ca86cd40e5c64b67a42",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260807.parquet": "93e3f817027f2b41d709e16af051961fd6681db5f872955a35bb11ed6aa96db1",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260808.parquet": "f1c992024e2e6fc6b4ed4779cace6d90a504f57b332022043c36ca0152e60720",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260809.parquet": "f6825b4240ad6fce27cfb4e5216b3421388dd43af23bb0de335cef48bc4e3140",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260810.parquet": "7c642c8562a362ad68f0de6e5182de26b8cbdb710091ee34fba1a7b64c9cf99e",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260811.parquet": "5d6eae1ece22529ba14aeb269fdbe2ff1b84d52648a020ef68183f410aba2916",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260812.parquet": "56dafa568d20a37e20833b1f518ea6d763d886aa583963aedaae8908874bc086",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260813.parquet": "af35468c15e044b021e2e4f01daba578e111187aff859b52072cfbea0d7b1b7c",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260814.parquet": "ad6ff5e2c6e8ddf77776e5b4cce46aba0ed8ec246a4a5e2ff054121d38ed4be7",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260815.parquet": "6e6ec713edd61a2ea58cf692845013dcb5ca73ba280386fbc3b55f57cfd9688b",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260816.parquet": "3fdd7ecb72e3217e26cd37df8fd3cf3224ce4aeecb2fbabb40e36c3910e75b35",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260817.parquet": "91e58a8c8c4fdfb8f38b841aab0ef2efc17bc176146ec1b876643b7c8b47290d",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260818.parquet": "18138c36810c749a72ca393285ff5f5c6af32bfa365b8b1ff46a6c6fb1f1893e",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260819.parquet": "f1ee22b13c819994a09b8d3c723d202324f12a3eb8acc308b4dd94e25a6329de",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260820.parquet": "ce68dacf4a6bb6ef81ff17551e29fa210b77f6b47fffeed424f6001e2112e1c4",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260821.parquet": "e706ab453b2cdb695d4a7fd8002bb20c3aabe488e48bb985f9fb287b36f51078",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260822.parquet": "db102c2faf4b3e1232a03b7b3eee5da664491e5cbd80b94395b2bc1da8769311",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260823.parquet": "b85a186a6d3e2cee129f1fa53aa3faf25c31cf7ebd1f0d97969489319dadc6d5",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260824.parquet": "16663ef85d80c64406d2029c2a7d17c3fc5e14887eadb138191fb0b4ff0e393f",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260825.parquet": "9deee81cefc46aa172703db7883d137b07be242777389ebe65fdad50c50b8bda",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260826.parquet": "07f5124e920b85eb6481175899aa91bd283f15992d60a7e0854d3cb5381c5568",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260827.parquet": "779a220a851375b3c72112dabff38c5895f6513fb113d3ed7e04383df14fb65c",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260828.parquet": "42450bc4a17b50faaf0044cd1f8221f0af700fe46ac07c9dd49b6c3d32e698c9",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260829.parquet": "19ae27cd0d9398c5bee7fae091280a88379b389866b9f635afc9755bcfc8e71a",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260830.parquet": "4cb14bcf679316144936617135425af629606c2739b3f20bebd03ac23d494231",
+    "tables\\DISPATCHREGIONSUM\\PUBLIC_DISPATCHIS_20260831.parquet": "b3bcb28a105c88d8735f91b58449c1b99f2c2c3199b0fee8429966d7666b7020"
+  },
+  "roster": {
+    "active_duids_total": 464,
+    "coal_prior_rows": 18,
+    "flagship_duids": 110,
+    "flagship_model_entities": 52,
+    "flagship_mw": 27936.0,
+    "flagship_stations": 52,
+    "reporting_buckets": 30,
+    "residual_duids": 354,
+    "residual_mw": 56185.0,
+    "residual_pools": 25,
+    "roster_rows": 506,
+    "stage_a_start": "2024_08"
+  },
+  "sandbox_months": {
+    "202607": {
+      "balance": {
+        "balance_file": "balance7.parquet",
+        "first_end": "2026-07-01 04:05:00",
+        "last_end": "2026-08-01 04:00:00",
+        "regions": {
+          "NSW1": {
+            "at_or_above_one_pct": 0,
+            "demand_mwh": 6355356.825833333,
+            "intervals": 8928,
+            "mae_mw": 0.003514571012551238,
+            "max_abs_error_mw": 0.01411999999982072,
+            "max_abs_error_pct": 0.00022727309308411713,
+            "max_abs_net_generation_error_mw": 0.005000000001018634,
+            "mean_error_mw": 3.5236335111282825e-05,
+            "supply_after_interchange_mwh": 6355356.852049165,
+            "worst_interval_end": "2026-07-12 12:30:00"
+          },
+          "QLD1": {
+            "at_or_above_one_pct": 0,
+            "demand_mwh": 4486730.199166667,
+            "intervals": 8928,
+            "mae_mw": 0.0036515468189976734,
+            "max_abs_error_mw": 0.013569999999162974,
+            "max_abs_error_pct": 0.0003308832607645296,
+            "max_abs_net_generation_error_mw": 0.005000000001018634,
+            "mean_error_mw": -1.0453629041901675e-05,
+            "supply_after_interchange_mwh": 4486730.191389167,
+            "worst_interval_end": "2026-07-26 12:35:00"
+          }
+        },
+        "sha256": "8cf138de1f50f6d3d424ae44ea613eb30efb1bc683f04264da259d0dbd1bd137"
+      },
+      "bdu_transitions": [],
+      "block_completeness": {
+        "B1_overnight": {
+          "excluded": 78,
+          "partial": 0,
+          "valid": 1170
+        },
+        "B2_morning": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1209
+        },
+        "B3_solar_trough": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1209
+        },
+        "B4_evening_peak": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1209
+        },
+        "B5_late_evening": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1209
+        }
+      },
+      "demand_response_duids": [
+        "DRVIOT07",
+        "DRXNAD01",
+        "DRXNAE01",
+        "DRXNDA01",
+        "DRXNDA02",
+        "DRXNDA03",
+        "DRXNDA04",
+        "DRXNDB04",
+        "DRXNDE01",
+        "DRXNDJ01",
+        "DRXNDW01",
+        "DRXNFF01",
+        "DRXNFS01",
+        "DRXNQX01",
+        "DRXNSS01",
+        "DRXNTM02",
+        "DRXNVS01",
+        "DRXQDA01",
+        "DRXQQE01"
+      ],
+      "dummy_generator_duids": [
+        "DG_NSW1",
+        "DG_QLD1"
+      ],
+      "elapsed_seconds": 4.977813,
+      "entity_evening_hh_rows": 14508,
+      "entity_hourly_rows": 29016,
+      "first_interval_start": "2026-07-01T04:00:00.000000",
+      "flagship_10band_change_rows": 26508,
+      "flagship_10band_daily_rows": 1464,
+      "gen_rows_total": 2214144,
+      "join": {
+        "input_day_rows": 9083,
+        "input_per_rows": 2615904,
+        "legacy_timestamp_join_miss_pct": 46.3578,
+        "match_rate_pct": 100.0,
+        "matched_rows": 2615904,
+        "quarantined_multi_ladder_keys": 0,
+        "rows_with_different_day_vs_per_offerdate": 1212675,
+        "unmatched_rows": 0
+      },
+      "last_interval_start": "2026-08-01T03:55:00.000000",
+      "load_hourly_rows": 1488,
+      "load_only_duids": [
+        "KIDSPHL1",
+        "KIDSPHL2",
+        "PUMP1",
+        "PUMP2",
+        "RT_NSW1",
+        "RT_NSW2",
+        "RT_NSW3",
+        "RT_NSW4",
+        "RT_NSW5",
+        "RT_NSW6",
+        "RT_QLD1",
+        "SHPUMP",
+        "SNOWYP"
+      ],
+      "load_rows_total": 401760,
+      "missing_lf_duids": [],
+      "missing_lf_rows": 0,
+      "native_intervals": 8928,
+      "output_bytes": {
+        "entity_evening_hh_202607.parquet": 148631,
+        "entity_hourly_202607.parquet": 257921,
+        "flagship_10band_changes_202607.parquet": 135653,
+        "flagship_10band_daily_202607.parquet": 14272,
+        "load_hourly_202607.parquet": 80855,
+        "vre_lgc_hourly_202607.parquet": 30918
+      },
+      "output_sha256": {
+        "entity_evening_hh_202607.parquet": "1ad9dac81ca6f78f7c93c29039a209b924a5908f4bf673ac7600278af27eaeee",
+        "entity_hourly_202607.parquet": "2f9f155a1c3b94b5665890dd4c098d5196ec237cc4247d30dc8c6a216391b698",
+        "flagship_10band_changes_202607.parquet": "a12772432ebe32e0b60c03e3b49d4caf977a4773e7466a07457850c27a37a16e",
+        "flagship_10band_daily_202607.parquet": "45b970173cf872999d1eb93209ed9e9661c0cc11dd91663a7f59406b041deec1",
+        "load_hourly_202607.parquet": "8ea3c72fdab99ed3e14374d88798cdf36ef8e033b4f305c4fd1141983e44136f",
+        "vre_lgc_hourly_202607.parquet": "5ea57954cf6e5488633c4ff179675b7328d34c277d51acae6487b6ce7322ef72"
+      },
+      "parquet_bytes_zstd9": {
+        "entity_evening_hh_kb": 148.631,
+        "entity_hourly_kb": 257.921,
+        "flagship_10band_changes_kb": 135.653,
+        "flagship_10band_daily_kb": 14.272,
+        "load_hourly_kb": 80.855,
+        "vre_lgc_hourly_kb": 30.918
+      },
+      "post_registry_fallback_rows": 2312352,
+      "post_roster_bdu_duids": [],
+      "regions": [
+        "NSW1",
+        "QLD1"
+      ],
+      "rollup_evening_hh": {
+        "max_regional_maxavail_mw": 22223.166666666668,
+        "max_rollup_diff_mw": 3.637978807091713e-12,
+        "regional_rows": 744
+      },
+      "rollup_evening_uint16": {
+        "max_quantization_error_mw": 0.16666666666696983,
+        "max_regional_maxavail_mw": 22223.0,
+        "max_rollup_diff_mw": 0.0,
+        "regional_rows": 744
+      },
+      "rollup_hourly": {
+        "max_regional_maxavail_mw": 22199.166666666668,
+        "max_rollup_diff_mw": 3.637978807091713e-12,
+        "regional_rows": 1488
+      },
+      "rollup_uint16_roundtrip": {
+        "max_quantization_error_mw": 0.25,
+        "max_regional_maxavail_mw": 22199.5,
+        "max_rollup_diff_mw": 0.0,
+        "regional_rows": 1488
+      },
+      "source_sha256": {
+        "BIDDAYOFFER_D_202607.parquet": "dc02032d4c39a34c418b3fa9764ba74ce010d5bcac6570139291570e4b6fcec4",
+        "BIDPEROFFER_D_202607.parquet": "e7c68b0ae0f93e34aa11080be7858ef61e9462afc31ee30d5af9d0577e243295",
+        "DUDETAILSUMMARY_202607.parquet": "9f89ebc66a8d7cd8bc172d8db36d64b2500a40c308fedd6e4415c7a7e72aad13"
+      },
+      "unregistered_gen_duids": [],
+      "unregistered_gen_rows": 0,
+      "vre_lgc_hourly_rows": 2976
+    },
+    "202608": {
+      "balance": {
+        "balance_file": "balance8.parquet",
+        "first_end": "2026-08-01 04:05:00",
+        "last_end": "2026-09-01 04:00:00",
+        "regions": {
+          "NSW1": {
+            "at_or_above_one_pct": 0,
+            "demand_mwh": 6002424.824166667,
+            "intervals": 8928,
+            "mae_mw": 0.0034936077509009704,
+            "max_abs_error_mw": 0.014299999998911517,
+            "max_abs_error_pct": 0.00024552440037438697,
+            "max_abs_net_generation_error_mw": 0.005000000001246008,
+            "mean_error_mw": -6.571124550424472e-05,
+            "supply_after_interchange_mwh": 6002424.7752775,
+            "worst_interval_end": "2026-08-30 10:20:00"
+          },
+          "QLD1": {
+            "at_or_above_one_pct": 0,
+            "demand_mwh": 4341678.14,
+            "intervals": 8928,
+            "mae_mw": 0.003499980958786687,
+            "max_abs_error_mw": 0.01367000000027474,
+            "max_abs_error_pct": 0.00031313022702905826,
+            "max_abs_net_generation_error_mw": 0.005000000001018634,
+            "mean_error_mw": 9.749439963698643e-05,
+            "supply_after_interchange_mwh": 4341678.212535833,
+            "worst_interval_end": "2026-08-30 12:30:00"
+          }
+        },
+        "sha256": "b5cccb75efb59bf0cffa145d4b298d90ecabd2f55586bc4f91da09af798bd7b9"
+      },
+      "bdu_transitions": [],
+      "block_completeness": {
+        "B1_overnight": {
+          "excluded": 78,
+          "partial": 0,
+          "valid": 1170
+        },
+        "B2_morning": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1209
+        },
+        "B3_solar_trough": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1209
+        },
+        "B4_evening_peak": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1209
+        },
+        "B5_late_evening": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1209
+        }
+      },
+      "demand_response_duids": [
+        "DRVIOT07",
+        "DRXNAD01",
+        "DRXNAE01",
+        "DRXNDA01",
+        "DRXNDA02",
+        "DRXNDA03",
+        "DRXNDA04",
+        "DRXNDB04",
+        "DRXNDE01",
+        "DRXNDJ01",
+        "DRXNDW01",
+        "DRXNFF01",
+        "DRXNFS01",
+        "DRXNQX01",
+        "DRXNSS01",
+        "DRXNTM02",
+        "DRXNVS01",
+        "DRXQDA01",
+        "DRXQQE01"
+      ],
+      "dummy_generator_duids": [
+        "DG_NSW1",
+        "DG_QLD1"
+      ],
+      "elapsed_seconds": 4.752128,
+      "entity_evening_hh_rows": 14508,
+      "entity_hourly_rows": 29016,
+      "first_interval_start": "2026-08-01T04:00:00.000000",
+      "flagship_10band_change_rows": 26195,
+      "flagship_10band_daily_rows": 1457,
+      "gen_rows_total": 2220240,
+      "join": {
+        "input_day_rows": 9127,
+        "input_per_rows": 2628096,
+        "legacy_timestamp_join_miss_pct": 45.6604,
+        "match_rate_pct": 100.0,
+        "matched_rows": 2628096,
+        "quarantined_multi_ladder_keys": 0,
+        "rows_with_different_day_vs_per_offerdate": 1199998,
+        "unmatched_rows": 0
+      },
+      "last_interval_start": "2026-09-01T03:55:00.000000",
+      "load_hourly_rows": 1488,
+      "load_only_duids": [
+        "KIDSPHL1",
+        "KIDSPHL2",
+        "PUMP1",
+        "PUMP2",
+        "RT_NSW1",
+        "RT_NSW2",
+        "RT_NSW3",
+        "RT_NSW4",
+        "RT_NSW5",
+        "RT_NSW6",
+        "RT_QLD1",
+        "SHPUMP",
+        "SNOWYP"
+      ],
+      "load_rows_total": 407856,
+      "missing_lf_duids": [],
+      "missing_lf_rows": 0,
+      "native_intervals": 8928,
+      "output_bytes": {
+        "entity_evening_hh_202608.parquet": 146864,
+        "entity_hourly_202608.parquet": 252163,
+        "flagship_10band_changes_202608.parquet": 137333,
+        "flagship_10band_daily_202608.parquet": 12937,
+        "load_hourly_202608.parquet": 81897,
+        "vre_lgc_hourly_202608.parquet": 31328
+      },
+      "output_sha256": {
+        "entity_evening_hh_202608.parquet": "f8a7260ab43fba0418e27d8fa056b0fe422eb1f394aa0a9101167f4418f686a7",
+        "entity_hourly_202608.parquet": "1fb9eca4641ab044c8e696e09c46bd7c423e17d0d709cd5c2aa1d301c3146234",
+        "flagship_10band_changes_202608.parquet": "9d8e5ce95e7d546134fb11b2fe43cf5fc7bbc89264160e32309ec593e857aac0",
+        "flagship_10band_daily_202608.parquet": "aa14aee0a271f309ec1aa3db442530e8e23dade81b603c3d1e407feec303ddca",
+        "load_hourly_202608.parquet": "d068b26b53a3139bf0919fbeae93cee5bfbb8dc0b6e7e741ad45b5f679a819c3",
+        "vre_lgc_hourly_202608.parquet": "ee9abdbb7fa35dc10c64b5dba4d79b16c9eded4f8383f97af8b2fae5fda21dd7"
+      },
+      "parquet_bytes_zstd9": {
+        "entity_evening_hh_kb": 146.864,
+        "entity_hourly_kb": 252.163,
+        "flagship_10band_changes_kb": 137.333,
+        "flagship_10band_daily_kb": 12.937,
+        "load_hourly_kb": 81.897,
+        "vre_lgc_hourly_kb": 31.328
+      },
+      "post_registry_fallback_rows": 2312352,
+      "post_roster_bdu_duids": [
+        "ERB02"
+      ],
+      "regions": [
+        "NSW1",
+        "QLD1"
+      ],
+      "rollup_evening_hh": {
+        "max_regional_maxavail_mw": 22212.0,
+        "max_rollup_diff_mw": 3.637978807091713e-12,
+        "regional_rows": 744
+      },
+      "rollup_evening_uint16": {
+        "max_quantization_error_mw": 0.16666666666696983,
+        "max_regional_maxavail_mw": 22212.0,
+        "max_rollup_diff_mw": 0.0,
+        "regional_rows": 744
+      },
+      "rollup_hourly": {
+        "max_regional_maxavail_mw": 22204.0,
+        "max_rollup_diff_mw": 3.637978807091713e-12,
+        "regional_rows": 1488
+      },
+      "rollup_uint16_roundtrip": {
+        "max_quantization_error_mw": 0.25,
+        "max_regional_maxavail_mw": 22204.0,
+        "max_rollup_diff_mw": 0.0,
+        "regional_rows": 1488
+      },
+      "source_sha256": {
+        "BIDDAYOFFER_D_202608.parquet": "e5035fdabe19c068589131da18380f9e1fb7235dda661d8472a89595b83dd287",
+        "BIDPEROFFER_D_202608.parquet": "402c0d3a75d9e8468db647515b9bfca88b6dfa83c6e546bfb89ceb45f79373ba",
+        "DUDETAILSUMMARY_202608.parquet": "b5ea700877ed2eafc399d7d2a2b2262b178927adff8c47ea0eb7d2e861a5d5ed"
+      },
+      "unregistered_gen_duids": [],
+      "unregistered_gen_rows": 0,
+      "vre_lgc_hourly_rows": 2976
+    },
+    "202609": {
+      "balance": {
+        "balance_file": "balance9.parquet",
+        "first_end": "2026-09-01 04:05:00",
+        "last_end": "2026-10-01 04:00:00",
+        "regions": {
+          "NSW1": {
+            "at_or_above_one_pct": 0,
+            "demand_mwh": 4960121.270833333,
+            "intervals": 8640,
+            "mae_mw": 0.003507371527790063,
+            "max_abs_error_mw": 0.013809999999466527,
+            "max_abs_error_pct": 0.00028909056480566994,
+            "max_abs_net_generation_error_mw": 0.005000000000563887,
+            "mean_error_mw": -4.126041666573336e-05,
+            "supply_after_interchange_mwh": 4960121.241125833,
+            "worst_interval_end": "2026-09-06 11:20:00"
+          },
+          "QLD1": {
+            "at_or_above_one_pct": 0,
+            "demand_mwh": 3998036.106666666,
+            "intervals": 8640,
+            "mae_mw": 0.0035156388888958013,
+            "max_abs_error_mw": 0.014189999999871361,
+            "max_abs_error_pct": 0.00041112101808456317,
+            "max_abs_net_generation_error_mw": 0.005000000001018634,
+            "mean_error_mw": 6.393518527219115e-06,
+            "supply_after_interchange_mwh": 3998036.1112699998,
+            "worst_interval_end": "2026-09-27 10:00:00"
+          }
+        },
+        "sha256": "3558c6c1bcb7d7f11f1bead506fdbbaee82cd327b69ede4fc1e4c79d9310b5c6"
+      },
+      "bdu_transitions": [],
+      "block_completeness": {
+        "B1_overnight": {
+          "excluded": 78,
+          "partial": 0,
+          "valid": 1131
+        },
+        "B2_morning": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1170
+        },
+        "B3_solar_trough": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1170
+        },
+        "B4_evening_peak": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1170
+        },
+        "B5_late_evening": {
+          "excluded": 0,
+          "partial": 0,
+          "valid": 1170
+        }
+      },
+      "demand_response_duids": [
+        "DRVIOT07",
+        "DRXNAD01",
+        "DRXNAE01",
+        "DRXNDA01",
+        "DRXNDA02",
+        "DRXNDA03",
+        "DRXNDA04",
+        "DRXNDB04",
+        "DRXNDE01",
+        "DRXNDJ01",
+        "DRXNDW01",
+        "DRXNFF01",
+        "DRXNFS01",
+        "DRXNQX01",
+        "DRXNSS01",
+        "DRXNTM02",
+        "DRXNVS01",
+        "DRXQDA01",
+        "DRXQQE01"
+      ],
+      "dummy_generator_duids": [
+        "DG_NSW1",
+        "DG_QLD1"
+      ],
+      "elapsed_seconds": 4.836668,
+      "entity_evening_hh_rows": 14040,
+      "entity_hourly_rows": 28080,
+      "first_interval_start": "2026-09-01T04:00:00.000000",
+      "flagship_10band_change_rows": 22490,
+      "flagship_10band_daily_rows": 1410,
+      "gen_rows_total": 2151360,
+      "join": {
+        "input_day_rows": 8850,
+        "input_per_rows": 2548800,
+        "legacy_timestamp_join_miss_pct": 50.2886,
+        "match_rate_pct": 100.0,
+        "matched_rows": 2548800,
+        "quarantined_multi_ladder_keys": 0,
+        "rows_with_different_day_vs_per_offerdate": 1281756,
+        "unmatched_rows": 0
+      },
+      "last_interval_start": "2026-10-01T03:55:00.000000",
+      "load_hourly_rows": 1440,
+      "load_only_duids": [
+        "KIDSPHL1",
+        "KIDSPHL2",
+        "PUMP1",
+        "PUMP2",
+        "RT_NSW1",
+        "RT_NSW2",
+        "RT_NSW3",
+        "RT_NSW4",
+        "RT_NSW5",
+        "RT_NSW6",
+        "RT_QLD1",
+        "SHPUMP",
+        "SNOWYP"
+      ],
+      "load_rows_total": 397440,
+      "missing_lf_duids": [],
+      "missing_lf_rows": 0,
+      "native_intervals": 8640,
+      "output_bytes": {
+        "entity_evening_hh_202609.parquet": 148759,
+        "entity_hourly_202609.parquet": 252224,
+        "flagship_10band_changes_202609.parquet": 122061,
+        "flagship_10band_daily_202609.parquet": 12168,
+        "load_hourly_202609.parquet": 81341,
+        "vre_lgc_hourly_202609.parquet": 35530
+      },
+      "output_sha256": {
+        "entity_evening_hh_202609.parquet": "76dbd3acdf8452c10606284e77b3f71b540187c2e48f0e98c9bd11acddee7369",
+        "entity_hourly_202609.parquet": "f7b5426eadbe6f8820a5602e4c06bd31a41fc0f36eb77144dc9b875546c674df",
+        "flagship_10band_changes_202609.parquet": "6a20ef9d3034697f111a40886bb6f9e46248ab319ac693dbe41b60ff490c3498",
+        "flagship_10band_daily_202609.parquet": "d0749418bc74a0644c1fad1236b320a3a56f3174f1b30c8f70eb3951d03402f8",
+        "load_hourly_202609.parquet": "ef843f2d721fb6e0aab93733eafab4dc4704828ac248e56673d932038fc9ed48",
+        "vre_lgc_hourly_202609.parquet": "175a11a9d6eeda3178677101e17869c03cd3c47880672c103290ccf9db843b04"
+      },
+      "parquet_bytes_zstd9": {
+        "entity_evening_hh_kb": 148.759,
+        "entity_hourly_kb": 252.224,
+        "flagship_10band_changes_kb": 122.061,
+        "flagship_10band_daily_kb": 12.168,
+        "load_hourly_kb": 81.341,
+        "vre_lgc_hourly_kb": 35.53
+      },
+      "post_registry_fallback_rows": 2237760,
+      "post_roster_bdu_duids": [
+        "ERB02"
+      ],
+      "regions": [
+        "NSW1",
+        "QLD1"
+      ],
+      "rollup_evening_hh": {
+        "max_regional_maxavail_mw": 20591.333333333332,
+        "max_rollup_diff_mw": 3.637978807091713e-12,
+        "regional_rows": 720
+      },
+      "rollup_evening_uint16": {
+        "max_quantization_error_mw": 0.16666666666696983,
+        "max_regional_maxavail_mw": 20591.0,
+        "max_rollup_diff_mw": 0.0,
+        "regional_rows": 720
+      },
+      "rollup_hourly": {
+        "max_regional_maxavail_mw": 20582.333333333332,
+        "max_rollup_diff_mw": 3.637978807091713e-12,
+        "regional_rows": 1440
+      },
+      "rollup_uint16_roundtrip": {
+        "max_quantization_error_mw": 0.25,
+        "max_regional_maxavail_mw": 20583.0,
+        "max_rollup_diff_mw": 0.0,
+        "regional_rows": 1440
+      },
+      "source_sha256": {
+        "BIDDAYOFFER_D_202609.parquet": "274829e3dbd75922657e90b3fc3fb10b2014aa772567799dce41c2b02b7c4f05",
+        "BIDPEROFFER_D_202609.parquet": "c5dcca95701e6af283e3033de74ad25587590b0cd77a6dd3e9c5e7c93c17e778",
+        "DUDETAILSUMMARY_202609.parquet": "539c024b80ff413d78b759197d77662bc6f5246d94d5c54deebef66aa080d52d"
+      },
+      "unregistered_gen_duids": [],
+      "unregistered_gen_rows": 0,
+      "vre_lgc_hourly_rows": 2880
+    }
+  },
+  "stage_a_inventory_files": 46,
+  "stage_a_inventory_months": 23,
+  "stage_a_transfer_gb": 3.599,
+  "timing_scope": "Monthly local reads, transformation, six Zstd-9 writes, balance and input hashes. Shared mount and regional data setup excluded."
+}
