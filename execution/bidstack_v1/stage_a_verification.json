@@ -1,0 +1,27 @@
+{
+  "bidstack_pytest": {
+    "passed": 86,
+    "seconds": 213.73
+  },
+  "full_pytest": {
+    "passed": 545,
+    "seconds": 521.16,
+    "warnings": 12
+  },
+  "git_diff_nemic": [],
+  "layouts": [
+    390,
+    1440
+  ],
+  "sha256": {
+    "execution/bidstack_v1/phase2_analytics_summary.json": "65ba3306aa89628203bf6bbf7dad9df0e309462cc5af8ed5cecb61da2e968735",
+    "execution/bidstack_v1/phase4_backtest_summary.json": "8a22b0c1cb0b39bdbe89bee4e261736ca7db2ae886ee88aa3d025280342edddc",
+    "execution/bidstack_v1/phase5_forward_summary.json": "43a8feb8c60e0a819eb7fbf5ab805b67a2fbade3107e6830bafb23c7e8a2928f",
+    "execution/bidstack_v1/q3_2026_confirmation.json": "0885f4527a538de3bbefe053c960ecf372299af9c5ceb3f3cbd97c43e2292493",
+    "execution/bidstack_v1/raise_sources.json": "a7139cfe39c0c5cb51d810f1670b056e400ad3e3f8f9c56a3ddeec3a0988cd25",
+    "execution/bidstack_v1/stage_a_freeze.json": "85b424ced3ad0acd4bfd08cd02a865640b6689ffd64a9665e6a9602ca0c1c0fb",
+    "reports/bidstack_v1/2027_q1_forward_bidstack_workbench.html": "b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b",
+    "reports/bidstack_v1/STAGE_A_RESULTS_SUMMARY.md": "4cffab037afbc59a77440916d5a1327fd34cf5c06c256c6cc61c7724c65d3e6e"
+  },
+  "storage_bytes": 75778286
+}

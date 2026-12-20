@@ -1,0 +1,479 @@
+{
+  "scope": "Stage A research only",
+  "artifacts": {
+    "NEM_Quarterly_Bid_Stack_Research_Report.md": {
+      "sha256": "133bcbcfd466ecd10c7edbaf6b01d45a3a736ed6a133b988d52b3bbb5483f2cb",
+      "bytes": 54969
+    },
+    "NEM_Quarterly_Bid_Stack_Research_Note.md": {
+      "sha256": "6a7fb3f50fec04f5a76fdf37cbe480fbe6e48954db76ae7a2e988f52472b216a",
+      "bytes": 12818
+    },
+    "NEM_Quarterly_Bid_Stack_Research_Report.html": {
+      "sha256": "50bead3872b2e45c56ac9119dee7a2d3f06ca98df3143b8705033cbb9da14ebf",
+      "bytes": 6023613
+    },
+    "NEM_Quarterly_Bid_Stack_Research_Note.html": {
+      "sha256": "65d89d1c75a21d0fb7c0ddf1d2ce3356c0290a94bb334c15ab41cd5e1b418cd6",
+      "bytes": 5892938
+    },
+    "figures/fig01_flagship_fleet_composition.png": {
+      "sha256": "fe9d7005bfc3edbbc18557d1281970014ec636ab49ed39e0ae2acc523be37fb0",
+      "bytes": 133949,
+      "width": 2600,
+      "height": 1400
+    },
+    "figures/fig02_lgc_collapse_and_vre_regimes.png": {
+      "sha256": "5ca9f7d3eae33f5893e74d004edd5a2575d6d76399a575063556f4e59ea6b403",
+      "bytes": 199734,
+      "width": 2600,
+      "height": 1400
+    },
+    "figures/fig03_diurnal_flex_and_residual_decay.png": {
+      "sha256": "60a77736eb615f53c6649d05f5a0edad84ad6663c3fd015cfff9b8dee9eff2b7",
+      "bytes": 156038,
+      "width": 2600,
+      "height": 1400
+    },
+    "figures/fig04_rolling_backtest_scorecard.png": {
+      "sha256": "73378589b8fe9d63a7439ae9769869768b8cdc342efab26d7c8d8561c8ea4b08",
+      "bytes": 186044,
+      "width": 2600,
+      "height": 1400
+    },
+    "figures/fig05_variance_split_and_ablation.png": {
+      "sha256": "dad854a8954b8151657d78a966a369b4a2fea042a7edbe97a63cbe1a43ba7fd0",
+      "bytes": 220310,
+      "width": 2600,
+      "height": 1400
+    },
+    "figures/fig06_q1_2027_risk_and_shapley.png": {
+      "sha256": "e5420d46f5b666b00677e6dd1d280782bc91f92bef9bc2db6e427c948b14e418",
+      "bytes": 203267,
+      "width": 2600,
+      "height": 1400
+    },
+    "figures/fig07_flagship_gentailer_profiles.png": {
+      "sha256": "3a633916450256119b30d375cbf7d03af3c37f2cfddd4829d87cbe9636ef9a6e",
+      "bytes": 186174,
+      "width": 2600,
+      "height": 1730
+    },
+    "evidence/master_metrics.json": {
+      "sha256": "0b8d2c09c572c5750d112f181ec7d85b9db24b239f4e44cfdbfd1f4c88f5fd29",
+      "bytes": 815955
+    },
+    "evidence/fleet_cohort_summary.csv": {
+      "sha256": "c1f6b57865bcd79245ba5149ab17777866153498ae4a95cdcd104edab93af49e",
+      "bytes": 1239
+    },
+    "evidence/lgc_vre_regime_shift.csv": {
+      "sha256": "d32a7b212d7079ae1f3d8c543def2ab1d658de8d474142fe05a452ba6ba1221c",
+      "bytes": 3934
+    },
+    "evidence/phase2_diurnal_residuals.csv": {
+      "sha256": "8d3da667e18401eb9ad9e4bbba97ae78555c6e7147b85d5f5b5b6ca9a585ae3e",
+      "bytes": 452
+    },
+    "evidence/phase4_rolling_scorecard.csv": {
+      "sha256": "c8782739ecacdd7a728f3eaab204d22658c90bbd937fa30e3936082557d1965d",
+      "bytes": 7066
+    },
+    "evidence/phase4_regional_winners.csv": {
+      "sha256": "8d683ebd275207e764353732d984d068db67984e374e65c526b4e2a03dcd8981",
+      "bytes": 2008
+    },
+    "evidence/phase4_ablation_2x3.csv": {
+      "sha256": "53d1df5ffebf3456681310673b32f1f9e0cb8586ded33c9ad7a398b8835ce6fc",
+      "bytes": 11303
+    },
+    "evidence/q1_2027_forecast_shapley.csv": {
+      "sha256": "af46973e8d755642ef354931ea1db6f2b72cc60adfd922ffef6fed8355d6eb53",
+      "bytes": 3297
+    },
+    "evidence/flagship_station_profiles.csv": {
+      "sha256": "256b3d0b33dcadab1d95bfd01c026fd3dd161a1b24e6e0007bef6abe6b241d9f",
+      "bytes": 29820
+    },
+    "qa/report_desktop.png": {
+      "sha256": "a0e8b5707f436753845d7882cc43830a13074ff3c1523a300c11f3477365420c",
+      "bytes": 120500,
+      "width": 1366,
+      "height": 900
+    },
+    "qa/report_desktop_chart.png": {
+      "sha256": "39812e19608da71f8228457934f646364940293d7dc634e65f5a1a5ec2face44",
+      "bytes": 76560,
+      "width": 1366,
+      "height": 900
+    },
+    "qa/1366fig01.png": {
+      "sha256": "6e3a08b12057d2b1a7a6fc85c3250677214c62af9f0fd0cc9dbaab99c29d661e",
+      "bytes": 23537,
+      "width": 875,
+      "height": 636
+    },
+    "qa/1366fig02.png": {
+      "sha256": "5004cbf91505787674bdcfa9b381045417cf3ed5d189f455f6ea900852f81658",
+      "bytes": 37811,
+      "width": 875,
+      "height": 635
+    },
+    "qa/1366fig03.png": {
+      "sha256": "e3afaaac7546482075a0ee57800131bda1ca69a5abd04f5f6f6828abe4f9f070",
+      "bytes": 28454,
+      "width": 875,
+      "height": 635
+    },
+    "qa/1366fig04.png": {
+      "sha256": "acc55a5ce4c25f1d3c7a19e13a7cb03c87c80c6d925d8ce0d4826177c659741b",
+      "bytes": 25499,
+      "width": 875,
+      "height": 635
+    },
+    "qa/1366fig05.png": {
+      "sha256": "df86967c95d3e2cc9a97054e3ad19d9c6dc5d2d2d10e37cbdd6dfe5c69ae2494",
+      "bytes": 35353,
+      "width": 875,
+      "height": 681
+    },
+    "qa/1366fig06.png": {
+      "sha256": "76e641c60f353e768317fdc67453838568ad9663e4c34ac216b9e222b85d33ba",
+      "bytes": 38354,
+      "width": 875,
+      "height": 655
+    },
+    "qa/1366fig07.png": {
+      "sha256": "047428e3ba420919ff9adc4319268f2420ffcbcf571d853c101dbcfef854d676",
+      "bytes": 27084,
+      "width": 875,
+      "height": 591
+    },
+    "qa/report_mobile.png": {
+      "sha256": "724b2d1593b7a394e6986b9ea69538fe40bdebed986bd8279a94bcc038d06b41",
+      "bytes": 54833,
+      "width": 390,
+      "height": 844
+    },
+    "qa/report_mobile_chart.png": {
+      "sha256": "176d770173d6ded73c9362b8d9d9dc82541e1b57c874e43c5e469aa291ab90f3",
+      "bytes": 28305,
+      "width": 390,
+      "height": 844
+    },
+    "qa/390fig01.png": {
+      "sha256": "3fe9ace82e71cb950da40fe0ada674de3482a17ef3cf82486ce67b59407e431c",
+      "bytes": 20347,
+      "width": 346,
+      "height": 719
+    },
+    "qa/390fig02.png": {
+      "sha256": "ff2a3ddad792062ace984a78079e5b82893de25d3d9b6dda58baf44d501d3c3a",
+      "bytes": 33775,
+      "width": 346,
+      "height": 937
+    },
+    "qa/390fig03.png": {
+      "sha256": "ed66429c50e505c982e76742031dca860209c8c5dbfb5cb2f37ac801b9b8f717",
+      "bytes": 27113,
+      "width": 346,
+      "height": 978
+    },
+    "qa/390fig04.png": {
+      "sha256": "1b33b6f7ed68513e888cd89b8bd2701da789db86185d709a879ade40e80d02e3",
+      "bytes": 24322,
+      "width": 346,
+      "height": 844
+    },
+    "qa/390fig05.png": {
+      "sha256": "6caaa40f5b798a0f405dd598909cb181ac7395d54643f59b7d680c9d478d8164",
+      "bytes": 33902,
+      "width": 346,
+      "height": 1103
+    },
+    "qa/390fig06.png": {
+      "sha256": "dc3630ba037649895139c3266a333904709ec9e64cb2675a7ca576c7b1070958",
+      "bytes": 35222,
+      "width": 346,
+      "height": 978
+    },
+    "qa/390fig07.png": {
+      "sha256": "0e538ec1a7d33f4020114acfa9a766d341936c61a2358f48c72881316af0c993",
+      "bytes": 24857,
+      "width": 346,
+      "height": 799
+    },
+    "qa/fig01_controls.png": {
+      "sha256": "6402320256866542debdeb1180b95d739dd0bff2644439c4c32ee2ce072260f0",
+      "bytes": 22948,
+      "width": 346,
+      "height": 738
+    },
+    "qa/fig07_controls.png": {
+      "sha256": "a90ad183396c6c2bbfad3479cbb51d41a7a9ddc542f580ab735b12f7cce96e41",
+      "bytes": 26658,
+      "width": 346,
+      "height": 889
+    },
+    "qa/fig04_controls.png": {
+      "sha256": "7f40cb41ed59df83eaba4f88489de5d445298f6de6c468219e5ba56f65b9f596",
+      "bytes": 24595,
+      "width": 346,
+      "height": 844
+    },
+    "qa/fig06_controls.png": {
+      "sha256": "f8567d2c5a9172185bac2c0730e656ce8516ff04555b0398c922c9d85758fca9",
+      "bytes": 35076,
+      "width": 346,
+      "height": 978
+    },
+    "qa/note_desktop.png": {
+      "sha256": "effd7eaec893d5f315ffa737a7acf62d53058ba5c354e39b21e0defc6841a80a",
+      "bytes": 108220,
+      "width": 1366,
+      "height": 900
+    },
+    "qa/note_desktop_chart.png": {
+      "sha256": "d1210aeb3873decb853ba6780289faca6c96beee88a82c771168416a8921ca66",
+      "bytes": 89721,
+      "width": 1366,
+      "height": 900
+    },
+    "qa/note_mobile.png": {
+      "sha256": "ee65e1bd1a2d549dbcb1de4f281feb1e7ea7364005e8a7694d0f31069ac170af",
+      "bytes": 52662,
+      "width": 390,
+      "height": 844
+    },
+    "qa/note_mobile_chart.png": {
+      "sha256": "052a49d381c8efe77a7553bdf62d9bfa368ff92fc13cc71f13883a92822f7867",
+      "bytes": 29979,
+      "width": 390,
+      "height": 844
+    }
+  },
+  "builder_sha256": "77ec3a41cf35bd2555914571e8bdf77ae2861552d0675e7e6e189fd6ecce5ad0",
+  "csv_sha256": {
+    "fleet_cohort_summary": "c1f6b57865bcd79245ba5149ab17777866153498ae4a95cdcd104edab93af49e",
+    "q1_2027_forecast_shapley": "af46973e8d755642ef354931ea1db6f2b72cc60adfd922ffef6fed8355d6eb53",
+    "phase4_rolling_scorecard": "c8782739ecacdd7a728f3eaab204d22658c90bbd937fa30e3936082557d1965d",
+    "phase4_regional_winners": "8d683ebd275207e764353732d984d068db67984e374e65c526b4e2a03dcd8981",
+    "phase4_ablation_2x3": "53d1df5ffebf3456681310673b32f1f9e0cb8586ded33c9ad7a398b8835ce6fc",
+    "lgc_vre_regime_shift": "d32a7b212d7079ae1f3d8c543def2ab1d658de8d474142fe05a452ba6ba1221c",
+    "phase2_diurnal_residuals": "8d3da667e18401eb9ad9e4bbba97ae78555c6e7147b85d5f5b5b6ca9a585ae3e",
+    "flagship_station_profiles": "256b3d0b33dcadab1d95bfd01c026fd3dd161a1b24e6e0007bef6abe6b241d9f"
+  },
+  "verification": {
+    "strict_emdash": {
+      "NEM_Quarterly_Bid_Stack_Research_Report.md": {
+        "file": "NEM_Quarterly_Bid_Stack_Research_Report.md",
+        "words": 7291,
+        "emdash": 0,
+        "prose_bolds": 4,
+        "errors": [],
+        "warnings": []
+      },
+      "NEM_Quarterly_Bid_Stack_Research_Note.md": {
+        "file": "NEM_Quarterly_Bid_Stack_Research_Note.md",
+        "words": 1777,
+        "emdash": 0,
+        "prose_bolds": 0,
+        "errors": [],
+        "warnings": []
+      }
+    },
+    "offline": {
+      "NEM_Quarterly_Bid_Stack_Research_Report.html": {
+        "status": "passed",
+        "internal_links": 17,
+        "embedded_downloads": 9,
+        "external_dependencies": 0,
+        "verified_charts": 7
+      },
+      "NEM_Quarterly_Bid_Stack_Research_Note.html": {
+        "status": "passed",
+        "internal_links": 16,
+        "embedded_downloads": 9,
+        "external_dependencies": 0,
+        "verified_charts": 3
+      }
+    },
+    "chromium": {
+      "report_desktop": {
+        "status": "passed",
+        "viewport": [
+          1366,
+          900
+        ],
+        "chromium": "153.0.8010.12",
+        "offline": true,
+        "overflow_px": 0,
+        "rendered_charts": 7,
+        "control_changes": {
+          "fig01": 3,
+          "fig02": 10,
+          "fig03": 2,
+          "fig04": 6,
+          "fig05": 6,
+          "fig06": 2,
+          "fig07": 7
+        },
+        "paired_percentile_hovers": [
+          "NSW1",
+          "QLD1",
+          "VIC1",
+          "SA1",
+          "TAS1"
+        ],
+        "interactions": [
+          "hover",
+          "legend",
+          "pan",
+          "zoom",
+          "reset"
+        ],
+        "errors": [],
+        "remote_requests": [],
+        "failed_requests": [],
+        "captures": [
+          "report_desktop.png",
+          "report_desktop_chart.png",
+          "1366fig01.png",
+          "1366fig02.png",
+          "1366fig03.png",
+          "1366fig04.png",
+          "1366fig05.png",
+          "1366fig06.png",
+          "1366fig07.png"
+        ]
+      },
+      "report_mobile": {
+        "status": "passed",
+        "viewport": [
+          390,
+          844
+        ],
+        "chromium": "153.0.8010.12",
+        "offline": true,
+        "overflow_px": 0,
+        "rendered_charts": 7,
+        "control_changes": {
+          "fig01": 3,
+          "fig02": 10,
+          "fig03": 2,
+          "fig04": 6,
+          "fig05": 6,
+          "fig06": 2,
+          "fig07": 7
+        },
+        "paired_percentile_hovers": [
+          "NSW1",
+          "QLD1",
+          "VIC1",
+          "SA1",
+          "TAS1"
+        ],
+        "interactions": [
+          "hover",
+          "legend",
+          "pan",
+          "zoom",
+          "reset"
+        ],
+        "errors": [],
+        "remote_requests": [],
+        "failed_requests": [],
+        "captures": [
+          "report_mobile.png",
+          "report_mobile_chart.png",
+          "390fig01.png",
+          "390fig02.png",
+          "390fig03.png",
+          "390fig04.png",
+          "390fig05.png",
+          "390fig06.png",
+          "390fig07.png",
+          "fig01_controls.png",
+          "fig07_controls.png",
+          "fig04_controls.png",
+          "fig06_controls.png"
+        ]
+      },
+      "note_desktop": {
+        "status": "passed",
+        "viewport": [
+          1366,
+          900
+        ],
+        "chromium": "153.0.8010.12",
+        "offline": true,
+        "overflow_px": 0,
+        "rendered_charts": 3,
+        "control_changes": {
+          "fig02": 10,
+          "fig04": 6,
+          "fig06": 2
+        },
+        "paired_percentile_hovers": [
+          "NSW1",
+          "QLD1",
+          "VIC1",
+          "SA1",
+          "TAS1"
+        ],
+        "interactions": [
+          "hover",
+          "legend",
+          "pan",
+          "zoom",
+          "reset"
+        ],
+        "errors": [],
+        "remote_requests": [],
+        "failed_requests": [],
+        "captures": [
+          "note_desktop.png",
+          "note_desktop_chart.png"
+        ]
+      },
+      "note_mobile": {
+        "status": "passed",
+        "viewport": [
+          390,
+          844
+        ],
+        "chromium": "153.0.8010.12",
+        "offline": true,
+        "overflow_px": 0,
+        "rendered_charts": 3,
+        "control_changes": {
+          "fig02": 10,
+          "fig04": 6,
+          "fig06": 2
+        },
+        "paired_percentile_hovers": [
+          "NSW1",
+          "QLD1",
+          "VIC1",
+          "SA1",
+          "TAS1"
+        ],
+        "interactions": [
+          "hover",
+          "legend",
+          "pan",
+          "zoom",
+          "reset"
+        ],
+        "errors": [],
+        "remote_requests": [],
+        "failed_requests": [],
+        "captures": [
+          "note_mobile.png",
+          "note_mobile_chart.png"
+        ]
+      }
+    },
+    "historical_strict_receipts": false
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "timestamp_utc": "2026-12-20T22:24:39.749283+00:00",
+  "external_assets": [],
+  "data_mb": 91.2701,
+  "report_mb": 10.445889,
+  "total_mb": 101.715989,
+  "total_bytes": 101715989,
+  "limit_bytes": 2500000000,
+  "files": {
+    "evidence/night_ledger.csv": {
+      "bytes": 495988,
+      "sha256": "812eb2b71c3f0aca4d883a257ce576975bf851791a1eda2f96e4ac0bd512c2da"
+    },
+    "evidence/sub_85_nights.csv": {
+      "bytes": 112826,
+      "sha256": "8689396acb683b30b2a900f357fe4796397fee1d4c33f8d385282518a7d31624"
+    },
+    "evidence/cross_region_regimes.csv": {
+      "bytes": 7356,
+      "sha256": "5facd47af4f5fc9c1a555a8e07a5893ed0c0964008d6e7f95ea2aa447fe152d5"
+    },
+    "evidence/regime_separation.csv": {
+      "bytes": 76768,
+      "sha256": "757bb32ca07cf2df68ff76728bb092deecc1f6a84ac1bc5ce8c10c22065c3517"
+    },
+    "evidence/price_setter_validation.json": {
+      "bytes": 1888,
+      "sha256": "bb356f224c8b8c34d4fa3e42b902f293c7e84d447df5a7f9919d4bf2fa76e057"
+    },
+    "evidence/separation_summary.json": {
+      "bytes": 56754,
+      "sha256": "febaf004d04bfd755762a554891b675b29acd8e80e0c3342c645a3d8d441ae65"
+    },
+    "evidence/analysis_summary.json": {
+      "bytes": 6415,
+      "sha256": "e09d2d1ce0a6ecd359dffdc5a7c2e9681f1c39780e42518df756ae89f58d69aa"
+    },
+    "evidence/provenance_manifest.json": {
+      "bytes": 307277,
+      "sha256": "33600770039c74631fd052bb294d03386772f79d92f9d801a25728fecd7b6f90"
+    },
+    "evidence/deep_dives/QLD1_Low_20261108/timeline.csv": {
+      "bytes": 91345,
+      "sha256": "e23bb4910c7febc04cf1d67e3819323b5d41ec6bf6007cee8cf346a48a2cfaa8"
+    },
+    "evidence/deep_dives/QLD1_Low_20261108/offer_curve.csv": {
+      "bytes": 163592,
+      "sha256": "1e00cd8d41b46923d7a7e1f152d4570cf8318898bd5dba01b60d573498d7b5d6"
+    },
+    "evidence/deep_dives/NSW1_Low_20261016/timeline.csv": {
+      "bytes": 91593,
+      "sha256": "88148183cb156ac95fdd509f103d8c4620e25dc2aabcaa782089eae423b74ea7"
+    },
+    "evidence/deep_dives/NSW1_Low_20261016/offer_curve.csv": {
+      "bytes": 193051,
+      "sha256": "0e6861d2ee506f91b42dba83dba2105dc1073daf8572d03c1df9e98afec91e21"
+    },
+    "evidence/deep_dives/VIC1_Low_20261018/timeline.csv": {
+      "bytes": 96773,
+      "sha256": "10bcc8881c51bf6045821fc74059447c791778dd8b62c78a33adb9b9a92e3f06"
+    },
+    "evidence/deep_dives/VIC1_Low_20261018/offer_curve.csv": {
+      "bytes": 147501,
+      "sha256": "e77016f00fa7ccd60bec6a3cdd071fc0fdfa7da45ab76ac7d77837e089c6e58c"
+    },
+    "evidence/deep_dives/QLD1_High_20261008/timeline.csv": {
+      "bytes": 90593,
+      "sha256": "faa8d282a7cf486d72f5e4a09c611cb3ba3afb42d8f581f10bfb0ff8c8411355"
+    },
+    "evidence/deep_dives/QLD1_High_20261008/offer_curve.csv": {
+      "bytes": 133140,
+      "sha256": "1945f4b09d9f5f6b8ae51bbbb3d8e279ef02979dff4c5302831cf6d555bd6a15"
+    },
+    "evidence/deep_dives/NSW1_High_20261008/timeline.csv": {
+      "bytes": 91344,
+      "sha256": "27d080a5a0a190a9883044ff2bdf7350a6fb3415285692538848167920998f2b"
+    },
+    "evidence/deep_dives/NSW1_High_20261008/offer_curve.csv": {
+      "bytes": 160488,
+      "sha256": "d5dcd4a4c824d1ac5bb7ff6e3309ac0b7bfb8e6cf8fa1bec826c4302574ba074"
+    },
+    "evidence/deep_dives/VIC1_High_20261212/timeline.csv": {
+      "bytes": 94386,
+      "sha256": "c6a1e8a3aa780004e56dac0c991c15edcfe8e2d3c8421b944a6f75a216522b19"
+    },
+    "evidence/deep_dives/VIC1_High_20261212/offer_curve.csv": {
+      "bytes": 138473,
+      "sha256": "cf1984e59f0fe5d460748157ee809c77a9a5e0d216f48cce61031fea488e9c3c"
+    },
+    "evidence/sub_85_spotlights/QLD1_20261208/timeline.csv": {
+      "bytes": 90089,
+      "sha256": "ae9c78845d03e651bc735a8b161e0070215c814dd5f4fe938026ce28250a763b"
+    },
+    "evidence/sub_85_spotlights/QLD1_20261208/offer_curve.csv": {
+      "bytes": 160692,
+      "sha256": "010517dac8b7055c4cb9fec8a911e462f179aac342ab747b71d86d8bb04e1925"
+    },
+    "evidence/sub_85_spotlights/NSW1_20261208/timeline.csv": {
+      "bytes": 94353,
+      "sha256": "53aa0eef0d32d7153bb1d3a3dd6bcb36816e35ddeaf7dab6b5fd893c98078335"
+    },
+    "evidence/sub_85_spotlights/NSW1_20261208/offer_curve.csv": {
+      "bytes": 218995,
+      "sha256": "f95f058ba9db92d637fb44e2033b6c951802ec618fe5ad0f65645789cdf7c435"
+    },
+    "evidence/sub_85_spotlights/VIC1_20261208/timeline.csv": {
+      "bytes": 95068,
+      "sha256": "b540aa261699a3f5709485c8acb73a2b9792231fa5590096994c85a025168074"
+    },
+    "evidence/sub_85_spotlights/VIC1_20261208/offer_curve.csv": {
+      "bytes": 124526,
+      "sha256": "23c713716a47ef766dfa747cb8aea86350f54b1faf216b485dcb9437c05de2b7"
+    },
+    "evidence/sub_85_spotlights/QLD1_20261219/timeline.csv": {
+      "bytes": 89122,
+      "sha256": "4e81428d24eaecd13e7d90a71db3f10120d886a0e4f576b0b078675578b36c10"
+    },
+    "evidence/sub_85_spotlights/QLD1_20261219/offer_curve.csv": {
+      "bytes": 171031,
+      "sha256": "8554f6168647eb6b70efeb1d39073bd23187592f5e347146185eb5cf184a60f3"
+    },
+    "evidence/sub_85_spotlights/NSW1_20261219/timeline.csv": {
+      "bytes": 95146,
+      "sha256": "e47f23475ae604ad3b7ca76404db3a368634b37a11186656f013866b1cdae173"
+    },
+    "evidence/sub_85_spotlights/NSW1_20261219/offer_curve.csv": {
+      "bytes": 235278,
+      "sha256": "d5d7501e51a5db2a709e628baf47bf428ca94e5677cd03ec1b23b809acf98640"
+    },
+    "evidence/sub_85_spotlights/VIC1_20261219/timeline.csv": {
+      "bytes": 101416,
+      "sha256": "f720df2fec370445da91d96475655063a4dbcbd0a0f93f1175968712b0e1900f"
+    },
+    "evidence/sub_85_spotlights/VIC1_20261219/offer_curve.csv": {
+      "bytes": 140646,
+      "sha256": "12147c1c186c8c960035d109007c72000a8b5156ea422c23310842912a6fc55a"
+    },
+    "REPORT.md": {
+      "bytes": 42284,
+      "sha256": "7fee83855674eefdc27224beff02fa9e6d56cb8f4d05c1842f4a67305089d080"
+    },
+    "index.html": {
+      "bytes": 6223756,
+      "sha256": "88fecd7b6a72a35f65c02e806c5b191534331499a89b4583c65ef7ea6293ff46"
+    }
+  }
+}

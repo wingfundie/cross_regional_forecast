@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "entity_hourly_202607.parquet": "2f9f155a1c3b94b5665890dd4c098d5196ec237cc4247d30dc8c6a216391b698",
+    "entity_hourly_202608.parquet": "1fb9eca4641ab044c8e696e09c46bd7c423e17d0d709cd5c2aa1d301c3146234",
+    "entity_hourly_202609.parquet": "f7b5426eadbe6f8820a5602e4c06bd31a41fc0f36eb77144dc9b875546c674df"
+  },
+  "regions": {
+    "NSW1": {
+      "days": 92,
+      "mae": {
+        "q_0": 886.95240883311,
+        "q_100": 1257.1381836024905,
+        "q_300": 2042.3303379174968
+      },
+      "mean_mw": 1395.4736434510323,
+      "route": "B1"
+    },
+    "QLD1": {
+      "days": 92,
+      "mae": {
+        "q_0": 895.7810701563046,
+        "q_100": 1675.3785799537777,
+        "q_300": 2087.1371353836003
+      },
+      "mean_mw": 1552.7655951645606,
+      "route": "C1"
+    }
+  },
+  "scope": "NSW1+QLD1 only, 2026Q3 quarter-boundary archive proxy, short-lead routes, daily evening block. No 90-day claim.",
+  "sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da"
+}

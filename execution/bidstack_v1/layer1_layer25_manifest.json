@@ -1,0 +1,607 @@
+{
+  "benchmark": {
+    "fast_seconds": 0.4034858000231907,
+    "highs_rows": 0,
+    "intervals": 306000,
+    "lp_seconds": 1.8816523000132293,
+    "max_loss_error_mw": 4.547473508864641e-13,
+    "max_nodal_error_mw": 2.2282620193436742e-11,
+    "max_spill_mw": 0.0,
+    "max_unserved_mw": 1779.6698544717283,
+    "protocol": "200 x 90 x 17 synthetic varying supply, demand, bounds and elastic charging. Warm, inputs prepared. Dispatch only, no intertemporal SoC.",
+    "spill_intervals": 0
+  },
+  "direct_highspy": {
+    "fast_seconds": 0.28596240002661943,
+    "highs_rows": 306000,
+    "intervals": 306000,
+    "lp_seconds": 233.48000009998213,
+    "max_loss_error_mw": 4.263256414560601e-13,
+    "max_nodal_error_mw": 1.8189894035458565e-12,
+    "max_spill_mw": 0.0,
+    "max_unserved_mw": 1779.6698544717299,
+    "protocol": "200 x 90 x 17 synthetic varying supply, demand, bounds and elastic charging. Warm, inputs prepared. Dispatch only, no intertemporal SoC."
+  },
+  "historical": {
+    "crossed_intervals": 1226,
+    "days": 30,
+    "empirical": {
+      "flow_mae_mw": {
+        "N-Q-MNSP1": 47.65507980239062,
+        "NSW1-QLD1": 188.49062890686344,
+        "T-V-MNSP1": 232.22656199691716,
+        "V-S-MNSP1": 58.617090188275036,
+        "V-SA": 101.39691427827628,
+        "VIC1-NSW1": 190.47698070183705
+      },
+      "max_loss_error_mw": 5.115907697472721e-13,
+      "max_nodal_error_mw": 3.410605131648481e-11,
+      "max_spill_mw": 212.98826999999983,
+      "max_unserved_mw": 0.0,
+      "spill_intervals": 133
+    },
+    "first": "2026-06-01 04:05:00",
+    "flow_mae_mw": {
+      "N-Q-MNSP1": 28.84949376126046,
+      "NSW1-QLD1": 71.32966635103497,
+      "T-V-MNSP1": 87.97093549754024,
+      "V-S-MNSP1": 8.400687345693523,
+      "V-SA": 43.55835907140287,
+      "VIC1-NSW1": 106.1310441371391
+    },
+    "last": "2026-07-01 00:00:00",
+    "loss_coefficients": {
+      "N-Q-MNSP1": 0.134542253885715,
+      "NSW1-QLD1": 0.058591227822513754,
+      "T-V-MNSP1": 0.04401186840535045,
+      "V-S-MNSP1": 0.12431246559114328,
+      "V-SA": 0.06955853684367552,
+      "VIC1-NSW1": 0.09065730281476302
+    },
+    "max_loss_error_mw": 3.694822225952521e-13,
+    "max_nodal_error_mw": 6.366462912410498e-12,
+    "max_spill_mw": 153.59677500000004,
+    "max_unserved_mw": 0.0,
+    "missing_offer_intervals": 48,
+    "mode": "Conditional June 2026. Observed hourly non-VRE offers, realized half-hour VRE output and dispatchable load held fixed. Native reported dispatch limits, not physical ratings. No SoC or RRP claim.",
+    "native_intervals": 8640,
+    "rows": 7366,
+    "sha256": {
+      "bidstack_v1\\stage_a\\entity_hourly\\2026_06.parquet": "b8b0fc86ad36c8474a3053c26600d0c88d9e5577efc9522734d84e83b6d331c1",
+      "nos_binding_v1\\capacity_30min.parquet": "a349116508fb71d94c142030451fb6094416790e615c6a34d10fd2d1b097143a",
+      "nos_regime_v1\\family_leading_30min.parquet": "e298df2a5048a68025298f576eabacb11920781ab71d05af50efad6ed4f13d29",
+      "processed\\regional_30min.parquet": "0ec0dc89330bbc2812b2da13c8efaf5823bf087c08818febc4a6472be86d9610",
+      "valuation_v2\\panel\\interconnectors.parquet": "71bf57b1b47fe7848d631471a04e24b3d3c3ab59aa443b7ae287e5fff6152a44"
+    },
+    "spill_intervals": 29
+  },
+  "provenance": {
+    "files": {
+      "bidstack/contracts/assumptions.py": "fdb3aea8794150472c6ffbba6ff797a993b8a8adc3d762e0ffbdab9e01401e21",
+      "bidstack/layer1/__init__.py": "17ce654a5addec5c8f5080355c94a8574943cb9f84dd03669f8dd200a3a4d22e",
+      "bidstack/layer1/calendar.py": "5c5d5e177cfeb592f722ddb8743fb1d545df8c0ce99756f41041f703aefe0f25",
+      "bidstack/layer1/load_split.py": "1ce06e6c4488a685e25bfdbfdc2bb3a13dd27b749c9a6f0ef6b0b968d136de47",
+      "bidstack/layer1/network_envelopes.py": "f260e472fb52271bb04d59b554fff6cd8658de18015c86653e27dca0f5adef4e",
+      "bidstack/layer1/outages.py": "3be34cd3b338fa123702829ebcb4ce7c0433c720c4a3ceee5bc5278f6431785d",
+      "bidstack/layer1/weather_sim.py": "09047c69151af93ff08ef7642dfe9f7998f1cf9d0b6ac711bf58c800323f2b10",
+      "bidstack/layer25/__init__.py": "8572bdedcec52620a79c8e5f9ddffafbfa608d656278a7d3a747823fdb9be683",
+      "bidstack/layer25/bess_soc.py": "4e622c48006db2f1eb45608ae96b45554dcc68ce869c7ca51507fd0555abb5e1",
+      "bidstack/layer25/coupled_lp.py": "ce5421298c75e9622f0262fdf4aa94fa48e7b2e2232f23fddebf9d2def06b385",
+      "bidstack/layer25/fast_margin.py": "415c51d66becc85ff204a1191b2ea625f0a9922986a46b2cc0a095340bd094bf",
+      "configs/bidstack/assumption_packs/2027_q1_summer_reference.json": "7687f227bea2053ac9facc84911f64def00ddd1add91553a2b85eda83f74e014",
+      "configs/bidstack/v2_4_locked.json": "6b6d3c4ab1d1fd1fdaadb1cdc783c1007a31fda4945a0ff9f281190e72c36440",
+      "tests/bidstack/test_layer1_layer25.py": "b0696620c4f126431ed7112dadc774a8b9c5770abe5af18fae86ef13ba99ff82"
+    },
+    "highspy": "1.13.1",
+    "numba": "0.61.2",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "reference_hash_t90": "a511b8347d894e826a2a31f4e1ae95f57756f0433de98f33b3aaa5ae969b8e6a"
+  },
+  "scenario": {
+    "checks": {
+      "200": {
+        "achieved": [
+          22.287384033167786,
+          24.546247482284457,
+          19.857336044358952,
+          21.35129737858646,
+          16.761234283379416
+        ],
+        "correlation": [
+          [
+            1.0,
+            0.5188786142957648,
+            0.43221410580211594,
+            0.3681199261265065,
+            0.35366038889560325
+          ],
+          [
+            0.5188786142957649,
+            1.0,
+            -0.15318482411591813,
+            -0.24872623231983512,
+            -0.1756104312335008
+          ],
+          [
+            0.43221410580211594,
+            -0.1531848241159181,
+            1.0,
+            0.8772985752487894,
+            0.8128960051987323
+          ],
+          [
+            0.36811992612650646,
+            -0.24872623231983512,
+            0.8772985752487894,
+            1.0,
+            0.702613630326552
+          ],
+          [
+            0.3536603888956032,
+            -0.1756104312335008,
+            0.8128960051987322,
+            0.7026136303265519,
+            1.0
+          ]
+        ],
+        "effective_n": 182.14026059265234,
+        "holiday_or_dst_mismatches": 0,
+        "mean": [
+          22.24353790283203,
+          24.4833984375,
+          19.847511291503906,
+          21.331796646118164,
+          16.728300094604492
+        ]
+      },
+      "400": {
+        "achieved": [
+          22.287384033148275,
+          24.546247482335964,
+          19.8573360444478,
+          21.35129737865482,
+          16.761234283171643
+        ],
+        "correlation": [
+          [
+            1.0,
+            0.47183603230952353,
+            0.37380776955657236,
+            0.31543776637344473,
+            0.30592682691208095
+          ],
+          [
+            0.4718360323095236,
+            1.0,
+            -0.20809387141653635,
+            -0.31794811329338646,
+            -0.16254066362613154
+          ],
+          [
+            0.37380776955657236,
+            -0.20809387141653637,
+            1.0,
+            0.8520651731022107,
+            0.7776918590505953
+          ],
+          [
+            0.3154377663734447,
+            -0.3179481132933865,
+            0.8520651731022107,
+            1.0,
+            0.6444496920414687
+          ],
+          [
+            0.30592682691208095,
+            -0.16254066362613154,
+            0.7776918590505955,
+            0.6444496920414687,
+            1.0
+          ]
+        ],
+        "effective_n": 370.88432396294235,
+        "holiday_or_dst_mismatches": 0,
+        "mean": [
+          22.237384796142578,
+          24.496248245239258,
+          19.807336807250977,
+          21.301298141479492,
+          16.71123504638672
+        ]
+      }
+    },
+    "illustrative_target_c": [
+      22.287384033203125,
+      24.546247482299805,
+      19.857336044311523,
+      21.35129737854004,
+      16.761234283447266
+    ],
+    "regions": [
+      "NSW1",
+      "QLD1",
+      "VIC1",
+      "SA1",
+      "TAS1"
+    ],
+    "seed": 42
+  },
+  "sha256": "92210c48c12c0a574967004bba0df0442dec3b1d5291e9ec7966915ab9cac528",
+  "storage": {
+    "intervals": 306000,
+    "max_energy_error_mwh": 3.410605131648481e-13,
+    "protocol": "Warm HiGHS-initialized batch with 200 independent paths, 90 days, 17 nonoverlapping steps/day. 400 MWh per region, 200 MW, 20 MW Raise.",
+    "seconds": 1.8255886000115424
+  },
+  "tests": {
+    "focused": "16 passed in 96.10s",
+    "note": "Repository run started before the additional paired NOS sweep was added. Focused run includes that sweep.",
+    "repository": "493 passed, 12 warnings in 532.20s",
+    "warnings": "Existing valuation polyfit and numpy division warnings."
+  },
+  "weather": {
+    "archive": {
+      "NSW_Armidale": {
+        "cache_sha256": "7dac268d9552c474a7f89230be2f958ec1d20ad2a6f7456629c80fbfd329e69c",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -30.51,
+          "longitude": 151.67,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:35:01+00:00",
+        "rows": 111023,
+        "sha256": "48ed108287d0fc2d938874b062bc85fb7ce8889d43ea262da36a84ad43a2ae72",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "NSW_Dubbo": {
+        "cache_sha256": "b24e237b538258826fbe73ad5cc7a041ecdd995f6fef8785a92cc77f8ede5e8c",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -32.25,
+          "longitude": 148.6,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:35:45+00:00",
+        "rows": 111023,
+        "sha256": "b0fb235174f8d4773ded589e9decc3b41dc3cde0878fc9d07ebdb77b87c4f060",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "NSW_Sydney": {
+        "cache_sha256": "2c7879517a793cae603780809865046eb05e0ecb222210dcf53e6bbc4ced8676",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -33.87,
+          "longitude": 151.21,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:34:26+00:00",
+        "rows": 111023,
+        "sha256": "16968e25d815e8596b0e71dc35ab8ce4e13de82ab5d1e635384af7732808d8c6",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "QLD_Brisbane": {
+        "cache_sha256": "ae50df82cb0d834088596743f7ee0640700f7ee4d461211073c6e7773d4284ea",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -27.47,
+          "longitude": 153.03,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:35:59+00:00",
+        "rows": 111023,
+        "sha256": "b991df023c91b59000ae9d47398a02aa2981c6ebff455116c3b8ef6aa3c01ac3",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "QLD_Millmerran": {
+        "cache_sha256": "a90d4e867b7e0518b4072fcbb4668380597999f3479f1a82423fc0cc40252079",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -27.88,
+          "longitude": 151.27,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:36:30+00:00",
+        "rows": 111023,
+        "sha256": "033f34fedd50b7851138daf21aa9bb8642b0e5916bf76b5ac2557db8e0619d04",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "QLD_Rockhampton": {
+        "cache_sha256": "2b17767da329b7cf6b2db4f862c02459f1964d951743a81a10b3548e19cc77b0",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -23.38,
+          "longitude": 150.51,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:37:13+00:00",
+        "rows": 111023,
+        "sha256": "6bad64ed47c9acb764eecd3d26568f88482855c3e68c2d1ed4c13f18e6e2c220",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "SA_Adelaide": {
+        "cache_sha256": "bce98aebbd681efd0c681dca202653d1e8c2755260522c1c7e2da983e64c5efd",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -34.93,
+          "longitude": 138.6,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:39:08+00:00",
+        "rows": 111023,
+        "sha256": "694e168c2ecf93557130c2a45ff5ca48bddb21590543f7f22017d4858b832498",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "SA_Jamestown": {
+        "cache_sha256": "344495ee75907f26a663c6fc09c3c852efdf58465f90fed67cbb835feccec1a6",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -33.2,
+          "longitude": 138.61,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:40:42+00:00",
+        "rows": 111023,
+        "sha256": "35d5bf02d037db44fea9b4ddeb57e84d00e3a90199d1d1a4129c67cf1e987002",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "SA_Robertstown": {
+        "cache_sha256": "e43b1fab9c48123ee0c6f5d173fe37e88a534f0eac80ef71eed65a2c900b5425",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -34.0,
+          "longitude": 139.08,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:40:02+00:00",
+        "rows": 111023,
+        "sha256": "faabe77d6f2858d85b1bd50bef00e2f094079fe6163e032230ad9a5cd2a3cdee",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "TAS_GeorgeTown": {
+        "cache_sha256": "1295facc14ef6e014890408d7c9d8fdc8502a6e9b871f26f03bf92cf35ea9cfb",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -41.1,
+          "longitude": 146.83,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:42:05+00:00",
+        "rows": 111023,
+        "sha256": "623751db77916d4e1b5ca2d3b15cc241b88861e8f6c6beb0be3cff8eb811e027",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "TAS_Hobart": {
+        "cache_sha256": "0ab347e8b1781befef3cdab8cd0aec0d4b04f4ed6ecbdad440002a4b31afcd04",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -42.88,
+          "longitude": 147.33,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:41:11+00:00",
+        "rows": 111023,
+        "sha256": "272a864593233aaf9cdbd513e24ef097f5f1e9f373b6658c6c88fed08621eb2d",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "TAS_Woolnorth": {
+        "cache_sha256": "b1d7afc99056109a80c3f331d0b1b11921e348012f1b6120c74e317143bd2092",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -40.68,
+          "longitude": 144.75,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:43:10+00:00",
+        "rows": 111023,
+        "sha256": "b77ee31e3cae3584836afcd6e9e882a906a6dc00a3159210353532438c920bf9",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "VIC_Heywood": {
+        "cache_sha256": "c19fd11272166f4f75620c2e7817df15ac751212ab5d67f5629a08dcd1266b2b",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -38.13,
+          "longitude": 141.63,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:38:00+00:00",
+        "rows": 111023,
+        "sha256": "5d28b01f0e8f463b1fe488923f2fd25eb467b5012b9d63b8cea7201d81404bdc",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "VIC_Horsham": {
+        "cache_sha256": "c5d41249f6fb7294c23cfe6f15d14bc95c9cd128631e55bfbb736611743ace48",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -36.71,
+          "longitude": 142.2,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:38:45+00:00",
+        "rows": 111023,
+        "sha256": "b01e4eec7c7c4cc345672fa94485e2a984b115e553da02ca9836b25c1cb96c0f",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      },
+      "VIC_Melbourne": {
+        "cache_sha256": "b2f1ad5540e423e2ab2b9d7dddc015b200b8b6bbd8b26ea05997ae139b2cda5f",
+        "params": {
+          "end_date": "2023-08-31",
+          "hourly": "temperature_2m,wind_speed_100m,shortwave_radiation,cloud_cover,relative_humidity_2m",
+          "latitude": -37.81,
+          "longitude": 144.96,
+          "models": "era5",
+          "start_date": "2010-12-31",
+          "timezone": "UTC",
+          "wind_speed_unit": "ms"
+        },
+        "received": "2026-12-20T10:37:31+00:00",
+        "rows": 111023,
+        "sha256": "dc64579a9a54ebce870280cac4e7550e1fd6a076a5a64a822cbaa93ee5a71345",
+        "url": "https://archive-api.open-meteo.com/v1/archive"
+      }
+    },
+    "bytes": 16711805,
+    "first": "2011-01-01 01:00:00",
+    "holdout": "2025-07-01 01:00 through 2026-07-01 00:00. Ridge, demand MW, available CF per dated registered MW. Full refit, trend fixed at June 2026 for traces.",
+    "last": "2026-07-01 00:00:00",
+    "local_sha256": {
+      "regional_30min.parquet": "0ec0dc89330bbc2812b2da13c8efaf5823bf087c08818febc4a6472be86d9610",
+      "station_roster.csv": "2434fba139495d0a16ca33fdabc8f4fa6c08eea0752181217154dfb49b5a6525",
+      "weather_hourly.parquet": "cd3655975c7808a785dc8c7a0d43742788bd894b9dfbe5ecb6a192f3e0ac4096",
+      "weather_spine.py": "be91f1b91b07a390a5cac32e9615004ce3657f57731e0000b91d5801548968da"
+    },
+    "metrics": {
+      "NSW1__demand": {
+        "mae": 363.05276867834147,
+        "n": 8760,
+        "r2": 0.8957499033899847,
+        "train": 16056
+      },
+      "NSW1__solar_cf": {
+        "mae": 0.03291481733845972,
+        "n": 8760,
+        "r2": 0.935566330564402,
+        "train": 16056
+      },
+      "NSW1__wind_cf": {
+        "mae": 0.10536772236846789,
+        "n": 8760,
+        "r2": 0.5911432071501257,
+        "train": 16056
+      },
+      "QLD1__demand": {
+        "mae": 220.41843737512855,
+        "n": 8760,
+        "r2": 0.9308520236563056,
+        "train": 16056
+      },
+      "QLD1__solar_cf": {
+        "mae": 0.02953382110406164,
+        "n": 8760,
+        "r2": 0.9526410552882926,
+        "train": 16056
+      },
+      "QLD1__wind_cf": {
+        "mae": 0.0751825623257859,
+        "n": 8760,
+        "r2": 0.6201885129914464,
+        "train": 16056
+      },
+      "SA1__demand": {
+        "mae": 123.93242923299626,
+        "n": 8760,
+        "r2": 0.8724821460961747,
+        "train": 16056
+      },
+      "SA1__solar_cf": {
+        "mae": 0.03592578204101684,
+        "n": 8760,
+        "r2": 0.9284889188949809,
+        "train": 16056
+      },
+      "SA1__wind_cf": {
+        "mae": 0.06705908713189021,
+        "n": 8760,
+        "r2": 0.8623366236134086,
+        "train": 16056
+      },
+      "TAS1__demand": {
+        "mae": 63.26178750676535,
+        "n": 8760,
+        "r2": 0.7054560044200946,
+        "train": 16056
+      },
+      "TAS1__solar_cf": {
+        "mae": null,
+        "n": 0,
+        "r2": null,
+        "reason": "no registered solar capacity"
+      },
+      "TAS1__wind_cf": {
+        "mae": 0.0986913117374126,
+        "n": 8760,
+        "r2": 0.8136147645594289,
+        "train": 16056
+      },
+      "VIC1__demand": {
+        "mae": 280.9480081930936,
+        "n": 8760,
+        "r2": 0.8857429935072272,
+        "train": 16056
+      },
+      "VIC1__solar_cf": {
+        "mae": 0.043140640028148124,
+        "n": 8760,
+        "r2": 0.8823178096301817,
+        "train": 16056
+      },
+      "VIC1__wind_cf": {
+        "mae": 0.06462119024972357,
+        "n": 8760,
+        "r2": 0.8747175492598956,
+        "train": 16056
+      }
+    },
+    "rows": 135840,
+    "sha256": "f53fba2f478a4fdeaf31af1a2abf75da536c3acca9c417dcd393bc86da07b63e",
+    "source": "Open-Meteo ERA5. Conditional research, fixed NEM hour ending"
+  }
+}

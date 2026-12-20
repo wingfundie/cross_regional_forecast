@@ -1,0 +1,65 @@
+{
+  "plan_version": "2.4-stage-a-compact-flagship",
+  "date": "2026-12-20",
+  "status": "Phase 0 active — locked compact 23-month window + 52-station gentailer/all-gas flagship cohort",
+  "clock": {
+    "time_zone": "UTC+10",
+    "leads_days": [90, 1],
+    "primary_lead": 90,
+    "blocks_nem_hours": [
+      {"id": "B1_overnight", "start_hour": 0, "end_hour": 6, "intervals": 72},
+      {"id": "B2_morning", "start_hour": 6, "end_hour": 9, "intervals": 36},
+      {"id": "B3_solar_trough", "start_hour": 9, "end_hour": 16, "intervals": 84},
+      {"id": "B4_evening_peak", "start_hour": 16, "end_hour": 21, "intervals": 60},
+      {"id": "B5_late_evening", "start_hour": 21, "end_hour": 24, "intervals": 36}
+    ],
+    "evening_tightness_scan_nem": "15:00-21:00 (12 fixed half-hours, DST-aware)",
+    "block_completeness_min_pct": 95,
+    "half_hour_min_intervals": 5
+  },
+  "price_and_lgc": {
+    "primary_price_basis": "combined_lf_adjusted_rrn",
+    "loss_factor_formula_gen": "TRANSMISSIONLOSSFACTOR * COALESCE(DISTRIBUTIONLOSSFACTOR, 1.0)",
+    "loss_factor_formula_load": "COALESCE(SECONDARY_TLF, TRANSMISSIONLOSSFACTOR) * COALESCE(DISTRIBUTIONLOSSFACTOR, 1.0)",
+    "diagnostic_price_basis": "submitted_station_only",
+    "fixed_rrn_knots_aud_mwh": [-100, -50, -15, 0, 50, 75, 100, 150, 300, 1000],
+    "vre_negative_model": "dynamic_lgc_relative_5_regimes (p_lgc = -L_d; deep <= -100, sub_lgc, lgc_pegged, zero_floor, positive)"
+  },
+  "data_windows": {
+    "stage_a_compact_bids": ["2024_08", "2026_06"],
+    "stage_a_months": 23,
+    "stage_a_transfer_gb": 3.60,
+    "untouched_prospective_holdout": ["2026_07", "2026_09"],
+    "deferred_stage_b_tracked_bids": ["2023_07", "2024_07"],
+    "deferred_stage_c_stress_bids": ["2021_10", "2023_06"],
+    "layer1_weather_vre": "10-15 years (decoupled hourly ERA5/ISP archive)",
+    "compact_d_join_keys": ["DUID", "SETTLEMENTDATE", "BIDTYPE", "DIRECTION"]
+  },
+  "flagship_cohort": {
+    "gentailers": ["AGL", "Alinta", "Snowy Hydro", "EnergyAustralia", "Origin"],
+    "gentailer_fuels": ["black_coal", "brown_coal", "hydro", "gas"],
+    "all_nem_fuels_included_regardless_of_owner": ["gas"],
+    "active_flagship_stations": 52,
+    "active_flagship_duids": 110,
+    "active_flagship_registered_mw": 27936.0,
+    "residual_policy": "Ingest all non-flagship active NEM DUIDs into compact regional fuel/VRE pools so regional totals reconcile 100% identically"
+  },
+  "coupling_and_storage": {
+    "interconnectors": "two-speed Layer 2.5 (vectorized NumPy 5-node max-flow + persistent highspy LP on NOS empirical envelopes)",
+    "scheduled_load": "split into inflexible L_base and price-elastic storage L_flex(p)",
+    "bess_soc": "enforced on sustained Layer 2.5 dispatch (no static offer clipping) + audited Raise FCAS headroom",
+    "dtypes": "uint16 (0.5 MW) station/pool storage -> int32/float32 regional rollups"
+  },
+  "storage_budget_mb": {
+    "stage_a_resting_target_mb": 255,
+    "stage_a_streaming_peak_mb": 375,
+    "stage_a_fallback_disk_zip_peak_mb": 631,
+    "hard_cap_mb": 5000
+  },
+  "validation": {
+    "stage_a_warmup": "2024-08 to 2025-09 (14 months, full 4-season cycle)",
+    "stage_a_outer_quarters": ["FY26Q2", "FY26Q3", "FY26Q4"],
+    "stage_a_partial_seasonal_diagnostic": "FY26Q1",
+    "prospective_holdout": "FY27Q1 (2026-07..2026-09)"
+  }
+}

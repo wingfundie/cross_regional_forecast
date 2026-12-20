@@ -1,0 +1,23 @@
+{
+  "blocks": "30370db982b032ffa988b9aee93062994d12624b561f180c4f813593f14a4ef5",
+  "result": {
+    "1": {
+      "complexity_cap": false,
+      "layer1_share": 0.6484524636434307,
+      "max_tree_depth": 4,
+      "mode_a_mse": 478403.9089783143,
+      "mode_b_mse": 1360851.263349707,
+      "n": 4095,
+      "recommendation": "retain standard regularisation"
+    },
+    "90": {
+      "complexity_cap": false,
+      "layer1_share": 0.6576479047149211,
+      "max_tree_depth": 4,
+      "mode_a_mse": 479518.84434786567,
+      "mode_b_mse": 1400659.8789721646,
+      "n": 4095,
+      "recommendation": "retain standard regularisation"
+    }
+  }
+}

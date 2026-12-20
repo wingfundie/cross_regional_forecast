@@ -1,0 +1,181 @@
+{
+  "block_rows": 265340,
+  "case_D_weeks": 101,
+  "case_E": [
+    {
+      "fiscal_year": 2025,
+      "offered_mw": 1844132923.0,
+      "s_LGC": 0.1769572973,
+      "s_deep": 0.4629740283,
+      "s_pos": 0.0070890242,
+      "s_sub_lgc": 0.2790371136,
+      "s_zero": 0.0739425365,
+      "sigma_lgc": null
+    },
+    {
+      "fiscal_year": 2026,
+      "offered_mw": 2378315731.0,
+      "s_LGC": 0.1525120766,
+      "s_deep": 0.4080968874,
+      "s_pos": 0.0085377937,
+      "s_sub_lgc": 0.3661156833,
+      "s_zero": 0.064737559,
+      "sigma_lgc": null
+    }
+  ],
+  "coal_matches": 18,
+  "corporate_rows": 7,
+  "entities": {
+    "flagship": 53,
+    "residual": 25
+  },
+  "fcas": {
+    "matched": 63945,
+    "mean_raise_mw": {
+      "battery": 122.24518510404728,
+      "hydro": 10.858049325114202
+    },
+    "months": 23
+  },
+  "files": {
+    "case_A.csv": "bf499744addbb2a40a4145031ba94bba2feb592913a0a43f4320c25ae04a857a",
+    "case_B.csv": "5752418d8180e13503017a81ef6237034788edb3f2fb5225640520fed5213902",
+    "case_C.csv": "dc848cb3c6f4c6edf6e2fb52b45824e3ce3ca8cdcc41ef6ed6cbe85a8ced122c",
+    "case_D.csv": "a9641ff570179c0e5ef4441e660b8decc11e43bee387e847aaa72e66b5972273",
+    "case_E.csv": "b25206a80134842514ca789d55cd965e058622a336beaaa3907a2bcd251567a3",
+    "case_E_quarterly.csv": "2112a4b1068da455cfadbca2cce534e3dd036215a603b54bcdac35100eaafffb",
+    "coal_priors.csv": "ed9886b99bca684cbb341e82e81c3a98c7113db0550196883d17881a38c8c45a",
+    "headroom.csv": "32ffdf06664c0b1b4c33738791825c608793a1487d1eb816d62f1c505fbcbc1b",
+    "headroom_high_residual_demand.csv": "a52514e0dafda9e9a36648d2eabc1dd6eea8e12cc494ece4401f60d4887d7375",
+    "residuals.csv": "6ccb75a4666817aea4d51e96dd1987f7922317a8ec6984fe90bb8e2596d9c17f",
+    "signatures.csv": "9048ad51016734c80905ae860cc93cc0524721fbc6d9b36ce744337ad89bb2e5",
+    "stability.csv": "e1f047489137416d9d0c861acdbf3b8ab06e45d181377b1dfc72697e2783466d",
+    "station_signatures.csv": "3f3e7f58bc689a328d268522f4646be70c2fdaec93bfe054e9d34155019a3a0b"
+  },
+  "flagship_stations": 52,
+  "months": [
+    "2024_08",
+    "2024_09",
+    "2024_10",
+    "2024_11",
+    "2024_12",
+    "2025_01",
+    "2025_02",
+    "2025_03",
+    "2025_04",
+    "2025_05",
+    "2025_06",
+    "2025_07",
+    "2025_08",
+    "2025_09",
+    "2025_10",
+    "2025_11",
+    "2025_12",
+    "2026_01",
+    "2026_02",
+    "2026_03",
+    "2026_04",
+    "2026_05",
+    "2026_06"
+  ],
+  "profile_mae_share": {
+    "battery": 0.1286554510933505,
+    "black_coal": 0.03749900667461934,
+    "brown_coal": 0.011544441967380359,
+    "gas": 0.027693564478435073,
+    "hydro": 0.029549270666924414,
+    "liquid": 0.006212772416156327,
+    "solar": 0.003106382617341909,
+    "wind": 0.000832613153569875
+  },
+  "residuals": {
+    "correlation": {
+      "1": 0.3153177502056638,
+      "90": -0.07919431533491127
+    },
+    "slope": {
+      "1": 0.5278594797836131,
+      "90": -0.1766769891459945
+    }
+  },
+  "scope": "FY25 starts August. Case E historical interpolation only, no within-band sigma in compact data. QLD mixed-controller pool excluded from controller contrasts. FCAS maximum concurrent raise per unit, pooled batteries, matched peak hours only.",
+  "sha256": {
+    "data\\bidstack_v1\\blocks.parquet": "30370db982b032ffa988b9aee93062994d12624b561f180c4f813593f14a4ef5",
+    "data\\bidstack_v1\\diurnal_library.parquet": "d579b0b9396a43cfb6203bdcb158ef4b8cdd92ebc9e0aab97c17ed01a36437bd",
+    "data\\bidstack_v1\\raise\\2024_08.parquet": "68474fd5b275b29dbbae5e99a0c9a6c0a0768dd80130286b98876c3fb4e12f6b",
+    "data\\bidstack_v1\\raise\\2024_09.parquet": "71f0843d36c393c30c4097c5bfcafac668f5944128faef367bbf693d0269044b",
+    "data\\bidstack_v1\\raise\\2024_10.parquet": "a9ad5c7e6f2c49f6098a689ec86cf9a9ed2d8c37c87ab96935784a08f8df4eb6",
+    "data\\bidstack_v1\\raise\\2024_11.parquet": "3d5114341a941f56d639093a4280a436de830dca9796ad066977f6a4402e7a95",
+    "data\\bidstack_v1\\raise\\2024_12.parquet": "314bee38dd986ab0caef9c8628717cafc780669c78ffe856f4e5df4a45d6e614",
+    "data\\bidstack_v1\\raise\\2025_01.parquet": "7b14c536551688fb4312a8224aab06ac2548691a883ff837a5ca93920545fb34",
+    "data\\bidstack_v1\\raise\\2025_02.parquet": "d7f239b4567e99fd01150b6e61f4d26b032c5f16dc6d74db4cb4b00806fea003",
+    "data\\bidstack_v1\\raise\\2025_03.parquet": "e99083c3446f48639637bdc4cf8728b92ce2581ed1bf41dcb150dc2021c57d51",
+    "data\\bidstack_v1\\raise\\2025_04.parquet": "9d0974d14ade2e5719e8fed84924b66ad335fb46eb2bca14136653847e54a2e0",
+    "data\\bidstack_v1\\raise\\2025_05.parquet": "389125f64bc54bb62382611b2c59fadbe611f35eb0abb5f98ea87130c9339575",
+    "data\\bidstack_v1\\raise\\2025_06.parquet": "0eef586784578dbb0e8d2b1ef07d9df0cd987ca28c7e404f520b3d5dfde4d326",
+    "data\\bidstack_v1\\raise\\2025_07.parquet": "b333f4945c05ea79c095514562d73274e80430153bd16cab479df73855d0fe46",
+    "data\\bidstack_v1\\raise\\2025_08.parquet": "da540c94a5c9ae0b500f5ff87968d1b08cb595a51fa8e1d6110bc91f3458a826",
+    "data\\bidstack_v1\\raise\\2025_09.parquet": "b100d5e95f54c5998c707476f5d533e0bb80a87414eb3f8c8588ccaa30b3619f",
+    "data\\bidstack_v1\\raise\\2025_10.parquet": "891bd7148afa9e93790d848bb0f673b4197cf38a8de2b149a059d2e6f28b3825",
+    "data\\bidstack_v1\\raise\\2025_11.parquet": "0de99dad71d75874bd19859f46f679988452b8743c7fae3839d0b34c17c0a329",
+    "data\\bidstack_v1\\raise\\2025_12.parquet": "fcab263efad78f63ae622753e9a96481b7f3724cc0f5ac033e5255743dac75e0",
+    "data\\bidstack_v1\\raise\\2026_01.parquet": "6683782a2ae598b0be2a3ba31b8c51136bb247e1fb89fc8a1f78d65e769297e1",
+    "data\\bidstack_v1\\raise\\2026_02.parquet": "9cd366081a668f3d7c92adc128d4a12f02a059f07efff4fee21f6d8c55a5deb7",
+    "data\\bidstack_v1\\raise\\2026_03.parquet": "42279255ec67a73f4e32dc5dc60d8eeec6708bcf3c0534d033a513ba95eb0124",
+    "data\\bidstack_v1\\raise\\2026_04.parquet": "5cc94145c95e25c99f79bd6fdc0c1495d1f7e1f1d3b89c92c0198e50538899f4",
+    "data\\bidstack_v1\\raise\\2026_05.parquet": "4c1bc952f1ee80cffbea0b7f558ec3ee061dbb6ab462ae08e79552571591d954",
+    "data\\bidstack_v1\\raise\\2026_06.parquet": "97d96f65718888ccf1bff1ff6f113087c9d68f356dd2096f37b43bfe5e7ecb42",
+    "data\\congestion_attribution_v1\\corridors\\supplements\\EnergyInStorage-HistoricalData.xls": "1b72823db9395f3a0494ca1c1498fe08fa1fd244604dd0d4a8f08a3228c704cc",
+    "data\\processed\\regional_30min.parquet": "0ec0dc89330bbc2812b2da13c8efaf5823bf087c08818febc4a6472be86d9610",
+    "execution\\bidstack_v1\\stage_a_ingest_summary.json": "379a243a8092dab9cf9c38cd742e579ecbaf15d4ae65edfa04ee05196a714178",
+    "reports\\congestion_attribution_v1\\evidence\\context\\coal_newc_monthly.csv": "c5888588850da09a29e5f05ed5516d518d0ee7a3f24305c36769f3086879380b",
+    "reports\\congestion_attribution_v1\\evidence\\context\\gas_daily.csv": "2a98f2677961ff49d1502bbc7d88b5e9a34799efd2e2750eb10640805ba8fdd7",
+    "reports\\congestion_attribution_v1\\evidence\\context\\lgc_quarterly.csv": "8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b"
+  },
+  "shape_rows": 76563,
+  "signature_rows": 610,
+  "storage_q300_corr": 0.022547650910942577,
+  "thresholds": {
+    "('evening_hh_start', 'NSW1')": [
+      6614.887858333333,
+      8088.178338333333
+    ],
+    "('evening_hh_start', 'QLD1')": [
+      6147.681,
+      7043.426746666667
+    ],
+    "('evening_hh_start', 'SA1')": [
+      189.19934499999889,
+      861.7192422222099
+    ],
+    "('evening_hh_start', 'TAS1')": [
+      878.6716483333331,
+      1046.3415466666665
+    ],
+    "('evening_hh_start', 'VIC1')": [
+      3165.3104249999988,
+      4657.257159444425
+    ],
+    "('hour_start', 'NSW1')": [
+      4967.7429375,
+      6622.4194825
+    ],
+    "('hour_start', 'QLD1')": [
+      4356.883105000001,
+      5637.569114166667
+    ],
+    "('hour_start', 'SA1')": [
+      74.95245750000015,
+      625.0118491666665
+    ],
+    "('hour_start', 'TAS1')": [
+      795.7854041666667,
+      964.8116233333334
+    ],
+    "('hour_start', 'VIC1')": [
+      2414.1888133333337,
+      3811.8173800000004
+    ]
+  },
+  "vre_pools": 9
+}

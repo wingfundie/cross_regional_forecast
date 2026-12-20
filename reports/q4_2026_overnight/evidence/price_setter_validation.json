@@ -1,0 +1,59 @@
+{
+  "matched_intervals": 29154,
+  "nights": 61,
+  "identified_fuel_pairs": 25269,
+  "fuel_match_rate": 0.5279591594443784,
+  "band_pairs": 29154,
+  "band_price_mae": 30.095813792852613,
+  "band_price_correlation": 0.4924712984223987,
+  "official_overnight_intervals": 29154,
+  "expected_xml_nights": 61,
+  "by_region": {
+    "NSW1": {
+      "matched_intervals": 5832,
+      "nights": 61,
+      "identified_fuel_pairs": 5047,
+      "fuel_match_rate": 0.5894590846047156,
+      "band_pairs": 5832,
+      "band_price_mae": 24.511290758705215,
+      "band_price_correlation": 0.6804256024810268
+    },
+    "QLD1": {
+      "matched_intervals": 5832,
+      "nights": 61,
+      "identified_fuel_pairs": 4918,
+      "fuel_match_rate": 0.4804798698657991,
+      "band_pairs": 5832,
+      "band_price_mae": 34.17864496078657,
+      "band_price_correlation": 0.4881311150482573
+    },
+    "SA1": {
+      "matched_intervals": 5830,
+      "nights": 61,
+      "identified_fuel_pairs": 5130,
+      "fuel_match_rate": 0.5153996101364522,
+      "band_pairs": 5830,
+      "band_price_mae": 27.644035736829835,
+      "band_price_correlation": 0.7514434174391506
+    },
+    "TAS1": {
+      "matched_intervals": 5830,
+      "nights": 61,
+      "identified_fuel_pairs": 5035,
+      "fuel_match_rate": 0.4840119165839126,
+      "band_pairs": 5830,
+      "band_price_mae": 37.533788758749495,
+      "band_price_correlation": 0.30301378382237865
+    },
+    "VIC1": {
+      "matched_intervals": 5830,
+      "nights": 61,
+      "identified_fuel_pairs": 5139,
+      "fuel_match_rate": 0.5685931115002919,
+      "band_pairs": 5830,
+      "band_price_mae": 26.61182390935188,
+      "band_price_correlation": 0.5318502935643594
+    }
+  },
+  "method": "Matched overnight intervals only. Dominant absolute Increase fuel vs partial-dispatch proxy. Unidentified fuels excluded. RRN price compared with weighted XML mean."
+}
