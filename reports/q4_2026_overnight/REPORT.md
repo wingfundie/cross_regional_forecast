@@ -4,25 +4,27 @@
 
 ## Opening takeaways
 
-- Of 240 complete regional price nights, 36 averaged below $80/MWh. Another 115 met the sustained High threshold. [1]
-- On 0 of 240 regional nights, the mean reached $80/MWh while the median remained below it. [1]
-- All three regions shared a regime on 32 of 80 comparable dates. At least one region differed on 48. [1]
-- The absolute stack contribution exceeded the quantity contribution in 27 of 151 Low or High regional nights with both estimates. [2]
-- Forced inflow occurred in at least one interval on 75 of 151 Low or High regional nights with flow observations. [1]
+- Victoria accounted for 28 of the 36 Low nights below $80/MWh. Across 240 complete region-nights, a further 17 fell in the $80–$85/MWh Near-low band and 115 met the sustained High threshold above $100/MWh. No night met the spike-masked test. [1]
+- Raising the cutoff to $85/MWh takes New South Wales from 1 to 5 qualifying nights. Three-region coincidence rises from 1 date to 5 dates (16 October, 8 November, 1 December, 8 December, 19 December). [1]
+- Low nights paired a median wind surplus of 690 MW with demand -184 MW from local norms. On High nights the corresponding departures were -334 MW and +77 MW, increasing the call on thermal units and imports. [1, 2]
+- Changes in available capacity and offers together outweighed the change in required generation on 27 of 151 modelled Low and High nights. Median coal availability differed from local norms by -43 MW and +10 MW respectively. [2]
+- Export constraints trapped surplus in 63.2% of Victoria’s Low intervals, while 49.9% met the forced inflow test. Queensland and New South Wales faced opposite sides of the same trade, with average net imports across the study of -594 and +1,072 MW respectively. [1]
 
 ## Physical and market architecture
 
-Each night takes its evening date in fixed National Electricity Market time (UTC+10). The 96 five-minute intervals end from 22:05 to 06:00. The preceding hour, 21:05 to 22:00, provides context only. Prices are in Australian dollars per megawatt-hour. [1]
+After sunset, a coal unit that stays online needs a buyer for its minimum stable output. Local demand can absorb those megawatts, a battery can charge or a neighbouring region can take the power. As wind rises, generators compete for the remaining load, and the price of the last megawatt depends in part on whether the next interconnector can carry it out. [1, 2]
 
-The late evening runs from 22:05 to 23:30, the deep trough from 23:35 to 04:30 and the morning ramp from 04:35 to 06:00. Their 18, 60 and 18 observations give the middle block most of the weight in the overnight mean. A short price excursion can therefore lift the mean even when most intervals clear cheaply.
+The study follows that balance through 96 five-minute intervals ending from 22:05 to 06:00 in fixed National Electricity Market time (UTC+10). The evening date identifies the night, and the preceding hour from 21:05 to 22:00 captures the starting conditions outside the average. All prices are in Australian dollars per megawatt-hour. [1]
 
-A Low night averages below $80/MWh. A High night averages above $100/MWh and clears above $100/MWh in at least 72 intervals. Remaining complete nights are Neutral. The Spike-masked diagnostic identifies nights with a mean at or above $80/MWh and a median below $80/MWh. These nights remain in the Neutral count.
+In the late evening from 22:05 to 23:30, cooling load can ease while batteries wind back their evening discharge, removing supply just as demand falls. The 23:35 to 04:30 trough leaves thermal units closest to their minimum operating levels when wind is plentiful. The 04:35 to 06:00 ramp overlaps sunrise in Queensland, where rising solar output can reduce the call on coal even as households start drawing more power. With 60 observations against 18 on either side, the trough carries five eighths of the overnight mean. [1, 2]
 
-A generator can move the marginal offer by changing its prices or the megawatts in each band. The study divides each band price by the applicable transmission and distribution loss factors to put offers on the regional reference node basis. Available capacity caps the volume. Wind, solar output and imports can change how far dispatch moves along the remaining stack. [2]
+An offer at a station gate and a spot price at the regional reference node value power at different locations. Dividing each band price by the product of the applicable transmission and distribution loss factors puts the two on the same delivered basis. Dispatch can accept only the available volume, subject to unit and network constraints. The limits that the Australian Energy Market Operator (AEMO) reports come from that dispatch solution and cannot be read as maximum secure physical transfer ratings. [1, 2]
 
-A negative export limit requires inflow. Conversely, when a cheaper region has little export headroom, local surplus can remain trapped. AEMO reports limits from its dispatch solution. They do not measure maximum secure physical transfer capability. [1]
+The Low threshold applies to the eight-hour mean, which must fall below $80/MWh. High requires both a mean above $100/MWh and at least 72 intervals above that level, so a short run of expensive dispatch cannot qualify on its own. All other complete nights remain Neutral, including those flagged as Spike-masked because the mean reaches $80/MWh while the median falls short. [1]
 
 ## The overnight regime landscape
+
+Victoria can export low-cost brown coal generation alongside wind, but the market for the next megawatt narrows when the lines out fill. Queensland’s black coal fleet also serves interstate load, with net exports on 80 of 80 nights. Wind supplied an average 1,472 MW on Queensland Low nights against 839 MW on High nights. New South Wales imported on 80 of 80 nights and still had to reach higher-priced black coal and battery offers when local wind fell short. [1–3]
 
 | Region | Complete | Low | Neutral | High | Spike-masked | Median of means $/MWh |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,9 +32,9 @@ A negative export limit requires inflow. Conversely, when a cheaper region has l
 | New South Wales | 80 | 1 | 30 | 49 | 0 | 112.1 |
 | Victoria | 80 | 28 | 22 | 30 | 0 | 96.8 |
 
-On 1 date all three regions cleared Low. They cleared High together on 19 dates. Coincidence measures agreement on a regime across dates with three complete price records. Prices can still diverge within the same regime. [1]
+Trade linked the three markets closely enough for all three to share a regime on 32 of 80 comparable dates. On 1 date all three regions cleared Low, against 19 dates when all three cleared High. On the other 48 dates at least one region diverged, even though the same interstate transfer entered one balance as supply and the other as load. [1]
 
-The largest absolute difference between the trough and morning ramp occurred in the NSW Low group. Its mean price moved from 82.33 to 55.97 $/MWh. The overnight classification weights both periods by their duration. [1]
+The morning ramp describes a time of day, so its price can fall. On Low nights Queensland moved from $84.17/MWh in the evening through $75.41 in the trough to $63.67 on the ramp. Victoria averaged $18.41/MWh on the same morning block in its Low group, whereas its High group averaged $151.84 even in the trough. The New South Wales Low sample averaged $82.33/MWh in the trough and $55.97 on the ramp. [1]
 
 | Region and regime | Late $/MWh | Trough $/MWh | Ramp $/MWh |
 | --- | --- | --- | --- |
@@ -48,13 +50,16 @@ The largest absolute difference between the trough and morning ramp occurred in 
 
 ## Separating offer changes from quantity changes
 
-The comparison holds the offer stack fixed while changing the average cleared generation requirement, then holds that requirement fixed while changing offers. The Shapley calculation averages both orders. Quantity measures matched generation excluding wind and utility solar. It captures more than changes in consumer demand. [2]
+A higher price can arise with every offer unchanged. If wind drops or an import falls away, dispatch must buy further up the local supply curve, sometimes crossing a large price step for very few additional megawatts. Conversely, a coal unit returning to service can put cheaper bands within reach at the same load. The quantity in this comparison is average positive cleared generation from matched units other than wind and utility solar, so it also reflects exports and storage dispatch. [2]
 
-For each unit and interval, the model limits total offers priced more than $1/MWh below spot to the unit’s cleared generation. It retains the available bands at higher prices. The removed volume estimates constrained-off supply. Other dispatch factors can also explain the gap. The cheap-offer totals and price-setter estimates use the original available volumes. [2]
+For each region the reference quantity is the median across complete Neutral nights and the reference curve takes the median offer price at each quantity. Where Neutral observations are unavailable, all eligible nights supply the reference. Pricing both the reference and observed quantities on both curves gives four clearing prices. The Shapley calculation averages the cost of moving between quantities on each curve and, separately, the cost of switching curves at each quantity. Together these explain the modelled change, leaving a gap to actual spot that includes the effects of five-minute timing, network losses and system services. [1, 2]
 
-The reference uses median quantities and the median price at each quantity across complete Neutral nights in each region. Where none qualify, it uses all complete nights with a stack. The calculation bounds model prices between −$100/MWh and $500/MWh to limit the influence of extreme offer steps. The case study curves retain the original prices. The two components sum to a modelled price change. Actual spot prices also reflect constraints, losses and system services outside this regional calculation.
+> [!MECHANISM]
+> A unit may offer cheap energy it cannot deliver because of network, ramp or frequency control ancillary service requirements. In each interval the model caps bands more than $1/MWh below spot at that unit’s cleared output in aggregate, leaving higher bands intact. The excess is a proxy for constrained-off supply. Only the evaluated prices are bounded between −$100 and $500/MWh to limit the influence of extreme steps. The curves retain original prices, and offer totals and setter estimates retain the available volumes. [2]
 
-Across the 151 regional nights with both estimates, the average stack contribution on High nights differed from Low nights by -48.16 $/MWh. The corresponding quantity difference was +147.09 $/MWh. The gap between observed and modelled prices also changed by -1.60 $/MWh. The regional mix can differ between groups. [2]
+Victoria illustrates how a change in the call on generation can outweigh a shift in offers. On Low nights the quantity contribution averaged -108.65 $/MWh alongside a stack contribution of +50.38 $/MWh. On High nights those contributions were +86.56 and -34.97 $/MWh respectively. In Queensland and New South Wales the High quantity effects were +48.76 and +46.98 $/MWh, while the respective stacks contributed +9.07 and -1.35 $/MWh. [2]
+
+Availability and pure offer divide the stack column between them. The first calculation changes each unit’s capacity while retaining its reference band prices and shares, assigning returning units their own offers. The remainder includes repricing, redistribution of volume across bands and changes in the estimated constrained-off volume. A positive pure offer effect can therefore coexist with more megawatts offered below $80/MWh elsewhere on the curve. [2]
 
 | Region | Regime | Nights | Quantity | Stack | Availability | Pure offer | Spot less model ($/MWh) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -65,9 +70,9 @@ Across the 151 regional nights with both estimates, the average stack contributi
 | Victoria | High | 30 | 86.6 | -35.0 | 15.8 | -50.8 | 6.0 |
 | Victoria | Low | 28 | -108.7 | 50.4 | 6.5 | 43.9 | 1.5 |
 
-All price contributions are in $/MWh. To isolate availability, the calculation changes unit capacity first while retaining reference band shares. Returning units use their own offers. The remaining stack shift includes repricing, volume redistribution and changes in the estimated constrained-off volume. Availability covers the entire modelled fleet, so the coal comparison below measures a separate physical change. [2]
+Coal availability measures megawatts relative to each region’s complete-night median, whereas the availability price effect covers the whole modelled fleet. The cheap volume comparison includes all fuels and uses the middle reference night or pair ranked by volume below $80/MWh. Daily and rebid entries identify the offers in force at dispatch, so their differences reconcile to a change in volume with the unclassified balance. They cannot establish the sequence of revisions to any initial bid. [2]
 
-Coal availability is relative to the regional median across complete nights. The remaining columns measure changes in MW offered below $80/MWh across all fuels against the middle reference night or pair ranked by cheap volume. Daily entries and rebids identify effective offers. They cannot recover the sequence of changes from the initial submission.
+In New South Wales, effective rebids partly filled a gap in cheap daily volumes on High nights. Daily entries averaged 479 MW below reference and rebids supplied 312 MW more, leaving a net change of -167 MW. Queensland recorded -303 MW from daily entries and -60 MW from rebids, even with coal availability +37 MW from its median. Available plant and capacity offered cheaply are distinct measures. [2]
 
 | Regional means (MW) | Coal available | Daily | Rebid | Other | Total offer change |
 | --- | --- | --- | --- | --- | --- |
@@ -80,9 +85,9 @@ Coal availability is relative to the regional median across complete nights. The
 
 ### Marginal price setters
 
-Official October and November energy records receive weights proportional to the absolute dispatch response. The reconstruction favours the band containing a partially dispatched unit’s output, then proximity to the spot price. December uses reconstructed estimates after the official cutoff at 04:00 on 1 December. Earlier gaps also use estimates where possible. [3]
+The station supplying the most energy need not set the cost of one additional megawatt. October and November official energy records allocate weight by the absolute size of each dispatch response. To fill gaps and extend coverage beyond 04:00 on 1 December, the reconstruction looks first for a partially dispatched unit whose output falls in an offer band, then favours proximity to spot. It cannot reproduce every response across a constrained network. [3]
 
-Across all available regions, 29,154 interval pairs covered 61 of 61 possible evenings. Dominant fuel agreement was 52.8% across 25,269 identified pairs. The mean absolute band price difference was 30.1 $/MWh across 29,154 pairs. Agreement on the fuel alone cannot establish which unit set the price.
+Across all available regions, 29,154 matched observations span 61 of 61 possible evenings. The dominant fuels agree in 52.8% of 25,269 identified pairs, with a mean absolute band price error of $30.1/MWh across 29,154 pairs. That leaves substantial uncertainty even at fuel level. December station names identify candidates only, and several units in one fuel can collectively outweigh the leading individual station. [3]
 
 | Validation | Matched | Fuel pairs | Agreement | Band error $/MWh | Correlation |
 | --- | --- | --- | --- | --- | --- |
@@ -92,13 +97,16 @@ Across all available regions, 29,154 interval pairs covered 61 of 61 possible ev
 
 ## Congestion, forced inflow and trapped surplus
 
-Directional headroom equals the signed dispatch limit less scheduled flow in that direction. Both forced inflow tests require imports above 1 MW. A negative outward limit qualifies when the local price is below $80/MWh or at most $5/MWh above the neighbouring price. The ledger also tracks all intervals with a negative outward limit. The second test requires a local discount greater than $5/MWh and either a binding equation restricting exports or a nonzero link marginal value. [1]
+An export ceiling matters most when a neighbouring market will pay more for power than local buyers. If the line cannot carry the next megawatt, cheap wind and brown coal compete for a smaller pool of Victorian load. The study counts trapped surplus when the local discount exceeds $5/MWh, outward headroom is at most 5 MW and either an export-restricting equation binds or the link has a nonzero marginal value. Headroom subtracts scheduled outward flow from the signed outward limit, and matching respects the effective equation version, inequality and coefficient sign. [1]
 
-Trapped surplus requires the same discount and at most 5 MW of export headroom, with either a matching binding equation or a nonzero link marginal value. Equation matching uses the effective version, inequality direction and signed coefficient. A price difference alone establishes neither condition. Each share counts intervals with any qualifying link, so the shares can overlap.
+> [!MECHANISM]
+> A negative outward limit requires imports, yet they may already be in merit when local power is expensive. Both forced inflow tests require more than 1 MW coming in. Under a negative limit, local spot must be below $80/MWh or at most $5/MWh above the neighbour. The alternative test requires a local discount above $5/MWh backed by a binding export restriction or nonzero link marginal value. Either identifies potential downward pressure without measuring its price effect. [1]
+
+The distinction matters on Victoria’s High nights. At least one outward limit was negative in 88.9% of intervals on average, while 25.9% met the economic screen for forced inflow. On Low nights the forced share was 49.9% and the trapped share 63.2%. A region can receive power on one link while exporting at the limit on another, so the two shares can overlap. [1]
 
 ### South Australia and Tasmania
 
-Heywood and Murraylink carry the combined South Australian flow into Victoria. Basslink connects Tasmania to Victoria and EnergyConnect links South Australia with New South Wales. Positive values point towards the stated destination. Each comparison uses the destination’s own regime, so the dates can differ across borders. [1]
+Flows on parallel routes can offset one another. On Victorian Low nights Heywood and Murraylink contributed +76 and -79 MW towards Victoria, leaving -4 MW in aggregate as South Australia averaged $65.2/MWh. Basslink’s signed contribution moved from -206 MW on Victorian Low nights to +273 MW on High nights, alongside Tasmanian prices of $46.4 and $140.1/MWh respectively. EnergyConnect gives South Australian supply a separate route into New South Wales, so that comparison follows New South Wales dates. Positive flows point to the destination named in each row. [1]
 
 | Link | Positive towards | Low MW | High MW |
 | --- | --- | --- | --- |
@@ -121,7 +129,10 @@ Heywood and Murraylink carry the combined South Australian flow into Victoria. B
 
 ## What distinguished Low and High nights across the quarter
 
-Cliff’s delta compares a draw from a Low or High night with a draw from a Neutral night. It subtracts the probability of a smaller value from the probability of a larger one. Positive values indicate higher readings in the selected regime. Pooling gives each eligible region-night equal weight. Before pooling, the study subtracts each region’s complete-night median from demand, wind, available coal capacity, net imports and temperature. The stack and pure offer effects already use regional references. [4]
+The same wind farm output can leave very different amounts of demand for thermal plant to cover. The comparison therefore subtracts each region’s complete-night median from demand, wind, available coal, net imports and temperature. Stack and pure offer contributions already use regional references. Each eligible region-night then carries equal weight. [4]
+
+> [!CONTEXT]
+> A common threshold in megawatts can turn a difference in fleet size into an apparent price signal. Victoria’s smaller load can look unusually low against New South Wales even on a busy Victorian night. Each region supplies its own wind and demand quartiles and coal median before counts are pooled. Centring removes level differences but leaves differences in variability. [4]
 
 | Measure | Regime | Nights | Neutral nights | Median | Cliff’s delta |
 | --- | --- | --- | --- | --- | --- |
@@ -140,11 +151,11 @@ Cliff’s delta compares a draw from a Low or High night with a draw from a Neut
 | Pure offer ($/MWh) | Low | 36 | 89 | 3.6 | 0.12 |
 | Pure offer ($/MWh) | High | 115 | 89 | 0.5 | -0.03 |
 
-Among these measures, Wind vs regional median (MW) had the largest absolute rank difference between Low and Neutral nights. Cliff’s delta was +0.67 across 36 Low and 89 Neutral observations. [4]
+Cliff’s delta measures how often a regime observation exceeds a Neutral one, less how often it falls below. Wind has the largest absolute separation among these measures on both sides of Neutral. Its delta changes from +0.67 for Low nights to -0.59 for High nights. At the weak end of the wind distribution, 52 of 60 bottom-quartile observations cleared High. Strong demand could put similar pressure on the next offer band, with 49 High observations among 60 in the top demand quartile. [4]
 
-Among these measures, Wind vs regional median (MW) had the largest absolute rank difference between High and Neutral nights. Cliff’s delta was -0.59 across 115 High and 89 Neutral observations. [4]
+Warm nights concentrate the risk of persistent cooling load in a small sample. Of 19 observations averaging above 22°C, 17 cleared High, accounting for 14.8% of High nights with temperature data. At the other end, trapped surplus affected at least a tenth of intervals on 22 of 36 Low nights. Since the network screen incorporates the price spread, part of that association follows directly from its definition. [1, 4]
 
-A condition can be common on Low nights even if most nights meeting it clear Neutral. Necessity measures the share of regime nights with the condition. Sufficiency reverses the denominator. Lift divides sufficiency by the regime frequency among nights with that measure available. Each region supplies its own wind and demand quartiles and median coal availability before the study combines the counts. Small counts can produce large ratios. These frequencies cannot establish causality. [4]
+The denominator changes the inference one can draw from a windy night. Top-quartile wind accompanied 72.2% of Low nights (necessity), yet only 43.3% of top-quartile wind nights cleared Low (sufficiency). Dividing the latter by the Low frequency among nights with wind observations gives a lift of 2.89. Small groups can produce large ratios without identifying a cause. [4]
 
 | Condition | Regime | Both | Condition nights | Regime nights | Base | Necessity | Sufficiency | Lift |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -173,7 +184,7 @@ A condition can be common on Low nights even if most nights meeting it clear Neu
 
 ### Descriptive classification
 
-Separate logistic regressions compare each regime with all other outcomes. The area under the receiver operating characteristic curve measures ranking across stratified validation folds. The pooled regressions use the seven measures above and keep each evening together in one fold. Realised dispatch and reference curves from the same quarter enter the analysis. These scores describe within-quarter separation only and provide no evidence of forecasting performance. [4]
+The practical question for classification is whether the observed balance ranks a Low or High night above one outside that regime. Separate logistic regressions use stratified folds, keeping all regions on the same evening together in the pooled exercise. The pooled areas under the receiver operating characteristic curve are 0.924 for Low and 0.918 for High. A regional sample with a single positive observation cannot support this split. The regressions use realised dispatch and same-quarter references, which limits the interpretation to within-quarter ranking and rules out a claim of forecast skill. [4]
 
 | Scope | Regime | Nights | Positive | Folds | Area under curve |
 | --- | --- | --- | --- | --- | --- |
@@ -188,65 +199,62 @@ Separate logistic regressions compare each regime with all other outcomes. The a
 
 ## Five-minute case studies
 
-Selection favours complete records, distinct leading mechanisms and more extreme prices. The dispatch paths include the prior hour. The offer curves average capped megawatts at each price over the overnight block. Dotted lines mark actual and reference quantities. Each case pairs observed prices with a regional approximation to dispatch. [1–3]
+The six selections pair a Low and a High outcome in each market where coverage permits, favouring distinct mechanisms and more extreme prices. The preceding hour establishes the starting balance, while the offer curves average available, adjusted megawatts at each price over the eight hours that follow. Dotted lines mark actual and reference quantities. A five-minute change can expose a pressure that the average curve smooths away, so the comparison keeps the two time scales separate. [1–3]
 
 ### Queensland · Low · 8 November 2026
 
-The spot price opened at 71.98 and closed at 37.92 $/MWh. It first reached its minimum of 37.92 at 06:00 and its maximum of 79.46 at 01:10. The largest five-minute move was -16.99 $/MWh at 05:55. Demand then stood at 5,576.1 MW and net imports at -899.2 MW. The leading marginal fuel in that interval was battery. Late evening, trough and ramp prices averaged 69.78, 71.14 and 61.80 $/MWh. The full block averaged 69.14 $/MWh.
+With 514 MW more coal capacity available than usual, Queensland could meet a sizeable export commitment even as local demand ran 318 MW below its median. Despite net exports of 1,062 MW, generation outside wind and solar exceeded the reference by only 38 MW. From an opening $71.98/MWh, spot averaged $69.78 in the late evening and $71.14 through the trough. The morning ramp averaged $61.80 and ended at $37.92, taking the overnight mean to $69.14/MWh. [1, 2]
 
-Relative to 37 Neutral reference nights, the quantity moved from 5,595.9 to 5,633.4 MW. Its contribution was +5.32 $/MWh. The stack contribution was -18.74 $/MWh, including -1.65 $/MWh from offer changes. Unit and bid observations covered 96 intervals. 
+Utility solar rose from 464 to 555 MW as demand changed by -35 MW and net imports by +59 MW. The largest five-minute move was -16.99 $/MWh at 05:55, taking spot from 55.71 to 38.72 $/MWh. The official record puts battery at the margin, with WILLBESS carrying the largest individual weight. The region registered neither forced inflow nor trapped surplus during the night. [1–3]
 
-Forced inflow covered 0.0% of observed intervals and trapped surplus covered 0.0%. Neither flow flag carried a matched binding equation identifier. The leading marginal fuel was unknown. The station with the largest weight was STANWELL. Official records accounted for 100.0% of setter weight.
+At the observed 5,633 MW, the reference offers would have cleared at $93.26/MWh. The night’s offers supplied the same quantity at $71.82. Of the $18.74/MWh saving averaged over both quantities, $17.09 came from fleet availability, with coal capacity +514 MW from its median. The extra generation requirement added back $5.32/MWh. Although STANWELL led the station ranking, the largest share of marginal weight (40.5%) had no identified fuel. [2, 3]
 
 ### New South Wales · Low · 16 October 2026
 
-The spot price opened at 91.26 and closed at 42.45 $/MWh. It first reached its minimum of 42.45 at 04:15 and its maximum of 96.90 at 02:45. The largest five-minute move was +34.70 $/MWh at 05:15. Demand then stood at 6,518.7 MW and net imports at 1,301.2 MW. The leading marginal fuel in that interval was hydro. Late evening, trough and ramp prices averaged 89.44, 82.33 and 55.97 $/MWh. The full block averaged 78.72 $/MWh.
+Local wind and imported power met a larger part of a smaller load. Wind ran 894 MW above its median and demand 151 MW below, leaving less work for local thermal plant alongside net imports of 1,115 MW. Neither the evening nor the trough would have qualified separately as Low. From $91.26/MWh at the open, prices averaged $89.44 and $82.33 in those two blocks. The ramp average of $55.97, including a $42.45 close, brought the mean down to $78.72/MWh. [1, 2]
 
-Relative to 30 Neutral reference nights, the quantity moved from 4,597.3 to 3,911.1 MW. Its contribution was -24.04 $/MWh. The stack contribution was +4.98 $/MWh, including +0.87 $/MWh from offer changes. Unit and bid observations covered 96 intervals. 
+A brief reversal on the ramp coincided with 431 MW disappearing from the bands below $80/MWh. Imports increased by 291 MW as batteries and pumped storage cut net output by 323 MW. The largest five-minute move was +34.70 $/MWh at 05:15, taking spot from 45.44 to 80.14 $/MWh. The official record puts hydro at the margin, with SNOWY2 carrying the largest individual weight. The region registered neither forced inflow nor trapped surplus during the night. [1–3]
 
-Forced inflow covered 0.0% of observed intervals and trapped surplus covered 0.0%. Neither flow flag carried a matched binding equation identifier. The leading marginal fuel was battery. The station with the largest weight was BAYSW. Official records accounted for 100.0% of setter weight.
+The smaller local requirement explains how the night qualified as Low despite a dearer stack. Moving from 4,597 to 3,911 MW on the reference curve alone takes the price from $99.20 to $77.49/MWh. Averaging both orders gives a $24.04/MWh quantity saving against a $4.98 stack increase, of which $4.12 came from availability. Across the night, battery accounted for 42.1% of official marginal weight and BAYSW led the individual stations. [2, 3]
 
 ### Victoria · Low · 18 October 2026
 
-The spot price opened at 0.01 and closed at -4.91 $/MWh. It first reached its minimum of -20.00 at 03:40 and its maximum of 0.01 at 22:05. The largest five-minute move was -8.04 $/MWh at 01:15. Demand then stood at 4,285.0 MW and net imports at -631.9 MW. The leading marginal fuel in that interval was wind. Late evening, trough and ramp prices averaged 0.01, -11.77 and -11.50 $/MWh. The full block averaged -9.51 $/MWh.
+Victoria ran out of room to export the next megawatt on at least one link throughout the night. Wind exceeded its median by 690 MW, and even net exports of 632 MW left low-priced generation competing for local demand. From 0.01 $/MWh at the open and 0.01 across the late evening, prices averaged -11.77 $/MWh in the trough and -11.50 during the ramp. Spot reached -20.00 $/MWh at 03:40 and closed at -4.91, leaving the eight-hour mean at -9.51 $/MWh. [1, 2]
 
-Relative to 22 Neutral reference nights, the quantity moved from 3,926.6 to 3,065.0 MW. Its contribution was -120.50 $/MWh. The stack contribution was +28.20 $/MWh, including +49.72 $/MWh from offer changes. Unit and bid observations covered 96 intervals. 
+At the sharpest price increase, demand was falling. The 2 MW reduction in net imports exceeded the 27 MW fall in load, and storage lifted net output by 87 MW. The largest five-minute move was -8.04 $/MWh at 01:15, taking spot from -1.01 to -9.05 $/MWh. The official record puts wind at the margin, with KIATAWF carrying the largest individual weight. Forced inflow affected 80.2% of intervals and trapped surplus 100.0%, with #R037296_002_RAMP_F, #R037296_002_RAMP_V, L_PEC_X_6C_6G_6H among the matched equations. [1–3]
 
-Forced inflow covered 80.2% of observed intervals and trapped surplus covered 100.0%. Matching binding equations included #R037296_002_RAMP_F, #R037296_002_RAMP_V, L_PEC_X_6C_6G_6H. The leading marginal fuel was wind. The station with the largest weight was GPWFWEST. Official records accounted for 100.0% of setter weight.
+At 3,065 MW the reference curve enters negative prices, giving a bounded estimate of -100.00 $/MWh. The night’s own curve values that same volume at -4.03 $/MWh. The distance between those steps helps explain the large -120.50 $/MWh quantity effect and the opposing +28.20 $/MWh stack effect. The latter includes +49.72 $/MWh from the remaining offer changes after allowing for capacity. Across the night, wind accounted for 81.6% of official marginal weight and GPWFWEST led the individual stations. [2, 3]
 
 ### Queensland · High · 8 October 2026
 
-The spot price opened at 151.67 and closed at 170.59 $/MWh. It first reached its minimum of 130.75 at 23:20 and its maximum of 860.05 at 05:10. The largest five-minute move was +559.58 $/MWh at 05:00. Demand then stood at 5,873.8 MW and net imports at -1,090.7 MW. The leading marginal fuel in that interval was battery. Late evening, trough and ramp prices averaged 188.62, 223.74 and 466.02 $/MWh. The full block averaged 262.58 $/MWh.
+Queensland had a second market for its generation even with local demand 203 MW below its median. With net exports of 909 MW, the call on generation outside wind and solar still exceeded the reference by 199 MW. Spot opened at $151.67/MWh and averaged $188.62 through the evening, $223.74 in the trough and $466.02 on the ramp. The price eased from its peak of $860.05 at 05:10 to $170.59 at the close, but 96 intervals exceeded $100/MWh, leaving a mean of $262.58/MWh. [1, 2]
 
-Relative to 37 Neutral reference nights, the quantity moved from 5,595.9 to 5,795.3 MW. Its contribution was +60.13 $/MWh. The stack contribution was +61.05 $/MWh, including +45.38 $/MWh from offer changes. Unit and bid observations covered 96 intervals. 
+The interstate call on Queensland increased by 352 MW in five minutes, alongside a +350 MW change in net storage output. The largest five-minute move was +559.58 $/MWh at 05:00, taking spot from 265.31 to 824.88 $/MWh. The official record puts battery at the margin, with WTAHBESS carrying the largest individual weight. The region registered neither forced inflow nor trapped surplus during the night. [1–3]
 
-Forced inflow covered 0.0% of observed intervals and trapped surplus covered 0.0%. Neither flow flag carried a matched binding equation identifier. The leading marginal fuel was battery. The station with the largest weight was WDBESS. Official records accounted for 100.0% of setter weight.
+The cost of meeting extra load depended on the offers in force. On the reference curve the move to 5,795 MW cost an extra $23.58/MWh, compared with $96.68 on the night’s curve. Averaging those increments gives $60.13/MWh from quantity, alongside $61.05 from the stack, including +45.38 $/MWh from offer changes after availability. Across the night, battery accounted for 67.4% of official marginal weight and WDBESS led the individual stations. [2, 3]
 
 ### New South Wales · High · 8 October 2026
 
-The spot price opened at 167.49 and closed at 200.75 $/MWh. It first reached its minimum of 146.11 at 23:20 and its maximum of 992.32 at 05:00. The largest five-minute move was +692.51 $/MWh at 05:00. Demand then stood at 7,007.8 MW and net imports at 1,693.0 MW. The leading marginal fuel in that interval was battery. Late evening, trough and ramp prices averaged 211.16, 263.09 and 560.02 $/MWh. The full block averaged 309.03 $/MWh.
+New South Wales had to replace missing wind with less coal capacity available. Wind fell 518 MW short of its median and available coal was down 944 MW, leaving the region reliant on net imports of 1,610 MW as well as local flexible generation. Spot opened at $167.49/MWh and averaged $211.16 through the evening, $263.09 in the trough and $560.02 on the ramp. The price eased from its peak of $992.32 at 05:00 to $200.75 at the close, but 96 intervals exceeded $100/MWh, leaving a mean of $309.03/MWh. [1, 2]
 
-Relative to 30 Neutral reference nights, the quantity moved from 4,597.3 to 5,108.2 MW. Its contribution was +92.74 $/MWh. The stack contribution was +102.43 $/MWh, including +26.60 $/MWh from offer changes. Unit and bid observations covered 96 intervals. 
+The sharpest increase came with demand only +4 MW away from its previous reading. Net storage output fell 437 MW and the extra 360 MW coming across the borders covered only part of that loss. The largest five-minute move was +692.51 $/MWh at 05:00, taking spot from 299.81 to 992.32 $/MWh. The official record puts battery at the margin, with WTAHBESS carrying the largest individual weight. The region registered neither forced inflow nor trapped surplus during the night. [1–3]
 
-Forced inflow covered 0.0% of observed intervals and trapped surplus covered 0.0%. Neither flow flag carried a matched binding equation identifier. The leading marginal fuel was battery. The station with the largest weight was WTAHBESS. Official records accounted for 100.0% of setter weight.
+At the reference quantity of 4,597 MW the night’s stack would have cleared at $129.69/MWh. Buying the full 5,108 MW on that curve took the model to $294.38/MWh. Across both orderings, quantity added $92.74/MWh and the stack another $102.43. Capacity accounted for $75.83 of the latter, consistent with a smaller thermal fleet available to cover the morning. Across the night, battery accounted for 68.4% of official marginal weight and WTAHBESS led the individual stations. [2, 3]
 
 ### Victoria · High · 12 December 2026
 
-The spot price opened at 173.26 and closed at 78.68 $/MWh. It first reached its minimum of 78.68 at 06:00 and its maximum of 295.20 at 23:30. The largest five-minute move was +97.96 $/MWh at 22:15. Demand then stood at 5,948.5 MW and net imports at 210.9 MW. The leading marginal fuel in that interval was battery. Late evening, trough and ramp prices averaged 269.36, 191.46 and 127.20 $/MWh. The full block averaged 194.02 $/MWh.
+Victoria faced the combined effect of higher load and a shortfall in wind. With demand 353 MW above its median and wind 1,226 MW below, the region recorded net imports of 195 MW. The pressure came early, with spot rising from $173.26 to a peak of $295.20/MWh at 23:30. The late average of $269.36 gave way to $191.46 in the trough and $127.20 on the ramp. Even a close of $78.68 left the mean at $194.02/MWh. [1, 2]
 
-Relative to 22 Neutral reference nights, the quantity moved from 3,926.6 to 4,833.8 MW. Its contribution was +177.70 $/MWh. The stack contribution was -104.11 $/MWh, including -129.90 $/MWh from offer changes. Unit and bid observations covered 96 intervals. 
+At the sharpest price increase, demand was falling. The 518 MW reduction in net imports exceeded the 145 MW fall in load, and storage lifted net output by 366 MW. The largest five-minute move was +97.96 $/MWh at 22:15, taking spot from 160.37 to 258.33 $/MWh. The reconstruction puts battery at the margin, with MREHA1 carrying the largest individual weight. Forced inflow affected 37.5% of intervals and trapped surplus 4.2%, with L_PEC_NIL among the matched equations. [1–3]
 
-Forced inflow covered 37.5% of observed intervals and trapped surplus covered 4.2%. Matching binding equations included L_PEC_NIL. The leading marginal fuel was battery. The station with the largest weight was MURRAY. Official records accounted for 0.0% of setter weight.
+The offers in force softened the cost of replacing wind. At 4,834 MW the reference stack would have cleared at $297.30/MWh against $161.86 on the observed curve. Across both quantities the stack saved $104.11/MWh, including -129.90 $/MWh from changes beyond availability. That was insufficient to absorb the $177.70/MWh cost of the larger generation requirement. The reconstruction puts battery at 70.8% of marginal weight and ranks MURRAY first among stations, subject to the December validation gap. [2, 3]
 
 ## Sub-$85/MWh soft overnights and December case studies
 
-- Across 240 complete regional blocks, 53 averaged below $85/MWh. Of these, 17 averaged at least $80/MWh. [1]
-- Exactly one region cleared below $85/MWh on 24 dates and exactly two did so on 7 dates. [1]
-- All three cleared below $85/MWh on 5 dates (16 October, 8 November, 1 December, 8 December, 19 December 2026). [1]
+The wider definition adds 17 observations and brings the soft sample to 53 of 240 complete region-nights. Queensland moves from 7 to 14 nights and Victoria from 28 to 34. The change in New South Wales, from 1 to 5, matters for the interpretation of interstate trade. All three regions now qualify on 5 dates (16 October, 8 November, 1 December, 8 December, 19 December 2026). One region alone qualifies on 24 dates and two on 7 dates. [1]
 
-### How the wider threshold changes the count
-
-A block can spend much of the night below $80/MWh and still average more when the evening price stays high. Near-low covers means from $80/MWh inclusive to $85/MWh exclusive. These nights remain Neutral in the original classification. The wider group combines them with Low nights. It uses the same downward ranking for both, including ties and weak signals. A leading indicator describes an association. It does not identify a unique cause. [1, 4]
+> [!TAKEAWAY]
+> The $80 and $85/MWh cutoffs apply to the full overnight mean. Near-low includes $80 and excludes $85. These nights stay Neutral in the original analysis and join Low only for the wider comparison. A shared soft date therefore says little about how long all three prices were low at the same time. [1]
 
 | Region | Low < $80 | Near-low $80–$85 | Total < $85 | Neutral ≥ $85 | High |
 | --- | --- | --- | --- | --- | --- |
@@ -270,9 +278,11 @@ Wind and imports reduce the amount that other local generation must cover at a g
 | VIC Near-low | 6 | +334 | -8 | +81 | -738 | 27.1% | 33.9% |
 | VIC Sub-$85 | 34 | +750 | -150 | +61 | -847 | 45.9% | 58.1% |
 
-New South Wales imported an average of 1,350 MW on Near-low nights. Queensland exported 709 MW on its Near-low nights, with wind +249 MW relative to the median. In Victoria the wind departure averaged +839 MW on Low nights and +334 MW on Near-low nights. The corresponding demand departures were -181 and -8 MW. [1, 2]
+Queensland continued to export into the Near-low band, averaging 709 MW outward against 684 MW on Low nights. Its wind surplus relative to the median narrowed from 407 to 249 MW. The quantity contribution offered less relief, averaging -8.24 $/MWh against -20.86 on Low nights. Daily offers below $80/MWh rose by 1,217 MW against reference, but the -1,149 MW change in effective rebids left only +68 MW overall. [1, 2]
 
-The Shapley quantity and stack contributions sum to the modelled price change. Availability and the remaining offer effect split the stack contribution. The final two columns track changes in effective daily and rebid volumes offered below $80/MWh against the middle Neutral night or pair by cheap volume. A shift of volume between entry types can leave total cheap supply little changed. [2]
+Across the border, the New South Wales Low sample combined a wind departure of +894 MW with 1,115 MW of imports. Near-low nights drew 1,350 MW from neighbours while local wind averaged just +86 MW from its median. Available coal shifted from -390 to +514 MW relative to normal. That shift coincided with a change in the largest marginal share from batteries (42.1%) to black coal (45.5%), though only 25.0% of Near-low weight comes from official records. [1–3]
+
+In Victoria the nearer demand came to its median, the more local load was available to absorb wind. Demand deviations averaged -181 MW on Low nights and -8 MW on Near-low nights, while the wind surplus narrowed from 839 to 334 MW. The trapped share fell from 63.2% to 33.9%. The quantity contribution moved from -108.65 to -22.97 $/MWh, enough to distinguish the cohorts even with a smaller upward stack shift. [1, 2]
 
 | Mean $/MWh | Quantity | Stack | Availability | Pure offer | Daily MW | Rebid MW |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -286,7 +296,7 @@ The Shapley quantity and stack contributions sum to the modelled price change. A
 | VIC Near-low | -22.97 | +18.40 | -11.98 | +30.38 | +588 | -240 |
 | VIC Sub-$85 | -93.53 | +44.73 | +3.22 | +41.52 | +1,109 | -112 |
 
-Marginal weights combine official records and reconstructed estimates. The three largest fuel shares can sum to less than 100%. The indicator count assigns each night to a single group while the evidence retains the other qualifying signals. [2, 3]
+The marginal mix answers a different question from the volume of energy supplied. A battery that discharges briefly at the edge of the stack can set the price while coal supplies most of the energy. The three largest shares combine official records and reconstructed estimates and can leave some weight in other fuels. The indicator counts assign a single leading explanation to each night, retaining competing signals in the ledger. [2, 3]
 
 | Group | Largest marginal shares | Official weight |
 | --- | --- | --- |
@@ -312,7 +322,7 @@ Marginal weights combine official records and reconstructed estimates. The three
 
 ### Comparing the 53 complete soft nights with other Neutral nights
 
-The comparison group contains 72 complete Neutral region-nights at or above $85/MWh. It excludes High nights. The regional quartiles and coal medians still draw on all complete nights. The model retains its original Neutral offer reference, including Near-low nights. Cliff’s delta measures the rank difference against the narrower controls. [4]
+Moving Near-low observations across the boundary leaves 72 complete Neutral region-nights at or above $85/MWh for comparison. Excluding High nights makes this a test of what separates softer prices from the middle of the market. Regional quartiles and coal medians still draw on all complete nights, and the original Neutral offer reference still includes Near-low nights. [4]
 
 | Cliff’s delta | QLD | NSW | VIC | Pooled |
 | --- | --- | --- | --- | --- |
@@ -336,11 +346,11 @@ The comparison group contains 72 complete Neutral region-nights at or above $85/
 | Coal above regional median | 25 | 60 | 47.2% | 41.7% | 0.98 |
 | Coal below regional median | 28 | 65 | 52.8% | 43.1% | 1.02 |
 
-Wind reached its regional top quartile on 30 of 53 soft nights with observations. Demand fell in its bottom quartile on 25 of 53. The two conditions can overlap. Lift here uses the frequency within this comparison sample, so it cannot be read as a forecast for all nights. [4]
+The pooled wind result conceals a regional difference. Against the narrower Neutral group, the wind rank difference is +0.89 in Victoria and -0.20 in New South Wales. Wind reached its regional top quartile on 30 of 53 soft nights, while demand fell in its bottom quartile on 25 of 53. Those groups can overlap, and the lift ratios use only the soft and remaining Neutral observations. [4]
 
 ### Individual regional nights
 
-The lists cover every block below $85/MWh in New South Wales and Queensland and every Near-low block in Victoria. The regional breakdown above covers Victoria’s full sample. Wind and demand are departures from their regional medians. The stack column records the full shift, including availability. [1–3]
+The narrower New South Wales and Queensland samples allow each soft night to be examined individually. For Victoria the list concentrates on the additional Near-low nights, while the ledger retains the full set. Wind and demand measure departures from regional medians, net imports retain their direction and the stack includes the effect of availability. [1–3]
 
 | New South Wales | Group | Mean $/MWh | Wind MW | Demand MW | Net imports MW | Stack $/MWh | Leading indicator |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -376,11 +386,11 @@ The lists cover every block below $85/MWh in New South Wales and Queensland and 
 | 8 November 2026 | Near-low | 81.09 | +424 | +67 | -711 | +6.15 | Multi-factor |
 | 24 November 2026 | Near-low | 81.69 | +434 | -29 | -804 | +24.92 | Forced IC inflow |
 
-Each path starts at 21:05. The first hour provides context. Dotted lines on the regional reference node curves mark the actual and reference quantities. The initial view centres on those quantities. The downloads retain the full curves and all 108 five-minute observations. December marginal fuels and stations are estimates. The largest station weight need not belong to the fuel with the largest combined weight. [1–3]
+The December comparisons follow the same five-minute clock across all three markets. The hour from 21:05 supplies context, and the initial offer views centre on the quantities marked by dotted lines. Downloads retain all 108 observations and the full curves. The price paths are observed, while every December station and fuel assignment here is an estimate. [1–3]
 
 ### 8 December 2026 · Five-minute dispatch across three regions
 
-Prices and unit bids covered 96 of 96 overnight intervals in each region. The mean spread between New South Wales and Victoria was 9.46 $/MWh. Victoria’s lowest average occurred in the early ramp. [1, 2]
+The late evening accounts for New South Wales missing the Low cutoff. Its final 78 intervals averaged $78.08/MWh, but the first 18 averaged $98.53, bringing the full night to $81.91/MWh. Queensland and Victoria averaged $78.26 and $72.46/MWh respectively, leaving a New South Wales premium over Victoria of $9.46/MWh. [1, 2]
 
 | Region | Group | Late $/MWh | Trough $/MWh | Ramp $/MWh | Mean $/MWh | Below $80 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -396,27 +406,27 @@ Prices and unit bids covered 96 of 96 overnight intervals in each region. The me
 
 #### Queensland · $78.26/MWh
 
-Wind ran 690 MW above its median against just 37 MW of additional demand. The model required 835 MW less local generation excluding wind and solar. That lowered the model price by 34.09 $/MWh, almost offset by a 33.09 $/MWh increase from the offer stack. [1, 2]
+Wind was already supplying 1,939 MW in the hour before the block and still supplied 1,855 MW through the trough. While net storage discharge fell from 892 to 75 MW, the full-night wind surplus of 690 MW outweighed the 37 MW of extra load relative to local medians. The call on other generation came in 835 MW below reference, worth -34.09 $/MWh. With coal availability down 309 MW, the stack took back $33.09/MWh of that saving. Daily and rebid volumes below $80/MWh moved in opposite directions, leaving -122 MW in aggregate. [1, 2]
 
-Spot opened at 92.50 and closed at 61.12 $/MWh. It first reached its low of 55.97 at 02:35 and its high of 93.83 at 23:10. The largest five-minute change was -25.50 $/MWh at 05:35. Black coal accounted for 87.5% of estimated marginal weight. The leading station was STANWELL. [1, 3]
+At 05:35 solar generation rose from 79 to 141 MW as spot fell from $92.46 to $66.96/MWh. The estimated marginal fuel moved from battery to black coal as the volume offered below $80/MWh changed by +99 MW. Across the night black coal accounted for 87.5% of estimated marginal weight, with STANWELL leading the separate station ranking. [1–3]
 
 #### New South Wales · $81.91/MWh
 
-The 98.53 $/MWh evening kept the mean above $80/MWh despite a 79.08 $/MWh trough. The stack moved down 32.88 $/MWh, more than the 21.52 $/MWh increase from quantity. Effective rebids contributed +658 MW to the change in offers below $80/MWh. [1, 2]
+New South Wales carried an expensive evening into the block. Demand eased from 7,843 MW in the prior hour to 7,397 MW in the late evening, yet net storage discharge still averaged 989 MW and prices averaged $98.53/MWh. Imports fell 262 MW short of the nightly median, helping explain why the local quantity contribution reached +21.52 $/MWh even with demand below normal. Available coal exceeded its median by 630 MW and effective rebids supplied 658 MW of the 701 MW increase in cheap offers. Both capacity and the remaining offer changes lowered the stack, together saving $32.88/MWh in the model. [1, 2]
 
-Spot opened at 99.37 and closed at 58.34 $/MWh. It first reached its low of 58.34 at 06:00 and its high of 102.20 at 22:40. The largest five-minute change was -24.40 $/MWh at 05:35. Black coal accounted for 43.8% of estimated marginal weight. The leading station was ERARING. [1, 3]
+At 05:35 solar generation rose from 489 to 659 MW as spot fell from $87.68 to $63.28/MWh. The estimated marginal fuel moved from black coal to battery as the volume offered below $80/MWh changed by +277 MW. Across the night black coal accounted for 43.8% of estimated marginal weight, with ERARING leading the separate station ranking. [1–3]
 
 #### Victoria · $72.46/MWh
 
-Demand ran 156 MW below its median. Quantity contributed -57.51 $/MWh. The offer effect was -16.45 $/MWh, but availability added 63.79 $/MWh, leaving a net stack change of +47.34 $/MWh. Forced inflow on individual links averaged 165 MW across the block even as the region exported 411 MW on balance. [1, 2]
+Victoria was exporting 411 MW on balance while taking 165 MW of forced imports on individual links. Demand averaged 156 MW below the regional median, and the smaller call on local supply cut the model price by $57.51/MWh. That saving had to absorb a $63.79/MWh fleet availability penalty alongside a 327 MW shortfall in available coal. Other offer changes recovered $16.45/MWh, leaving the stack 47.34 $/MWh dearer even as spot fell from $85.32 in the evening to $62.52/MWh on the ramp. [1, 2]
 
-Spot opened at 79.51 and closed at 55.14 $/MWh. It first reached its low of 33.36 at 04:40 and its high of 93.41 at 23:30. The largest five-minute change was -30.99 $/MWh at 04:40. Battery accounted for 89.6% of estimated marginal weight. The leading station was MREHA3. [1, 3]
+The trapped surplus flag returned at 04:40 as spot moved from $64.35 to $33.36/MWh. Net exports shifted from 627 to 648 MW and cheap rebid volume changed by +154 MW in the same five minutes. Across the night battery accounted for 89.6% of estimated marginal weight, with MREHA3 leading the separate station ranking. [1–3]
 
-All three prices were below $85/MWh together in 58 intervals. All three were below $80/MWh in 43. Queensland and New South Wales both recorded their largest five-minute changes at 05:35. [1]
+The difference between the two thresholds is clearest when the clocks are aligned. All three prices were below $85/MWh together in 58 intervals and below $80/MWh in 43. New South Wales cleared below $80/MWh in 32 of 60 trough intervals. Queensland and New South Wales recorded their largest changes together at 05:35, moving -25.50 and -24.40 $/MWh respectively. [1]
 
-New South Wales averaged 20.57 $/MWh above Victoria in the 22 intervals with trapped Victorian surplus. The gap averaged 6.15 $/MWh in the other 74. The test already requires a discount to a neighbour, so the wider gap cannot measure the isolated price effect of a constraint. [1]
+The discount in Victoria varied even under the same binding equation. Across the 22 intervals with trapped surplus, New South Wales averaged $20.57/MWh above Victoria, compared with $6.15 in the other 74. The screen itself requires a discount to a neighbour, so the difference between these spreads cannot isolate the price effect of relaxing a constraint. [1]
 
-The equation counts cover distinct intervals on links touching each region. A binding equation can involve several links without forcing inflow on each of them. The flow tests also use signed limits and regional price differences. [1]
+The EnergyConnect equation L_PEC_NIL bound in 96 Victorian intervals. Yet the test for forced inflow counted 88 intervals in Victoria and 35 in New South Wales. A single equation can cover multiple links, and its effect on each end depends on the direction of flow, the signed limit and the local price. [1]
 
 | Region | Forced intervals | Trapped intervals | Binding equations (intervals) |
 | --- | --- | --- | --- |
@@ -426,7 +436,7 @@ The equation counts cover distinct intervals on links touching each region. A bi
 
 ### 19 December 2026 · Five-minute dispatch across three regions
 
-Prices and unit bids covered 96 of 96 overnight intervals in each region. The mean spread between New South Wales and Victoria was 21.51 $/MWh. Victoria’s lowest average occurred in the late evening. [1, 2]
+The New South Wales premium persisted through the trough. Even excluding the late evening, the remaining 78 intervals averaged $81.23/MWh. A $73.99/MWh morning ramp could only bring the full-night mean to $82.31/MWh. Queensland and Victoria averaged $76.16 and $60.80/MWh respectively, leaving a New South Wales premium over Victoria of $21.51/MWh. [1, 2]
 
 | Region | Group | Late $/MWh | Trough $/MWh | Ramp $/MWh | Mean $/MWh | Below $80 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -442,27 +452,29 @@ Prices and unit bids covered 96 of 96 overnight intervals in each region. The me
 
 #### Queensland · $76.16/MWh
 
-Wind exceeded its median by 290 MW even as demand ran 238 MW above its median. Available coal capacity exceeded its median by 317 MW. The fleet availability effect of -19.74 $/MWh outweighed the offer effect of +12.58 $/MWh. Quantity contributed only -0.01 $/MWh. [1, 2]
+Additional wind had more local load to meet. Against a demand increase of 238 MW relative to the median, wind supplied an extra 290 MW and Queensland still exported 533 MW on balance. The quantity effect was -0.01 $/MWh, putting the emphasis on which units could run. Coal availability exceeded its median by 317 MW, and across the fleet the availability saving of $19.74/MWh more than covered the $12.58 increase from other offer changes. Even after a 744 MW shortfall in cheap rebid volume, the combined volume below $80/MWh stood 332 MW above reference. [1, 2]
 
-Spot opened at 88.55 and closed at 49.84 $/MWh. It first reached its low of 37.34 at 05:55 and its high of 101.06 at 22:10. The largest five-minute change was -22.61 $/MWh at 22:15. Black coal accounted for 59.4% of estimated marginal weight. The leading station was SNB. [1, 3]
+The largest move came at 22:15, when effective rebids below $80/MWh changed by +168 MW and net storage discharge moved from 113 to 274 MW. Spot moved from $101.06 to $78.45/MWh, with battery the estimated marginal fuel at the end of the interval. Across the night black coal accounted for 59.4% of estimated marginal weight, with SNB leading the separate station ranking. [1–3]
 
 #### New South Wales · $82.31/MWh
 
-Demand was 204 MW below its median and wind was 286 MW above. Net imports of 1,339 MW further reduced the local requirement. Quantity lowered the model price by 20.06 $/MWh despite a 5.79 $/MWh upward stack shift. [1, 2]
+Imports of 1,339 MW supplemented wind that was already 286 MW above normal. With demand 204 MW below its median, the call on other local generation fell 414 MW below reference, cutting the model price by $20.06/MWh. An additional 1,213 MW of available coal did little to expand the volume priced below $80/MWh. Daily entries and rebids nearly cancelled, leaving a net change of -6 MW. The fleet availability contribution of -24.86 $/MWh met a larger +30.65 $/MWh shift in the remaining offers, so the stack actually raised the model price. [1, 2]
 
-Spot opened at 97.10 and closed at 53.11 $/MWh. It first reached its low of 39.01 at 05:55 and its high of 105.99 at 22:10. The largest five-minute change was -25.31 $/MWh at 22:15. Black coal accounted for 55.2% of estimated marginal weight. The leading station was SNOWY2. [1, 3]
+The largest price fall still left the region clearing at $80.68/MWh. Between 22:10 and 22:15, cheap rebid volume grew by 442 MW and net storage output changed by +250 MW. The reconstruction keeps black coal at the margin on both sides of the move from $105.99/MWh. Across the night black coal accounted for 55.2% of estimated marginal weight, with SNOWY2 leading the separate station ranking. [1–3]
 
 #### Victoria · $60.80/MWh
 
-Demand ran 350 MW below its median. Quantity contributed -21.95 $/MWh. The offer effect was -21.43 $/MWh, but availability added 10.95 $/MWh, leaving a net stack change of -10.48 $/MWh. Forced inflow on individual links averaged 482 MW across the block even as the region exported 703 MW on balance. [1, 2]
+Victoria entered the night with wind supplying 1,877 MW and power already clearing at $21.19/MWh in the preceding hour. As wind eased from 1,770 MW in the evening to 1,373 MW in the trough and 1,111 MW by the ramp, spot recovered from its lowest block average despite falling demand. Forced inflows averaged 482 MW on individual links even as net exports reached 703 MW. With demand 350 MW below normal, a -21.95 $/MWh quantity effect combined with a -10.48 $/MWh stack shift as cheaper offers outweighed the cost of reduced availability. [1, 2]
 
-Spot opened at 15.00 and closed at 47.59 $/MWh. It first reached its low of 15.00 at 22:05 and its high of 85.05 at 04:55. The largest five-minute change was +41.99 $/MWh at 00:40. Battery accounted for 97.9% of estimated marginal weight. The leading station was MREHA1. [1, 3]
+The trapped surplus flag cleared at 00:40 as spot moved from $33.33 to $75.32/MWh. Net exports shifted from 808 to 756 MW and cheap rebid volume changed by -319 MW in the same five minutes. V::N_NIL_V2 ceased to bind in that interval while L_PEC_NIL remained binding, separating the change in export conditions from the continuing inflow. Across the night battery accounted for 97.9% of estimated marginal weight, with MREHA1 leading the separate station ranking. [1–3]
 
-All three prices were below $85/MWh together in 78 intervals. All three were below $80/MWh in 11. Queensland and New South Wales both recorded their largest five-minute changes at 22:15. [1]
+The difference between the two thresholds is clearest when the clocks are aligned. All three prices were below $85/MWh together in 78 intervals and below $80/MWh in 11. New South Wales cleared below $80/MWh in 3 of 60 trough intervals. Queensland and New South Wales recorded their largest changes together at 22:15, moving -22.61 and -25.31 $/MWh respectively. [1]
 
-New South Wales averaged 37.35 $/MWh above Victoria in the 44 intervals with trapped Victorian surplus. The gap averaged 8.10 $/MWh in the other 52. The Victorian transient stability equation bound in exactly those same intervals. The test already requires a discount to a neighbour, so the wider gap cannot measure the isolated price effect of a constraint. [1]
+The Victorian stability equation V::N_NIL_V2 bound in precisely the intervals that met the trapped surplus test. Across the 44 intervals with trapped surplus, New South Wales averaged $37.35/MWh above Victoria, compared with $8.10 in the other 52. The screen itself requires a discount to a neighbour, so the difference between these spreads cannot isolate the price effect of relaxing a constraint. [1]
 
-The equation counts cover distinct intervals on links touching each region. A binding equation can involve several links without forcing inflow on each of them. The flow tests also use signed limits and regional price differences. [1]
+The EnergyConnect equation L_PEC_NIL bound in 96 Victorian intervals. Yet the test for forced inflow counted 96 intervals in Victoria and 0 in New South Wales. A single equation can cover multiple links, and its effect on each end depends on the direction of flow, the signed limit and the local price. [1]
+
+Only $0.39/MWh separates the two unrounded New South Wales means, but the balance behind them reversed. On 8 December 2026 the cheaper stack absorbed an increase in the local generation requirement. On 19 December 2026 net imports were 581 MW higher and the saving came from buying less local generation against a dearer stack. Victoria’s cheapest block also shifted in time. The late evening average moved from $85.32 to $38.32/MWh, while the respective ramp averages were $62.52 and $66.83. [1, 2]
 
 | Region | Forced intervals | Trapped intervals | Binding equations (intervals) |
 | --- | --- | --- | --- |
@@ -472,9 +484,9 @@ The equation counts cover distinct intervals on links touching each region. A bi
 
 ## Methods, coverage and storage
 
-Of 240 regional nights, 240 have all 96 prices and 240 also have unit and bid observations in every interval. Regime counts require complete prices. Driver comparisons, separation and reference selection require both. Means omit missing measurements. An unavailable estimate appears as n/a.
+Prices alone determine the regime, so 240 of 240 region-nights with all 96 observations enter the price comparison. The analysis of drivers and selection of reference curves also require complete unit and bid coverage, leaving 240 eligible observations. Averages omit missing measurements and unavailable estimates appear as n/a. [1, 2]
 
-The 19 December 2026 evening extends to 06:00 on 20 December. 3 regional records are present and 0 have partial price or unit and bid coverage. The source inventory flags no gap in the last morning.
+The final evening, 19 December 2026, runs through 06:00 on 20 December. Of 3 regional records, 0 have partial price or unit and bid coverage. The source inventory flags no gap in the last morning.
 
 | 19 December | Prices | Unit and bid intervals | Setter intervals |
 | --- | --- | --- | --- |
@@ -482,17 +494,17 @@ The 19 December 2026 evening extends to 06:00 on 20 December. 3 regional records
 | Queensland | 96 | 96 | 96 |
 | Victoria | 96 | 96 | 96 |
 
-Temporal coverage can conceal missing units. Across the three regions there were 0 unmatched generating records, 0 substitutions of one for a transmission loss factor and 701,976 records with unresolved fuel. Units with unresolved fuel accounted for 0.000121% of overnight generation, measured from positive cleared MW across observed five-minute intervals and excluding loads and charging. At least one supply curve reached its endpoint in 0 regional comparisons. Beyond available supply the calculation holds the last price constant. [2]
+Complete interval coverage can still conceal gaps in unit identification. The matching process left 0 generating records without offers and used a transmission loss factor of one in 0 cases. A further check found 701,976 records with unresolved fuel. Units with unresolved fuel accounted for 0.000121% of overnight generation, measured from positive cleared megawatts and excluding loads and charging. [2]
 
-Retained data occupy 91.27 MB. The combined resting footprint including this report and its evidence is 101.72 MB against the 3,000 MB ceiling. These decimal figures measure file sizes after processing and exclude temporary downloads.
+Where a quantity exceeds the supply on a curve, the comparison carries forward the last available price. This affected 0 regional comparisons. Retained data occupy 91.27 MB. The combined resting footprint including this report and its evidence is 101.74 MB against the 3,000 MB ceiling. These decimal figures measure file sizes after processing and exclude temporary downloads.
 
 ## Night-by-night ledger
 
-The ledger retains partial observations. Price and unit counts each have a maximum of 96. The leading indicator ranks deviations in fundamentals, offer shifts and constrained intervals. Close or weak scores receive a multi-factor label. Only Near-low nights within Neutral receive a downward attribution. The offline edition includes regional and regime filters.
+The ledger preserves partial nights so the interval counts can be checked against the full 96 before comparing regions. The leading indicator ranks departures in fundamentals, shifts in offers and time spent under network restrictions. Weak or closely matched signals receive a multi-factor label. Within Neutral only the Near-low observations receive a downward ranking, and the offline filters allow those nights to be read alongside the original Low group. [1–4]
 
 ## Sources and evidence
 
-The study covers evening dates from 1 October to 19 December 2026. The source register records hashes for 220 of 220 listed sources. The downloadable evidence includes regional observations, joint classifications, separation statistics, price-setter validation and the underlying case histories.
+The evidence follows evening dates from 1 October to 19 December 2026. The regional observations and joint classifications support the counts, while the interval histories and offer curves allow each case to be checked against dispatch. Separate downloads cover price-setter validation, separation statistics and the source inventory, which includes hashes for 220 of 220 entries.
 
 - [1] Australian Energy Market Operator (AEMO), 2026. NEMWEB monthly October and November archives and December daily feeds for spot prices, regional demand, scheduled flows and constraint equations.
 - [2] AEMO, 2026. Effective daily energy offers, five-minute offer volumes, unit dispatch and registration histories, supplemented by the study station roster.
