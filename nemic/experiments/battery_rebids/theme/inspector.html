@@ -1,0 +1,51 @@
+<div class="controls">
+  <label>Find a DUID, station or participant
+    <input id="filter-key" type="search" placeholder="Try MRNBESS1 or Mornington" autocomplete="off">
+  </label>
+  <label>Offer pattern<select id="filter-group"><option value="">All patterns</option></select></label>
+  <label>Region<select id="filter-region"><option value="">All regions</option></select></label>
+  <label>Timing<select id="filter-family"><option value="">All families</option></select></label>
+  <label>Stability<select id="filter-confidence"><option value="">All levels</option></select></label>
+</div>
+<div class="tools">
+  <span id="view-count" aria-live="polite"></span>
+  <button class="action" type="button" id="filter-clear">Reset</button>
+  <button class="action primary" type="button" id="filter-export">Save selection as CSV ↓</button>
+</div>
+<div class="table-wrap" id="explorer-grid" tabindex="0" role="region" aria-label="Sortable DUID results">
+  <table><thead><tr id="explorer-head"></tr></thead><tbody id="explorer-body"></tbody></table>
+</div>
+<p id="empty-list" hidden>No units match all filters. Clear the search or reset the filters.</p>
+<article class="inspector" id="unit-detail">
+  <div class="unit-row"><h3 id="unit-title"></h3><span id="unit-group"></span></div>
+  <p id="unit-basis" class="meta"></p>
+  <p id="unit-change" class="meta"></p>
+  <dl id="unit-facts"></dl>
+  <p id="unit-advice"></p>
+  <p id="unit-late" class="small"></p>
+  <p id="unit-trials" class="small"></p>
+  <p id="unit-holdout" class="small"></p>
+  <p id="unit-measured" class="small"></p>
+  <p id="unit-caveat" class="small"></p>
+  <label>Daily profile
+    <select id="trace-window">
+      <option value="latest">Latest 90 days</option>
+      <option value="discovery">90 days to September</option>
+      <option value="retest">October to 20 December</option>
+    </select>
+  </label>
+  <p class="small" id="chart-window"></p>
+  <div class="chart-scroll" tabindex="0" role="region" aria-label="Daily profile by half-hour">
+    <div id="unit-plot"></div>
+  </div>
+  <p id="no-shape" class="note" hidden></p>
+  <p class="small">The shaded area marks 16:00 to 21:00. The export lines show offers at or below A$300/MWh. The buy line shows willingness to consume at A$50/MWh or more as a share of import MW. Choosing a window changes the chart alone. Blank values mean the measure lacks support.</p>
+</article>
+<div class="jumps">Inspect a case
+  <button type="button" data-jump="MRNBESS1">MRNBESS1</button>
+  <button type="button" data-jump="WTAHB1">WTAHB1</button>
+  <button type="button" data-jump="ORABESS1">ORABESS1</button>
+  <button type="button" data-jump="BBATTERY1">BBATTERY1</button>
+  <button type="button" data-jump="HPR1">HPR1</button>
+</div>
+<noscript>Use the tables and the downloaded register for the full list. The explorer needs JavaScript.</noscript>

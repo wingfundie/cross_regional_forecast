@@ -1,0 +1,173 @@
+field,unit,sample,definition
+duid,id,Latest 90 days through 20 Dec or latest standing data,AEMO dispatchable unit identifier
+name,text,Latest 90 days through 20 Dec or latest standing data,Station or site from standing data
+region,id,Latest 90 days through 20 Dec or latest standing data,NEM pricing region
+station,id,Latest 90 days through 20 Dec or latest standing data,Station identifier
+participant,id,Latest 90 days through 20 Dec or latest standing data,Registered participant identifier
+as_at,date,Latest 90 days through 20 Dec or latest standing data,Latest profile cut
+from_day,date,Latest 90 days through 20 Dec or latest standing data,First date of latest 90-day window
+strategy,id,Latest 90 days through 20 Dec or latest standing data,Primary offer group S1 to S5 or S0 for insufficient evidence
+strategy_name,text,Latest 90 days through 20 Dec or latest standing data,English name of primary group
+confidence,text,Latest 90 days through 20 Dec or latest standing data,Within-window agreement and sample grade
+reason,text,Latest 90 days through 20 Dec or latest standing data,First failed evidence gate or eligible
+mw,MW,Latest 90 days through 20 Dec or latest standing data,Rated export maximum
+load_mw,MW,Latest 90 days through 20 Dec or latest standing data,Magnitude of rated import maximum
+mwh,MWh,Latest 90 days through 20 Dec or latest standing data,Registered energy capacity
+hours,h,Latest 90 days through 20 Dec or latest standing data,Registered energy capacity per rated export MW
+co_located,flag,Latest 90 days through 20 Dec or latest standing data,Wind or solar unit at the same station or connection
+shared_cp,flag,Latest 90 days through 20 Dec or latest standing data,Connection point used by more than one registered unit
+registered_days,days,Latest 90 days through 20 Dec or latest standing data,Trading days present in profile window
+open_days,days,Latest 90 days through 20 Dec or latest standing data,Full days with at least 12 positive-availability slots in either direction and no intervention
+usable_days,days,Latest 90 days through 20 Dec or latest standing data,Open days after the prior activity gate
+normal_days,days,Latest 90 days through 20 Dec or latest standing data,Usable days without a regional price above AUD 300 per MWh
+peak_intervals,slots,Latest 90 days through 20 Dec or latest standing data,Eligible routine evening slots with positive clipped export offers
+charge_intervals,slots,Latest 90 days through 20 Dec or latest standing data,Eligible routine daytime slots with positive clipped charging bids
+late_eligible,slots,Latest 90 days through 20 Dec or latest standing data,Matched evening pairs with identical positive maximum and ladder at both ends
+late_releases,slots,Latest 90 days through 20 Dec or latest standing data,Matched pairs adding at least one fifth of the maximum to export at or below AUD 300
+peak_cap,share,Latest 90 days through 20 Dec or latest standing data,Mean declared evening export availability divided by rated export MW
+t60_cheap,share,Latest 90 days through 20 Dec or latest standing data,Evening MW at or below AUD 300 per MWh divided by maximum MW at T-60
+t30_cheap,share,Latest 90 days through 20 Dec or latest standing data,Evening MW at or below AUD 300 per MWh divided by maximum MW at T-30
+t15_cheap,share,Latest 90 days through 20 Dec or latest standing data,Evening MW at or below AUD 300 per MWh divided by maximum MW at T-15
+peak_cheap,share,Latest 90 days through 20 Dec or latest standing data,Applied evening MW at or below AUD 300 per MWh divided by clipped offered MW
+t30_release,share,Latest 90 days through 20 Dec or latest standing data,Large additions per matched T-30 and applied evening pair
+t30_remove,share,Latest 90 days through 20 Dec or latest standing data,Large removals per matched T-30 and applied evening pair
+cap_change,share,Latest 90 days through 20 Dec or latest standing data,Change in maximum MW among eligible evening T-30 comparisons
+peak_cheap_rated,share,Latest 90 days through 20 Dec or latest standing data,Mean evening MW at or below AUD 300 per MWh divided by rated export MW
+high_cheap,share,Latest 90 days through 20 Dec or latest standing data,Applied evening offer share at or below AUD 300 with at least 50 percent initial storage
+peak_full,share,Latest 90 days through 20 Dec or latest standing data,Eligible evening slots at or above 60 percent of energy capacity
+clean_soc,share,Latest 90 days through 20 Dec or latest standing data,Initial storage passing range and flat-line checks on routine days
+soc_usable,flag,Latest 90 days through 20 Dec or latest standing data,Sufficient storage support for conditioning
+hold_60,share,Latest 90 days through 20 Dec or latest standing data,"At AUD 150 to 280 evening price, at least 60 percent charged and absolute target under 5 percent"
+soc_at16,share,Latest 90 days through 20 Dec or latest standing data,Mean initial charge at 16:00
+soc_at20,share,Latest 90 days through 20 Dec or latest standing data,Mean initial charge at 20:00
+cycles,cycles/day,Latest 90 days through 20 Dec or latest standing data,Estimated positive export MWh per registered MWh on an average routine day
+load50_rated,share,Latest 90 days through 20 Dec or latest standing data,Mean daytime MW bid at or above AUD 50 per MWh divided by rated import MW
+load_release,share,Latest 90 days through 20 Dec or latest standing data,Matched daytime charge offers adding at least 20 percent of the cap at or above AUD 50
+solar_fraction,share,Latest 90 days through 20 Dec or latest standing data,Estimated charge MWh between 10:00 and 15:00 divided by total charge MWh
+evening_fraction,share,Latest 90 days through 20 Dec or latest standing data,Estimated export MWh between 16:00 and 21:00 divided by total export MWh
+fcas_intensity,share,Latest 90 days through 20 Dec or latest standing data,Average maximum enabled service MW per rated export MW
+fcas_frequency,share,Latest 90 days through 20 Dec or latest standing data,Slots with a positive enablement
+rebids_day,per_day,Latest 90 days through 20 Dec or latest standing data,Accepted intraday energy rebids per routine trading day
+applied_rebid_share,share,Latest 90 days through 20 Dec or latest standing data,Intraday rebids used for at least one dispatch interval
+late_messages,per_day,Latest 90 days through 20 Dec or latest standing data,Material export changes in either direction touching a delivery under 30 minutes ahead
+peak_low,share,Latest 90 days through 20 Dec or latest standing data,Evening clipped export at or below AUD 100 per MWh
+peak_100_300,share,Latest 90 days through 20 Dec or latest standing data,Evening clipped export over AUD 100 up to 300 per MWh
+peak_300_1000,share,Latest 90 days through 20 Dec or latest standing data,Evening clipped export over AUD 300 up to 1000 per MWh
+peak_tail,share,Latest 90 days through 20 Dec or latest standing data,Evening clipped export above AUD 1000 below the ceiling tier
+peak_top,share,Latest 90 days through 20 Dec or latest standing data,Evening clipped export at or above the greater of AUD 15000 and 90 percent of the top bid
+entropy,nats,Latest 90 days through 20 Dec or latest standing data,Mean entropy across positive evening bands at or below AUD 300
+block_stability,share,Latest 90 days through 20 Dec or latest standing data,Same label in 100 circular week-block resamples
+rule_stability,share,Latest 90 days through 20 Dec or latest standing data,Same label in 15 alternate rule specifications
+early_flag,flag,Latest 90 days through 20 Dec or latest standing data,T-30 share at least 70 percent
+release_flag,flag,Latest 90 days through 20 Dec or latest standing data,Release proportion at least 25 percent
+higher_flag,flag,Latest 90 days through 20 Dec or latest standing data,Applied share at most 40 percent
+fc_flag,flag,Latest 90 days through 20 Dec or latest standing data,FCAS intensity at least 35 percent
+retention_rank,score,Latest 90 days through 20 Dec or latest standing data,Mean of four oriented percentile ranks relative to September
+corner,id,Latest 90 days through 20 Dec or latest standing data,Largest soft membership component from the September fit
+weight,share,Latest 90 days through 20 Dec or latest standing data,Largest convex component weight
+gap,share,Latest 90 days through 20 Dec or latest standing data,Difference between largest and next largest soft weights
+sep_strategy,id,"3 Jul to 30 Sep, earlier labels",Primary offer group S1 to S5 or S0 for insufficient evidence
+sep_confidence,text,"3 Jul to 30 Sep, earlier labels",Within-window agreement and sample grade
+sep_normal_days,days,"3 Jul to 30 Sep, earlier labels",Usable days without a regional price above AUD 300 per MWh
+sep_retention_rank,score,"3 Jul to 30 Sep, earlier labels",Mean of four oriented percentile ranks relative to September
+sep_t30_cheap,share,"3 Jul to 30 Sep, earlier labels",Evening MW at or below AUD 300 per MWh divided by maximum MW at T-30
+sep_t30_release,share,"3 Jul to 30 Sep, earlier labels",Large additions per matched T-30 and applied evening pair
+sep_peak_cheap,share,"3 Jul to 30 Sep, earlier labels",Applied evening MW at or below AUD 300 per MWh divided by clipped offered MW
+transition,text,Latest 90 days through 20 Dec or latest standing data,Change in primary code from the September cut
+sep_family,id,"3 Jul to 30 Sep, earlier labels","Submission community, EU if unlinked or E0 if insufficient"
+family,id,Latest 90 days through 20 Dec or latest standing data,"Submission community, EU if unlinked or E0 if insufficient"
+min_support,flag,Latest 90 days through 20 Dec or latest standing data,Passed timing requirements
+timing_days,days,Latest 90 days through 20 Dec or latest standing data,Qualifying routine days in the timing assessment
+timing_messages,count,Latest 90 days through 20 Dec or latest standing data,Intraday rebids in the timing assessment
+timing_per_day,per_day,Latest 90 days through 20 Dec or latest standing data,Intraday rebids per timing assessment day
+modal_second,s,Latest 90 days through 20 Dec or latest standing data,"Most frequent second since the start of a five-minute cycle, 0 to 299"
+mode_share,share,Latest 90 days through 20 Dec or latest standing data,Fraction of messages at that second
+concentration,score,Latest 90 days through 20 Dec or latest standing data,Magnitude of the mean circular phase vector
+degree,count,Latest 90 days through 20 Dec or latest standing data,Neighbour links in the retained timing graph
+link_stability,score,Latest 90 days through 20 Dec or latest standing data,Mean Jaccard overlap of peer membership under alternate graph settings
+first,date,Full 1 Jul to 20 Dec,First observed register date in the full sample
+last,date,Full 1 Jul to 20 Dec,Last observed register date in the full sample
+fuel,text,Latest 90 days through 20 Dec or latest standing data,Energy source recorded for the associated generating unit
+registered_mw,MW,Latest 90 days through 20 Dec or latest standing data,"Registered generating capacity, distinct from maximum capacity"
+connection,id,Latest 90 days through 20 Dec or latest standing data,Network connection-point identifier
+first_eligible,date,Full 1 Jul to 20 Dec,First day passing the prior activity and daily availability tests
+storage_clean,share,Full 1 Jul to 20 Dec,Storage readings passing the range and flat-line checks in the full sample
+offer_fraction,share,Full 1 Jul to 20 Dec,Intervals with positive declared availability in at least one direction
+last_strategy_break,date,Full 1 Jul to 20 Dec,Latest offer change week surviving both alternate penalties
+last_execution_break,date,Full 1 Jul to 20 Dec,Latest submission change week surviving both alternate penalties
+ordinary_unit_days,days,1 Oct to 20 Dec. Full days at or below 300,Registered unit-days in sample
+ordinary_cycles,cycles/day,1 Oct to 20 Dec. Full days at or below 300,Daily equivalent discharge cycles
+ordinary_cash_rate,AUD/MW-day,1 Oct to 20 Dec. Full days at or below 300,Mean estimated net energy cash per rated MW
+ordinary_fcas_cash_rate,AUD/MW-day,1 Oct to 20 Dec. Full days at or below 300,Mean FCAS value per rated MW
+ordinary_combined_rate,AUD/MW-day,1 Oct to 20 Dec. Full days at or below 300,Mean energy and FCAS value per rated MW
+ordinary_perfect_value_rate,AUD/MW-day,1 Oct to 20 Dec. Full days at or below 300,Hindsight energy benchmark
+ordinary_pd_value_rate,AUD/MW-day,1 Oct to 20 Dec. Full days at or below 300,Day-ahead forecast plan at realised prices
+ordinary_value_ratio,ratio,1 Oct to 20 Dec. Full days at or below 300,Sum of estimated energy cash divided by sum of hindsight benchmark
+assessment_unit_days,days,1 Oct to 20 Dec. All registered dates,Registered unit-days in sample
+assessment_cash,AUD,1 Oct to 20 Dec. All registered dates,Estimated net energy cash
+assessment_fcas_cash,AUD,1 Oct to 20 Dec. All registered dates,Estimated frequency service cash
+assessment_event_fraction,ratio,1 Oct to 20 Dec. All registered dates,Net energy cash earned above AUD 300 divided by total if positive
+assessment_severe_cash,AUD,1 Oct to 20 Dec. All registered dates,Net energy cash from slots above AUD 1000 per MWh
+assessment_combined_rate,AUD/MW-day,1 Oct to 20 Dec. All registered dates,Mean energy and FCAS value per rated MW
+spike_unit_bars,slots,1 Oct to 20 Dec. Screened intervals above 300,Five-minute observations in sample
+spike_dates,days,1 Oct to 20 Dec. Screened intervals above 300,Distinct trading dates
+spike_episodes,count,1 Oct to 20 Dec. Screened intervals above 300,Distinct regional price episodes
+spike_soc_count,slots,1 Oct to 20 Dec. Screened intervals above 300,Observations with supported initial storage
+spike_soc,share,1 Oct to 20 Dec. Screened intervals above 300,Mean supported initial charge fraction
+spike_delivered,share,1 Oct to 20 Dec. Screened intervals above 300,Estimated discharge divided by rated MW times exposed hours
+spike_target20,share,1 Oct to 20 Dec. Screened intervals above 300,Positive target of at least 20 percent of rating
+spike_pre_offer,share,1 Oct to 20 Dec. Screened intervals above 300,Mean earlier eligible export at or below AUD 300 divided by rating
+spike_applied_offer,share,1 Oct to 20 Dec. Screened intervals above 300,Mean applied eligible export at or below AUD 300 divided by rating
+spike_repricing_n,slots,1 Oct to 20 Dec. Screened intervals above 300,Comparable positive-capacity offer pairs
+spike_release,share,1 Oct to 20 Dec. Screened intervals above 300,Comparable pairs with a large release
+spike_price_weighted,ratio,1 Oct to 20 Dec. Screened intervals above 300,Estimated net energy cash divided by loss-adjusted value of full exports at rating
+onset_unit_bars,slots,1 Oct to 20 Dec. Screened episode starts above 300,Five-minute observations in sample
+onset_dates,days,1 Oct to 20 Dec. Screened episode starts above 300,Distinct trading dates
+onset_soc_count,slots,1 Oct to 20 Dec. Screened episode starts above 300,Observations with supported initial storage
+onset_soc,share,1 Oct to 20 Dec. Screened episode starts above 300,Mean supported initial charge fraction
+onset_delivered,share,1 Oct to 20 Dec. Screened episode starts above 300,Estimated discharge divided by rated MW times exposed hours
+onset_applied_offer,share,1 Oct to 20 Dec. Screened episode starts above 300,Mean applied eligible export at or below AUD 300 divided by rating
+extreme_unit_bars,slots,1 Oct to 20 Dec. Screened intervals above 1000,Five-minute observations in sample
+extreme_dates,days,1 Oct to 20 Dec. Screened intervals above 1000,Distinct trading dates
+extreme_delivered,share,1 Oct to 20 Dec. Screened intervals above 1000,Estimated discharge divided by rated MW times exposed hours
+extreme_price_weighted,ratio,1 Oct to 20 Dec. Screened intervals above 1000,Estimated net energy cash divided by loss-adjusted value of full exports at rating
+all_spike_unit_bars,slots,"1 Oct to 20 Dec. All spike intervals, including flagged",Five-minute observations in sample
+all_spike_dates,days,"1 Oct to 20 Dec. All spike intervals, including flagged",Distinct trading dates
+all_spike_delivered,share,"1 Oct to 20 Dec. All spike intervals, including flagged",Estimated discharge divided by rated MW times exposed hours
+event_support,text,Latest 90 days through 20 Dec or latest standing data,Number-of-dates support category for screened assessment spikes
+watch,text,Latest 90 days through 20 Dec or latest standing data,Suggested historical interpretation check
+path_through,slots,Latest routine evenings. Direct revision paths only,Evening matched deliveries with unchanged ladder and cap throughout
+path_clean_released,slots,Latest routine evenings. Direct revision paths only,Sustained releases on those deliveries
+path_clean_rate,share,Latest routine evenings. Direct revision paths only,Sustained releases divided by all-version matches
+path_lead_p25,s,Latest routine evenings. Direct revision paths only,25th percentile of time from sustained release until delivery begins
+path_lead_p50,s,Latest routine evenings. Direct revision paths only,Median time from sustained release until delivery begins
+path_lead_p75,s,Latest routine evenings. Direct revision paths only,75th percentile of time from sustained release until delivery begins
+path_last_300,share,Latest routine evenings. Direct revision paths only,Sustained releases within 300 seconds of interval start
+path_reversed,slots,Latest routine evenings. Direct revision paths only,At least one crossing followed by a final offer below the threshold
+path_prior_share,share,Latest routine evenings. Direct revision paths only,T-30 export MW at or below AUD 300 divided by the sum of like-for-like maximum MW
+path_final_share,share,Latest routine evenings. Direct revision paths only,Applied export MW at or below AUD 300 divided by the same like-for-like maximum
+path_share_change,share,Latest routine evenings. Direct revision paths only,Final minus T-30 share with the same positive maximum and prices through every version
+at18_prior_p50,MW,"30 Nov to 20 Dec inclusive, all dates",Median earlier amount at or below AUD 300 for the interval ending 18:00
+at18_applied_p50,MW,"30 Nov to 20 Dec inclusive, all dates",Median applied amount at or below AUD 300 for the interval ending 18:00
+at18_net_p10,MW,"30 Nov to 20 Dec inclusive, all dates",10th percentile of the net change at or below AUD 300 for the interval ending 18:00
+at18_net_p50,MW,"30 Nov to 20 Dec inclusive, all dates",median net change at or below AUD 300 for the interval ending 18:00
+at18_net_p90,MW,"30 Nov to 20 Dec inclusive, all dates",90th percentile of the net change at or below AUD 300 for the interval ending 18:00
+test_offer_mae,share,"1 Nov to 20 Dec, frozen 55",Individual absolute error for applied share using a 21-day median
+test_net_mae,share,"1 Nov to 20 Dec, frozen 55",Individual absolute error for the net late change using a 21-day median
+test_release_brier,score,"1 Nov to 20 Dec, frozen 55",Brier error for a large release using a 21 to 3 blend of own and group history
+test_evening_gain,AUD/MW-day,"1 Oct to 20 Dec, frozen 55",Evening deferral less fixed day-ahead schedule at 20 percent and T-30
+test_day_gain,AUD/MW-day,"1 Oct to 20 Dec, frozen 55",Full trading-day deferral less fixed day-ahead schedule at 20 percent and T-30
+test_advance_gain,AUD/MW-day,"1 Oct to 20 Dec, frozen 55",Warning-only advance less the same day-ahead schedule at 20 percent and T-30
+fpp_all_complete,slots,1 Oct to 20 Dec. All regional exceedances including flagged slots,Direct unit and participant matches with all 75 good four-second observations
+fpp_all_observed_fraction,share,1 Oct to 20 Dec. All regional exceedances including flagged slots,Gross export from four-second FPP readings divided by rated exposure on complete observations
+fpp_complete,slots,1 Oct to 20 Dec. Screened intervals above 300,Direct unit and participant matches with all 75 good four-second observations
+fpp_support,days,1 Oct to 20 Dec. Screened intervals above 300,Distinct trading dates with at least one complete measurement
+fpp_coverage,share,1 Oct to 20 Dec. Screened intervals above 300,Share of eligible DUID intervals with a complete measurement
+fpp_ramp_fraction,share,1 Oct to 20 Dec. Screened intervals above 300,Gross export estimated using the initial-to-target ramp divided by rated exposure on complete observations
+fpp_observed_fraction,share,1 Oct to 20 Dec. Screened intervals above 300,Gross export from four-second FPP readings divided by rated exposure on complete observations
+fpp_rate_mae,share,1 Oct to 20 Dec. Screened intervals above 300,Mean absolute difference between measured and ramp-estimated export as shares of rated exposure
+fpp_start_slots,slots,1 Oct to 20 Dec. Screened episode starts without a T-30 warning,All relevant five-minute DUID intervals before the telemetry quality screen
+fpp_start_complete,slots,1 Oct to 20 Dec. Screened episode starts without a T-30 warning,Direct unit and participant matches with all 75 good four-second observations
+fpp_start_support,days,1 Oct to 20 Dec. Screened episode starts without a T-30 warning,Distinct trading dates with at least one complete measurement
+fpp_start_ramp_fraction,share,1 Oct to 20 Dec. Screened episode starts without a T-30 warning,Gross export estimated using the initial-to-target ramp divided by rated exposure on complete observations
+fpp_start_observed_fraction,share,1 Oct to 20 Dec. Screened episode starts without a T-30 warning,Gross export from four-second FPP readings divided by rated exposure on complete observations

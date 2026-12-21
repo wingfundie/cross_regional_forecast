@@ -1,0 +1,166 @@
+NEM battery rebidding study
+Fixed research cut for the trading day ending 21 December 2026 at 04:00 NEM time
+
+This study is separate from all interconnector models. No bids are submitted.
+All figures cover scheduled bidirectional dispatch units, including one solar
+registration with storage. The 30 September codes belong to the subsequent
+comparisons. The 20 December codes are descriptions using the latest 90 days.
+Do not give the later labels, actual offer, initial energy or target to a
+historical public forecaster.
+
+Reading the files
+-----------------
+Start with the offline HTML or Markdown report. The workbook has filterable
+DUIDs, Offers, Replay, Measured, Execution, Shifts, Policy, Advance and Supply tabs. Start each
+analysis from one sample and one window. Scope levels in Supply overlap.
+
+duid_groups.csv has one row per DUID. register_fields.csv describes every
+column. In the evidence directory, catalog.csv records the scope and digest
+of each table. Its own digest is in the archive checksum file. Empty numbers
+mean missing or unsupported evidence. Shares are decimals. All money is AUD.
+The short code S is the offer pattern and E is the execution family. Both
+are historical classifications with explicitly limited evidence. Group
+memberships have no vendor, ownership, legal-purpose or contract meaning.
+
+The selected daily profiles have 48 half-hours starting at 04:00. The supply
+reference is different. Period 145 ends at 16:05 and period 204 at 21:00.
+The supply reference uses every slot in the latest 21 days for 59 units,
+including zero offers. Quantiles use daily sums before quantiling. Never
+sum the regional, strategy and regional-group rows or add percentiles.
+In s2_changes each DUID column is the signed change in MW at or below
+AUD 300/MWh between T-30 and the applied offer. The group total includes
+all eleven names. In s2_sensitivity, omit the named columns before summing
+each day. Each interval has 21 observations. Net SD is their sample standard
+deviation. The pair was chosen by rated export MW. This tests dependence on
+two large contributors and keeps all remaining bids as observed.
+The retained release lead is in seconds before interval start. For the
+all-version sensitivity the final crossing must stay at least 20 percent
+above the earlier base in units of the unchanged positive declared maximum.
+
+The alert target in the price tables is the realised regional price event.
+In adaptive_results it is at least half of rated MW offered for AUD 300 or
+less. In later_results the release target is measured on all deliveries.
+The release loss is Brier error and the other two losses are mean absolute
+share errors. Regional loss is in MW or counts as indicated. A positive
+policy gain means greater gross energy value than the day-ahead schedule.
+A positive lift in a forecast comparison means a lower predictive loss.
+
+Measured uses the later AEMO FPP_UNIT_MW product for the original 503
+high-price regional intervals. This is an additional retrospective check.
+Both next-day half files are named by the day after the trading date.
+Only the relevant halves are read, with a range request for each earlier
+weekly member. The projection retains DUID matches, timestamps, versions,
+quality and power. The first scan is four seconds after the boundary and
+the last one is exactly at the interval end. No incomplete five-minute
+average is used. AEMO FPP power is operational telemetry and is separate
+from billed energy. The raw streams are identified in telemetry_sources.
+
+The trailing_tests table compares September assignments with weekly updates
+on the same eligible DUID pool. A unit must have a label on both cuts and a
+valid outcome. For each contrast the reference and comparison group must
+both be present in the same delivery under both assignments. A change is the
+weekly gap minus the September gap, with a paired date bootstrap. Use
+trailing_cells for the contributing regional trading dates. The current
+December classification is never applied backwards.
+
+The response tables are a separate exploratory timing trial developed
+after the reserve replay. response_panel includes all 4,455 unit-days on
+the T-30 variant. Each gain is a change from the day-ahead plan, in AUD
+per MW-day. response_changes identifies every net change to scheduled
+export. The price cut and processing timestamp on a reduction belong to
+that later delivery. They did not trigger the earlier move. The original
+schedule and current warning set each edit. The edited schedule uses the
+same total charging and export. response_limits checks every changed
+delivery against published quantities and directional flags after the fact.
+For each stress, response_stress keeps the same denominator and restores
+the complete original schedule when a check fails anywhere in a unit-day.
+The screens are separate diagnostics and use no observed price to decide
+whether to retain the units. None is presented as a historical live signal.
+
+The response_weights table gives the value of the day-ahead plan (base)
+and, separately, the changes from evening reserve (evening), full-day
+reserve (full) and warning-only sale (gain). The equal column weights each
+unit-day once. The weighted column uses registered export MW that day.
+
+Reproduction
+------------
+Run from the root of IC FLOW FORECASTING using Python 3.11. Archive source
+files live under reproduce/ and follow the project layout. Restore them to a
+compatible checkout. They import the project's existing nemic.common session
+helper during acquisition. No raw archives or fitted data are distributed.
+The manifest describes the dependency versions of this run. Python packages
+include numpy, pandas, scipy, pyarrow, polars, requests, scikit-learn,
+threadpoolctl, numba, psutil, igraph, matplotlib, plotly, beautifulsoup4,
+playwright and pytest. The workbook builder uses Node and @oai/artifact-tool
+in the bundled runtime. BATTERY_NODE_HOME can point to its dependencies/node
+directory. The offline rendering test uses a local Chromium installation.
+The certify and bounds stages run the independent linear programs in fresh
+Python processes. HiGHS retains its thread count across calls in a process.
+Use these stages for the one-thread reference checks if an interactive
+session has already run HiGHS with other settings.
+
+List stages without running them
+  python -m nemic.experiments.battery_rebids all --list
+
+Check a delivered build and the hashes in its manifest
+  python -m nemic.experiments.battery_rebids verify
+
+Regenerate figures, the evidence archive, the reading copies and validation
+from the existing approved evidence and workbook, without training
+  python -m nemic.experiments.battery_rebids report
+
+Rebuild the spreadsheet and report from existing evidence
+  python -m nemic.experiments.battery_rebids workbook
+
+Recheck the retained source data and all-version release paths
+  python -m nemic.experiments.battery_rebids audit
+
+Recompute from the local checked archive cache
+  python -m nemic.experiments.battery_rebids analyse
+
+Collect external sources as well as computing the study
+  python -m nemic.experiments.battery_rebids all
+
+A fresh collection depends on the exact historical source archives. Current
+listings rotate and may no longer show an original file. Use the recorded
+source hashes and original member names to locate the correct vintage. The
+public proposal itself was captured separately for review. Those two source
+records are included in this study's ledger but the proposal is not an input
+to the estimates. The analysis used the 10 October complete offer archive
+already present in this checkout. Where absent, the wrapper temporarily
+aliases the same verified public archive for the independent band check.
+
+Stage ownership and storage
+---------------------------
+The cache is data/battery_rebids_v1. Source and per-date job records, hashes,
+storage checks and ownership locks are in its state directory. Each lock
+uses the process ID and process creation time. Inspect that record and the
+process tree before resuming. Do not start a second owner. The wrapper
+accepts --from-stage with the exact entry printed by --list, for example
+  python -m nemic.experiments.battery_rebids analyse --from-stage "crossing"
+
+Resume only after verifying the earlier stage signatures. Do not edit the
+study cut, core code or protocol under the existing keys. The checks compare
+the signed discovery inputs, feature code, source digests, effective versions,
+daily materialisations and benchmark identities. A new sample needs a new
+study identity and a separate budget assessment. The raw cache, reused
+archives and delivered files together must stay below 5,000,000,000 bytes.
+The budget is local stored bytes, including previously existing files read
+in place. Streamed bytes and working memory are not persistent storage.
+There is no second raw archive for the December forecast extension.
+Intermediate data stay local and ignored by Git.
+
+Validation
+----------
+  python -m pytest -q tests/test_battery_rebids.py
+  python -m pytest -q
+  python .agents/skills/virtual-barrels-analysis/scripts/lint_virtual_barrels.py reports/battery_rebids_v1 --strict-emdash --json
+
+An independent validation checks all anchors, files and hashes, reads the
+saved spreadsheet, and exercises the single-file report with network access
+disabled at desktop and phone sizes. For the evidence ZIP alone, hash all
+members except SHA256SUMS.json against that file. It also contains the study
+protocol, frozen evidence record and the compact reproduction source.
+The original data publisher is AEMO. Monthly battery comparisons use
+NEMPulse under CC BY 4.0, derived from AEMO, with new filtering, matching
+and aggregation. The report lists the regulator and research references.

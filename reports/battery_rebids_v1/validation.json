@@ -1,0 +1,121 @@
+{
+  "evidence": {
+    "files": 240,
+    "tables": 160,
+    "catalogued_rows": 241323
+  },
+  "reconciliation": {
+    "days": 173,
+    "units": 75,
+    "supported": 59,
+    "supported_mw": 9115,
+    "fields": 172,
+    "discovery_cut": "2026-09-30",
+    "source_records": 1009,
+    "forecast_runs": 5807,
+    "forecast_zip_files": 19,
+    "unit_intervals": 3373056,
+    "submissions": 3287159,
+    "offer_tracking_comparisons": 758016,
+    "revision_paths": 504602,
+    "schedule_trials": 80190,
+    "supply_cells": 5220,
+    "s2_supply": {
+      "unit_slots": 13860,
+      "slot_totals": 1260,
+      "sensitivity_rows": 780
+    },
+    "measurement_files": 39,
+    "four_second_scans": 651150,
+    "complete_intervals": 6848,
+    "measurement_candidates": 9045,
+    "trailing_tests": 264,
+    "trailing_region_days": 4242,
+    "advance_trials": 35640,
+    "edited_unit_days": 197,
+    "changed_deliveries": 1231
+  },
+  "workbook": {
+    "sheets": [
+      "Summary",
+      "DUIDs",
+      "Offers",
+      "Replay",
+      "Measured",
+      "Execution",
+      "Shifts",
+      "Policy",
+      "Advance",
+      "Supply"
+    ],
+    "filters": 9,
+    "summary_formulas": 35,
+    "source_links": 7,
+    "checked_cells": 43612,
+    "sha256": "ae2a5d4b6effbb6b883dbd2ff4f85a255e8e2ebb405e1e139881b0aae2c5b353"
+  },
+  "report": {
+    "sections": 19,
+    "figures": 14,
+    "embedded_downloads": 106,
+    "anchors": 100,
+    "sources": 22,
+    "markdown_links": 203,
+    "profiles": 187
+  },
+  "browser": {
+    "chromium": "153.0.8010.12",
+    "screens": [
+      {
+        "viewport": [
+          1440,
+          960
+        ],
+        "width": 1440,
+        "height": 45713,
+        "charts": 14,
+        "local_scrolls": 0,
+        "errors": [],
+        "external_requests": [],
+        "csv_fields": 172,
+        "s2_units": 11,
+        "profiles": 3,
+        "full_downloads": 3
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "width": 390,
+        "height": 64987,
+        "charts": 14,
+        "local_scrolls": 40,
+        "errors": [],
+        "external_requests": [],
+        "csv_fields": 172,
+        "s2_units": 11,
+        "profiles": 3,
+        "full_downloads": 0
+      },
+      {
+        "viewport": [
+          820,
+          1040
+        ],
+        "width": 820,
+        "height": 48007,
+        "charts": 14,
+        "local_scrolls": 13,
+        "errors": [],
+        "external_requests": [],
+        "csv_fields": 172,
+        "s2_units": 11,
+        "profiles": 3,
+        "full_downloads": 0
+      }
+    ]
+  },
+  "status": "passed",
+  "utc": "2026-12-21T14:18:09+00:00"
+}
