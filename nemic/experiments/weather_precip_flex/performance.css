@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{--ink:#15364c;--teal:#007869;--rule:#ccdbdf;scroll-padding-top:76px}
+body{margin:0;color:var(--ink);background:#fff;font:18px/1.63 Georgia,serif}
+main,nav>div,header{max-width:994px;margin:auto;padding:0 38px}
+header{display:flex;justify-content:space-between;gap:10px;padding-top:32px;padding-bottom:22px;border-bottom:4px solid var(--ink);font:700 12px/1.5 Arial;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal)}
+nav{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--rule)}
+nav>div{display:flex;justify-content:space-between;gap:8px;padding-block:15px;font:600 14px/1.4 Arial}
+a{color:var(--teal);text-underline-offset:4px}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover,nav a.active{color:var(--teal);box-shadow:0 2px var(--teal)}
+h1,h2,h3{font-weight:400;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(42px,5vw,67px);margin:46px 0 20px}
+h1+p{font-size:23px;color:#456475;line-height:1.45;margin-left:0}
+h1+p+ul{padding:20px 0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;font:16px/1.55 Arial}
+h1+p+ul li{border-top:2px solid var(--teal);padding-top:12px}
+h2{font-size:clamp(31px,4vw,44px);border-top:3px solid var(--ink);padding-top:24px;margin:60px 0 24px}
+h3{font-size:28px;margin:40px 0 14px}
+p,main>ul:not(:first-of-type),h3,.math-display{max-width:775px;margin-left:auto;margin-right:auto}
+li{margin-bottom:8px}
+.math-display{padding:12px 6px;font-size:16px;border-left:2px solid #bad9d6;background:#f6fafa}
+.katex-display{margin:0;padding:5px 0}
+.katex-display>.katex{width:max-content;margin:auto}
+.katex{font-size:1.07em}
+.math-display,pre,.table-wrap{overflow:auto}
+.table-wrap{margin:24px auto;max-width:870px}
+table{border-collapse:collapse;width:100%;font:14px/1.45 Arial;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+tr>:first-child{text-align:left}
+th{border-block:2px solid var(--ink);background:#f4f8f9}
+figure{margin:36px 0;padding:18px 0;border-block:1px solid var(--rule);background:#fff;font:14px/1.5 Arial}
+figcaption{font:24px/1.2 Georgia;margin-bottom:16px;text-wrap:balance}
+figcaption small{display:block;color:var(--teal);font:700 12px/2 Arial;letter-spacing:1.6px;text-transform:uppercase}
+.controls,.legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+label{font-size:12px;font-weight:bold;color:#496478;max-width:100%}
+select{display:block;font:14px Arial;color:var(--ink);background:white;padding:8px;border:1px solid #99b4bd;border-radius:4px;max-width:100%;margin-top:4px}
+.note{margin:16px 0 12px;color:#496478;font-size:13px}
+.legend{font-size:13px;gap:6px 16px}
+.legend span:before{content:"";display:inline-block;background:var(--ink);height:9px;width:9px;border-radius:2px;margin-right:6px}
+.plot{height:420px;width:100%}
+figure>svg{width:100%;display:block;max-width:720px;margin:auto}
+pre{background:#f0f6f7;padding:16px;font:14px/1.8 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+main{padding-bottom:64px}
+@media(max-width:860px){
+ table,tbody{display:block}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+ tbody tr td{white-space:normal;text-align:left;padding:6px;font-size:13px}
+ tbody tr td:first-child{grid-column:1/-1;background:#edf6f6;font-weight:bold}
+ td:before{content:attr(data-column);display:block;color:#48647b;font:11px/1.3 Arial}
+ td:first-child:before{display:inline;margin-right:8px}
+}
+@media(max-width:650px){
+ body{font-size:17px}header,main,nav>div{padding-inline:16px}
+ header{font-size:10px;letter-spacing:.6px;padding-top:19px;padding-bottom:14px}
+ nav>div{font-size:12px;gap:5px}nav span{display:none}
+ h1{margin-top:30px}h1+p{font-size:20px}h1+p+ul{display:block}
+ h1+p+ul li{margin-bottom:16px}h3{font-size:24px}
+ .plot{height:350px}.math-display{font-size:14px}
+ .controls{gap:8px}.legend{font-size:12px}
+ .table-wrap{font-size:12px}th,td{padding:8px 6px}
+ figure>svg{min-width:0}figcaption{font-size:22px}
+}
+@media print{nav,.controls{display:none}figure,table,.math-display{break-inside:avoid}h2{break-before:page}}

@@ -1,0 +1,83 @@
+{
+  "built_utc": "2026-12-21T07:06:25.964217+00:00",
+  "weather_cutoff": "2026-12-15",
+  "research_only": true,
+  "receipt_time_verified": false,
+  "limitations": [
+    "Research only. Previous-run offsets may combine model runs. Historical publication and receipt times are unverified.",
+    "ERA5 is reanalysis. Airport weather codes cannot establish local gauge amounts or exact rain onset.",
+    "Deterministic model disagreement is a proxy for uncertainty. The study has no full ensemble distribution.",
+    "AEMO forecast archives cover parts of 2026 only. Cloud coefficients combine solar and other weather associations."
+  ],
+  "source_sha256": {
+    "phase1_events_and_trends.json": "6e4fbe8f52f09ec9d4fbcf7b94c53200b537bbfa2418909ced3b921d09c0cdc1",
+    "phase2_flex_models.json": "31f26703c0664de76a5bd1d9e1305548c18c8a91062b370e885a017157925a18",
+    "phase3_fragility_models.json": "53d8b4369747c3700c954fc15077b2852eb059b64b3e479d8172b690ad3b9055",
+    "phase4_nem_bridge.json": "e6696fddac231de3c2ae6a66bccf2b2837c1e0854ea4ba2c816dbd4f016e92c0",
+    "phase1_coverage.csv": "05ed112a851c150d95a8354ad6855c6ef170ee0dadefa572f675ad31592ce500",
+    "phase1_trends.csv": "4bb6a73b031a64e6f5dd1a450b381f1021353ddb256986a0988e18e884cb2a63",
+    "phase1_matched_years.csv": "6cfa47992d3b45cdf874ab3e2c8a69c8c9a33604c78414afcb194e2d705d9d6e",
+    "phase1_regressions.csv": "b8fa0f24fbd29252b0b2a18c02802ab99d0ad221455ef8a5bb688b09304297b9",
+    "phase1_agreement.csv": "bda8c65c8b32f10bdd3dc34b4b156da94c23562a6bd7fa4c3a0a7566f660e8ca",
+    "phase1_pettitt.csv": "96255753d98057d0d9eacc82af96b70f2ff7016b350228b6ece8ef708778f5ca",
+    "phase1_taxonomy.csv": "36e4a7046fc6ab40396239879336b0b25cd6dfe2afbfe1f038f5a5e48638cc8c",
+    "phase1_metar.csv": "00ddf87d6d01c18aa5df7425f64da1c52baf1ba4055a62eea16b2b5202d21992",
+    "phase1_recent_cases.csv": "612a317ded5014a79e95cbbcf5daf729726d9f888142cb0b2e04f6175a37a5dd",
+    "phase2_flex_surface_grid.csv": "4bb4fdc06df489bf2ff7df0bfd048ffde065d5923e5ee059090a330cf999a524",
+    "phase2_oos_scores.csv": "2a2637603667a9ef0b92dc549547a1832af39a62d220433ce7f751f784f8ccc3",
+    "phase2_stylized_hourly_profiles.csv": "e23eec96d7f7b99f95ab7302a0ae196604607e8a958128170432cba8bae06d29",
+    "phase2_hourly_truncation.csv": "17ed37d704b0c7b0ff9ecda98a8cb87e75b3dc88d46166e0c63893e78d8ed19e",
+    "phase3_classification_scores.csv": "bc731392e181a8e7dfb83e1ea263dd11a12c6710dc14d2648c95bb2caae76315",
+    "phase3_quantile_scores.csv": "efd11cabf7d933fb0b9e793ac799d10b28b032a735bd321b0780107de4a92938",
+    "phase3_feature_ablation.csv": "42b8bdb465174fd877d5771588aa8bab23bb7cf15c43124a33d7596523b175d0",
+    "phase3_reliability_bins.csv": "a4aeb5c13fbcffd0c3657511eeb016bbb6a5d01771e1ab1b4f840711785265f6",
+    "phase3_feature_importance.csv": "19b9e80d3b2d0dc8fd6482047812f587bbb3a910577db83edffa4cf26a0deb35",
+    "phase4_mw_flex_matrix.csv": "fa68a34a19e3f382b7f5ee44a98b2d705879f16bcb2a2bb9b9cea76fe6b677f7"
+  },
+  "files_sha256": {
+    "evidence/ablation.csv": "b8ec30f4a123dc8ce6e54d1175aa7b8d117bb7c47ea4a7d33a21ba405733302a",
+    "evidence/airports.csv": "ce8035cef1852e5e160d1d2323731a33ad606ee43a33a8fd4d314e495326835a",
+    "evidence/breaks.csv": "3d96d05e06844dfdff3138c948a7c33ea7849b353d1519316160911474e4adec",
+    "evidence/classification.csv": "796bd33c57c464ca078e3b774f87844c35f67c6d7f4e1f28fc620070ac48456b",
+    "evidence/controlled_odds.csv": "4d426beeba7958afe8b8224aa549a76f0fb83006bb1896bce8cf153eb9e4dfeb",
+    "evidence/coverage.csv": "5c9ae58247ba6854293a021464eeee20bc0c28cba34b261a3b8e9bb85fc04ff9",
+    "evidence/demand_response.csv": "4b0bd1a956a609cd49d85290a097bfee0fd75fdf3cbddc5f8152efefe8fa3277",
+    "evidence/holdout.csv": "db630fc24b193e8dd9be1d74975857f6f6e429e2d497a29253710d7ed516c752",
+    "evidence/hourly_errors.csv": "17ed37d704b0c7b0ff9ecda98a8cb87e75b3dc88d46166e0c63893e78d8ed19e",
+    "evidence/importance.csv": "23d9524ca697b8ce2f8f0dacfd6a75ce6bad806ce6d4fcbda02c636269a65cdf",
+    "evidence/matched_metros.csv": "91589e6ec9d4aa1b4252b81e6579796f52cd7b9b9243f9f3415006ca049f252e",
+    "evidence/matched_years.csv": "2118d8907e1797009516255892273412c0b32ebea7fb3ade45063cb79a033663",
+    "evidence/mechanisms.csv": "9363a1192f102e52a98b948088468027fea160c3026b27b0193dd7d31e49ea37",
+    "evidence/mw_scenarios.csv": "5ab73944ab57b1a523abb576d350f5f28205a377b5a705351b935d0adc841096",
+    "evidence/predispatch.csv": "14a270226d14128aa6972089f34336d7bbf486079bec3276304d1d361516468a",
+    "evidence/profiles.csv": "e23eec96d7f7b99f95ab7302a0ae196604607e8a958128170432cba8bae06d29",
+    "evidence/quantiles.csv": "85f88dc39796fc9bc4c8fe28e601415925406578af5cbd8ff911462764a7567c",
+    "evidence/recent_cases.csv": "5254364bf15dc50554fde83b3147e7934eae6bd77c350882db45072941c0a81f",
+    "evidence/reliability.csv": "83c7ba2526c42e6e92bed3c9762c76c74c1c67407674b7dc7d4fa461c081c663",
+    "evidence/stpasa.csv": "5832fedc3e342f7db8135a974169e86183b614fceb31810f999a5a1aa7014883",
+    "evidence/surfaces.csv": "b975317b669ead48219c01fb7b3e5ab7c93aaca269cf5aa54792051cffe7c4fe",
+    "evidence/trends.csv": "ba385fa1e7a8314141b43bd0a5d43f6513dfe3f4f8c9d4759a9eb04213be71f2",
+    "evidence/washouts.csv": "6b197d8a26fe6c46ff66707c5c0b414e86b21bb71f4914da73df5433b174c9ab",
+    "index.html": "67cc76e64d70e26d860768ecb4b523066dd230b4ac1fae8e31a33a857cc68827",
+    "REPORT.md": "567ed02f262d639d5aaaef7ce9294ad25d67a1aa7fb25d2bda8dd62c5b3f4782"
+  },
+  "offline_checks": {
+    "embedded_plotly": true,
+    "external_resources": 0,
+    "figures": 6,
+    "links_checked": 37,
+    "unique_ids": 13,
+    "anchors_resolved": true
+  },
+  "generator_sha256": {
+    "report.py": "113d3ab81662fd17b628bc16e13346e747fedc2a9ff52a3a9c4c3878f867cb4e",
+    "report_theme.py": "cb5fe29b2b691ab732fde6d9142073a70b6e462b490dbf800d571579b38c9423",
+    "report.css": "a030cbf9574144e316433d54f7caa0719bc2908e1234fe46fc796ad7536a41b9"
+  },
+  "versions": {
+    "plotly": "6.2.0",
+    "pandas": "2.2.3",
+    "markdown": "3.10.3"
+  },
+  "rebuild": "python scripts/run_weather_precip_flex.py --stage report"
+}
