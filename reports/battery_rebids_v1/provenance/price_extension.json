@@ -1,0 +1,33 @@
+{
+  "runs": 5807,
+  "matched": 251,
+  "checked": [
+    {
+      "lead": 0,
+      "overlap": 0,
+      "rows": 29035
+    },
+    {
+      "lead": 5,
+      "overlap": 0,
+      "rows": 29030
+    },
+    {
+      "lead": 15,
+      "overlap": 0,
+      "rows": 29020
+    },
+    {
+      "lead": 30,
+      "overlap": 1255,
+      "rows": 29005
+    }
+  ],
+  "earlier_rows": 40,
+  "delayed_releases": 2,
+  "bytes_projected": 5436341,
+  "cover": 249120,
+  "hash": "e67dd38e44ed505541469388e8ac3d25ea4ebd5c9356e9bec9e0cf53c5cb07f4",
+  "original": "63fb03928bd93a213351ae20c29803e839eee9eff013ba863853e926cf6303df",
+  "made": "2026-12-21T11:52:48+00:00"
+}

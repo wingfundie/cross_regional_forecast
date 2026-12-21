@@ -1,0 +1,1116 @@
+{
+  "study": "NEM battery rebidding",
+  "status": "validated",
+  "version": "bdu-observed-v1",
+  "generated_utc": "2026-12-21T14:18:12+00:00",
+  "period": [
+    "2026-07-01",
+    "2026-12-20"
+  ],
+  "interval_convention": "5 minutes ending in fixed NEM time (UTC+10)",
+  "last_interval_end": "2026-12-21T04:00:00+10:00",
+  "group_snapshot": "2026-12-20",
+  "test_begin": "2026-10-01",
+  "protocol": "98c1b23af302a992cefa7f0d1f166b695d7252ce47ca928f2a7e972cee04a2b0",
+  "early_assignment": {
+    "created_utc": "2026-12-21T11:02:27+00:00",
+    "cut": "2026-09-30",
+    "begin": "2026-07-03",
+    "last_day": "2026-09-30",
+    "code": "c085055d9a2dc7ae6bbae70107cf809cabeafdf64e20923125038402bf30acfd",
+    "protocol": "98c1b23af302a992cefa7f0d1f166b695d7252ce47ca928f2a7e972cee04a2b0",
+    "input": "f80ff608da3ce566143e768b18bb50cdfe2cae0c8c3ab77684cfc437c152ead8",
+    "output": "ed6a60e222bd4de684daa7ec4b17d242a60ebc4fca4840e206052da0b92495ca",
+    "counts": {
+      "S1": 19,
+      "S0": 13,
+      "S4": 11,
+      "S3": 10,
+      "S2": 9,
+      "S5": 6
+    }
+  },
+  "purpose": "Retrospective research. No verified issue-time receipt log, price response, net profit or live order routing.",
+  "dependencies": {
+    "python": "3.11.9",
+    "platform": "Windows",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "scipy": "1.15.2",
+      "pyarrow": "21.0.0",
+      "polars": "1.39.0",
+      "requests": "2.32.4",
+      "scikit-learn": "1.6.1",
+      "threadpoolctl": "3.5.0",
+      "numba": "0.61.2",
+      "psutil": "7.0.0",
+      "igraph": "0.11.9",
+      "matplotlib": "3.10.1",
+      "plotly": "6.2.0",
+      "beautifulsoup4": "4.13.4",
+      "playwright": "1.63.0",
+      "pytest": "8.4.1",
+      "@oai/artifact-tool": "2.8.266"
+    }
+  },
+  "test_results": "reports/battery_rebids_v1/validation.json",
+  "rebuild": "python -m nemic.experiments.battery_rebids report",
+  "verify": "python -m nemic.experiments.battery_rebids verify",
+  "audit": "python -m nemic.experiments.battery_rebids audit",
+  "source_indices": [
+    "evidence/sources.csv",
+    "evidence/extension_archives.csv",
+    "evidence/extension_runs.csv",
+    "evidence/telemetry_sources.csv",
+    "evidence/telemetry_outage.json"
+  ],
+  "hash_algorithm": "sha256",
+  "base": "repository root",
+  "excludes": "The manifest itself and all private caches",
+  "accounting": "Stored file bytes in the study cache, outputs and code plus the complete local files read in place. Transfer volume and RAM excluded.",
+  "storage": {
+    "utc": "2026-12-21T14:18:19+00:00",
+    "stage": "before manifest",
+    "bytes_in_task_roots": 4641804023,
+    "local_inputs": 88,
+    "local_input_bytes": 213990706,
+    "test_bytes": 28697,
+    "workbook_folder_bytes": 260684,
+    "bytes": 4856084110,
+    "observed_peak_including_all_borrowed": 4897055001,
+    "budget": 5000000000,
+    "headroom": 102944999,
+    "reserve": 0
+  },
+  "files": {
+    "nemic/experiments/battery_rebids/__init__.py": {
+      "bytes": 86,
+      "sha256": "922807065742384a218f93e40cbac07a004db3c583019dee001dc8cecd105aa7"
+    },
+    "nemic/experiments/battery_rebids/__main__.py": {
+      "bytes": 3472,
+      "sha256": "98ddda77e158de369adf9951438160fb9f4a5b706ee7aae5f81541ac3f80c369"
+    },
+    "nemic/experiments/battery_rebids/acquire.py": {
+      "bytes": 6552,
+      "sha256": "8dd496b18dec8ec7565d819239c145f187c4136c9c3ac6a6d7246a2b2944c54f"
+    },
+    "nemic/experiments/battery_rebids/adaptive.py": {
+      "bytes": 11055,
+      "sha256": "131db01d62dc1f2f8b691496be3a2506e5617fa49447f7be9ab16890b5e3218f"
+    },
+    "nemic/experiments/battery_rebids/bounds.py": {
+      "bytes": 6008,
+      "sha256": "1f349a9b279907963ce14e45de181d521a9e2a6f7c98a2acabaac24e1a7d3215"
+    },
+    "nemic/experiments/battery_rebids/cadence.py": {
+      "bytes": 12018,
+      "sha256": "e74460112e096b0ca94c19b510ab12ff1c5c2d1f06a3c59f705cd2a181626052"
+    },
+    "nemic/experiments/battery_rebids/carry.py": {
+      "bytes": 4371,
+      "sha256": "7b59eeaf48b7a395e5f612a689060d1e3761c300bef9c527a1f757ae4a57c294"
+    },
+    "nemic/experiments/battery_rebids/catalog.py": {
+      "bytes": 24096,
+      "sha256": "c1307d2d9f41499522532842f0c1d3f1c074e5d2b39ccca9e23b651488cee315"
+    },
+    "nemic/experiments/battery_rebids/certify.py": {
+      "bytes": 3560,
+      "sha256": "2beab5c3c3a1458ef3d42c9946434b28a6c2d3d0cb0299e496b07962d7941f21"
+    },
+    "nemic/experiments/battery_rebids/changes.py": {
+      "bytes": 6470,
+      "sha256": "396296ded71466c12fab556bc8807c5b519b67367fc5f331c1319b39063d2b5d"
+    },
+    "nemic/experiments/battery_rebids/checksources.py": {
+      "bytes": 3783,
+      "sha256": "0c0465bb11c4577e68207c1849e5d14070df6ee46ae43b7d16279117dea8ac8d"
+    },
+    "nemic/experiments/battery_rebids/common.py": {
+      "bytes": 2839,
+      "sha256": "28452b4f467f1f02af560823050981dfe2b3c323e1ff1450d481ded9fc03d55b"
+    },
+    "nemic/experiments/battery_rebids/communities.py": {
+      "bytes": 9428,
+      "sha256": "a5b089dec43aa0f233f5937d0c3db8648416f36fa25d44c9f2fb231c547dd3f5"
+    },
+    "nemic/experiments/battery_rebids/context.py": {
+      "bytes": 5486,
+      "sha256": "7fe902efe7671152cf8fbc12341b6f537fba566c7f7b29969c874880e988969f"
+    },
+    "nemic/experiments/battery_rebids/controls.py": {
+      "bytes": 9636,
+      "sha256": "e8f8b860d3ec94b296032d4e7576ce6738440e5b8928348340fc617e24f41791"
+    },
+    "nemic/experiments/battery_rebids/crossing.py": {
+      "bytes": 6939,
+      "sha256": "88a80aab65e629f1901a1dcf3bc6849500dc4d1174dd383aef6af3b417ecd165"
+    },
+    "nemic/experiments/battery_rebids/deferral.py": {
+      "bytes": 8805,
+      "sha256": "8dc4ebc0963449feb6adc9479e2598042fe37bbe36564bf0c15edc15792a8819"
+    },
+    "nemic/experiments/battery_rebids/diagnostics.py": {
+      "bytes": 7793,
+      "sha256": "e47c3634aaa4b4e3a81bd84d0ca23c0a36d421aa199db7bf59432640d3cab958"
+    },
+    "nemic/experiments/battery_rebids/dispatch.py": {
+      "bytes": 6840,
+      "sha256": "59c6ea68721d54f8f48d30fe3127a88439a1a3aa0463c8beba27dba516afb985"
+    },
+    "nemic/experiments/battery_rebids/economics.py": {
+      "bytes": 13413,
+      "sha256": "d8124e38b761f829dde2e5abfa2b2b6ad5cedd8c7d9b3d505d99496f162af035"
+    },
+    "nemic/experiments/battery_rebids/effective.py": {
+      "bytes": 5360,
+      "sha256": "5a40800b761e8e00bdafedb9a7ff57f5393426409282334bc8cc23b26a16fb63"
+    },
+    "nemic/experiments/battery_rebids/energy.py": {
+      "bytes": 6663,
+      "sha256": "873bd2a49f5bdf5f9a91734318e0ec94464be5a2579d586f40e8da666f797c02"
+    },
+    "nemic/experiments/battery_rebids/extensions.py": {
+      "bytes": 9711,
+      "sha256": "e1c0e9b8c111462a7205e3975a0f43b67675546e240bd7f04eca46126167ade1"
+    },
+    "nemic/experiments/battery_rebids/features.py": {
+      "bytes": 19260,
+      "sha256": "0e637c54f67c42e8f48890d300974c53a07f96f0db6e1a51fceb96951769ef73"
+    },
+    "nemic/experiments/battery_rebids/figures.py": {
+      "bytes": 22690,
+      "sha256": "ddd52d6f7586d526133d52cd14f00c74e3ce4554dcf997427f420c78b008a9b2"
+    },
+    "nemic/experiments/battery_rebids/forward.py": {
+      "bytes": 10950,
+      "sha256": "f2a998a76c7101781c6255b159dfdea062923aa7c6d299403f5e5483eadef8d3"
+    },
+    "nemic/experiments/battery_rebids/freeze.py": {
+      "bytes": 3200,
+      "sha256": "8402504ec4bf86a3298dc82b55967c1e2d134f3e463c279c448b44b0139c87a1"
+    },
+    "nemic/experiments/battery_rebids/geometry.py": {
+      "bytes": 7295,
+      "sha256": "60d8fe99d0d442c8a992b86f91534906078d87ee3eb484baa821587215e90f65"
+    },
+    "nemic/experiments/battery_rebids/hypotheses.py": {
+      "bytes": 6404,
+      "sha256": "8e8f623fca0be0ffc15442d0f2dc7a7c6835c53eac547c0b4233f2c88b59dc00"
+    },
+    "nemic/experiments/battery_rebids/inventory.py": {
+      "bytes": 4299,
+      "sha256": "ec1984e10686c0a7d831fd96b63c2eaa9e994e988f7defce8c5694f8c24e70ee"
+    },
+    "nemic/experiments/battery_rebids/isdispatch.py": {
+      "bytes": 9871,
+      "sha256": "d53eb7f0030d1659d493f51aa608feda6fcaa75d0f7b5a5db8b577713aca2888"
+    },
+    "nemic/experiments/battery_rebids/joint.py": {
+      "bytes": 10751,
+      "sha256": "3d5fb11c0fe9cdf93e5b63a159d0bc1efb89f2f75b77ed99a054d67ee3ce48a3"
+    },
+    "nemic/experiments/battery_rebids/limits.py": {
+      "bytes": 7253,
+      "sha256": "e09f06dd1ea0e2d38483069e74633a928a56881e86c39942b6cdff4f3023e32c"
+    },
+    "nemic/experiments/battery_rebids/measured.py": {
+      "bytes": 13737,
+      "sha256": "06a935efaba46b7f28dba2d122f913fa1bda8b444b95eaa2292e3662bd006830"
+    },
+    "nemic/experiments/battery_rebids/native.py": {
+      "bytes": 8226,
+      "sha256": "89aa71ab72c1a4680180ba49a31166c9be3ac0f98cd34e7e2a2c87f03a8bb9f6"
+    },
+    "nemic/experiments/battery_rebids/network.py": {
+      "bytes": 8745,
+      "sha256": "6fcbdf1faf0066880216be326a2936f0c7a5aad49196ef7877d13cc588ba3c30"
+    },
+    "nemic/experiments/battery_rebids/offers.py": {
+      "bytes": 15977,
+      "sha256": "4af910438debb3b63b3acebf9e3832e1ded932ca5e3cf9218e6e5c786c993c6f"
+    },
+    "nemic/experiments/battery_rebids/opportunity.py": {
+      "bytes": 4735,
+      "sha256": "dfc960b232266b3ec64432018e2a77638b1fb66e3a3794e4787ee8694005dbbb"
+    },
+    "nemic/experiments/battery_rebids/outputs.py": {
+      "bytes": 15388,
+      "sha256": "aabfe87c5b5a7e4d8c6a607fcb9ba863d875f25da465a72f2bb89fa2360b3701"
+    },
+    "nemic/experiments/battery_rebids/p5_complete.py": {
+      "bytes": 9333,
+      "sha256": "ffa24b4ae20c4b4e2511d9e78e5eea242c24974ff9a4d3315d0dd5c46b934aeb"
+    },
+    "nemic/experiments/battery_rebids/presentation.py": {
+      "bytes": 12259,
+      "sha256": "d01f70a334f279de64aa4298555dea7255c7f89dbd4151eafd5a95acf6a46e0d"
+    },
+    "nemic/experiments/battery_rebids/profiles.py": {
+      "bytes": 9567,
+      "sha256": "ebcb348863220bc79decf8939f0acce701758dd29a3a02cc1069f9ec8e35a6f1"
+    },
+    "nemic/experiments/battery_rebids/protocol.json": {
+      "bytes": 2266,
+      "sha256": "98c1b23af302a992cefa7f0d1f166b695d7252ce47ca928f2a7e972cee04a2b0"
+    },
+    "nemic/experiments/battery_rebids/quality.py": {
+      "bytes": 15302,
+      "sha256": "c3ad916aa569c2c094c25d0fb113f11f080e2e6de441d42dbf1f6533c07a9da4"
+    },
+    "nemic/experiments/battery_rebids/release.py": {
+      "bytes": 5866,
+      "sha256": "46593bc40e596336db076b68ce3eec5e44543152f05f7bec44519fd417f82424"
+    },
+    "nemic/experiments/battery_rebids/replay.py": {
+      "bytes": 15591,
+      "sha256": "6701f5962cbf57bb11982389c3a5051a3d16d20f00c899a9636e236b30b53b78"
+    },
+    "nemic/experiments/battery_rebids/report.py": {
+      "bytes": 102797,
+      "sha256": "b3cf391e16d8842c8f2450b9f3e8bdf9a7efe65aeb3e3bea5396c54c849cecac"
+    },
+    "nemic/experiments/battery_rebids/respond.py": {
+      "bytes": 11649,
+      "sha256": "f56a19a1453701725cf3aeba94853b7e2d253675a8dd91444eb7df01968f87eb"
+    },
+    "nemic/experiments/battery_rebids/RUNBOOK.txt": {
+      "bytes": 9767,
+      "sha256": "5f51e3111d4e224c136c3306a2db5ebe67b21a5fa6d0da3030c8bf89a2d4f67a"
+    },
+    "nemic/experiments/battery_rebids/runner.py": {
+      "bytes": 3689,
+      "sha256": "b2d3e68565ae09a50a81c018b10918cbb0a991c21d325c0ccffe33223ec4476e"
+    },
+    "nemic/experiments/battery_rebids/scan_sources.py": {
+      "bytes": 5926,
+      "sha256": "55e38558f2fbbf89da52c62037199bbb39c34851e32e99530c8ca5da0e74da33"
+    },
+    "nemic/experiments/battery_rebids/shapes.py": {
+      "bytes": 8365,
+      "sha256": "3823499d32b47b5f3a284425fc9acd2ef38415b3a54c78b371f96353bc3b987c"
+    },
+    "nemic/experiments/battery_rebids/storage.py": {
+      "bytes": 2016,
+      "sha256": "9260253f0290bddbd7e12e5127e130035f71caca5c284a1487c5f755bb6b5cda"
+    },
+    "nemic/experiments/battery_rebids/strategy.py": {
+      "bytes": 13725,
+      "sha256": "0714c873c95a199fbcffc8b545aad066aaf3681e1d61a916f69162a25d288879"
+    },
+    "nemic/experiments/battery_rebids/support.py": {
+      "bytes": 4365,
+      "sha256": "e6e0a98d3f801a64f451daebf2cc41c8c2737c2b635e8e01038b66a830d0be45"
+    },
+    "nemic/experiments/battery_rebids/telemetry.py": {
+      "bytes": 11567,
+      "sha256": "0562ecb8053d2472dd7a58598521c598842015aea15cadfbb07f6fc4339d7656"
+    },
+    "nemic/experiments/battery_rebids/theme/explorer.css": {
+      "bytes": 7484,
+      "sha256": "51fc746315c1a6fae7b9a05770e06af2fe2cb8c1ce2cd1a91996b825c33e2593"
+    },
+    "nemic/experiments/battery_rebids/theme/explorer.js": {
+      "bytes": 13199,
+      "sha256": "2d90f9aba7d47a003700388bf3fbe710e1b0a903e5cc6d14ceba2a3e54dff231"
+    },
+    "nemic/experiments/battery_rebids/theme/inspector.html": {
+      "bytes": 2852,
+      "sha256": "6e8dde3806cd892a7834036b865419208e490b8a4e418d8558182d67ddd28cc0"
+    },
+    "nemic/experiments/battery_rebids/theme/report.css": {
+      "bytes": 4604,
+      "sha256": "1215f17336b7d5034354e4ba37d25652ce2f1ef4bd1ff93df57b22f06121461e"
+    },
+    "nemic/experiments/battery_rebids/theme/report_theme.py": {
+      "bytes": 3190,
+      "sha256": "035ed645c3510b2d552be6d152eb96c9b026058d8cab129f87e7dd6c2699c815"
+    },
+    "nemic/experiments/battery_rebids/trailing.py": {
+      "bytes": 5999,
+      "sha256": "ffdc00838ff41f014e42f1c5f788a918a00350bc6653a38792e8d2a6a4c11409"
+    },
+    "nemic/experiments/battery_rebids/transfer.py": {
+      "bytes": 10157,
+      "sha256": "ff12f0e4dfa6cf95218af58411188f800a1648d2871f0a5df848dc633786aa20"
+    },
+    "nemic/experiments/battery_rebids/uncertainty.py": {
+      "bytes": 2673,
+      "sha256": "cb202302347070524572da65175b5dd67b606f8a89fa2ebfaa95b4c950f40ae8"
+    },
+    "nemic/experiments/battery_rebids/validate.py": {
+      "bytes": 36276,
+      "sha256": "072a3b680d3243f43f73374deb83918636704a675095019bde1974bbf4da3d8e"
+    },
+    "nemic/experiments/battery_rebids/vintages.py": {
+      "bytes": 6464,
+      "sha256": "d3b5abb631950f595ca62fdf4175154a2fa53f8da84c5cf0a954d0da632dc9fb"
+    },
+    "nemic/experiments/battery_rebids/workbook.mjs": {
+      "bytes": 13686,
+      "sha256": "bfdcba834ada6ff9f43e3cfe4fd62f5b3d8e123f94483b5226bf144f93bf5292"
+    },
+    "nemic/experiments/battery_rebids/workbook.py": {
+      "bytes": 12097,
+      "sha256": "dbdf7e07d87fca062364c18e87fe6bb6cc4a8215e5a4ed66361aee5edf2d39df"
+    },
+    "outputs/battery-rebids-20261221-090734/Battery_rebidding.xlsx": {
+      "bytes": 260684,
+      "sha256": "ae2a5d4b6effbb6b883dbd2ff4f85a255e8e2ebb405e1e139881b0aae2c5b353"
+    },
+    "reports/battery_rebids_v1/charts/day_clock.png": {
+      "bytes": 128357,
+      "sha256": "591d6bc78cee9e5594be1745c535d785c88a28b611bb868d723a8d726f1b9d84"
+    },
+    "reports/battery_rebids_v1/charts/execution_clocks.png": {
+      "bytes": 84951,
+      "sha256": "7fbdaa428edacb7697eb08319aeeb91e3355cd1e8824f673392e79b033ef225a"
+    },
+    "reports/battery_rebids_v1/charts/forecast_comparison.png": {
+      "bytes": 57876,
+      "sha256": "2d9e349bffd3ea9500cf8f19a665eae2281fd7e1818ccc7012babee598efd30c"
+    },
+    "reports/battery_rebids_v1/charts/late_supply.png": {
+      "bytes": 128916,
+      "sha256": "bcd9341254eeec57e53e40c699bcc3ce407808b16d2a8491e210680ba394685f"
+    },
+    "reports/battery_rebids_v1/charts/matched_output.png": {
+      "bytes": 65281,
+      "sha256": "146995bb424783061d4c254b76eec2137f82bce5844c1cdc094a3bf54704b95b"
+    },
+    "reports/battery_rebids_v1/charts/measured_power.png": {
+      "bytes": 126961,
+      "sha256": "0b6135136951cf47d4e96387fc6c01b14b308536ab08faa5d33f043799bf7168"
+    },
+    "reports/battery_rebids_v1/charts/october_day.png": {
+      "bytes": 122889,
+      "sha256": "7582c962fc7d9fd6d82971e49f5760ae99be84c45f248376c815c50fb1bc8f77"
+    },
+    "reports/battery_rebids_v1/charts/offer_timing.png": {
+      "bytes": 76090,
+      "sha256": "74daddaaccf1972511c11804351c969217d447019f7df6c11cdf5e0c0a0aba1e"
+    },
+    "reports/battery_rebids_v1/charts/price_bands.png": {
+      "bytes": 77332,
+      "sha256": "e3f53e2cfcd715652542a20076f6a0753f3fa06d093d4ff5edbcacb2ccfe8725"
+    },
+    "reports/battery_rebids_v1/charts/release_clock.png": {
+      "bytes": 64507,
+      "sha256": "db1014d67bd8179697e7a04e0d84052deb9da0067e8ef762b9486eb6ce0c54ec"
+    },
+    "reports/battery_rebids_v1/charts/supply_concentration.png": {
+      "bytes": 63536,
+      "sha256": "b87e3ef21357688ff751e469914db05c33633055c60c72c564a0ef8f73cea2a9"
+    },
+    "reports/battery_rebids_v1/charts/timing_test.png": {
+      "bytes": 55820,
+      "sha256": "fbd07564a36863a54e4b499f72465431bb99474a4959bfabade78c9052961e3a"
+    },
+    "reports/battery_rebids_v1/charts/warning_sale.png": {
+      "bytes": 69022,
+      "sha256": "6609b92a394092a7f7b635b71f5263083035df4a0662e5c9858f154186c89fce"
+    },
+    "reports/battery_rebids_v1/charts/week_changes.png": {
+      "bytes": 117072,
+      "sha256": "2c809feaf647f70cc3b98a5eeddee4fb747d2b06d12cfefb2296c787e1409378"
+    },
+    "reports/battery_rebids_v1/duid_groups.csv": {
+      "bytes": 101171,
+      "sha256": "d4d3b8bcaf0c6b32e90ebb9f1e1073f536c83ece62a67863965a4e6100a5313a"
+    },
+    "reports/battery_rebids_v1/evidence/adaptive_alert_tuning.csv": {
+      "bytes": 16456,
+      "sha256": "2d2463c4a5f31fb89e48501604217ec880cb5f0760b8eed02613aba6338e8645"
+    },
+    "reports/battery_rebids_v1/evidence/adaptive_daily.csv": {
+      "bytes": 34867,
+      "sha256": "f84b6f993eb19363461ce4593eb6731fa72ae1a5e75d5de0021397df5ca19257"
+    },
+    "reports/battery_rebids_v1/evidence/adaptive_results.csv": {
+      "bytes": 37295,
+      "sha256": "dcd9372e9e8ef3ee7ac398e9000689b1246b18d8daf785e18b88cf5773f33927"
+    },
+    "reports/battery_rebids_v1/evidence/adaptive_selection.csv": {
+      "bytes": 1031,
+      "sha256": "dcae61d66a704e7ddf4303d1aebb1fdfdd96eb17425f5badbf30fc9c4338757e"
+    },
+    "reports/battery_rebids_v1/evidence/adaptive_units.csv": {
+      "bytes": 52807,
+      "sha256": "9f9c092b9139541d372177f7e62657fba0da5c7a9a4153a0a16276edce24f834"
+    },
+    "reports/battery_rebids_v1/evidence/adaptive_windows.csv": {
+      "bytes": 220,
+      "sha256": "7d080a070993d3cf79229782fe7b43c97acbc26997deb18d6262e9fde0cf6297"
+    },
+    "reports/battery_rebids_v1/evidence/afternoon_checks.csv": {
+      "bytes": 1633,
+      "sha256": "75d0009e41b888ce7fcffeb8f6d7d914933bc4d7549bc545772118386850883d"
+    },
+    "reports/battery_rebids_v1/evidence/afternoon_opportunities.csv": {
+      "bytes": 56088,
+      "sha256": "4cf6b7fb848577c4f6722a7e03474004b63e4e1c3f243d949d9abf7ab90d530f"
+    },
+    "reports/battery_rebids_v1/evidence/archetype_weights.csv": {
+      "bytes": 3766,
+      "sha256": "f686a4ddd2ab87cfc7803d85617fc88cc7acbde7c4ad716ba04707cb603c6129"
+    },
+    "reports/battery_rebids_v1/evidence/archetypes.csv": {
+      "bytes": 1312,
+      "sha256": "a7a62c6dea4d406e65f13f4db4fdd5811b810255cf663151fd41c92159f62e45"
+    },
+    "reports/battery_rebids_v1/evidence/arrival_counts.csv": {
+      "bytes": 158,
+      "sha256": "96b82268b2ca62dd8685bb31bf57400a2f74fb81805dd407664e151d2b725bac"
+    },
+    "reports/battery_rebids_v1/evidence/assignment_retest.csv": {
+      "bytes": 10272,
+      "sha256": "53c51056dbcc6fd0f6b2639448137551a6a337df2dabea87b9405d2e9059fd0a"
+    },
+    "reports/battery_rebids_v1/evidence/assignment_retest_units.csv": {
+      "bytes": 87370,
+      "sha256": "c352a7556dda7f47b2b5903cbd8994b317f25495512339a289db1e1567b7b35f"
+    },
+    "reports/battery_rebids_v1/evidence/benchmark_exceptions.csv": {
+      "bytes": 180,
+      "sha256": "a67cab89c8914debf7ee1b0530416105fe8da77510a7d6db6497c289a149da1c"
+    },
+    "reports/battery_rebids_v1/evidence/bound_checks.csv": {
+      "bytes": 809,
+      "sha256": "15a5c213a7829735c22b830fbeab727278274d5e16f3b7448e6cd8c12e909739"
+    },
+    "reports/battery_rebids_v1/evidence/case_fleet.csv": {
+      "bytes": 62409,
+      "sha256": "1637f3d2830f746a6f2ba3e876f8465b991555d3d085a0a11c5d59ef2c52d09b"
+    },
+    "reports/battery_rebids_v1/evidence/case_groups.csv": {
+      "bytes": 322652,
+      "sha256": "c057ae1651453b6814cc49395d5cff00eaf859e58965479003af232a2fb9c488"
+    },
+    "reports/battery_rebids_v1/evidence/case_intervals.csv": {
+      "bytes": 922946,
+      "sha256": "227b08bdb26734a24027590e6bf88a79548ea1ec583becc1dde502fd36e861bd"
+    },
+    "reports/battery_rebids_v1/evidence/case_peaks.csv": {
+      "bytes": 1623,
+      "sha256": "6626590c20f35e8d00d060b6b71ef6cd70f70de53b8459151e05091bfcbeb34d"
+    },
+    "reports/battery_rebids_v1/evidence/case_units.csv": {
+      "bytes": 23509,
+      "sha256": "0ada794471381ae5ebeef81d30d34781c717c355e195244aaaf8fbfe1aeaeba0"
+    },
+    "reports/battery_rebids_v1/evidence/catalog.csv": {
+      "bytes": 83945,
+      "sha256": "72a0d9314d430d9142c8e5b4ed94e96d4fcb611fa6a2f2fdb6068c6ef0156a70"
+    },
+    "reports/battery_rebids_v1/evidence/change_candidates.csv": {
+      "bytes": 16348,
+      "sha256": "a637c3ba909a9c9bc030df74cd25536a8b89114b45335deb94263901f3811c32"
+    },
+    "reports/battery_rebids_v1/evidence/change_support.csv": {
+      "bytes": 6391,
+      "sha256": "474a88d69515847fa9a38fc0224011e9c8d2bb5511f2e573984afad20a65a601"
+    },
+    "reports/battery_rebids_v1/evidence/clock_control_observations.csv": {
+      "bytes": 686835,
+      "sha256": "0d3e8232b3c0491c81edc6741b57fb311815662e3dbdee17abdee6dd774e5a92"
+    },
+    "reports/battery_rebids_v1/evidence/clock_control_tests.csv": {
+      "bytes": 41325,
+      "sha256": "7278716cbe570dcb7bd795e74f77d02b1f637da7aadab37581f5f86c1b9e92f1"
+    },
+    "reports/battery_rebids_v1/evidence/constraint_coverage.csv": {
+      "bytes": 3828,
+      "sha256": "db87d956d5a7d54ea144eae0bb787ba87018a4a84287c1509a0b32fec8aab008"
+    },
+    "reports/battery_rebids_v1/evidence/cross_layer_groups.csv": {
+      "bytes": 2292,
+      "sha256": "47b1d55b1e92faecfb52a2059b93c4b6449539aa32862de21135500cf551538b"
+    },
+    "reports/battery_rebids_v1/evidence/cross_layer_tests.csv": {
+      "bytes": 279,
+      "sha256": "1974af2e08d10e3eac0deb5b1760d366056240615905368d023b9e899518d860"
+    },
+    "reports/battery_rebids_v1/evidence/current_profiles.csv": {
+      "bytes": 101508,
+      "sha256": "a5ddd4a4ba9a94ff0ffd464387b72f393cad574658979f8146c08b1a7ea6e433"
+    },
+    "reports/battery_rebids_v1/evidence/daily_reconciliation.csv": {
+      "bytes": 51409,
+      "sha256": "24b490896065e446ddf1e670c05d9fa897e34b3ebc551237337eb082cdad8473"
+    },
+    "reports/battery_rebids_v1/evidence/daily_unit_results.csv": {
+      "bytes": 4138558,
+      "sha256": "e5d0dcbbd32da85434cf380fbfa362739375b7ebe91cec6f7b88f1b3388f0950"
+    },
+    "reports/battery_rebids_v1/evidence/date_blocks.csv": {
+      "bytes": 12124,
+      "sha256": "dd6f726f28dec2a79bc6b1a0bb904769925bd08878141580a2aa5e2e2c462e25"
+    },
+    "reports/battery_rebids_v1/evidence/delayed_runs.csv": {
+      "bytes": 6711,
+      "sha256": "f29598eeb8ea0334b84955acf2051395806c7ab6a194a39e2537f864bfc41092"
+    },
+    "reports/battery_rebids_v1/evidence/directional_exclusions.csv": {
+      "bytes": 264448,
+      "sha256": "c9135d7f2d35618e09c19004508c496162c4c045db456add6485a41103f55a93"
+    },
+    "reports/battery_rebids_v1/evidence/discovery_profiles.csv": {
+      "bytes": 93738,
+      "sha256": "46e2722e83453add2e2ac337b846794adff10df52f81476de31c49b06754d2a7"
+    },
+    "reports/battery_rebids_v1/evidence/duid_all_event_results.csv": {
+      "bytes": 26847,
+      "sha256": "c7eb0e0c6c6ffe67d5293691cc71c11424f22a7f711c5ad0cd4202c2a56ae96e"
+    },
+    "reports/battery_rebids_v1/evidence/duid_economics.csv": {
+      "bytes": 46316,
+      "sha256": "9b7e2450947b7e8875da7b484c0eb0f39ee023bd4d1848d0460eb822c0e5697b"
+    },
+    "reports/battery_rebids_v1/evidence/duid_event_days.csv": {
+      "bytes": 45336,
+      "sha256": "46c3f2f43056339576f25b4013447daa9ed1dd8581b814ad3a032e20dbc1b52e"
+    },
+    "reports/battery_rebids_v1/evidence/duid_event_results.csv": {
+      "bytes": 24551,
+      "sha256": "432581ae7b1f3bfe25237c24f66d77511b3e68118f65f94ecb536e44df3ef739"
+    },
+    "reports/battery_rebids_v1/evidence/duid_half_hours.csv": {
+      "bytes": 2136769,
+      "sha256": "b178ba12d704dc098a8f453a2d804998114975486bde5ed1bd7c528bf74d6855"
+    },
+    "reports/battery_rebids_v1/evidence/duid_onsets.csv": {
+      "bytes": 22610,
+      "sha256": "d4019e0c0daf08b3df955a23ccd83c86c7b775c1b786a9b2324c99718b33092e"
+    },
+    "reports/battery_rebids_v1/evidence/duid_ordinary.csv": {
+      "bytes": 35028,
+      "sha256": "073543b6d28b21e6f5bee21ae448e183c2452d3f31627f3d3f12009941a80cd0"
+    },
+    "reports/battery_rebids_v1/evidence/duid_severe_results.csv": {
+      "bytes": 11365,
+      "sha256": "f2f18d05fc43faf31e2fa5217d1ce30f832ea98ee6c730058d826aa4e6349d48"
+    },
+    "reports/battery_rebids_v1/evidence/effective_bid_checks.csv": {
+      "bytes": 1263,
+      "sha256": "5f53d7317d524ae470bdc356487785bbb61184a2db9774070d6178639175c1ad"
+    },
+    "reports/battery_rebids_v1/evidence/evening_reference.csv": {
+      "bytes": 308810,
+      "sha256": "94973743d74f9d43e52bc06e9491f6b7f4527e87fdf75114fa1acbca08dbdc62"
+    },
+    "reports/battery_rebids_v1/evidence/event_by_day.csv": {
+      "bytes": 51717,
+      "sha256": "49d5b88cc93d5be00a3c1e88d316af25e0736e0b2a9b3a94e70b3b6bc98bc6ed"
+    },
+    "reports/battery_rebids_v1/evidence/event_calendar.csv": {
+      "bytes": 159428,
+      "sha256": "f65c50beac5b8bf66e2612c39e1be39e487e7555369fe534ca63835071780c77"
+    },
+    "reports/battery_rebids_v1/evidence/event_constraints.csv": {
+      "bytes": 569207,
+      "sha256": "20061dcc1a30e984640ec17ddc4b0c843b782370c34057d650c1adcf4a0f7327"
+    },
+    "reports/battery_rebids_v1/evidence/event_fleet.csv": {
+      "bytes": 198642,
+      "sha256": "21f1343d093d22fd7d1a1f2da9c6e4a20c594f6fcea927c76ad8601b40461d0a"
+    },
+    "reports/battery_rebids_v1/evidence/event_group_results.csv": {
+      "bytes": 136887,
+      "sha256": "0f51cd92d6015fe0511384c83c1acba536097ff26afc2bd48d89b7892664860b"
+    },
+    "reports/battery_rebids_v1/evidence/event_observations.csv": {
+      "bytes": 2712062,
+      "sha256": "17f6807073bfe0a2571f25a0ea786f85f612fd6ce9ff383979d1868ff0a56e8a"
+    },
+    "reports/battery_rebids_v1/evidence/event_path_cells.csv": {
+      "bytes": 1173744,
+      "sha256": "35fe9dc5eafb809522b2baa180b15be88b07b61081e8c6552b8e7dc5c40f239b"
+    },
+    "reports/battery_rebids_v1/evidence/event_paths.csv": {
+      "bytes": 105399,
+      "sha256": "48bc030919a1299ccdea1104d021e7c3ba14596ccfd8e6dda98c418aeba4ac4f"
+    },
+    "reports/battery_rebids_v1/evidence/event_periods.csv": {
+      "bytes": 23983,
+      "sha256": "99edebcc17f8dc6ad2dd8c8682ceea91b0337a25b97afadbbc8fb59b1c916c66"
+    },
+    "reports/battery_rebids_v1/evidence/event_support.csv": {
+      "bytes": 499,
+      "sha256": "d5abcca1511ea082ada8fb5be97bd66ab0114521b2f09dbb89410a2190f056d4"
+    },
+    "reports/battery_rebids_v1/evidence/event_warnings.csv": {
+      "bytes": 110292,
+      "sha256": "d4d2ca4d073cf3c7a16ab5d0f752f46574a620e2d2df271c69727aa560a894bc"
+    },
+    "reports/battery_rebids_v1/evidence/execution_density.csv": {
+      "bytes": 237945,
+      "sha256": "ab3c1e3094c68f894f5d393b2c66bc653e6c5c0da2f565c98cba79b66657349e"
+    },
+    "reports/battery_rebids_v1/evidence/execution_membership.csv": {
+      "bytes": 25070,
+      "sha256": "7cb03713ed0d04c2d90e46ca4ca3764d84031bbfac2279620a9cfd4d0cda684e"
+    },
+    "reports/battery_rebids_v1/evidence/execution_pairs.csv": {
+      "bytes": 591025,
+      "sha256": "936087cf50ae0e4e15318375415f5e897855d3652242860df54f11b3df8916c6"
+    },
+    "reports/battery_rebids_v1/evidence/execution_sensitivity.csv": {
+      "bytes": 3763,
+      "sha256": "f1384132b1eabb4fbdb2751f1e7d222ce05c33b0791d0a8dcd820d94369734d3"
+    },
+    "reports/battery_rebids_v1/evidence/execution_validation.csv": {
+      "bytes": 2001,
+      "sha256": "04fe41bbb28db2b17bbe835b3043670f4362041a860b5a6a23fbd319215913c8"
+    },
+    "reports/battery_rebids_v1/evidence/extension_archives.csv": {
+      "bytes": 5166,
+      "sha256": "d4071e6cd57baf8876f5e68211b573e5a9bcfb7a746ba7627a52c17a4312aa9d"
+    },
+    "reports/battery_rebids_v1/evidence/extension_runs.csv": {
+      "bytes": 1849732,
+      "sha256": "c96a4a18cdcfbf1ba74236c962a59e570352e448f20479e394c52a9707f43a4b"
+    },
+    "reports/battery_rebids_v1/evidence/external_comparison.csv": {
+      "bytes": 154926,
+      "sha256": "c97f61a67f91ad19a3a5bb09ddbed3e64cf65958a8ca61b945febc6ee9ec1df2"
+    },
+    "reports/battery_rebids_v1/evidence/external_summary.csv": {
+      "bytes": 1790,
+      "sha256": "2846bcbee7bceb9c53a9b92d14c10e8ddc80c17a8f90c48f625713bac8e86c1d"
+    },
+    "reports/battery_rebids_v1/evidence/full_period_profiles.csv": {
+      "bytes": 103332,
+      "sha256": "77c477a2e6aff5477f001dc6d251593aa8f90c83eff99352f002769b653b2d03"
+    },
+    "reports/battery_rebids_v1/evidence/group_guide.csv": {
+      "bytes": 8719,
+      "sha256": "a05750e5ec05ac8249906d3b3f573daead8b2ea44cfce0c8b01f1e420985e858"
+    },
+    "reports/battery_rebids_v1/evidence/group_half_hours.csv": {
+      "bytes": 170983,
+      "sha256": "ea62c099cade6ffb3f86d1104140f6c00290afe9df1c89298096dd886f9b7429"
+    },
+    "reports/battery_rebids_v1/evidence/group_resampling.csv": {
+      "bytes": 4800,
+      "sha256": "43e13331f0622592433fb0f8c4d158a7cc54b073664c15a605328421e8cfb5c0"
+    },
+    "reports/battery_rebids_v1/evidence/historical_crosscheck.csv": {
+      "bytes": 2187,
+      "sha256": "3e09cc738b3c3bb39d808b6001f73c589e3c9bc13096765c8a174ec73378247d"
+    },
+    "reports/battery_rebids_v1/evidence/joint_summary.csv": {
+      "bytes": 8474,
+      "sha256": "9811930dec657c29eed0b3116729d4156534e40f7bf048d6331398b75fc60998"
+    },
+    "reports/battery_rebids_v1/evidence/later_daily.csv": {
+      "bytes": 98579,
+      "sha256": "a1f4d499d39c0228bae28a7b237ee5031e4dc5c7d197bd40196538ce87f2ce61"
+    },
+    "reports/battery_rebids_v1/evidence/later_regional.csv": {
+      "bytes": 30710,
+      "sha256": "74b79c6931f196e3e5151ba78ccff053ac0602c750807de90ea839c9eba3f709"
+    },
+    "reports/battery_rebids_v1/evidence/later_results.csv": {
+      "bytes": 53427,
+      "sha256": "bdc8314d9e7feac645ede0e8f297f73a5aa3be975e55d23ec8c5552f8c6d5c65"
+    },
+    "reports/battery_rebids_v1/evidence/later_units.csv": {
+      "bytes": 111976,
+      "sha256": "bc3cafd084a1a48676388c5856abe7f489ccb1c3b07b6060609de15ad166fa2c"
+    },
+    "reports/battery_rebids_v1/evidence/market_curve_weights.csv": {
+      "bytes": 423,
+      "sha256": "4d124999c1c3bf41bb7113eb26ce9b7e47a362dc7943d84929de80eb73209021"
+    },
+    "reports/battery_rebids_v1/evidence/matched_event_cells.csv": {
+      "bytes": 603245,
+      "sha256": "704ff566e4fc86d00265ef8f0e492461da472ff71475ae3e87451e6f29d82cb6"
+    },
+    "reports/battery_rebids_v1/evidence/matched_event_tests.csv": {
+      "bytes": 61875,
+      "sha256": "ddebe0ea5976d1f5d3930d2434f11d02877afa559c7e9772048218915a5573ed"
+    },
+    "reports/battery_rebids_v1/evidence/matched_optimisation.csv": {
+      "bytes": 547710,
+      "sha256": "39691780e48da69fa0e20b727a93afdbe7d3015d8eff0e02cabe7e4dcdf429f2"
+    },
+    "reports/battery_rebids_v1/evidence/matched_ordinary_cells.csv": {
+      "bytes": 3260332,
+      "sha256": "1465fd669a308c39d696a5f2778f3f7d3445f97aec68d931e46ed82c40bf53af"
+    },
+    "reports/battery_rebids_v1/evidence/matched_ordinary_tests.csv": {
+      "bytes": 31100,
+      "sha256": "adc76e3c9133b277784d3868ab4c02e97dddfed3b73cb811cbd4162fdbb5e327"
+    },
+    "reports/battery_rebids_v1/evidence/membership_persistence.csv": {
+      "bytes": 2386,
+      "sha256": "4e410d7e6ae5b28a8261e6c6e7096f57c5c1b8520d562e4d6464148061b48c79"
+    },
+    "reports/battery_rebids_v1/evidence/message_months.csv": {
+      "bytes": 2743,
+      "sha256": "56c961c4d9254ebea7653c55abca1e7ddb260e4da1bae84483941980fe6deae5"
+    },
+    "reports/battery_rebids_v1/evidence/message_types.csv": {
+      "bytes": 624,
+      "sha256": "bd168ea6dcb30d0778a0d8f04f679b384e7b79e3d46631e8e575b5ed7cd24611"
+    },
+    "reports/battery_rebids_v1/evidence/model_resampling.csv": {
+      "bytes": 5148,
+      "sha256": "ab29a160294dc0d7ce102950a38261fcb5d51cbb4f4cda944459000222849e2b"
+    },
+    "reports/battery_rebids_v1/evidence/model_selection.csv": {
+      "bytes": 2059,
+      "sha256": "071d93596d99710713510967aafc3647cdb11e20a6fdd46bc1f129ec05a40e2f"
+    },
+    "reports/battery_rebids_v1/evidence/monthly_economics.csv": {
+      "bytes": 228414,
+      "sha256": "00a995166f83a0823959bd4e4bfd2408f2d092e72cc45f134a260eae8bc7d477"
+    },
+    "reports/battery_rebids_v1/evidence/non_scheduled.csv": {
+      "bytes": 204,
+      "sha256": "fe97c60edec4f92af44d6725f1790f03a491c423594f68eeb3fdd9fa48b07c5b"
+    },
+    "reports/battery_rebids_v1/evidence/october_interconnector.csv": {
+      "bytes": 38038,
+      "sha256": "871b1b8e2bba2f2c528be6182d342a2468e044b3abb318ed387ddc9de1e74b87"
+    },
+    "reports/battery_rebids_v1/evidence/offer_transfer.csv": {
+      "bytes": 54279,
+      "sha256": "a3ffc4888697fc53a1ccbc8d345323d418cca7da8b0c126cae506e8b81023b87"
+    },
+    "reports/battery_rebids_v1/evidence/offer_transfer_daily.csv": {
+      "bytes": 50135,
+      "sha256": "6cdaf2f015439a260f9eaf1f15c6e148505eb3d9b1b570e785fcd255f2eb0268"
+    },
+    "reports/battery_rebids_v1/evidence/onset_actions.csv": {
+      "bytes": 7597,
+      "sha256": "70a67451929fcc25cb59b77fba312d038b3d14d747239d4ed9f266456a17a1bb"
+    },
+    "reports/battery_rebids_v1/evidence/onset_warnings.csv": {
+      "bytes": 17343,
+      "sha256": "bfad1643f559cd80af8103a0184bf99442fc488b06c7ffc865c28d918e527c82"
+    },
+    "reports/battery_rebids_v1/evidence/operating_results.csv": {
+      "bytes": 42618,
+      "sha256": "9d25e0985bc00219f5868dcd91c3d4c20741d912cd331888c1388413c16ad1d5"
+    },
+    "reports/battery_rebids_v1/evidence/partition_comparisons.csv": {
+      "bytes": 2696,
+      "sha256": "b78ff27090aa1acef7df761ae140b7a8d38f1702ea8fa4282152bcaf0e67f98b"
+    },
+    "reports/battery_rebids_v1/evidence/policy_days.csv": {
+      "bytes": 528490,
+      "sha256": "cb8f056b74c08bb78cc07916f8b995a24a0fa4394a1212913b3bb35eff917a2b"
+    },
+    "reports/battery_rebids_v1/evidence/policy_full.csv": {
+      "bytes": 58145,
+      "sha256": "4fbb91d00fc27413f8f20af5952121a58270d582781af67a6321be4937c45ef2"
+    },
+    "reports/battery_rebids_v1/evidence/policy_units.csv": {
+      "bytes": 9809,
+      "sha256": "093185cf9ff0572efe4f302d76cdb6955f08c591bb4c0c2d40344f1c19172d5d"
+    },
+    "reports/battery_rebids_v1/evidence/pre_registration_pairs.csv": {
+      "bytes": 412,
+      "sha256": "f4fefb1be363948ce4d4fc77b16fcca8a68f8a1331fffcdd83f8cdbd51ada5d2"
+    },
+    "reports/battery_rebids_v1/evidence/predispatch_issues.csv": {
+      "bytes": 13723,
+      "sha256": "9e2bd07aaa23fc5776df16b8b8f4013bf186a660e13dd09b0009d13b9be17aff"
+    },
+    "reports/battery_rebids_v1/evidence/price_coverage.csv": {
+      "bytes": 658,
+      "sha256": "41adb05c020a6583ad1e072a2be527882a56ce38391635c6e2354bd29570238c"
+    },
+    "reports/battery_rebids_v1/evidence/public_warning_accuracy.csv": {
+      "bytes": 2367,
+      "sha256": "0a85c19a78f8abf4141f423e6e38ec65a604b91c1baad896cf9f3af9619fae53"
+    },
+    "reports/battery_rebids_v1/evidence/reconciliation.json": {
+      "bytes": 1589,
+      "sha256": "e21fe6a8e22cc65d363f3b83ee2f73ad26513b7de231ddf21e62a59a18288759"
+    },
+    "reports/battery_rebids_v1/evidence/region_economics.csv": {
+      "bytes": 31461,
+      "sha256": "21d945e67edbf3979ea7ae11c2e40b2c3e7428c17af1a65f0d2a9c0c9eda5e75"
+    },
+    "reports/battery_rebids_v1/evidence/region_groups.csv": {
+      "bytes": 4010,
+      "sha256": "c176d1ea405710e748de2cb366e3d69c75a16c268494e36d45ee595e675df43f"
+    },
+    "reports/battery_rebids_v1/evidence/register_fields.csv": {
+      "bytes": 21674,
+      "sha256": "101a3387da2ad48dbf46e5ba5bddf396ce5599e989c4b90f7291d7b082af0cf7"
+    },
+    "reports/battery_rebids_v1/evidence/release_audit.csv": {
+      "bytes": 22336,
+      "sha256": "85456772b1623962ec204440760b7ef850a67f33b92e2f2e4d75e7011db23799"
+    },
+    "reports/battery_rebids_v1/evidence/release_carried.csv": {
+      "bytes": 69,
+      "sha256": "23d37a481c7fc04c637281dc89c8c1830ebacd6897115e6e57d564f260750cd0"
+    },
+    "reports/battery_rebids_v1/evidence/release_distribution.csv": {
+      "bytes": 61112,
+      "sha256": "091640d29900adf4715668cfb3e8fb206f0d9b5362627c5f0af83a011e3816ea"
+    },
+    "reports/battery_rebids_v1/evidence/release_summary.csv": {
+      "bytes": 7282,
+      "sha256": "4d8c4888fb4fb77bb3e8e2318d70fad47612e269c4cc53074b009d54ae676dd5"
+    },
+    "reports/battery_rebids_v1/evidence/release_units.csv": {
+      "bytes": 59793,
+      "sha256": "8d32249bf63b2e0e426a55c02329b35aa1dda9e1ca1483002a31df4ed2991936"
+    },
+    "reports/battery_rebids_v1/evidence/response_blocks.csv": {
+      "bytes": 3183,
+      "sha256": "d6ee5880fad0b2fd7c66e81961d236d1c96c8868c2dd840311d5b5f25fb27759"
+    },
+    "reports/battery_rebids_v1/evidence/response_changes.csv": {
+      "bytes": 200075,
+      "sha256": "ef129f9a2053d223f87c956a03198cf52b658d736d6b144409c227600d3f3258"
+    },
+    "reports/battery_rebids_v1/evidence/response_days.csv": {
+      "bytes": 140849,
+      "sha256": "0053b7dedb66f6f41d19f0460b28d96d14b3c3f182154b1cb9a716e17a9b0e74"
+    },
+    "reports/battery_rebids_v1/evidence/response_limits.csv": {
+      "bytes": 405995,
+      "sha256": "8df592fa323f7fc24b6dbefd55c8bb712f2e5fb84940bc572a8e5951192f9cbd"
+    },
+    "reports/battery_rebids_v1/evidence/response_panel.csv": {
+      "bytes": 426213,
+      "sha256": "8c3e9647978424292e7d0200789f03dde83f3683b2935be7d249b1a803480cee"
+    },
+    "reports/battery_rebids_v1/evidence/response_stress.csv": {
+      "bytes": 8942,
+      "sha256": "a5d27a3ed77acf062d498e77f492eb73116f38384ec285d2558099693beca23d"
+    },
+    "reports/battery_rebids_v1/evidence/response_tests.csv": {
+      "bytes": 36596,
+      "sha256": "de2ecbb0ecdd8ac81205e80c1c7d4440e315b0196dd9228d6260edf10693999f"
+    },
+    "reports/battery_rebids_v1/evidence/response_units.csv": {
+      "bytes": 4588,
+      "sha256": "74460f610bb9c410385a936f909fb6dce3db771125d8e1a7b8337e2f0dcb9d3b"
+    },
+    "reports/battery_rebids_v1/evidence/response_weights.csv": {
+      "bytes": 2367,
+      "sha256": "bfb05cb2aa69d2f5abe061d226d6534e08cef489b27a5c6dd1f1b14a3d8f6321"
+    },
+    "reports/battery_rebids_v1/evidence/retention_cells.csv": {
+      "bytes": 849055,
+      "sha256": "fc0079a4b3dae66dabadc327516589a1bf9151a7d99df6c8ee7235098e08cd61"
+    },
+    "reports/battery_rebids_v1/evidence/retention_coverage.csv": {
+      "bytes": 547,
+      "sha256": "8ee4bf982d33aab4da6d199ca03e8dd28c66001c13d74979b2c9f92ea015c078"
+    },
+    "reports/battery_rebids_v1/evidence/retention_tests.csv": {
+      "bytes": 31903,
+      "sha256": "1f2f1fd335e192611b1f9960de3ebb54f856dec8f0af2cf2a859d9a26615d56d"
+    },
+    "reports/battery_rebids_v1/evidence/revision_response.csv": {
+      "bytes": 72672,
+      "sha256": "73af0845060be77c7febf35443f6ae870d798c1c15ac6521b77c7509d27c87c5"
+    },
+    "reports/battery_rebids_v1/evidence/rolling_profiles.csv": {
+      "bytes": 1244962,
+      "sha256": "950c55aa29e2559ea52aea7dd84a579c1988803f7023b3882a60e2bda2531af1"
+    },
+    "reports/battery_rebids_v1/evidence/s2_changes.csv": {
+      "bytes": 75036,
+      "sha256": "9caa78dac16cf0055e29d3da9b958e46553a29ad854a08a731194ffbda973edf"
+    },
+    "reports/battery_rebids_v1/evidence/s2_sensitivity.csv": {
+      "bytes": 58072,
+      "sha256": "e391cc9b1d5306f07f357230d7ac3936cc6caef6d009fe7a40254d578f78ebb7"
+    },
+    "reports/battery_rebids_v1/evidence/season_economics.csv": {
+      "bytes": 18044,
+      "sha256": "04b37b0745b3a51d4b658e670e5d7d3b19a1c5df10929d5210309933adf4cbcd"
+    },
+    "reports/battery_rebids_v1/evidence/sensitivity.csv": {
+      "bytes": 1315,
+      "sha256": "42eb3da259a6ab9dd73ab6a8f35a92d6f08fa63928730b4bb720c3b96b1d43ce"
+    },
+    "reports/battery_rebids_v1/evidence/solver_checks.csv": {
+      "bytes": 8353,
+      "sha256": "d9c5e3df389ca529bdc2322276289c59233aae78c244fe3f7e027e40f5981148"
+    },
+    "reports/battery_rebids_v1/evidence/sources.csv": {
+      "bytes": 305603,
+      "sha256": "87d4ba857e9c86a08aca641c36d39868f55610da781bcae5ec08c7eb9d98b339"
+    },
+    "reports/battery_rebids_v1/evidence/spike_leads.csv": {
+      "bytes": 7545,
+      "sha256": "8427da5b7f58d2e7cb6e9c94740b11593be07f9e44c98e9128504db1eb32ae59"
+    },
+    "reports/battery_rebids_v1/evidence/storage_checks.csv": {
+      "bytes": 11780,
+      "sha256": "c321d7fc7d1b5b4b8f04930bc071d7748525db7acaabef26478b2d7fc848dd88"
+    },
+    "reports/battery_rebids_v1/evidence/storage_sensitivity.csv": {
+      "bytes": 1106,
+      "sha256": "53bcf1b25242832bf1f7a1b012e6c5733a0685c7a7468f8a43af6d498ba2979c"
+    },
+    "reports/battery_rebids_v1/evidence/strategy_centres.csv": {
+      "bytes": 2424,
+      "sha256": "b4cfa403af1e30a0129f21fd577f253be2962a1fb7e22168c801d2125482cd89"
+    },
+    "reports/battery_rebids_v1/evidence/strategy_history.csv": {
+      "bytes": 255202,
+      "sha256": "93a4813bd81bec3434ef1531ddf657629b13d9ab3ad44ab510d1792d8780fafd"
+    },
+    "reports/battery_rebids_v1/evidence/strategy_membership.csv": {
+      "bytes": 210791,
+      "sha256": "5f7cd472450cd74bf159b426cef4d95c5a85b9c2e22343f41c78cb03b7fb5792"
+    },
+    "reports/battery_rebids_v1/evidence/supply_reference.csv": {
+      "bytes": 1061022,
+      "sha256": "32350f23276f83f2114d415276c90e160ddd44f6a47d11b6a7d444fca0032ff6"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_cells.csv": {
+      "bytes": 1610738,
+      "sha256": "d4aa633befbab8493c370a767bae53d17446daf655163a3b9900d8868cfb8877"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_gaps.csv": {
+      "bytes": 2229,
+      "sha256": "f174ca277b5eaee476058499767e159d1da5cf233b2ca09f5014bca3d1eaf7f7"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_intervals.csv": {
+      "bytes": 2409103,
+      "sha256": "b32959e1293a1209fcb6eaabcaff49d65096dcdac04f33157cd1aa748e673dd8"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_matches.csv": {
+      "bytes": 128294,
+      "sha256": "fc8c3fb5bf6a63985a8ad56c2c57b7bf03eb3d036949e0e2983f2305ec7a8eb0"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_october.csv": {
+      "bytes": 111562,
+      "sha256": "1986e69e357591863b4a5ae07df8dde3c7f1c6723498e272ec9ec77c956fef24"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_outage.json": {
+      "bytes": 7002,
+      "sha256": "aca708fee1d3456cbdcba8c8ba8dcc5fe3fa91214740a195c0521f0d3169aa33"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_sources.csv": {
+      "bytes": 33002,
+      "sha256": "3ef71cc4218800212997a3d79e8ac6933b2696fb3cb6411de13c05076de92239"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_summary.csv": {
+      "bytes": 43343,
+      "sha256": "b7c4cccd699e62ee2357c8fdf60c2a7e8fed5bc9faab8cd2776cea25f1c12825"
+    },
+    "reports/battery_rebids_v1/evidence/telemetry_units.csv": {
+      "bytes": 52459,
+      "sha256": "3f6d78880957d91189abc9eac6b62d7663ebf8d64110c45ded4b15d6debd26ad"
+    },
+    "reports/battery_rebids_v1/evidence/timing_guide.csv": {
+      "bytes": 2964,
+      "sha256": "14652dd1866df1de84a32d6cf33feb6bf7a895812dfef1393f8c7700e3edbbb5"
+    },
+    "reports/battery_rebids_v1/evidence/timing_policy.csv": {
+      "bytes": 27558,
+      "sha256": "8477a8e3f692c6735e94742df638eebfd69a84a1a9fb889da6c7f27750cfc2a4"
+    },
+    "reports/battery_rebids_v1/evidence/timing_policy_daily.csv": {
+      "bytes": 161403,
+      "sha256": "cadfae379531895380c8d0368cfd6d85cc85896b62c45b279437ff29180484b3"
+    },
+    "reports/battery_rebids_v1/evidence/timing_policy_units.csv": {
+      "bytes": 41920,
+      "sha256": "d6e0df0942656c7d8fd1d01d3dfffe0085b0759d11659bc3dc13bc6146786e8e"
+    },
+    "reports/battery_rebids_v1/evidence/trailing_cells.csv": {
+      "bytes": 344358,
+      "sha256": "2d298ca0c35a965231b1d92caa0d379a95e2f99975c024335faf0ecdc6099377"
+    },
+    "reports/battery_rebids_v1/evidence/trailing_tests.csv": {
+      "bytes": 54047,
+      "sha256": "bb16d7cf87bf51525e46311ae2daa01a79376bdd09056c4ff10b0a7f6ad609f2"
+    },
+    "reports/battery_rebids_v1/evidence/transitions.csv": {
+      "bytes": 858,
+      "sha256": "78f34a5ea0e718e87668d7f531e2837d5876b1d63d409344d29306ae924bbdbe"
+    },
+    "reports/battery_rebids_v1/evidence/unit_coverage.csv": {
+      "bytes": 23219,
+      "sha256": "6d9473a7aa912231bd9de52a5268f1946d523abaf5b1c33b904fde3447bdeaa2"
+    },
+    "reports/battery_rebids_v1/evidence/unit_message_counts.csv": {
+      "bytes": 4374,
+      "sha256": "cb7f7bd2936b060e8000b7aae8d0339ede3fa3fbfdf068260a2481d0644ab7e9"
+    },
+    "reports/battery_rebids_v1/evidence/unmapped_versions.csv": {
+      "bytes": 2121,
+      "sha256": "452997a739a49883dba657ecfb79d6e0dd3fed601ed34b0eb5154b4cfa9cf927"
+    },
+    "reports/battery_rebids_v1/evidence/vintage_coverage.csv": {
+      "bytes": 9533,
+      "sha256": "0f625ff218ff8c9ba3c15343bbcfcf0b1f9b1cebea56197600e1ebc0b0b184a2"
+    },
+    "reports/battery_rebids_v1/evidence/warning_full.csv": {
+      "bytes": 14006,
+      "sha256": "6f78dd20e5270ed2ae82d2db8e96fd0260eb51b19220843a2a2825ef54129c1e"
+    },
+    "reports/battery_rebids_v1/evidence/warning_response.csv": {
+      "bytes": 2198,
+      "sha256": "cb5c3fe011874be7e9b8181c3cb2ec19554ea6026cd541116673acdba38f2a3d"
+    },
+    "reports/battery_rebids_v1/evidence/weekly.csv": {
+      "bytes": 280686,
+      "sha256": "d479b20e3dee9e5e9fe8aed62a06065e386b15561f586c224bd7c56a8acc72b5"
+    },
+    "reports/battery_rebids_v1/evidence.zip": {
+      "bytes": 8709998,
+      "sha256": "458c8cfd3bede81ad326f7e93b840259191a59f19280b006628c8e3a93ae950c"
+    },
+    "reports/battery_rebids_v1/index.html": {
+      "bytes": 41295410,
+      "sha256": "2b86d318b4ce3ef17a6cbce83ec5aefbcb6436ba28a72911aede935a874bc1e5"
+    },
+    "reports/battery_rebids_v1/provenance/forward.json": {
+      "bytes": 653,
+      "sha256": "f82b39bb8b94cb534ec5fb432406482eb9cac0512bde6cbbaed67ccd404c9cdb"
+    },
+    "reports/battery_rebids_v1/provenance/frozen.json": {
+      "bytes": 560,
+      "sha256": "d525f9840d1cbbba237721a42c44c40713fd2c3148779c37186658d79960edcd"
+    },
+    "reports/battery_rebids_v1/provenance/model_summary.json": {
+      "bytes": 272,
+      "sha256": "29f1cb048fbbf6f366844af0264c4b3354fda630ffe7f5c2307d21c61dcb3aad"
+    },
+    "reports/battery_rebids_v1/provenance/network_final.json": {
+      "bytes": 86439,
+      "sha256": "f747a189c808dcb534309bad549ecc21d1818b0ab8b8f4cf5fea82d96cd0cbc2"
+    },
+    "reports/battery_rebids_v1/provenance/price_extension.json": {
+      "bytes": 667,
+      "sha256": "726edb1e8f30b114b2f5fbb39e1d6d5606b43581869f06ff5d659560fa009f5e"
+    },
+    "reports/battery_rebids_v1/provenance/response_test.json": {
+      "bytes": 1217,
+      "sha256": "b0fc47b3bd45fc340f979567b840bbbcffb9ec658b25b4321d2a3092b8cf45c6"
+    },
+    "reports/battery_rebids_v1/provenance/telemetry_results.json": {
+      "bytes": 1044,
+      "sha256": "12070577f266bfd8fb2a55e4636769ac69c005355defd10e9e2baad5b05e1d5c"
+    },
+    "reports/battery_rebids_v1/report.md": {
+      "bytes": 108619,
+      "sha256": "359b367ed50d9f616f59548a36968ff02e7975761349e09336d0053b11c1c6e9"
+    },
+    "reports/battery_rebids_v1/validation.json": {
+      "bytes": 2735,
+      "sha256": "d3c6be1ad6948e913ca35d67eae39adae9c5f90d974291b48c5e5d0b0e96c48d"
+    },
+    "tests/test_battery_rebids.py": {
+      "bytes": 28697,
+      "sha256": "f7e230819a553fe0d67b4ad6d372da51bb80965a9563e60b6e7bfe48a75d7f0d"
+    }
+  }
+}

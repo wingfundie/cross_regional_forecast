@@ -1,0 +1,20 @@
+{
+  "period": [
+    "2026-10-01",
+    "2026-12-20"
+  ],
+  "code": "c55e2e7727c3cf87cac13c8bcdb06c16fb87300c35c77102c761210017740df0",
+  "event_observations": "17f6807073bfe0a2571f25a0ea786f85f612fd6ce9ff383979d1868ff0a56e8a",
+  "intervals": 9045,
+  "complete": 6848,
+  "outputs": {
+    "telemetry_sources": "3ef71cc4218800212997a3d79e8ac6933b2696fb3cb6411de13c05076de92239",
+    "telemetry_summary": "b7c4cccd699e62ee2357c8fdf60c2a7e8fed5bc9faab8cd2776cea25f1c12825",
+    "telemetry_units": "3f6d78880957d91189abc9eac6b62d7663ebf8d64110c45ded4b15d6debd26ad",
+    "telemetry_matches": "fc8c3fb5bf6a63985a8ad56c2c57b7bf03eb3d036949e0e2983f2305ec7a8eb0",
+    "telemetry_cells": "d4aa633befbab8493c370a767bae53d17446daf655163a3b9900d8868cfb8877",
+    "telemetry_october": "1986e69e357591863b4a5ae07df8dde3c7f1c6723498e272ec9ec77c956fef24",
+    "telemetry_intervals": "b32959e1293a1209fcb6eaabcaff49d65096dcdac04f33157cd1aa748e673dd8",
+    "telemetry_gaps": "f174ca277b5eaee476058499767e159d1da5cf233b2ca09f5014bca3d1eaf7f7"
+  }
+}

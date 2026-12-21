@@ -1,0 +1,76 @@
+{
+  "version": "bdu-observed-v1",
+  "time_zone": "UTC+10, interval end",
+  "discovery": {
+    "first": "2026-07-03",
+    "last": "2026-09-30",
+    "exclude_regional_max_above_aud": 300,
+    "prior_warmup_begin": "2026-06-03",
+    "fixed_days": 90
+  },
+  "assessment": {
+    "first": "2026-10-01",
+    "last": "2026-12-20",
+    "endpoints": [
+      "conditional energy schedule value per nameplate MW per ordinary unit-day",
+      "delivered discharge MWh per nameplate MWh of exposed five-minute time",
+      "entry storage fraction at onset",
+      "available supply in the nominal AUD 300 band at T-30 and applied",
+      "frequency of release on the same cap and ladder"
+    ],
+    "event_thresholds": [
+      300,
+      1000
+    ],
+    "episode_gap_minutes": 60,
+    "primary_comparison": "freeze group before first assessment trading day, same-region event dates, equal weight to common region-dates",
+    "secondary": "weekly updates with 90 trailing calendar days excluding event days within region",
+    "lead_minutes": [
+      15,
+      30,
+      60
+    ],
+    "uncertainty": "resample common regional trading days and show separate counts for distinct dates and onsets",
+    "conditional_only": true
+  },
+  "gates": {
+    "min_valid_routine_days": 21,
+    "min_peak_supply_bars": 300,
+    "min_charge_offer_bars": 300,
+    "min_stable_shift_bars": 300,
+    "evening_hours": [
+      16,
+      21
+    ],
+    "solar_hours": [
+      10,
+      15
+    ],
+    "clock_min_messages": 150,
+    "clock_min_days": 15,
+    "soc_clean_fraction": 0.9
+  },
+  "class_priority": [
+    [
+      "S4",
+      "mean of largest enabled service / rated MW >= 0.35"
+    ],
+    [
+      "S2",
+      "fraction of same-cap and ladder peak intervals adding >=20% of cap below or at AUD 300 >=0.25"
+    ],
+    [
+      "S1",
+      "T-30 evening volume at or below AUD 300 / earlier MAXAVAIL >=0.70"
+    ],
+    [
+      "S3",
+      "applied evening volume at or below AUD 300 / clipped volume <=0.40"
+    ],
+    [
+      "S5",
+      "other supported units"
+    ]
+  ],
+  "disclosure": "Retrospective, exploratory. High prices were known before estimation. Rules and a pilot used July and August. Holdout outcomes do not set feature thresholds or membership. No live issue or receipt claim."
+}

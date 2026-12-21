@@ -1,0 +1,12 @@
+{
+  "source": "ed6a60e222bd4de684daa7ec4b17d242a60ebc4fca4840e206052da0b92495ca",
+  "code": "313495fa405e58b3a5be5d340018364a1717dce8e1c5ba052b159d0c3a654e99",
+  "rows": 366300,
+  "outputs": {
+    "supply_reference": "32350f23276f83f2114d415276c90e160ddd44f6a47d11b6a7d444fca0032ff6",
+    "later_results": "bdc8314d9e7feac645ede0e8f297f73a5aa3be975e55d23ec8c5552f8c6d5c65",
+    "later_daily": "a1f4d499d39c0228bae28a7b237ee5031e4dc5c7d197bd40196538ce87f2ce61",
+    "later_regional": "74b79c6931f196e3e5151ba78ccff053ac0602c750807de90ea839c9eba3f709",
+    "later_units": "bc3cafd084a1a48676388c5856abe7f489ccb1c3b07b6060609de15ad166fa2c"
+  }
+}

@@ -64,3 +64,10 @@ scripts/bidstack_design.css text eol=lf
 # Preserve exact bytes for the overnight study's SHA-256 report manifest.
 reports/q4_2026_overnight/** -text whitespace=cr-at-eol
 reports/q4_2026_overnight/index.html -diff
+
+# Keep the rebidding study manifest and embedded downloads byte-identical.
+nemic/experiments/battery_rebids/** -text whitespace=cr-at-eol
+tests/test_battery_rebids.py -text whitespace=cr-at-eol
+reports/battery_rebids_v1/** -text whitespace=cr-at-eol
+reports/battery_rebids_v1/index.html -diff
+outputs/battery-rebids-20261221-090734/*.xlsx -text -diff

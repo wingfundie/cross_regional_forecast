@@ -1,0 +1,10 @@
+{
+  "components": 5,
+  "curve_eig_fraction": 0.9052367099429074,
+  "unadjusted_ari": 0.3302356105781696,
+  "rule_ari": 0.1247068058802028,
+  "rule_silhouette": 0.045205005306037445,
+  "discovery_n": 55,
+  "pca_variance": 0.695076455699901,
+  "hdbscan_noise": 19
+}

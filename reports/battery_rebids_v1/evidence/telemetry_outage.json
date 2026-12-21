@@ -1,0 +1,164 @@
+{
+  "source": {
+    "source": "https://nemweb.com.au/Reports/CURRENT/FPPDAILY/PUBLIC_NEXT_DAY_FPPMW_20261126_0000000550648845.zip",
+    "mode": "daily",
+    "member": "PUBLIC_NEXT_DAY_FPPMW_20261126_0000000550648845.zip",
+    "zip_bytes": 64464535,
+    "sha256": "c5bc6489b6ecbe63bdc62777de375c6446cd482561aac25b071775ffec1c67cd",
+    "outer_offset": null,
+    "crc32": 550317379,
+    "last_modified": "Wed, 25 Nov 2026 21:12:06 GMT",
+    "retrieved_utc": "2026-12-21T13:17:16+00:00",
+    "historical_receipt": null,
+    "internal_file": "PUBLIC_NEXT_DAY_FPPMW_20261126_0000000550648845.CSV",
+    "plain_bytes": 513501905,
+    "csv_crc": 3393984831,
+    "input_rows": 3916200,
+    "header": "C,SETP.WORLD,NEXT_DAY_FPPMW,AEMO,PUBLIC,2026/11/26,07:00:33,0000000550648845,NEXT_DAY_FPP_MW,0000000550648845",
+    "retained_scans": 4050,
+    "good_scans": 3408,
+    "fpp_ids": 18,
+    "expected_pairs": 306,
+    "requested_ends": 17,
+    "listing_sha256": "bc8490d9ccf574b6c342905c0d648495f86dd8839eb07e1f3732dc897e004f1c",
+    "listing_at": "2026-12-21T13:17:11+00:00",
+    "archive_copy": "https://nemweb.com.au/Reports/ARCHIVE/FPPDAILY/PUBLIC_NEXT_DAY_FPPMW_20261122.zip",
+    "archive_member_crc": 550317379,
+    "key": "20261125_1",
+    "coverage_gaps": 14,
+    "absent_pairs": 252,
+    "projection": "c917334234f6c3e0b593334bd4cc08d479b9a2e9f883e27fc3702c1c07e452ed",
+    "projection_bytes": 38051,
+    "sig": {
+      "code": "0562ecb8053d2472dd7a58598521c598842015aea15cadfbb07f6fc4339d7656",
+      "requested": "f31c9784b795180f7545fa425aac478c99cd2929a31ff4b9b728e5b9dbd6be9c"
+    },
+    "supplement": "55e38558f2fbbf89da52c62037199bbb39c34851e32e99530c8ca5da0e74da33"
+  },
+  "halves": [
+    {
+      "key": "20261125_1",
+      "source": "https://nemweb.com.au/Reports/CURRENT/FPPDAILY/PUBLIC_NEXT_DAY_FPPMW_20261126_0000000550648845.zip",
+      "mode": "daily",
+      "member": "PUBLIC_NEXT_DAY_FPPMW_20261126_0000000550648845.zip",
+      "zip_bytes": 64464535,
+      "sha256": "c5bc6489b6ecbe63bdc62777de375c6446cd482561aac25b071775ffec1c67cd",
+      "outer_offset": null,
+      "crc32": 550317379,
+      "last_modified": "Wed, 25 Nov 2026 21:12:06 GMT",
+      "retrieved_utc": "2026-12-21T13:17:16+00:00",
+      "historical_receipt": null,
+      "first": "2026/11/25 04:05:00",
+      "last": "2026/11/25 12:55:00",
+      "slots": 107,
+      "all_rows": 3916200
+    },
+    {
+      "key": "20261125_2",
+      "source": "https://nemweb.com.au/Reports/CURRENT/FPPDAILY/PUBLIC_NEXT_DAY_FPPMW_2_20261126070051_0000000550648846.zip",
+      "mode": "daily",
+      "member": "PUBLIC_NEXT_DAY_FPPMW_2_20261126070051_0000000550648846.zip",
+      "zip_bytes": 53136707,
+      "sha256": "03b2de31e5100bc36dd80bc8f88f4a2b62f70dbcc53a611d0059466a42af5802",
+      "outer_offset": null,
+      "crc32": 104710147,
+      "last_modified": "Wed, 25 Nov 2026 21:12:09 GMT",
+      "retrieved_utc": "2026-12-21T13:17:47+00:00",
+      "historical_receipt": null,
+      "first": "2026/11/25 19:20:00",
+      "last": "2026/11/26 04:00:00",
+      "slots": 105,
+      "all_rows": 3843000
+    }
+  ],
+  "notices": [
+    {
+      "notice": 146658,
+      "url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/NEMITWEB1_MKTNOTICE_20261125.R146658",
+      "sha256": "e9fd66f003754cedb43f7cf0220ab45f976f15348419c2ba8f08054862a3906c",
+      "bytes": 1657,
+      "checked_utc": "2026-12-21T13:17:10+00:00",
+      "historical_receipt": null
+    },
+    {
+      "notice": 146659,
+      "url": "https://nemweb.com.au/Reports/CURRENT/Market_Notice/NEMITWEB1_MKTNOTICE_20261125.R146659",
+      "sha256": "1c3ae74d46ff02dea41b8891e460d55aa28e55c4c4c118eeef33d80a124d723a",
+      "bytes": 1582,
+      "checked_utc": "2026-12-21T13:17:10+00:00",
+      "historical_receipt": null
+    }
+  ],
+  "missing": [
+    {
+      "end": "2026/11/25 13:05:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 13:10:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 13:45:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 14:30:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 14:45:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 14:50:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 14:55:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 15:00:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 15:05:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 15:10:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 15:15:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 15:20:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 15:25:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    },
+    {
+      "end": "2026/11/25 15:40:00",
+      "units": 18,
+      "duids": "ADPBA1 BLYTHB1 BOWWBA1 BUNGAMB1 CBWWBA1 CGBESS01 DALNTH1 HPR1 HVWWBA1 LBB1 LGAPBS1 MANNUMB1 SMFBESS1 SMFBESS2 TB2B1 TB3B1 TEMPB1 TIB1"
+    }
+  ]
+}

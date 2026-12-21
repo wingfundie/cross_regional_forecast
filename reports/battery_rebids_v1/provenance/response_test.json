@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "registry": "57021037d8b277389be348582591aa5dada0f6206de812edbc72c18b7a481139",
+    "discovery_fixed": "ed6a60e222bd4de684daa7ec4b17d242a60ebc4fca4840e206052da0b92495ca",
+    "energy": "ad036e23467b8914d2b4ff8aca3b9fdc075fa72da5a8cc6db8283d234cbcffab",
+    "complete_prices": "e67dd38e44ed505541469388e8ac3d25ea4ebd5c9356e9bec9e0cf53c5cb07f4",
+    "deferral": "dcf2e3f15621cefdddcd88d5178f3522167ece16e43ca938102fca847de7197d"
+  },
+  "previous": "0cfe26970f7ddd44661c2d4da855629af19fc44d8808ddcbf646281a3676a4e2",
+  "code": "35dc29a3b136b0b8f8f3be79b91d3efd68da8e611b0c0ae5211e69facc66b376",
+  "observations": 35640,
+  "output": {
+    "response_tests": "de2ecbb0ecdd8ac81205e80c1c7d4440e315b0196dd9228d6260edf10693999f",
+    "response_blocks": "d6ee5880fad0b2fd7c66e81961d236d1c96c8868c2dd840311d5b5f25fb27759",
+    "response_units": "74460f610bb9c410385a936f909fb6dce3db771125d8e1a7b8337e2f0dcb9d3b",
+    "response_days": "0053b7dedb66f6f41d19f0460b28d96d14b3c3f182154b1cb9a716e17a9b0e74",
+    "response_changes": "ef129f9a2053d223f87c956a03198cf52b658d736d6b144409c227600d3f3258",
+    "response_panel": "8c3e9647978424292e7d0200789f03dde83f3683b2935be7d249b1a803480cee"
+  }
+}

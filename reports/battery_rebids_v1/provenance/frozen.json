@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-12-21T11:02:27+00:00",
+  "cut": "2026-09-30",
+  "begin": "2026-07-03",
+  "last_day": "2026-09-30",
+  "code": "c085055d9a2dc7ae6bbae70107cf809cabeafdf64e20923125038402bf30acfd",
+  "protocol": "98c1b23af302a992cefa7f0d1f166b695d7252ce47ca928f2a7e972cee04a2b0",
+  "input": "f80ff608da3ce566143e768b18bb50cdfe2cae0c8c3ab77684cfc437c152ead8",
+  "output": "ed6a60e222bd4de684daa7ec4b17d242a60ebc4fca4840e206052da0b92495ca",
+  "counts": {
+    "S1": 19,
+    "S0": 13,
+    "S4": 11,
+    "S3": 10,
+    "S2": 9,
+    "S5": 6
+  }
+}
