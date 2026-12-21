@@ -1,0 +1,4 @@
+region,thermal_mw,cloud_mw,net_mw,offset,evening_mw,verified_n_days,verified_n_price,verified_median_peak_rrp,verified_median_peak_mw,bust_n_days,bust_n_price,bust_median_peak_rrp,bust_median_peak_mw,matched_diff_mean_peak_mw,matched_diff_mean_peak_mw_lo95,matched_diff_mean_peak_mw_hi95,pd_n,pd_mw,st_n,st_mw,st_actual
+NSW1,-1703.8,1177.96,-525.847,0.691369,-1899.14,47,43,233.76,9955.4,16,13,191.829,8781.6,-1194.25,-1798.14,-536.795,16,60.7219,7,303.571,7
+QLD1,-1070.96,799.694,-271.271,0.746704,-1719.74,173,173,178.946,8527.61,14,14,154.19,8036.34,-420.749,-703.212,-120.937,10,10.757,5,188.2,0
+VIC1,-1272.61,743.176,-529.435,0.583977,-1315.55,103,93,160.561,6789.13,11,9,87.9867,5758.28,-1190.95,-1620.51,-683.754,11,6.65909,5,210.4,5

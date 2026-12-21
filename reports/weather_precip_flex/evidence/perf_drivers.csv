@@ -1,0 +1,13 @@
+cells,ap,change,name,test
+8,0.481537,,Own weather,Addition
+6,0.471443,-0.00672366,Local ring,Addition
+8,0.524224,0.0477289,Disagreement,Addition
+6,0.502522,-0.00670925,Drift,Addition
+6,,0.157977,Own vs peers,Permutation
+6,,0.0609229,Coast / inland,Permutation
+8,,0.0554585,Heat above P85,Permutation
+7,,0.0373193,State,Permutation
+6,,0.0136209,Season (cos),Permutation
+5,,0.00521872,Season (sin),Permutation
+7,,0.00403225,Tmax spread,Permutation
+5,,0.00183873,Peak cloud,Permutation

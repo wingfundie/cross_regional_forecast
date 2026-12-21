@@ -1,0 +1,5 @@
+model,condition,target,state,lead,months,stat,split_after,p
+gfs_seamless,elev_p85,era5,NSW,all,66,349,2023-05,0.266733267
+gfs_seamless,elev_p85,era5,QLD,all,66,309,2022-05,0.295704296
+gfs_seamless,elev_p85,era5,VIC,all,66,217,2025-09,0.93006993
+gfs_seamless,elev_p85,era5,all,all,66,326,2023-05,0.201798202
