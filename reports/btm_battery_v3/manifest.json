@@ -1,0 +1,41 @@
+{
+  "annual_cutoff": "2026-11-30 23:30",
+  "built_nem": "2026-12-22 08:08:16.548113",
+  "classification": "research only",
+  "data_inputs": "evidence.json",
+  "evidence_count": 42,
+  "forward_checked": "2026-12-22 08:00:00",
+  "generator": {
+    "charts.py": "3cac4cb81d8fa1facbb9f8507483a966224ac63f0059ee96396aeeba50e8a4a1",
+    "evidence.py": "aad7e0d1fd2258986993de4fa07700ffb8ead1dd0874987ce60486730a304e23",
+    "report.py": "678a5956adb035d7541184cc6d637d2405345d2efc4118242f108cbf3c128fd8",
+    "theme/report.css": "d5b1b8df4df983f2959cc1b359b62803c6d560f14c0de33dedd37458810aad2f",
+    "theme/report_theme.py": "035ed645c3510b2d552be6d152eb96c9b026058d8cab129f87e7dd6c2699c815"
+  },
+  "model_runs": {
+    "7d188dbe6af327790d4d3a9da03b855b81420ce77fea3e0d8c01c24af820afb8": "5bf6db645d8143a123ebd57f16aad0ed884cdbb9b9b202d91e671fb29bf17dca",
+    "813c41014113ac2116a8e3d0b1f70a4897c134b200ce883170a1b5363d343e6f": "4dc0432930ff3d0fd72128e3d9d7f5d0d68262814e35cf939f6201d25575e87b",
+    "a007cb97216fd30106daf0e44d46d24acc5b60727e8cf4f14502a1b2da4e9d1f": "4adf5d5de32071f96645d26991eacc34bdbafef5a2f67ab1d6711eac2b8c34b2",
+    "be692868669bc391b0263457b4ece43208688d70f1094780303b99af1f4e9cbd": "797d0266b8c1aac4a1960dec9f5aaa41a11cb8507e80e5ec72043c799f5b1df1"
+  },
+  "original_input_ids": "32d6a9af91c151fe58937b1e47948200dceec1c0f12afc7681a7c69cc4ef792e",
+  "outputs": {
+    "REPORT.md": "2724d643703993dfa683c7e703393421e55888a5499f9aef506080e23d334b6b",
+    "evidence.json": "846a1d4b10f5de6a1f018366410e936bba198af040394a44069a6d88ed13fe5c",
+    "evidence.zip": "17c7f111abc4f4ecae9854a8f87ac34c19265feaf6444016e6816c2133bec7e6",
+    "index.html": "070c40d63a5f9c6d6de210da75f650df4770f998eb1ca83d85a550ce53309379"
+  },
+  "rebuild": "python -m btm_battery_v3.report --render-only",
+  "report": "Behind-the-meter batteries and regional demand",
+  "runtime": {
+    "Markdown": "3.10.3",
+    "numba": "0.61.2",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "plotly": "6.2.0",
+    "pyarrow": "21.0.0",
+    "python": "3.11.9",
+    "tzdata": "2026.6"
+  },
+  "theme": "editorial-html-report/1.0"
+}

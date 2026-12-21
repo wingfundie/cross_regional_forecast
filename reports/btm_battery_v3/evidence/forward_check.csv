@@ -1,0 +1,4 @@
+origin,period,planned,eligible,pairs,state,forecast_id,shadow_id,mean_nem_rooftop_mw,mean_nem_passive_mw,mean_nem_tariff_mw,mean_nem_vpp_mw,aemo_mae_mw,control_mae_mw,candidate_mae_mw,interval_coverage
+2026-12-22 02:30:00,Sunrise,60,60,50,Waiting for observations,c58968410e85b692008dc01463f9720b247bb0a524e33210d4037e5bcd566e25,484dd3adabd879169545c2d4c04df88dfbfe2478a71ca797073f85dae251f435,2567.733083333333,-186.2780141837549,-193.81950003242414,-198.1002128829834,96.08,88.01724733700382,90.62095916076882,0.92
+2026-12-22 08:30:00,Midday charging,60,0,0,Pending,,,,,,,,,,
+2026-12-22 12:00:00,Afternoon ramp,60,0,0,Pending,,,,,,,,,,

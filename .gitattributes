@@ -51,6 +51,13 @@ scripts/qni_public_inputs.py text eol=lf
 # Preserve the published battery and Q3 dispatch manifest checksums.
 reports/btm_battery/** -text whitespace=cr-at-eol
 reports/btm_battery/*.html -diff
+
+# BTM v3 hashes model sources, issued input contracts and offline evidence.
+btm_battery_v3/** -text whitespace=cr-at-eol
+configs/btm_battery_v3*.json -text whitespace=cr-at-eol
+reports/btm_battery_v3/** -text whitespace=cr-at-eol
+reports/btm_battery_v3/*.html -diff
+
 diagnostics/congestion/analysis/QNI_dispatch_Q3_2026/** -text whitespace=cr-at-eol
 diagnostics/congestion/analysis/QNI_dispatch_Q3_2026/*.html -diff
 scripts/q3_dispatch*.py -text whitespace=cr-at-eol
