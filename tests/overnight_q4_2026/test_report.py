@@ -103,6 +103,10 @@ def test_editorial_lint(study):
     assert "Coal below regional median" in text
     assert "Top regional wind quartile" in text
     assert "largest five-minute move was +12.00 $/MWh at 22:15" in text
+    for kind, count in (("MECHANISM", 2), ("CONTEXT", 1), ("TAKEAWAY", 1)):
+        marker = f"\n> [!{kind}]\n> "
+        assert text.count(marker) == count
+        text = text.replace(marker, "\n> ")
     assert all(
         s not in text
         for s in (
@@ -136,6 +140,11 @@ def test_offline_html(study):
     _, root, manifest = study
     html = (root / "index.html").read_text(encoding="utf-8")
     soup = BeautifulSoup(html, "html.parser")
+    assert [
+        box.span.text
+        for box in soup.select("aside.callout")
+        if box.p.get_text(strip=True)
+    ] == ["Mechanism", "Mechanism", "Context", "Takeaway"]
     assert not soup.select("script[src],link[href],img[src]")
     ids = [x["id"] for x in soup.select("[id]")]
     assert len(ids) == len(set(ids))

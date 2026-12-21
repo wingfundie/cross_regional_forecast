@@ -522,6 +522,10 @@ nav div,.filters,.keys{display:flex;align-items:center;gap:18px}nav div{overflow
 a{color:#086977;text-underline-offset:3px}nav a{text-decoration:none;font-weight:bold}nav a:hover{text-decoration:underline}
 section{padding:42px 0;border-bottom:1px solid #cdd8dc;scroll-margin-top:68px}
 p,ul{max-width:810px;margin:14px 0}li{margin-bottom:8px}header div{color:#116874;font-weight:bold;letter-spacing:.09em}
+.callout{--ink:#116874;max-width:810px;margin:26px 0;padding:16px 22px;border-left:3px solid var(--ink);background:#f1f7f6;break-inside:avoid}
+.callout.context{--ink:#3d547c;background:#f4f6fa}.callout.takeaway{--ink:#835119;background:#fcf7ee}
+.callout span{color:var(--ink);font:700 12px/1.5 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.callout p{margin:5px 0 0;line-height:1.55}
 .scroll{overflow:auto;margin:24px 0}table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
 td,th{text-align:right;white-space:nowrap;padding:9px 12px;border-bottom:1px solid #dee6e9}
 td:first-child,th:first-child{text-align:left}th{position:sticky;top:0;background:#eaf3f3}
@@ -580,6 +584,14 @@ class Document:
                 "</table>", "</table></div>"
             )
             + exhibit
+        )
+
+    def callout(self, kind, text):
+        self.md.append(f"> [!{kind}]\n> {text}")
+        label = kind.title()
+        self.body.append(
+            f'<aside class="callout {kind.lower()}" aria-label="{label}">'
+            f"<span>{label}</span><p>{escape(text)}</p></aside>"
         )
 
     def render(self):

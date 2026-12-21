@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-20T22:24:39.749283+00:00",
+  "timestamp_utc": "2026-12-21T01:42:45.732605+00:00",
   "external_assets": [],
   "data_mb": 91.2701,
-  "report_mb": 10.445889,
-  "total_mb": 101.715989,
-  "total_bytes": 101715989,
+  "report_mb": 10.471326,
+  "total_mb": 101.741426,
+  "total_bytes": 101741426,
   "limit_bytes": 2500000000,
   "files": {
     "evidence/night_ledger.csv": {
@@ -136,12 +136,12 @@
       "sha256": "12147c1c186c8c960035d109007c72000a8b5156ea422c23310842912a6fc55a"
     },
     "REPORT.md": {
-      "bytes": 42284,
-      "sha256": "7fee83855674eefdc27224beff02fa9e6d56cb8f4d05c1842f4a67305089d080"
+      "bytes": 54666,
+      "sha256": "de447c77cc419683f4dc4554137eeb10a9df396a4ba76556c065d75963fbcd14"
     },
     "index.html": {
-      "bytes": 6223756,
-      "sha256": "88fecd7b6a72a35f65c02e806c5b191534331499a89b4583c65ef7ea6293ff46"
+      "bytes": 6236811,
+      "sha256": "45644cb830fa8c788df36c24c3f75bdc7ece19b0bd40a051205cf607a72c7fa4"
     }
   }
 }
