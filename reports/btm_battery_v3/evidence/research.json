@@ -1,0 +1,141 @@
+{
+  "acquired_bytes": 877998237,
+  "annual_evaluation": "7d188dbe6af327790d4d3a9da03b855b81420ce77fea3e0d8c01c24af820afb8",
+  "annual_paths": "be692868669bc391b0263457b4ece43208688d70f1094780303b99af1f4e9cbd",
+  "annual_timing": "archive_proxy",
+  "diagnostics": "a007cb97216fd30106daf0e44d46d24acc5b60727e8cf4f14502a1b2da4e9d1f",
+  "forward": {
+    "bridge": {
+      "pd": {
+        "boundary": "issued",
+        "carry_steps": 0,
+        "measured_through": "2026-12-22 02:00:00"
+      },
+      "pv": {
+        "boundary": "issued",
+        "carry_steps": 1,
+        "measured_through": "2026-12-22 01:30:00"
+      }
+    },
+    "end": "2026-12-22 08:30:00",
+    "forecast_id": "c58968410e85b692008dc01463f9720b247bb0a524e33210d4037e5bcd566e25",
+    "forecast_manifest": "a2988b912e06dec5b157b58f128cf36a33612ba463890b3f41b5104c34bea02c",
+    "input_cutoff": "2026-12-22 02:10:53.743493",
+    "input_scores": true,
+    "issues": 3,
+    "last_cutoff": "2026-12-22 08:00:00",
+    "origin": "2026-12-22 02:30:00",
+    "scheduled": 180,
+    "score_id": "d9083163a1ddb0ead9bd1516db0fb4ede773e815f0cabbc9207904a6b73d07f1",
+    "scored": 170,
+    "shadow": {
+      "aemo_mae_mw": 87.65454545454546,
+      "deliveries": 21,
+      "example_matches": 50,
+      "issued": "2026-12-22 02:12:13.334839",
+      "model": "7d188dbe6af327790d4d3a9da03b855b81420ce77fea3e0d8c01c24af820afb8",
+      "model_ready": "2026-12-21 21:33:10.632214",
+      "origin": "2026-12-22 02:30:00",
+      "origins": 2,
+      "pairs": 110,
+      "shadow": "484dd3adabd879169545c2d4c04df88dfbfe2478a71ca797073f85dae251f435",
+      "shadow_mae_mw": 69.73248425998044,
+      "source": "c58968410e85b692008dc01463f9720b247bb0a524e33210d4037e5bcd566e25"
+    },
+    "start": "2026-12-22 03:00:00",
+    "validation": {
+      "eligible": 60,
+      "matched": 50,
+      "plan": "b920a035a179c83bb8607d1e05c5ec2ad9188a4a05044e52a459ae46d9598ae8",
+      "requested": 180
+    },
+    "written_at": "2026-12-22 02:11:56.865148"
+  },
+  "input_cache": "0ae500b14f7c375309fe5b75246f1d7bd2ec1a8e0cdd4e273fe925a72dfd34f0",
+  "input_counts": {
+    "demand": 53,
+    "demand_actual": 53,
+    "pd": 12,
+    "pv": 52,
+    "weather": 363
+  },
+  "legacy_baseline": "cec66a3e43c17a77b8c68372ccff0bd6b125f4aa4d2c5f179eeba19799959336",
+  "legacy_sa": {
+    "data/btm_battery/models/test_m2_issue_time_mpc_30min.parquet": "c8a56e9252b9e4686a4653e7ac405d559d68e247dd3677374b66d3ad559746a2",
+    "data/btm_battery/review_20261221/evidence/inputs.json": "0181ab86a5f4551df9b7caa6c5a3757e1b94d45a82c87112c2a9ce341704e01b",
+    "data/btm_battery/review_20261221/evidence/sa_starts.csv": "844ca6315fefaf9dc3d9e76986957df64c6170edb033c5b7f15da1257cfbd954"
+  },
+  "output_manifests": {
+    "7d188dbe6af327790d4d3a9da03b855b81420ce77fea3e0d8c01c24af820afb8": "5bf6db645d8143a123ebd57f16aad0ed884cdbb9b9b202d91e671fb29bf17dca",
+    "813c41014113ac2116a8e3d0b1f70a4897c134b200ce883170a1b5363d343e6f": "4dc0432930ff3d0fd72128e3d9d7f5d0d68262814e35cf939f6201d25575e87b",
+    "a007cb97216fd30106daf0e44d46d24acc5b60727e8cf4f14502a1b2da4e9d1f": "4adf5d5de32071f96645d26991eacc34bdbafef5a2f67ab1d6711eac2b8c34b2",
+    "be692868669bc391b0263457b4ece43208688d70f1094780303b99af1f4e9cbd": "797d0266b8c1aac4a1960dec9f5aaa41a11cb8507e80e5ec72043c799f5b1df1"
+  },
+  "physics_tolerance": 1e-06,
+  "production_enabled": false,
+  "protocol": {
+    "bootstrap_block_days": 7,
+    "bootstrap_draws": 500,
+    "coverage_tolerance": 0.05,
+    "event_threshold_quantile": 0.9,
+    "historical": {
+      "alert_tuning_end_exclusive": "2026-08-01 00:00",
+      "calibration_end_exclusive": "2026-07-01 00:00",
+      "first_origin": "2025-12-15 00:00",
+      "fleet_lag_days": 45,
+      "history_start": "2025-12-04 00:00",
+      "issue_buffer_minutes": 5,
+      "last_target": "2026-11-30 23:30",
+      "selection_end_exclusive": "2026-06-01 00:00",
+      "train_end_exclusive": "2026-04-01 00:00",
+      "weather_lag_hours": 10
+    },
+    "horizon_steps": 12,
+    "interval_width_tolerance": 0.1,
+    "lead_bands": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        7,
+        12
+      ]
+    ],
+    "max_false_positive_rate": 0.12,
+    "min_eval_days": 60,
+    "min_matched_coverage": 0.95,
+    "minimum_event_recall": 0.6,
+    "minimum_relative_gain": 0.01,
+    "nominal_coverage": 0.8,
+    "peak_mae_tolerance": 0.02,
+    "protocol": "btm-v3.0",
+    "regimes": [
+      "single",
+      "passive",
+      "tariff",
+      "vpp"
+    ],
+    "require_independent_forward_observations": true,
+    "seed": 20261221
+  },
+  "receipts_verified_for_history": false,
+  "runtime": {
+    "Markdown": "3.10.3",
+    "numba": "0.61.2",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "plotly": "6.2.0",
+    "pyarrow": "21.0.0",
+    "python": "3.11.9",
+    "tzdata": "2026.6"
+  },
+  "sample_end": "2026-11-30 23:30",
+  "source_manifest": "32d6a9af91c151fe58937b1e47948200dceec1c0f12afc7681a7c69cc4ef792e",
+  "stress": "813c41014113ac2116a8e3d0b1f70a4897c134b200ce883170a1b5363d343e6f",
+  "version": "btm-3.0"
+}

@@ -1,0 +1,33 @@
+{
+  "coefficients": "f2dfdceee8496113478627109136bc012acf627d6205d2143fc98f6b19b6f236",
+  "conditions": [
+    {
+      "origin": "2026-12-22 02:30",
+      "period": "Sunrise"
+    },
+    {
+      "origin": "2026-12-22 08:30",
+      "period": "Midday charging"
+    },
+    {
+      "origin": "2026-12-22 12:00",
+      "period": "Afternoon ramp"
+    }
+  ],
+  "correction_code": "50ea5ec26b76f2a2239b7c09f4db15ec36c7dfaba549faee5c906cb5c3995913",
+  "declared_nem": "2026-12-21 21:41:40.134268",
+  "leads": 12,
+  "model": "7d188dbe6af327790d4d3a9da03b855b81420ce77fea3e0d8c01c24af820afb8",
+  "physical_code": "05187f6763c52df4dc849745bc5475bb8501b9b70d1808cbd605d604a4dcaf25",
+  "policy": "Latest default physical issue and associated on-time correction per prespecified origin. Keep all missed windows in the denominator. No substitute forecasts, no fitting and no promotion.",
+  "protocol": "4ad355c85bc9d7be57d0198d03acb3dc18b27fb5f8f1a22613fb8531ba3be661",
+  "purpose": "One-day execution and data coverage check only",
+  "regions": [
+    "NSW1",
+    "QLD1",
+    "VIC1",
+    "SA1",
+    "TAS1"
+  ],
+  "time_zone": "UTC+10"
+}
