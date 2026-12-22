@@ -5,25 +5,95 @@ import numpy as np
 import pandas as pd
 from bidstack.config import CONFIG_DIR, RRN_PRICE_KNOTS
 from .benchmarks import B1SeasonalModel, lookup, summarize, W, forecast, vre_weights
-from .contracts import normalize, BlockStackForecast
+from .contracts import normalize, BlockStackForecast, nem_time
 
 
 @lru_cache(None)
-def coal_priors():
-    # The first regime is the existing regime. Do not apply future Stanwell terms.
+def coal_priors(as_of_date=None, origin_date=None):
+    """Return eligible station betas, preserving the undated v1 lookup.
+
+    With one date it is both the information cutoff and the effective date.
+    With two, an announced regime may be effective at a later delivery date.
+    Never infer either date from free text, or treat a scenario as an estimate.
+    The frozen CSV has no dated regimes, so its strict default is no exposure.
+    """
     p = pd.read_csv(CONFIG_DIR / "coal_priors.csv")
-    return (
-        p.drop_duplicates("station")
-        .set_index("station")
-        .export_beta_prior_center.to_dict()
-    )
+    if as_of_date is not None or origin_date is not None:
+        origin = nem_time(origin_date if origin_date is not None else as_of_date)
+        delivery = nem_time(as_of_date if as_of_date is not None else origin_date)
+        if pd.isna(origin) or pd.isna(delivery):
+            raise ValueError("invalid coal prior cutoff")
+        ledger = pd.read_csv(CONFIG_DIR / "corporate_ledger.csv")
+        # A ledger row must identify the same regime, not just the same owner.
+        # Reject scenario-only disclosures even if an exposure row was dated.
+        result = {}
+        for row in p.to_dict("records"):
+            if row.get("weight_meaning") == "EXCLUDE":
+                continue
+            candidates = ledger
+            if "source_id" in ledger:
+                candidates = ledger[
+                    ledger.source_id.isin(str(row.get("source_ids", "")).split(";"))
+                ]
+            elif "station" in ledger:
+                candidates = ledger[ledger.station == row["station"]]
+            elif "asset" in ledger:
+                candidates = ledger[ledger.asset.isin([row["station"], row.get("plant_name")])]
+            else:
+                candidates = ledger.iloc[:0]
+            if "regime_period" in candidates:
+                candidates = candidates[candidates.regime_period == row.get("regime_period")]
+            if "lever" in candidates:
+                candidates = candidates[candidates.lever.str.startswith("coal", na=False)]
+            if len(candidates) > 1:
+                continue  # ambiguous support
+            notice = candidates.iloc[0].to_dict() if len(candidates) else {}
+            records = (notice, row)
+            if any(
+                str(r.get("use", "")).strip().lower() in {"scenario_only", "exclude"}
+                for r in records
+            ):
+                continue
+            start = row.get("effective_from", notice.get("effective_from"))
+            known = row.get("known_at", notice.get("known_at", notice.get("available_from")))
+            if pd.isna(start) or pd.isna(known):
+                continue
+            start, known = nem_time(start), nem_time(known)
+            # Both validity windows must contain the delivery. An earlier
+            # estimate cannot override a later start or expiry in the ledger.
+            if any(
+                (
+                    "effective_from" in r
+                    and (pd.isna(r["effective_from"]) or nem_time(r["effective_from"]) > delivery)
+                )
+                or (pd.notna(r.get("effective_to")) and delivery >= nem_time(r["effective_to"]))
+                for r in records
+            ):
+                continue
+            if any(
+                pd.isna(r[c]) or nem_time(r[c]) >= origin
+                for r in records
+                for c in ("known_at", "available_from", "published_at", "received_at")
+                if c in r
+            ):
+                continue
+            if "effective_from" in notice:
+                start = max(start, nem_time(notice["effective_from"]))
+            beta = float(row["export_beta_prior_center"])
+            if not np.isfinite(beta):
+                raise ValueError("nonfinite dated coal prior")
+            station = row["station"]
+            if station not in result or (start, known) > result[station][:2]:
+                result[station] = (start, known, beta)
+        return {station: item[2] for station, item in result.items()}
+    return p.drop_duplicates("station").set_index("station").export_beta_prior_center.to_dict()
 
 
 def gas_srmc(hub_gas, transport=0.0, heat_rate=11.5, vom=0.0):
     return (np.asarray(hub_gas) + transport) * heat_rate + vom
 
 
-def fuel_shift(x, ref, hydro=False):
+def fuel_shift(x, ref, hydro=False, *, priors=None):
     """SRMC changes relative to the selected donor or seasonal fuel vintage."""
     delta = np.zeros(len(x))
     if "gas_aud_gj" in x:
@@ -42,8 +112,8 @@ def fuel_shift(x, ref, hydro=False):
         )
         delta += np.where(x.fuel == "gas", gas, 0)
     if "coal_aud_t" in x:
-        beta = x.station.map(coal_priors()).fillna(0)
-        if "export_beta" in x:
+        beta = x.station.map(coal_priors() if priors is None else priors).fillna(0)
+        if priors is None and "export_beta" in x:
             beta = x.export_beta.fillna(beta)
         cost = (x.coal_aud_t - ref.coal_aud_t) * beta * x.get("coal_t_mwh", 0.4)
         delta += np.where(x.fuel.str.endswith("coal"), cost, 0)

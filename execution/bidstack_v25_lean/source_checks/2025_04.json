@@ -1,0 +1,315 @@
+{
+  "audit": {
+    "bdu": {
+      "crossing_rows": 0,
+      "duids": [
+        "ADPBA1",
+        "BALB1",
+        "BBATTERY1",
+        "BHB1",
+        "BLYTHB1",
+        "BOWWBA1",
+        "BULBES1",
+        "CAPBES1",
+        "CBWWBA1",
+        "CHBESS1",
+        "DALNTH1",
+        "DPNTB1",
+        "ERB01",
+        "GANNB1",
+        "GREENB1",
+        "HBESS1",
+        "HPR1",
+        "HVWWBA1",
+        "KESSB1",
+        "LBB1",
+        "LVES1",
+        "PIBESS1",
+        "QBYNB1",
+        "RANGEB1",
+        "RESS1",
+        "RIVNB2",
+        "TARBESS1",
+        "TB2B1",
+        "TIB1",
+        "VBB1",
+        "WALGRV1",
+        "WANDB1",
+        "WDBESS1",
+        "WTAHB1"
+      ],
+      "effective_on_both_sides": 184965,
+      "gen_rows": 291792,
+      "load_rows": 291792,
+      "missing_secondary_gen_rows": 0,
+      "paired_rows": 291792,
+      "tied_rows": 0,
+      "unmatched_side_rows": 0
+    },
+    "bdu_transitions": [],
+    "block_completeness": {
+      "B1_overnight": {
+        "excluded": 152,
+        "partial": 0,
+        "valid": 2204
+      },
+      "B2_morning": {
+        "excluded": 0,
+        "partial": 0,
+        "valid": 2280
+      },
+      "B3_solar_trough": {
+        "excluded": 0,
+        "partial": 0,
+        "valid": 2280
+      },
+      "B4_evening_peak": {
+        "excluded": 0,
+        "partial": 0,
+        "valid": 2280
+      },
+      "B5_late_evening": {
+        "excluded": 0,
+        "partial": 0,
+        "valid": 2280
+      }
+    },
+    "demand_response_duids": [
+      "DRVIOT06",
+      "DRXNAE01",
+      "DRXNDA01",
+      "DRXNDA02",
+      "DRXNDA03",
+      "DRXNDA04",
+      "DRXNDE01",
+      "DRXNFF01",
+      "DRXNFS01",
+      "DRXNQX01",
+      "DRXQDA01",
+      "DRXQQE01",
+      "DRXSQS01",
+      "DRXVAE01",
+      "DRXVDJ01",
+      "DRXVDP01",
+      "DRXVDX01",
+      "DRXVQP01",
+      "DRXVQX01",
+      "DRXVQX02"
+    ],
+    "dummy_generator_duids": [
+      "DG_NSW1",
+      "DG_QLD1",
+      "DG_SA1",
+      "DG_TAS1",
+      "DG_VIC1"
+    ],
+    "entity_evening_hh_rows": 27360,
+    "entity_hourly_rows": 54720,
+    "first_interval_start": "2025-04-01T04:00:00.000000",
+    "flagship_10band_change_rows": 44210,
+    "flagship_10band_daily_rows": 3240,
+    "gen_rows_total": 3611904,
+    "join": {
+      "input_day_rows": 14457,
+      "input_per_rows": 4162896,
+      "legacy_timestamp_join_miss_pct": 39.3508,
+      "match_rate_pct": 100.0,
+      "matched_rows": 4162896,
+      "native_key_sha256": "f532cb61611a1a55d1a6456c0e8aca11895a5097626007055368077808a44ffe",
+      "quarantined_multi_ladder_keys": 0,
+      "rows_with_different_day_vs_per_offerdate": 1638134,
+      "unmatched_rows": 0
+    },
+    "last_interval_start": "2025-05-01T03:55:00.000000",
+    "load_curve": "RRN price >= knot, descending consumption merit, capped at MaxAvail",
+    "load_hourly_rows": 3600,
+    "load_only_duids": [
+      "PUMP1",
+      "PUMP2",
+      "RT_NSW1",
+      "RT_NSW2",
+      "RT_NSW3",
+      "RT_NSW4",
+      "RT_NSW5",
+      "RT_NSW6",
+      "RT_QLD1",
+      "RT_SA1",
+      "RT_SA2",
+      "RT_SA3",
+      "RT_SA4",
+      "RT_SA5",
+      "RT_SA6",
+      "RT_TAS1",
+      "RT_VIC1",
+      "RT_VIC10",
+      "RT_VIC11",
+      "RT_VIC12",
+      "RT_VIC2",
+      "RT_VIC3",
+      "RT_VIC4",
+      "RT_VIC5",
+      "RT_VIC6",
+      "RT_VIC7",
+      "RT_VIC8",
+      "RT_VIC9",
+      "SHPUMP",
+      "SNOWYP"
+    ],
+    "load_rows_total": 550992,
+    "loss_factor_basis": "v2_corrected",
+    "missing_lf_duids": [],
+    "missing_lf_rows": 0,
+    "native_intervals": 8640,
+    "post_registry_fallback_rows": 0,
+    "post_roster_bdu_duids": [],
+    "regions": [
+      "NSW1",
+      "QLD1",
+      "SA1",
+      "TAS1",
+      "VIC1"
+    ],
+    "rollup_evening_hh": {
+      "max_regional_maxavail_mw": 17827.0,
+      "max_rollup_diff_mw": 3.637978807091713e-12,
+      "regional_rows": 1800
+    },
+    "rollup_evening_uint16": {
+      "max_quantization_error_mw": 0.16666666666696983,
+      "max_regional_maxavail_mw": 17827.0,
+      "max_rollup_diff_mw": 0.0,
+      "regional_rows": 1800
+    },
+    "rollup_hourly": {
+      "max_regional_maxavail_mw": 17773.416666666668,
+      "max_rollup_diff_mw": 3.637978807091713e-12,
+      "regional_rows": 3600
+    },
+    "rollup_uint16_roundtrip": {
+      "max_quantization_error_mw": 0.25,
+      "max_regional_maxavail_mw": 17773.5,
+      "max_rollup_diff_mw": 0.0,
+      "regional_rows": 3600
+    },
+    "unregistered_gen_duids": [],
+    "unregistered_gen_rows": 0,
+    "vre_lgc_hourly_rows": 6480
+  },
+  "dependencies": {
+    "bidstack/__main__.py": "49ee15c7295f7601a3d874f864d0133be401911c74e19637a37d446a9183aa66",
+    "bidstack/config.py": "da638ff3f92e55f65e3a772bfe5971d5df2aa01e6c9febce4911b9f23df1fdd8",
+    "bidstack/contracts/local_mounts.py": "f0845f1cee660d650b58098b5c1183b71a2e25c606f4e758bb2038108581b702",
+    "bidstack/ingest/compact_d.py": "ee751bf53ac2c6452ef4ee87b012335a1a97bcd9866b3f362398800591d12206",
+    "bidstack/ingest/dudetail_mlf.py": "a65a04355052fcadcd883042ef0144111c0b8d9c779ed8e768411c5c5800e98c",
+    "bidstack/ingest/http_stream.py": "5e9b1d181891d8318a40be089be7412c717f5347c8ce2110d254c5275886d3e9",
+    "bidstack/ingest/stage_a_runner.py": "3a659fcdd088dab5485f838e19a76603e0685502b995c98b151b758660787f6f",
+    "bidstack/ingest/transform.py": "fbb7fbbf35df28a172fc99dc783cc8f2798bbf1d876a0993827706d3a5054e04",
+    "configs/bidstack/station_roster.csv": "2434fba139495d0a16ca33fdabc8f4fa6c08eea0752181217154dfb49b5a6525",
+    "monthly_reconstruction": "07cca24256847848bb31a49b85de1ec4e01a49d0e021ed8c431f6faee0c6b8ea",
+    "reports/congestion_attribution_v1/evidence/context/lgc_quarterly.csv": "8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b"
+  },
+  "excluded_end_slots": 0,
+  "identity": "d5fc4c561b0bf8dc070dd2909a7e306abae6c0a7b717d8158f460a58cd72bb59",
+  "ingested_utc": "2026-12-21T13:08:44+00:00",
+  "legacy_replay": {
+    "exact": true,
+    "matched_rows": 4162896,
+    "native_key_sha256": "f532cb61611a1a55d1a6456c0e8aca11895a5097626007055368077808a44ffe",
+    "rows": {
+      "entity_evening_hh": 27360,
+      "entity_hourly": 54720,
+      "flagship_10band_changes": 44210,
+      "flagship_10band_daily": 3240,
+      "load_hourly": 3600,
+      "vre_lgc_hourly": 6480
+    }
+  },
+  "loss_factor_basis": "v2_corrected",
+  "month": "2025_04",
+  "parser_sha256": {
+    "v1_legacy": "90f956a28ab58f4bab838dfa27b2f727daa17d29211123a3a50a194b7c0bfc02",
+    "v2_corrected": "b7f7adf40e50eead36695a3120dd3f7f1489049886fefe9db143405eab68484d"
+  },
+  "population": "stage_a",
+  "resource_telemetry": {
+    "job_commit_limit_bytes": 4499996672,
+    "peak_committed_bytes": 2378051584,
+    "peak_rss_bytes": 2028707840,
+    "rss_limit_bytes": 4499996672
+  },
+  "sources": {
+    "biddayoffer_d": {
+      "bytes": 1810593,
+      "etag": null,
+      "last_modified": "Fri, 17 Apr 2026 23:58:17 GMT",
+      "members": [
+        {
+          "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202504010000.CSV",
+          "uncompressed_bytes": null
+        }
+      ],
+      "range_resumes": 0,
+      "received_utc": "2026-12-21T13:04:17+00:00",
+      "retries": 0,
+      "rows": 14457,
+      "sha256": "0977cb1d6b471fed9d9070377b105add0f9c73ebf41d89857eb755f5270e3dbc",
+      "table_versions": [
+        [
+          "BID",
+          "BIDDAYOFFER_D",
+          "3"
+        ]
+      ],
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202504010000.zip"
+    },
+    "bidperoffer_d": {
+      "bytes": 142712842,
+      "etag": null,
+      "last_modified": "Fri, 17 Apr 2026 23:54:14 GMT",
+      "members": [
+        {
+          "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202504010000.CSV",
+          "uncompressed_bytes": null
+        }
+      ],
+      "range_resumes": 0,
+      "received_utc": "2026-12-21T13:06:56+00:00",
+      "retries": 0,
+      "rows": 4162896,
+      "sha256": "a019c94850454ac54d00392308f86eafb558b01028a213bd0b9f6a13a4bca8b5",
+      "table_versions": [
+        [
+          "BID",
+          "BIDPEROFFER_D",
+          "3"
+        ]
+      ],
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202504010000.zip"
+    },
+    "dudetailsummary": {
+      "bytes": 259471,
+      "etag": null,
+      "last_modified": "Fri, 17 Apr 2026 23:43:18 GMT",
+      "members": [
+        {
+          "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202504010000.CSV",
+          "uncompressed_bytes": null
+        }
+      ],
+      "range_resumes": 0,
+      "received_utc": "2026-12-21T13:04:13+00:00",
+      "retries": 0,
+      "rows": 16715,
+      "sha256": "cb902fa79ac5c6721493e37a563ee8b3a7166322d8ff5d561e248de6e1fc51b3",
+      "table_versions": [
+        [
+          "PARTICIPANT_REGISTRATION",
+          "DUDETAILSUMMARY",
+          "7"
+        ]
+      ],
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202504010000.zip"
+    }
+  },
+  "target_native_intervals": 8640
+}

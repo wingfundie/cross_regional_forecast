@@ -1,0 +1,219 @@
+{
+  "archived_solver_validation": {
+    "legacy_t_minus_1": {
+      "distinct_calibrations": 4,
+      "min_value_error_mw": 0.0,
+      "mismatched_event_labels": 0,
+      "mismatched_min_slot": 0,
+      "mismatched_ties": 0,
+      "region_days": 1825
+    },
+    "legacy_t_minus_90": {
+      "distinct_calibrations": 4,
+      "min_value_error_mw": 0.0,
+      "mismatched_event_labels": 0,
+      "mismatched_min_slot": 0,
+      "mismatched_ties": 0,
+      "region_days": 1825
+    },
+    "retrospective_full_calendar": {
+      "distinct_calibrations": 1,
+      "min_value_error_mw": 0.0,
+      "mismatched_event_labels": 0,
+      "mismatched_min_slot": 0,
+      "mismatched_ties": 0,
+      "region_days": 3495
+    }
+  },
+  "bytes_at_verification": {
+    "bidstack_v1": 75778286,
+    "bidstack_v25_lean": 55628318,
+    "hard_cap_bytes": 5000000000,
+    "measured_utc": "2026-12-21T15:20:52+00:00",
+    "q3_eval_bytes": 4104017,
+    "raw_zip_files": 0,
+    "reserve_bytes": 450000000,
+    "stage_a_bytes": 44348707,
+    "total_data_bytes": 131406604
+  },
+  "checked_utc": "2026-12-21T15:20:50+00:00",
+  "files": {
+    "execution/bidstack_v25_lean/failures/2024_08_11092.json": {
+      "bytes": 3409,
+      "sha256": "89fb268537b03cb2e584528303620fdf520031665587485b94988401bff994ee"
+    },
+    "execution/bidstack_v25_lean/stage_0b_frozen_before.json": {
+      "bytes": 84069,
+      "sha256": "34ec8f16592c77699ef2aa7c1d71275b5dcb6355300436ecee821ec4817b7d20"
+    },
+    "execution/bidstack_v25_lean/stage_0b_legacy_screen_check.json": {
+      "bytes": 7442,
+      "sha256": "845027857fbe50d13622887dd8af386650fff5b1c8e4ddaac88f74528aced1f6"
+    },
+    "execution/bidstack_v25_lean/stage_0b_manifest.json": {
+      "bytes": 143818,
+      "sha256": "10f28e305a3db7b22c45639aaeee9100690c389b4b52fd6d1e7ae6ebeb5754ab"
+    },
+    "execution/bidstack_v25_lean/stage_0b_manifest.sha256": {
+      "bytes": 89,
+      "sha256": "0f171ab67f6d83e7f343be88096d5dd11b1ea08f00cbdb07eea7b49cb7aa6eea"
+    },
+    "execution/bidstack_v25_lean/target_migration_audit.json": {
+      "bytes": 543900,
+      "sha256": "5b75afe6403477da7e98bb8639ad3644dab486a4c0beac75447c49ac2b461a75"
+    },
+    "execution/bidstack_v25_lean/target_migration_by_region_quarter.csv": {
+      "bytes": 85041,
+      "sha256": "c79b64ffd44943f53a08d8387b3740bdb2bec6ac544d042a291c6169a589d7db"
+    },
+    "execution/bidstack_v25_lean/target_migration_readout.json": {
+      "bytes": 3027,
+      "sha256": "000b05d228c7e0387279f3d56d6a3ed4c3c7a9bfc61fbba3d10307bb79187f58"
+    },
+    "tests/bidstack/test_phase0_foundation.py": {
+      "bytes": 13996,
+      "sha256": "a426ec5464125aebdd27e5d6c6590b77644ba85657cc67c5874ba1afc38f2a7d"
+    },
+    "tests/bidstack/test_v25_bdu_targets.py": {
+      "bytes": 17153,
+      "sha256": "6907b3ff195ae7f6fbbe66ae1a9136dfabe6ef358eb19db58b743ea9ffaa9aac"
+    }
+  },
+  "frozen": {
+    "file_count": 380,
+    "folds_verified": 16,
+    "freeze_sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da",
+    "inputs_verified": 3,
+    "inventory_sha256": "34ec8f16592c77699ef2aa7c1d71275b5dcb6355300436ecee821ec4817b7d20",
+    "locked_config_lf_sha256": "6b6d3c4ab1d1fd1fdaadb1cdc783c1007a31fda4945a0ff9f281190e72c36440",
+    "reference_sha256": {
+      "lgc_quarterly.csv": "8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b",
+      "offer-archive-inventory.csv": "fec37337cbfca94a4b3554a847f4240a2b2a704222d2c9ae9d542ebac85232ce",
+      "station_roster.csv": "2434fba139495d0a16ca33fdabc8f4fa6c08eea0752181217154dfb49b5a6525",
+      "v2_4_locked.json": "3abd27337f9059837894ca78b1162a8e0f2d985af405ff1a0ea5b73848ba0446"
+    },
+    "unchanged": true
+  },
+  "frozen_workbook_diagnostic": {
+    "embedded_sha256": {
+      "manifest.json": "1c6adc5d5c535c25beb1db5ed8938ef251dda118a434794d854e7c79d9ca4500",
+      "risk.csv": "337260e1c409d1dc3eca99fa5a39cc1fdb95164c9f6eb382e415d35458d31100",
+      "workbook.json": "ff60be395d22da93b432d7c12714c5709ad7a0d547e569c666e27c6d235573be"
+    },
+    "entities": 77,
+    "regional_max_residual_mw": {
+      "p90": 7.275957614183426e-12,
+      "representative": 3.637978807091713e-12
+    },
+    "reporting_buckets": 30,
+    "shapley_max_residual": {
+      "mean_depth_mw": 1.1368683772161603e-13,
+      "tight_days": 4.440892098500626e-16
+    },
+    "status": "Embedded payloads independently verified. Raw byte-digest mismatch remains.",
+    "subsets": 32
+  },
+  "pilot_resolution": {
+    "final_stage_a_max_packed_rollup_error_mw": 0.0,
+    "final_stage_a_max_raw_rollup_error_mw": 3.637978807091713e-12,
+    "latest_checkpoint_sha256": "ec2d037c56d77b6803d5ffc07b333342334fb8351295940352fd88edf7b37402",
+    "month": "2024_08",
+    "resolution": "A preliminary exact-equality check on floating point sums rejected round-off. The production replay used the existing 1e-7 MW raw roll-up tolerance and strict zero packed and non-battery deltas. August was streamed and verified again."
+  },
+  "preexisting_line_endings": {
+    "configs/bidstack/v2_4_locked.json": {
+      "archived_reference_sha256": "6b6d3c4ab1d1fd1fdaadb1cdc783c1007a31fda4945a0ff9f281190e72c36440",
+      "crlf_count": 65,
+      "current_lf_normalized_sha256": "6b6d3c4ab1d1fd1fdaadb1cdc783c1007a31fda4945a0ff9f281190e72c36440",
+      "current_sha256": "3abd27337f9059837894ca78b1162a8e0f2d985af405ff1a0ea5b73848ba0446",
+      "frozen_before_sha256": "3abd27337f9059837894ca78b1162a8e0f2d985af405ff1a0ea5b73848ba0446",
+      "lf_normalization_in_memory_only": true,
+      "unchanged": true
+    },
+    "reports/bidstack_v1/2027_q1_forward_bidstack_workbench.html": {
+      "archived_reference_sha256": "b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b",
+      "crlf_count": 209,
+      "current_lf_normalized_sha256": "b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b",
+      "current_sha256": "5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+      "frozen_before_sha256": "5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+      "lf_normalization_in_memory_only": true,
+      "unchanged": true
+    }
+  },
+  "scope": "Stage 0B observed targets only. No model fit, model score or promotion.",
+  "target_basis": "v2_corrected",
+  "test_environment": "No bytecode or pytest cache writes. Temporary roots and reports under execution/bidstack_v25_lean. Python audit hook blocks writes to other repository files. The repository rerun placed pytest basetemp under execution/bidstack_v25_lean/r and redirected explicit root temporary directories to its test_tmp sibling. All original tests and assertions were left intact.",
+  "test_results": {
+    "bidstack": {
+      "cases": 155,
+      "command": "python -m pytest -q tests/bidstack",
+      "elapsed_s": 1035.116,
+      "evidence": {
+        "execution/bidstack_v25_lean/stage_0b_bidstack.log": {
+          "bytes": 2552,
+          "sha256": "fdc6da90a9a55199fa1a2a2ae5bd5069a8bc122c99bc4ef197a7d2eb73c9413a"
+        },
+        "execution/bidstack_v25_lean/stage_0b_bidstack.xml": {
+          "bytes": 21016,
+          "sha256": "d5dbe83159089aa4a909a20eaaf5e6567a0c88b03d48cbf48191e9db284c92db"
+        }
+      },
+      "failed_or_error": 1,
+      "failures": [
+        {
+          "classification": "failure",
+          "message": "AssertionError: assert '5e39c958c492...28a7f8f6e48fb' == 'b3fd1a04f7b8...483f98c3ab00b'\n  \n  - b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b\n  + 5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+          "test": "tests.bidstack.test_end_to_end_integration::test_offline_workbook"
+        }
+      ],
+      "passed": 154,
+      "skipped": 0
+    },
+    "focused": {
+      "cases": 53,
+      "command": "python -m pytest -q tests/bidstack/test_v25_bdu_targets.py tests/bidstack/test_phase0_foundation.py",
+      "elapsed_s": 26.99,
+      "evidence": {
+        "execution/bidstack_v25_lean/stage_0b_focused.log": {
+          "bytes": 462,
+          "sha256": "52e19c19636297df38b0d86973dd3ce7e3b2cbce532573b297c2935e83a4d8ec"
+        },
+        "execution/bidstack_v25_lean/stage_0b_focused.xml": {
+          "bytes": 7780,
+          "sha256": "176105f7eb5a0e0d931b510b2b8ac20e5792d7653e01b60d5bbc9751298a87be"
+        }
+      },
+      "failed_or_error": 0,
+      "failures": [],
+      "passed": 53,
+      "skipped": 0
+    },
+    "repository": {
+      "cases": 809,
+      "command": "python -m pytest -q",
+      "elapsed_s": 702.695,
+      "evidence": {
+        "execution/bidstack_v25_lean/stage_0b_repository.log": {
+          "bytes": 7384,
+          "sha256": "0837aa0a666c5dc236f26ce3f9131a6c68fda46da4b47601f2ab51fd75e828f3"
+        },
+        "execution/bidstack_v25_lean/stage_0b_repository.xml": {
+          "bytes": 103344,
+          "sha256": "b7b0059113ce8fd0024b9893398b00bfcb8bf9cf7d22f47eb81da63879f2050a"
+        }
+      },
+      "failed_or_error": 1,
+      "failures": [
+        {
+          "classification": "failure",
+          "message": "AssertionError: assert '5e39c958c492...28a7f8f6e48fb' == 'b3fd1a04f7b8...483f98c3ab00b'\n  \n  - b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b\n  + 5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+          "test": "tests.bidstack.test_end_to_end_integration::test_offline_workbook"
+        }
+      ],
+      "passed": 808,
+      "skipped": 0
+    }
+  },
+  "verification_command": "python -m bidstack.ingest.stage_a_v25_rebuild --verify-only",
+  "verified_outputs": 319
+}

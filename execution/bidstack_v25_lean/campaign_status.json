@@ -1,0 +1,22 @@
+{
+  "elapsed_s": 1477.365,
+  "pid": 25772,
+  "seconds": 1477.3648,
+  "solver_calls": {
+    "CoupledLP.__init__": 0,
+    "Fleet.dispatch": 0,
+    "Highs.run": 0,
+    "bidstack.layer25.bess_soc.clear_storage": 0,
+    "bidstack.layer25.coupled_lp.CoupledLP": 0,
+    "bidstack.layer3.engine.fast_margin": 0,
+    "highspy.Highs": 0,
+    "scipy.optimize.linprog": 0
+  },
+  "stage": "verify",
+  "state": "completed",
+  "tests": {
+    "bidstack": "1 failed, 206 passed in 416.40s (0:06:56)",
+    "repository": "1 failed, 860 passed, 12 warnings in 871.86s (0:14:31)"
+  },
+  "utc": "2026-12-21T23:28:57+00:00"
+}

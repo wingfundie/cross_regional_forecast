@@ -1,0 +1,45 @@
+{
+  "capacity_fallback_rows": 3135,
+  "donor_years": {
+    "2024": 167,
+    "2025": 273,
+    "2026": 20
+  },
+  "driver_digest": "8a6d4d7eed573af6499fb53d8cbae57eed7bc3b67fca2df561b6a4c58b918cc8",
+  "forecast_only": true,
+  "forecast_sha256": "f761ab2808dcc36d134e14f583c6b0e580b1939c7725d568a6b9a25d35d0744b",
+  "origin": "2026-07-01",
+  "parity": {
+    "blocks": 7700,
+    "days": 10,
+    "maximum_offer_gap_mw": 0.0,
+    "paths": 2,
+    "period": "1–10 October 2026, synthetic delivery drivers only, no observed outcomes"
+  },
+  "path_plan_sha256": "acc148fd2db02cee317ca5e5c88e8be96a83870642ac12ff940ba74a9b5a6c1f",
+  "prediction_file": "data/bidstack_v25_lean/boundary/sealed_b4_predictions.parquet",
+  "prediction_rows": 35880,
+  "results_sha256": "7902c7e7bd660ba0177d2c4e0b99df9c378e30ef9260b2f98906ca8e539db56b",
+  "route_maps": {
+    "v1": {
+      "NSW1": "B1",
+      "QLD1": "C1",
+      "SA1": "B1",
+      "TAS1": "C1",
+      "VIC1": "B1"
+    },
+    "v25_lean": {
+      "NSW1": "B1_v25",
+      "QLD1": "B1_v25",
+      "SA1": "B1_v25",
+      "TAS1": "B1_v25",
+      "VIC1": "B1_v25"
+    }
+  },
+  "scenario_rows": 177100,
+  "sealed_at_utc": "2026-12-21T21:15:51+00:00",
+  "seed": 472,
+  "train_last": "2026-06-30",
+  "v1_sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da",
+  "v25_sha256": "6c7cd451fcaa754f2f03ab0241f1562147d7b4f9a1d534aa3185e19e42558ea9"
+}

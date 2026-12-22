@@ -1,0 +1,49 @@
+{
+  "archive": {
+    "comparison": "SHA-256, byte size, nanosecond mtime, exact inventory",
+    "file_count": 380,
+    "folds_verified": 16,
+    "freeze_sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da",
+    "inputs_verified": 3,
+    "inventory_sha256": "34ec8f16592c77699ef2aa7c1d71275b5dcb6355300436ecee821ec4817b7d20",
+    "locked_config_lf_sha256": "6b6d3c4ab1d1fd1fdaadb1cdc783c1007a31fda4945a0ff9f281190e72c36440",
+    "locked_configs": 1,
+    "reference_sha256": {
+      "lgc_quarterly.csv": "8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b",
+      "offer-archive-inventory.csv": "fec37337cbfca94a4b3554a847f4240a2b2a704222d2c9ae9d542ebac85232ce",
+      "station_roster.csv": "2434fba139495d0a16ca33fdabc8f4fa6c08eea0752181217154dfb49b5a6525",
+      "v2_4_locked.json": "3abd27337f9059837894ca78b1162a8e0f2d985af405ff1a0ea5b73848ba0446"
+    },
+    "unchanged": true,
+    "v1_files": 379
+  },
+  "attempt_pid": 26464,
+  "files": {
+    "execution/bidstack_v25_lean/verification/git_drift_diagnostic/bidstack.json": "9eaba468f67b6607f62914fddf3a33613f95406290e336f213072070ec5bddbc",
+    "execution/bidstack_v25_lean/verification/git_drift_diagnostic/bidstack.log": "05b9479074fc5b441e6704cd5caa8212aaf5801741e4dc7661b19f0bdcf64393",
+    "execution/bidstack_v25_lean/verification/git_drift_diagnostic/bidstack.xml": "c1ed4bab6e3e0d710f2cdf195bf1cee11866fed1f12c94186d8625cc08075054",
+    "execution/bidstack_v25_lean/verification/git_drift_diagnostic/report_checks.json": "2f854b2f37519892abe613e52b9c5d58066760c121d679cb35f0d1a6aaa4907a",
+    "execution/bidstack_v25_lean/verification/git_drift_diagnostic/report_manifest.json": "05480bf6aefe398a17d8f8bdd4b6a185558642aeedc347dbf1c3432f2c8c011b",
+    "execution/bidstack_v25_lean/verification/git_drift_diagnostic/repository.json": "362af57909ce3674a735abb9a87fcfe373d6ca990d1b6a9da5d591d05124c82b",
+    "execution/bidstack_v25_lean/verification/git_drift_diagnostic/repository.log": "1e56b3b1a33234bcc60a05f84355c5ea70213dde14163c0e78cffd41da39498c",
+    "execution/bidstack_v25_lean/verification/git_drift_diagnostic/repository.xml": "57d60f28dc8c45d8000d8abd37600e8fcf05df0aed0fa74bab9cf1aa1f142797"
+  },
+  "observed_git": {
+    "branch": "codex/nem-forecast-lab",
+    "diff_name_only": {
+      "bidstack/layer25/": "",
+      "nemic/": ""
+    },
+    "head": "a39da2581e56a66a8a0b0a8b4509c87acb44bb3f"
+  },
+  "reason": "The checkout advanced during the complete suite. Verification stopped before signing. Both suites will be repeated against the later checkout.",
+  "same_declared_input_hashes": true,
+  "scoring_git": {
+    "branch": "codex/nem-forecast-lab",
+    "diff_name_only": {
+      "bidstack/layer25/": "",
+      "nemic/": ""
+    },
+    "head": "de3496d5abb5710969a4d6fe82753d9c9af00823"
+  }
+}

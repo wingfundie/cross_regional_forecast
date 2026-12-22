@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "execution/bidstack_v25_lean/ablation_waterfall.csv": "18228d0e48e3242eda6fd91c1457e054bd33c26cabff20e849cc212c55239e02",
+    "execution/bidstack_v25_lean/b1_steps_ablation.csv": "85831989318e31963696ff23ac62822da7fd89b78ce752fd167a1b14fc35d927",
+    "execution/bidstack_v25_lean/bundle_manifest.json": "dc237cbc60eb0d08755221836dc63b9b66431ac5c75c8d4ac3b86596ea138e1a",
+    "execution/bidstack_v25_lean/c1_residual_ablation.csv": "478939849440d7453a0935c8cf06a42c0462bef13f7472c6ea512ba6c768ac41",
+    "execution/bidstack_v25_lean/convergence_pilot.csv": "7f9e826e849a634f1eab55cdcf7915a505feef5127e16105f4179e6535ea56c5",
+    "execution/bidstack_v25_lean/decisions.tsv": "95d57f16eb1b64c7f7c3ad9939e1e50e7b4a3195d11dabd4021c79c33694e0b8",
+    "execution/bidstack_v25_lean/dependencies.json": "075dda560c7d138e8ebb43c25f42db38d438c4a3ce548e6cc319d4a91bc9f3a9",
+    "execution/bidstack_v25_lean/event_daily.parquet": "fad33058d5c5151f5490db8558184bb17e16ea886e26784b600118e968be7100",
+    "execution/bidstack_v25_lean/event_precision_recall.csv": "f133de185615516dcba3e057c7ede3bd0b05d88be30e320e0baa80d757cf55f0",
+    "execution/bidstack_v25_lean/event_reliability.csv": "e0e3193b857d40156a219718f8a89b7d4309b7352e0c6c60df047e0371c29fb1",
+    "execution/bidstack_v25_lean/fleet_scaling_ablation.csv": "8f31d39564ccd425d7e901b0231531e0bba686182187523ac7985da1fea291aa",
+    "execution/bidstack_v25_lean/fleet_scaling_summary.csv": "cc339cdb542840608d276bc101953e303693898a78f5ecf7cc167272c6252bfe",
+    "execution/bidstack_v25_lean/fold_manifest.json": "193b0db386cac0a0c0f7ef35eebae31eeb8068f2d3a7db7d6ce9824c498e481c",
+    "execution/bidstack_v25_lean/gates.json": "928da634c6567ab2b3db3777613323755181317174059905a7fc8836e9b3c8b6",
+    "execution/bidstack_v25_lean/model_family_by_region.csv": "e1d8bc2a2107abd48f46fc15f8d3ea32713642417d2bd4fd5fd5fb15fb12712a",
+    "execution/bidstack_v25_lean/model_family_summary.csv": "8ad97eb46cd85d4a938b27356f180448f73796e6e60ef4a7c2ce5ab6ead1ecc9",
+    "execution/bidstack_v25_lean/promotion_decisions_v25.json": "fa93ec23b583863e293ffc5fa7f91b0302e5e419983bb065fae6c734dff83f1b",
+    "execution/bidstack_v25_lean/rolling_scores_v25.csv": "263b8a5696600cb6a532dbdccec8d08b238bb9c78772d71fd98b8a2560c9a488",
+    "execution/bidstack_v25_lean/scorecard.json": "6bc51d626dd6aa94c0f2fc676e4195b4f0feacf7b2a771130095a3fa37e2ee5d",
+    "execution/bidstack_v25_lean/target_refit_bridge.csv": "a0cb5303c18b207546484a451aed3ae969fc71b2197a9c9f1620420e6684ed5f",
+    "execution/bidstack_v25_lean/uncertainty_by_lead.csv": "c765bfce8ff728c46d58e953b1cce1b72b1653528f578fd285e696932304bd2b",
+    "execution/bidstack_v25_lean/uncertainty_by_region.csv": "9fec2770ce93e4d8c8742eb086263e2ebdd0832d1293c947ea9d05576c3afebd",
+    "execution/bidstack_v25_lean/uncertainty_calibration_summary.csv": "c73acebb9c7ccc6f41588f0cc530930e6ad81463f6672dfcc22bf4d0d431b37c"
+  },
+  "dependency_id": "075dda560c7d138e8ebb43c25f42db38d438c4a3ce548e6cc319d4a91bc9f3a9",
+  "lp_dispatch_enabled": false,
+  "primary": "6de95689499c6311e988a2186c195a72250a12b4c43a1af89032078c27edf8f9",
+  "solver_calls": {
+    "CoupledLP.__init__": 0,
+    "Fleet.dispatch": 0,
+    "Highs.run": 0,
+    "bidstack.layer25.bess_soc.clear_storage": 0,
+    "bidstack.layer25.coupled_lp.CoupledLP": 0,
+    "bidstack.layer3.engine.fast_margin": 0,
+    "highspy.Highs": 0,
+    "scipy.optimize.linprog": 0
+  }
+}

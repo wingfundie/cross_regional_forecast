@@ -11,13 +11,16 @@ Locked scope (20 Dec 2026):
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from bidstack.config import (
     CONFIG_DIR,
+    DATA_DIR,
     FLAGSHIP_GENTAILER_FUELS,
     FLAGSHIP_GENTAILERS,
     LOCAL_MOUNTS,
@@ -25,6 +28,7 @@ from bidstack.config import (
     STAGE_A_START_MONTH,
 )
 from bidstack.contracts.local_mounts import load_unit_registry
+from bidstack.contracts.manifest import sha256_file
 
 
 def _assign_reporting_bucket(region_id: str, station: str, fuel: str, portfolio: str) -> str:
@@ -215,6 +219,258 @@ def build_station_roster(
         ["cohort_tier", "region_id", "fuel", "station", "DUID", "valid_from"]
     ).reset_index(drop=True)
     return out
+
+
+# Explicit generation-side aliases from the Stage A registry. Never collapse
+# a multi-unit station (e.g. WDBESS1 and WDBESS2) by station name or MW.
+_SUCCESSORS = {
+    "BHBG1": "BHB1", "CAPBES1G": "CAPBES1", "DPNTBG1": "DPNTB1",
+    "QBYNBG1": "QBYNB1", "RESS1G": "RESS1", "RIVNBG2": "RIVNB2",
+    "WALGRVG1": "WALGRV1", "BBATTERY": "BBATTERY1", "CHBESSG1": "CHBESS1",
+    "WANDBG1": "WANDB1", "WDBESSG1": "WDBESS1", "ADPBA1G": "ADPBA1",
+    "BOWWBA1G": "BOWWBA1", "CBWWBA1G": "CBWWBA1", "DALNTH01": "DALNTH1",
+    "HPRG1": "HPR1", "HVWWBA1G": "HVWWBA1", "LBBG1": "LBB1",
+    "TB2BG1": "TB2B1", "TIBG1": "TIB1", "BALBG1": "BALB1",
+    "BULBESG1": "BULBES1", "GANNBG1": "GANNB1", "HBESSG1": "HBESS1",
+    "PIBESSG1": "PIBESS1", "VBBG1": "VBB1",
+}
+
+
+def reporting_bucket_v25(region_id: str, station: str, fuel: str, portfolio: str = "") -> str:
+    """Extend the frozen bucket map without renaming existing identities."""
+    if region_id == "TAS1" and fuel in ("solar", "battery"):
+        return "TAS1_Solar" if fuel == "solar" else "TAS1_BESS"
+    return _assign_reporting_bucket(region_id, station, fuel, portfolio)
+
+
+def _nem_timestamp(value):
+    t = pd.Timestamp(value)
+    return t if t.tz is None else t.tz_convert("Etc/GMT-10").tz_localize(None)
+
+
+def _nem_column(series):
+    return pd.to_datetime(series.map(_nem_timestamp)).astype("datetime64[ns]")
+
+
+def build_dated_registry(roster_df: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Return unit, controller and reporting identities for the v25 research view.
+
+    The frozen CSV has effective dates but no point-in-time registration feed.
+    In that case each change is knowable only on its effective date (proxy).
+    Supply known_at and optionally end_known_at for independently dated notices.
+    The original validity intervals remain available for actual reconciliation.
+    """
+    r = pd.read_csv(CONFIG_DIR / "station_roster.csv") if roster_df is None else roster_df.copy()
+    r = r[r.dispatch_type.isin(["GENERATOR", "BIDIRECTIONAL"])].copy().reset_index(drop=True)
+    for c in ("valid_from", "valid_to"):
+        r[c] = _nem_column(r[c])
+    explicit = "known_at" in r
+    r["known_at"] = _nem_column(r.known_at) if explicit else r.valid_from
+    if "known_at_basis" not in r:
+        r["known_at_basis"] = "provided" if explicit else "effective_date_proxy"
+    if "end_known_at" in r:
+        r["end_known_at"] = _nem_column(r.end_known_at)
+    else:
+        r["end_known_at"] = r.known_at if explicit else r.valid_to
+    r["registered_mw"] = pd.to_numeric(r.registered_mw, errors="raise")
+    if (r[["DUID", "station", "region_id", "participant_id", "fuel"]].isna().any().any()
+            or not (r.valid_from < r.valid_to).all() or not np.isfinite(r.registered_mw).all()
+            or (r.registered_mw < 0).any()):
+        raise ValueError("Invalid dated registration, capacity or controller")
+    physical = r.DUID.replace(_SUCCESSORS)
+    r["physical_unit_id"] = r.get("physical_unit_id", physical).fillna(physical)
+    if "cohort_tier" not in r:
+        r["cohort_tier"] = np.where(r.fuel.eq("gas"), "flagship", "residual")
+    if "model_entity" not in r:
+        r["model_entity"] = pd.NA
+    if "reporting_bucket" not in r:
+        r["reporting_bucket"] = pd.NA
+    # Even the pre-Stage-A controller has a stable station identity.
+    yabulu = r.DUID.isin(["YABULU", "YABULU2"]) & r.station.eq("YABULU")
+    r.loc[yabulu, "cohort_tier"] = "flagship"
+    r.loc[yabulu, "model_entity"] = "QLD1__YABULU__" + r.loc[yabulu, "participant_id"]
+    tas = r.region_id.eq("TAS1") & r.fuel.isin(["solar", "battery"])
+    r.loc[tas, "cohort_tier"] = "residual"
+    for i in r.index[r.reporting_bucket.isna() | tas]:
+        row = r.loc[i]
+        r.loc[i, "reporting_bucket"] = reporting_bucket_v25(
+            row.region_id, row.station, row.fuel, row.get("portfolio_resolved", ""))
+    pooled = r.cohort_tier.eq("residual")
+    default_entity = r.region_id + "__" + r.station
+    default_entity = default_entity.mask(pooled, r.region_id + "__POOL_" + r.fuel)
+    r["model_entity"] = r.model_entity.mask(tas | r.model_entity.isna(), default_entity)
+    r["reporting_entity"] = r.model_entity.where(pooled, r.region_id + "__" + r.station)
+    r["is_vre_pool"] = pooled & r.fuel.isin(["wind", "solar"])
+    return r.reset_index(drop=True)
+
+
+def dated_fleet(
+    as_of_date, delivery_dates, roster_df: pd.DataFrame | None = None, *, reconciliation: bool = False,
+) -> pd.DataFrame:
+    """Materialize one registration per physical unit and NEM delivery day.
+
+    Origin views filter notices independently of [valid_from, valid_to).
+    Reconciliation uses the full effective ledger, including late registrations.
+    """
+    dates = [delivery_dates] if pd.api.types.is_scalar(delivery_dates) else delivery_dates
+    dates = pd.DatetimeIndex([_nem_timestamp(x).normalize() for x in dates]).unique().sort_values()
+    if dates.hasnans:
+        raise ValueError("Missing delivery date")
+    r = build_dated_registry(roster_df)
+    r["delivery_valid_to"] = r.valid_to
+    if not reconciliation:
+        origin = _nem_timestamp(as_of_date)
+        if pd.isna(origin):
+            raise ValueError("An issue time is required for the origin-known fleet")
+        known = r.known_at.le(origin)
+        for c in ("published_at", "received_at"):
+            if c in r:
+                known &= _nem_column(r[c]).le(origin)
+        r = r.loc[known].copy()
+        # A later change must not leak its exit date to an earlier origin.
+        unknown_end = r.end_known_at.isna() | r.end_known_at.gt(origin)
+        r.loc[unknown_end, "delivery_valid_to"] = pd.Timestamp("2200-01-01")
+        r.loc[unknown_end, ["valid_to", "end_known_at"]] = pd.NaT
+    d = dates.to_numpy()[None, :]
+    i, j = np.nonzero((r.valid_from.to_numpy()[:, None] <= d) &
+                      (d < r.delivery_valid_to.to_numpy()[:, None]))
+    units = r.iloc[i].copy()
+    units["delivery_date"] = dates.take(j)
+    key = ["delivery_date", "physical_unit_id"]
+    # A BDU and its legacy generation registration can coexist at changeover.
+    # Select the successor once. Conflicting simultaneous registrations fail.
+    units["_bdu"] = units.dispatch_type.eq("BIDIRECTIONAL")
+    rank = [*key, "_bdu", "valid_from", "known_at"]
+    if units.duplicated(rank).any():
+        raise ValueError("Ambiguous simultaneous physical-unit registrations")
+    units = units.sort_values(rank).drop_duplicates(key, keep="last").drop(columns="_bdu")
+    if units.duplicated(["delivery_date", "DUID"]).any():
+        raise ValueError("A DUID cannot represent two physical units on one day")
+    return units.reset_index(drop=True)
+
+
+def _stage_a_activity(origin: pd.Timestamp) -> pd.DataFrame:
+    """Only verified Stage A partitions are eligible. No lookup in the Q3 namespace."""
+    root = DATA_DIR.parent / "bidstack_v25_lean" / "stage_a"
+    tables = []
+    for path in sorted((root / "meta").glob("????_??.json")):
+        first = pd.Timestamp(path.stem.replace("_", "-") + "-01")
+        if first >= min(origin, pd.Timestamp("2026-07-01")):
+            continue
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        rel = f"unit_daily_activity/{path.stem}.parquet"
+        if (meta["population"] != "stage_a" or meta["loss_factor_basis"] != "v2_corrected"
+                or sha256_file(root / rel) != meta["outputs"][rel]["sha256"]):
+            raise ValueError(f"Unverified Stage A activity for {path.stem}")
+        tables.append(pd.read_parquet(root / rel))
+    if not tables:
+        return pd.DataFrame(columns=["DUID", "calendar_date", "peak_offered_mw"])
+    return pd.concat(tables, ignore_index=True)
+
+
+def _eligible_peaks(history, origin, registry):
+    """Positive offered MW is evidence of activity, never proof of future availability."""
+    if history.empty:
+        return pd.Series(dtype=float)
+    date = pd.to_datetime(history.calendar_date)
+    if date.dt.tz is not None:
+        date = date.dt.tz_convert("Etc/GMT-10").dt.tz_localize(None)
+    eligible = date.dt.normalize() < origin.normalize()
+    for c in ("known_at", "published_at", "received_at"):
+        if c in history:
+            eligible &= _nem_column(history[c]).le(origin)
+    h = history.loc[eligible].copy()
+    value = "peak_offered_mw" if "peak_offered_mw" in h else "offered_mw"
+    offers = pd.to_numeric(h[value], errors="raise")
+    if not np.isfinite(offers).all() or offers.lt(0).any():
+        raise ValueError("Invalid historical offered MW")
+    mapping = registry[["DUID", "physical_unit_id"]].drop_duplicates()
+    if mapping.DUID.duplicated().any():
+        raise ValueError("Conflicting DUID to physical unit mapping")
+    physical = h.DUID.map(mapping.set_index("DUID").physical_unit_id)
+    return offers.groupby(physical).max()
+
+
+def _apply_commissioning_priors(units, priors, origin):
+    """Apply only a known, explicit MW schedule on its stated delivery interval."""
+    p = priors.copy()
+    for col in ("known_at", "valid_from", "valid_to", "published_at", "received_at"):
+        if col in p:
+            p[col] = _nem_column(p[col])
+    known = p.known_at.le(origin)
+    for col in ("published_at", "received_at"):
+        if col in p:
+            known &= p[col].le(origin)
+    p = p.loc[known, ["DUID", "valid_from", "valid_to", "known_at", "active_mw"]]
+    if not (p.valid_from < p.valid_to).all():
+        raise ValueError("Invalid commissioning validity")
+    match = units[["delivery_date", "DUID", "registered_mw"]].reset_index().merge(p, on="DUID")
+    match = match[(match.valid_from <= match.delivery_date) & (match.delivery_date < match.valid_to)]
+    if match.duplicated(["index", "known_at"]).any():
+        raise ValueError("Ambiguous commissioning priors")
+    match = match.sort_values("known_at").drop_duplicates("index", keep="last").set_index("index")
+    if (not np.isfinite(match.active_mw.astype(float)).all()
+            or not match.active_mw.between(0, match.registered_mw).all()):
+        raise ValueError("Commissioning prior outside registered MW")
+    units.loc[match.index, "active_mw"] = match.active_mw
+    units.loc[match.index, "prior_applied"] = True
+
+
+def origin_active_fleet_capacity(
+    as_of_date, delivery_dates, roster_df: pd.DataFrame | None = None, *,
+    history: pd.DataFrame | None = None, commissioning_priors: pd.DataFrame | None = None,
+    reconciliation: bool = False,
+) -> pd.DataFrame:
+    """Daily registered and evidence-supported MW by region and model entity.
+
+    Active MW is the historical peak offered before the origin, capped at the
+    current registration, or an explicitly dated commissioning prior. With no
+    positive history and no prior we abstain (zero supported MW, registered MW
+    separately flagged). The optional reconciliation switch changes membership
+    only. Stage A effective-date and observation proxies are retrospective.
+    An explicit history may supply DUID, calendar_date, offered_mw and notice
+    timestamps. A prior supplies DUID, valid_from, valid_to, known_at, active_mw.
+    """
+    origin = _nem_timestamp(as_of_date)
+    if pd.isna(origin):
+        raise ValueError("Missing activity origin")
+    registry = build_dated_registry(roster_df)
+    units = dated_fleet(origin, delivery_dates, registry, reconciliation=reconciliation)
+    if history is None:
+        history = _stage_a_activity(origin)
+    if not reconciliation:
+        known = registry.known_at.le(origin)
+        for c in ("published_at", "received_at"):
+            if c in registry:
+                known &= _nem_column(registry[c]).le(origin)
+        registry = registry[known]
+    peaks = _eligible_peaks(history, origin, registry)
+    observed = units.physical_unit_id.map(peaks)
+    units["active_mw"] = np.minimum(units.registered_mw, observed.fillna(0.0))
+    units["prior_applied"] = False
+    if commissioning_priors is not None and len(commissioning_priors):
+        _apply_commissioning_priors(units, commissioning_priors, origin)
+    units["cold_start"] = observed.fillna(0.0).eq(0)
+    units["no_history"] = observed.isna()
+    units["unsupported_mw"] = units.registered_mw.where(units.cold_start & ~units.prior_applied, 0.0)
+    units["commissioning_prior_mw"] = units.active_mw.where(units.prior_applied, 0.0)
+    keys = ["delivery_date", "region_id", "model_entity"]
+    grouped = units.groupby(keys, observed=True, sort=True)
+    invariant = ["reporting_bucket", "reporting_entity", "fuel", "cohort_tier"]
+    if grouped[invariant].nunique().gt(1).any().any():
+        raise ValueError("Inconsistent reporting identity")
+    totals = grouped.agg(
+        **{c: (c, "first") for c in invariant},
+        registered_mw=("registered_mw", "sum"), active_mw=("active_mw", "sum"),
+        commissioning_prior_mw=("commissioning_prior_mw", "sum"),
+        unsupported_mw=("unsupported_mw", "sum"), unit_count=("physical_unit_id", "size"),
+        cold_start_units=("cold_start", "sum"), unknown_history_units=("no_history", "sum"),
+        participant_id=("participant_id", "first"), controller_count=("participant_id", "nunique"),
+    ).reset_index()
+    totals.loc[totals.controller_count.ne(1) | totals.cohort_tier.eq("residual"), "participant_id"] = pd.NA
+    totals["as_of_date"] = origin
+    totals["fleet_basis"] = "actual_reconciliation" if reconciliation else "origin_known"
+    return totals
 
 
 def export_coal_priors(

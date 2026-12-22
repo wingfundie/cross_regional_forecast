@@ -8,17 +8,16 @@ import numpy as np
 import pandas as pd
 
 from bidstack.config import NEM_REGIONS, RRN_PRICE_KNOTS
+from bidstack.contracts.assumptions import as_v2
 from bidstack.layer1.network_envelopes import LINKS
 from bidstack.layer3.engine import (
     BLOCKS,
     REGIMES,
-    BaselineFleetPredictor,
     encode,
     guarded_write,
     read_manifest,
     resolve_predictor,
     restore,
-    vre_regimes,
 )
 from bidstack.layer3.shapley import exact_shapley
 
@@ -30,70 +29,114 @@ def workbook_data(manifest_path, *, predictor=None):
     predictor = resolve_predictor(predictor, m)
     fleet = restore(m, predictor)
     d = fleet.draws
+    enabled = fleet.include_lp_dispatch
+    mode = m.get("margin_mode", "coupled" if enabled else "algebraic")
     attribution = exact_shapley(
         m["reference"],
         m["assumption_pack"],
         seed=m["seed"],
         n_paths=m["n_paths"],
         predictor=predictor,
+        include_lp_dispatch=enabled,
     )
     if not np.allclose(
-        attribution["mean_depth_mw"]["scenario"], m["mean_depth_mw"], rtol=0, atol=1e-6
+        attribution["mean_depth_mw"]["scenario"], m["mean_depth_mw"], rtol=0, atol=1e-9
     ):
         raise ValueError("attribution differs from run depth")
     if not np.allclose(
         np.array(attribution["tight_days"]["scenario"]).ravel(),
-        [row["mean"] for row in m["risk"] if row["mode"] == "coupled"],
+        [row["mean"] for row in m["risk"] if row["mode"] == mode],
         rtol=0,
-        atol=1e-6,
+        atol=1e-9,
     ):
         raise ValueError("attribution differs from run risk")
-    curves = {}
-    for key, info in m["paths"].items():
-        i = info["path_id"]
-        blocks = fleet.path(i, "block")
-        evening = fleet.path(i, "evening")
-        hourly = fleet.path(i, "hour")
-        tight = np.array(info["tight_index"])
-        # The same regional interval applies to all its entities, preserving additivity.
-        samples = [
-            evening[np.arange(d.d)[:, None], tight[:, k, d.reg], np.arange(len(d.reg))]
-            for k in range(3)
-        ]
-        curves[key] = np.concatenate(
-            [
-                blocks.mean(axis=0),
-                *[s.mean(axis=0)[None] for s in samples],
-                hourly.mean(axis=0),
-            ],
-            axis=0,
-        ).tolist()
+
+    def path_curves(mode):
+        from bidstack.layer3.trained import _reduce_slots
+
+        curves = {}
+        for key, info in m["paths"].items():
+            i = info["path_id"]
+            slots = fleet.path(i, "hh", vre_supply_mode=mode)
+            blocks, evening, hourly = [
+                _reduce_slots(slots, grid) for grid in ("block", "evening", "hour")
+            ]
+            if m["schema"] == "bidstack-forward-v1":
+                blocks, evening, hourly = [
+                    np.rint(grid * 1024) / 1024 for grid in (blocks, evening, hourly)
+                ]
+            tight = np.array(info["tight_index"])
+            # Both bases use the very same simultaneous regional interval.
+            samples = [
+                evening[
+                    np.arange(d.d)[:, None], tight[:, k, d.reg], np.arange(len(d.reg))
+                ]
+                for k in range(3)
+            ]
+            curves[key] = np.concatenate(
+                [
+                    blocks.mean(axis=0),
+                    *[s.mean(axis=0)[None] for s in samples],
+                    hourly.mean(axis=0),
+                ]
+            ).tolist()
+        return curves
+
+    curves = path_curves("clip")
+    submitted = path_curves("submitted")
+    from bidstack.layer3.trained import weighted_regime_shares
+
+    def ratios(numerator, denominator):
+        shares = weighted_regime_shares(numerator, denominator)
+        return shares.tolist() if np.isfinite(shares).all() else None
+
+    totals = fleet.vre_regime_totals()
     pools = []
-    lgc = m["assumption_pack"]["fuel"]["lgc_aud_mwh"]
     for r in NEM_REGIONS:
         for fuel in ("wind", "solar"):
-            active = bool(
-                ((d.entities.region_id == r) & (d.entities.fuel == fuel)).any()
+            ids = np.flatnonzero(
+                (d.entities.region_id == r) & (d.entities.fuel == fuel)
             )
+            active = bool(len(ids) and fleet.x.daily_mw[..., ids].sum() > 0)
             weights = None
-            if active and m["predictor"] == BaselineFleetPredictor.model_id:
-                weights = vre_regimes(fuel, lgc).tolist()
-            if active and fleet.trained is not None:
-                key = d.entities.loc[
-                    (d.entities.region_id == r) & (d.entities.fuel == fuel),
-                    "model_entity",
-                ].iloc[0]
-                if key in fleet.trained.shares:
-                    weights = list(fleet.trained.shares[key].values())
-            pools.append(dict(region=r, fuel=fuel, active=active, shares=weights))
+            by_block = [None] * 5
+            if active:
+                keys = [
+                    d.entities.model_entity.iloc[j]
+                    for j in ids
+                    if fleet.x.daily_mw[..., j].any()
+                ]
+                if all(key in totals for key in keys):
+                    numerator = sum(totals[key][0] for key in keys)
+                    denominator = sum(totals[key][1] for key in keys)
+                    weights = ratios(numerator, denominator)
+                    by_block = [
+                        ratios(numerator[i : i + 1], denominator[i : i + 1])
+                        for i in range(5)
+                    ]
+            pools.append(
+                dict(
+                    region=r,
+                    fuel=fuel,
+                    active=active,
+                    shares=weights,
+                    shares_by_block=by_block,
+                )
+            )
     return dict(
         curves=curves,
+        submitted_curves=submitted,
+        lp_dispatch_enabled=enabled,
+        margin_mode=mode,
+        reference_id=m.get("reference_manifest_sha256")
+        or sha256(Path(manifest_path).read_bytes()).hexdigest(),
+        dated_pack=as_v2(m["assumption_pack"]).model_dump(),
         entities=d.entities.to_dict("records"),
         pools=pools,
         regimes=REGIMES,
         knots=RRN_PRICE_KNOTS,
         blocks=BLOCKS,
-        links=LINKS[: len(d.loss)],
+        links=m.get("links", LINKS[: len(d.loss)]),
         shapley=attribution,
     )
 

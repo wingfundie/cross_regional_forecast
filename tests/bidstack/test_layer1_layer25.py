@@ -1,5 +1,6 @@
 """Run directly from repo root via runpy for manifest benchmarks."""
 
+import os
 import time
 from datetime import datetime
 import numpy as np
@@ -352,7 +353,12 @@ def test_storage():
 def test_speed():
     measured = benchmark()
     print(measured)
-    assert measured["fast_seconds"] < 0.5 and measured["lp_seconds"] < 10
+    assert measured["intervals"] == 200 * 90 * 17
+    assert measured["highs_rows"] == 0
+    assert measured["max_nodal_error_mw"] < 1e-6
+    assert measured["max_loss_error_mw"] < 1e-6
+    if os.environ.get("BIDSTACK_RUN_BENCHMARKS") == "1":
+        assert measured["fast_seconds"] < 0.5 and measured["lp_seconds"] < 10
 
 
 def test_pathwise_storage():

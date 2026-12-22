@@ -1,0 +1,103 @@
+{
+  "boundary_data_consumed": false,
+  "bundles": {
+    "1": {
+      "bytes": 6760726,
+      "fit": {
+        "abstention": null,
+        "censored_vre_rows": 0,
+        "coal_prior_stations": [],
+        "error_support": {},
+        "initial_training_days": 558,
+        "lead_days": 1,
+        "max_packing_gap_mw": 0.2222222222221717,
+        "origin": "2026-07-01 00:00:00",
+        "packing_corrections": 5374,
+        "profile_basis": "origin_seasonal",
+        "residual_enabled": false,
+        "source_sha256": "9c4e028cca7bd3f1391af12148358e44bb771ee3a015432c2904713b438a1363",
+        "split_qualified": true,
+        "train_days": 699,
+        "train_last": "2026-06-30 00:00:00"
+      },
+      "model_id": "v25_lean:6c7cd451fcaa754f2f03ab0241f1562147d7b4f9a1d534aa3185e19e42558ea9:1:26007b51cac32a22",
+      "options": {
+        "b3_blend": 1.0,
+        "intensity": 0.0,
+        "repricing": "tiered",
+        "sigma_lgc": 3.0
+      },
+      "path": "data/bidstack_v25_lean/models/6c7cd451fcaa754f2f03ab0241f1562147d7b4f9a1d534aa3185e19e42558ea9.joblib",
+      "role": "boundary diagnostic only",
+      "routes": {
+        "NSW1": "B1_v25",
+        "QLD1": "B1_v25",
+        "SA1": "B1_v25",
+        "TAS1": "B1_v25",
+        "VIC1": "B1_v25"
+      },
+      "sha256": "6c7cd451fcaa754f2f03ab0241f1562147d7b4f9a1d534aa3185e19e42558ea9"
+    },
+    "90": {
+      "bytes": 6760726,
+      "fit": {
+        "abstention": null,
+        "censored_vre_rows": 0,
+        "coal_prior_stations": [],
+        "error_support": {},
+        "initial_training_days": 291,
+        "lead_days": 90,
+        "max_packing_gap_mw": 0.2222222222221717,
+        "origin": "2026-07-01 00:00:00",
+        "packing_corrections": 5374,
+        "profile_basis": "origin_seasonal",
+        "residual_enabled": false,
+        "source_sha256": "9c4e028cca7bd3f1391af12148358e44bb771ee3a015432c2904713b438a1363",
+        "split_qualified": true,
+        "train_days": 699,
+        "train_last": "2026-06-30 00:00:00"
+      },
+      "model_id": "v25_lean:6de95689499c6311e988a2186c195a72250a12b4c43a1af89032078c27edf8f9:90:26007b51cac32a22",
+      "options": {
+        "b3_blend": 1.0,
+        "intensity": 0.0,
+        "repricing": "tiered",
+        "sigma_lgc": 3.0
+      },
+      "path": "data/bidstack_v25_lean/models/6de95689499c6311e988a2186c195a72250a12b4c43a1af89032078c27edf8f9.joblib",
+      "role": "dated forward",
+      "routes": {
+        "NSW1": "B1_v25",
+        "QLD1": "B1_v25",
+        "SA1": "B1_v25",
+        "TAS1": "B1_v25",
+        "VIC1": "B1_v25"
+      },
+      "sha256": "6de95689499c6311e988a2186c195a72250a12b4c43a1af89032078c27edf8f9"
+    }
+  },
+  "input_sha256": "ad4346c8fa993578b51955f9f8de9acd6ef50e73d165d193dd9f0ecc99897826",
+  "origin": "2026-07-01",
+  "primary_sha256": "6de95689499c6311e988a2186c195a72250a12b4c43a1af89032078c27edf8f9",
+  "promoted": false,
+  "research_only": true,
+  "routes": {
+    "1": {
+      "NSW1": "B1_v25",
+      "QLD1": "B1_v25",
+      "SA1": "B1_v25",
+      "TAS1": "B1_v25",
+      "VIC1": "B1_v25"
+    },
+    "90": {
+      "NSW1": "B1_v25",
+      "QLD1": "B1_v25",
+      "SA1": "B1_v25",
+      "TAS1": "B1_v25",
+      "VIC1": "B1_v25"
+    }
+  },
+  "seed": 42,
+  "strict_receipts": false,
+  "train_last": "2026-06-30"
+}

@@ -1,0 +1,34 @@
+{
+  "artifacts": {
+    "execution/bidstack_v25_lean/verification/repository.log": "1e56b3b1a33234bcc60a05f84355c5ea70213dde14163c0e78cffd41da39498c",
+    "execution/bidstack_v25_lean/verification/repository.xml": "57d60f28dc8c45d8000d8abd37600e8fcf05df0aed0fa74bab9cf1aa1f142797"
+  },
+  "baseline_test_verification_sha256": "6bb49d63155b4896b8435de3f278d3033c7d0bacc092bc740654e0c3022cbfed",
+  "command": "python -m pytest -q",
+  "errors": 0,
+  "failed_cases": [
+    {
+      "kind": "failure",
+      "reason": "AssertionError: assert '5e39c958c492...28a7f8f6e48fb' == 'b3fd1a04f7b8...483f98c3ab00b'\n  \n  - b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b\n  + 5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+      "test": "tests.bidstack.test_end_to_end_integration::test_offline_workbook"
+    }
+  ],
+  "failures": 1,
+  "guard_verified": true,
+  "harness_sha256": "7f571ed2d9c6e24c97e87afac359261ef3a609bc0f3efe19f8fdb04e1d0447de",
+  "known_crlf_failure_only": true,
+  "no_new_failures": true,
+  "passed": 860,
+  "peak_broad_bytes_observed": 1645739617,
+  "pytest_addopts": "-p no:cacheprovider --basetemp=execution/bidstack_v25_lean/r/p --junitxml=execution/bidstack_v25_lean/verification/repository.xml --tb=short",
+  "returncode": 1,
+  "runtime_seconds": 1010.07,
+  "skipped": 0,
+  "summary": "1 failed, 860 passed, 12 warnings in 1010.07s (0:16:50)",
+  "temporary_bytes": 106709207,
+  "test_options": "Standard assertion and test collection. Bytecode and pytest cache writes disabled.",
+  "tests": 861,
+  "wall_seconds": 1025.032,
+  "warnings": 12,
+  "xml_seconds": 1010.036
+}

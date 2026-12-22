@@ -9,6 +9,7 @@ explicitly separated.
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from typing import Any
 
@@ -17,13 +18,14 @@ import pandas as pd
 import polars as pl
 
 from bidstack.config import DIURNAL_BLOCKS, NEM_REGIONS, HALF_HOUR_MIN_INTERVALS, HOUR_MIN_INTERVALS
-from bidstack.ingest.dudetail_mlf import attach_loss_factors
+from bidstack.ingest.dudetail_mlf import CORRECTED, LEGACY, attach_loss_factors, check_loss_factor_basis
 from bidstack.ingest.transform import (
     BAND_COLS,
     KNOT_COLS,
     PRICE_COLS,
     VRE_REGIME_COLS,
     ladder_curves,
+    load_ladder_curves,
     evaluate_block_completeness,
     pack_uint16_mw,
     unpack_uint16_mw,
@@ -43,6 +45,9 @@ class CompactMonthResult:
     flagship_10band_daily: pd.DataFrame
     flagship_10band_changes: pd.DataFrame
     audit: dict[str, Any]
+    bdu_ladders: pd.DataFrame | None = None
+    bdu_changes: pd.DataFrame | None = None
+    unit_daily_activity: pd.DataFrame | None = None
 
 
 
@@ -112,27 +117,43 @@ def join_compact_d_offers(day_df, per_df, *, bidtype="ENERGY"):
     return rename(p, "per_").hstack(day[ids]).to_pandas(), audit
 
 
-def _dated_ladders(d, roster, dud, lgc):
+def _dated_ladders(d, roster, dud, lgc, *, loss_factor_basis=LEGACY):
     # A trading day spans two calendar dates. Resolve dated metadata at
     # midnight on BOTH sides of the boundary, including the last 00:00-04:00.
     r = roster.copy()
     for key in ("valid_from", "valid_to"):
         r[key] = pd.to_datetime(r[key]).astype("datetime64[ns]")
-    for col in (r.valid_from, r.valid_to, dud.start_ts, dud.end_ts):
-        if (col.dropna().dt.normalize() != col.dropna()).any():
-            raise ValueError("Intraday registration boundary requires interval-level lookup")
     a = d.with_columns(pl.col("DUID", "BIDTYPE", "DIRECTION").cast(pl.String)).to_pandas()
     a["SETTLEMENTDATE"] = pd.to_datetime(a.SETTLEMENTDATE).astype("datetime64[ns]")
     a = pd.concat([a.assign(calendar_date=a.SETTLEMENTDATE + pd.Timedelta(days=k))
                    for k in (0, 1)], ignore_index=True)
     a["_id"] = np.arange(len(a))
-    a = pd.merge_asof(a.sort_values("calendar_date"),
+    a["_asof"] = a.calendar_date
+    boundaries = []
+    for frame, col in ((r, "valid_from"), (r, "valid_to"), (dud, "start_ts"), (dud, "end_ts")):
+        intraday = frame[col].notna() & frame[col].dt.normalize().ne(frame[col])
+        if intraday.any():
+            if loss_factor_basis == LEGACY:
+                raise ValueError("Intraday registration boundary requires interval-level lookup")
+            boundaries.append(frame.loc[intraday, ["DUID", col]].rename(columns={col: "_asof"}))
+    if boundaries:
+        # One additional ladder per DUID/side and intraday registration change.
+        # Apply at the first native interval start >= the change, never to the
+        # entire trading day. Retain the fast two-calendar-date case otherwise.
+        edges = pd.concat(boundaries).drop_duplicates().sort_values("_asof")
+        edges["calendar_date"] = edges._asof.dt.normalize()
+        extra = a.drop(columns="_asof").merge(edges, on=["DUID", "calendar_date"])
+        extra["_base_id"] = extra["_id"]
+        extra["_id"] = np.arange(len(a), len(a) + len(extra))
+        a = pd.concat([a, extra], ignore_index=True)
+    a = pd.merge_asof(a.sort_values("_asof"),
                       r[["DUID", "model_entity", "valid_from", "valid_to"]].sort_values("valid_from"),
-                      by="DUID", left_on="calendar_date", right_on="valid_from")
-    expired = a.calendar_date >= a.valid_to
+                      by="DUID", left_on="_asof", right_on="valid_from")
+    expired = a._asof >= a.valid_to
     a["fallback"] = expired & a.valid_to.eq(pd.Timestamp("2026-07-01"))
     a.loc[expired & ~a.fallback, "model_entity"] = None
-    a = attach_loss_factors(a, dud, time_col="calendar_date").sort_values("_id").reset_index(drop=True)
+    a = attach_loss_factors(a, dud, time_col="_asof", loss_factor_basis=loss_factor_basis
+                            ).sort_values("_id").reset_index(drop=True)
     a["lgc"] = a.calendar_date.map(lgc.set_index("calendar_date").lgc_spot_interp)
     return a
 
@@ -223,15 +244,70 @@ def _transition_rows(a, dud, counts, p, idx, times):
     return log
 
 
+def _bdu_evidence(a, selected, p, idx, times, counts):
+    """Keep both native sides as bounded runs. Gaps and ladder changes end runs."""
+    fields = ["DUID", "DIRECTION", "SETTLEMENTDATE", "_asof", "model_entity", "REGIONID",
+              "tlf", "secondary_tlf", "dlf", "lf_source", "lf_fallback_reason",
+              "effective_lf", *PRICE_COLS]
+    ladders = a.loc[selected, fields].rename(columns={"_asof": "effective_from"}).copy()
+    ladders["ladder_id"] = ladders.index.astype(np.int32)
+    ladders["native_rows"] = counts[selected.to_numpy()]
+    ladders.reset_index(drop=True, inplace=True)
+    take = np.flatnonzero(selected.to_numpy()[idx])
+    if not len(take):
+        return ladders, pd.DataFrame(columns=["ladder_id", "interval_start", *VOLS, "interval_count"]), {}
+    take = take[np.lexsort((times[take], idx[take]))]
+    ids, t = idx[take], times[take]
+    volumes = p.select(VOLS)[take].to_numpy(order="c")
+    if not np.isfinite(volumes).all():
+        raise ValueError("Missing or nonfinite native BDU capacity")
+    change = (ids[1:] != ids[:-1]) | (np.diff(t) != np.timedelta64(5, "m"))
+    change |= (volumes[1:] != volumes[:-1]).any(axis=1)
+    starts = np.flatnonzero(np.r_[True, change])
+    changes = pd.DataFrame(volumes[starts], columns=VOLS)
+    changes["ladder_id"] = ids[starts]
+    changes["interval_start"] = t[starts]
+    changes["interval_count"] = np.diff(np.r_[starts, len(t)]).astype(np.uint16)
+    if not changes.groupby("ladder_id").interval_count.sum().eq(
+            ladders.set_index("ladder_id").native_rows).all():
+        raise ValueError("BDU runs do not reconstruct the native grid")
+
+    # With positive MaxAvail the first effective band is the highest LOAD
+    # or lowest GEN band with nonzero MW. Inspect the two sides jointly.
+    prices = a[list(PRICE_COLS)].to_numpy(float) / a.effective_lf.to_numpy()[:, None]
+    side = a.DIRECTION.eq("LOAD").to_numpy()[ids]
+    enabled = (volumes[:, 0] > 0) & (volumes[:, 1:] > 0).any(axis=1)
+    marginal = np.where(volumes[:, 1:] > 0,
+                        prices[ids] * np.where(side, -1, 1)[:, None], np.inf).min(axis=1)
+    # Unique integer key for each physical DUID and native time (not rounded).
+    uid = pd.factorize(a.DUID)[0][ids]
+    slot = (t - t.min()) // np.timedelta64(5, "m")
+    key = uid * (slot.max() + 1) + slot
+    _, g, l = np.intersect1d(key[~side], key[side], assume_unique=True, return_indices=True)
+    gen, load = np.flatnonzero(~side)[g], np.flatnonzero(side)[l]
+    both = enabled[gen] & enabled[load]
+    spread = marginal[gen[both]] + marginal[load[both]]
+    info = dict(duids=sorted(ladders.DUID.unique().tolist()), gen_rows=int((~side).sum()),
+                load_rows=int(side.sum()), paired_rows=len(g), unmatched_side_rows=len(t) - 2 * len(g),
+                effective_on_both_sides=int(both.sum()), crossing_rows=int((spread < -1e-9).sum()),
+                tied_rows=int((np.abs(spread) <= 1e-9).sum()),
+                missing_secondary_gen_rows=int(counts[(selected & a.lf_fallback_reason.eq(
+                    "missing_secondary_tlf")).to_numpy()].sum()))
+    return ladders, changes, info
+
+
 def process_compact_d_month(day_df, per_df, dudetail_df, roster_df, lgc_daily_df, *,
-                            keep_10band_flagship=True):
+                            keep_10band_flagship=True, loss_factor_basis=LEGACY,
+                            native_batch_days=None, audit_native_keys=False):
+    check_loss_factor_basis(loss_factor_basis)
+    corrected = loss_factor_basis == CORRECTED
     d, p, ids, join = _indexed_join(day_df, per_df, "ENERGY")
     if not p.height:
         raise ValueError("No matched energy offers")
     meta = roster_df[["model_entity", *META]].drop_duplicates().set_index("model_entity", verify_integrity=True)
     if meta.isna().any().any() or meta.index.hasnans:
         raise ValueError("Incomplete model_entity metadata")
-    a = _dated_ladders(d, roster_df, dudetail_df, lgc_daily_df)
+    a = _dated_ladders(d, roster_df, dudetail_df, lgc_daily_df, loss_factor_basis=loss_factor_basis)
     t = p["INTERVAL_DATETIME"].to_numpy() - np.timedelta64(5, "m")
     offset = (t - p["SETTLEMENTDATE"].to_numpy()).astype("timedelta64[us]").astype(np.int64)
     if (offset % 300_000_000).any():
@@ -240,10 +316,20 @@ def process_compact_d_month(day_df, per_df, dudetail_df, roster_df, lgc_daily_df
     if slot.min() < 48 or slot.max() >= 336:
         raise ValueError("Offer outside trading date")
     idx = ids.to_numpy().astype(np.int32)
-    if np.bincount(idx * 288 + slot - 48).max() > 1:
+    positions = np.bincount(idx * 288 + slot - 48, minlength=d.height * 288)
+    if positions.max() > 1:
         raise ValueError("Duplicate native DUID/direction interval")
+    if audit_native_keys:
+        keys = d.select(KEYS).with_columns(pl.all().cast(pl.String)).write_csv()
+        digest = hashlib.sha256(keys.encode("utf-8"))
+        digest.update(np.packbits(positions.astype(bool)))
+        join["native_key_sha256"] = digest.hexdigest()
     idx += (slot >= 288).astype(np.int32) * d.height
-    del offset, slot, ids
+    del offset, slot, ids, positions
+    if "_base_id" in a:
+        # Descending time ensures a later slice wins over every earlier edge.
+        for i, row in a[a._base_id.notna()].sort_values("_asof", ascending=False).iterrows():
+            idx[(idx == row["_base_id"]) & (t >= row["_asof"].to_datetime64())] = i
     counts = np.bincount(idx, minlength=len(a))
     # Q3 is a read-only schema sandbox. ERBESS2 was registered after
     # the frozen Stage A roster. Require the exact dated BDU identity.
@@ -271,19 +357,37 @@ def process_compact_d_month(day_df, per_df, dudetail_df, roster_df, lgc_daily_df
         return sorted(a.loc[active & mask, "DUID"].unique().tolist())
     def rows(mask):
         return int(counts[np.asarray(mask)].sum())
+    if corrected:
+        peak_offered = np.zeros(len(a))
     def native(select, key, names):
-        take = np.flatnonzero(select.to_numpy()[idx])
         small = a.loc[select]
-        code = np.cumsum(select.to_numpy(), dtype=np.int32)[idx[take]] - 1
-        vols = p.select(VOLS)[take].fill_null(0).to_numpy(order="c")
-        if not np.isfinite(vols).all():
-            raise ValueError("Nonfinite band volumes")
-        curves = ladder_curves(small[list(PRICE_COLS)].to_numpy(float), small.effective_lf.to_numpy(),
-                               small.lgc.fillna(0).to_numpy(), code, vols)
+        prices, factors = small[list(PRICE_COLS)].to_numpy(float), small.effective_lf.to_numpy()
+        lgc = small.lgc.fillna(0).to_numpy()
         labels, entities = pd.factorize(small[key])
-        values = {name: curves[i] for i, name in enumerate(names)}
-        frame = pl.DataFrame({"entity": labels[code].astype(np.int32), "interval_start": t[take], **values})
-        grouped = frame.group_by("entity", "interval_start").agg(pl.col(names).sum())
+        codes = np.cumsum(select.to_numpy(), dtype=np.int32) - 1
+        def part(take):
+            code = codes[idx[take]]
+            vols = p.select(VOLS)[take].fill_null(0).to_numpy(order="c")
+            if not np.isfinite(vols).all():
+                raise ValueError("Nonfinite band volumes")
+            if corrected and key == "REGIONID":
+                curves = load_ladder_curves(prices, factors, code, vols)
+            else:
+                curves = ladder_curves(prices, factors, lgc, code, vols)
+                if corrected:
+                    np.maximum.at(peak_offered, idx[take], curves[1])
+            values = {name: curves[i] for i, name in enumerate(names)}
+            frame = pl.DataFrame({"entity": labels[code].astype(np.int32), "interval_start": t[take], **values})
+            return frame.group_by("entity", "interval_start").agg(pl.col(names).sum())
+        if native_batch_days:
+            # All units in a native interval must stay in the same batch.
+            batch = (small.calendar_date - small.calendar_date.min()).dt.days // native_batch_days
+            groups = np.full(len(a), -1, dtype=np.int32)
+            groups[select.to_numpy()] = batch.to_numpy()
+            groups = groups[idx]
+            grouped = pl.concat([part(np.flatnonzero(groups == b)) for b in sorted(batch.unique())])
+        else:
+            grouped = part(np.flatnonzero(select.to_numpy()[idx]))
         return grouped.with_columns(
             pl.Series(key, entities.to_numpy()).gather(grouped["entity"]),
             pl.col("interval_start").dt.truncate("1h").alias("hour_start"),
@@ -348,5 +452,17 @@ def process_compact_d_month(day_df, per_df, dudetail_df, roster_df, lgc_daily_df
                  load_hourly_rows=len(ld), flagship_10band_daily_rows=len(daily),
                  flagship_10band_change_rows=len(changes), rollup_hourly=rh, rollup_evening_hh=re,
                  rollup_uint16_roundtrip=ph, rollup_evening_uint16=pe)
-    return CompactMonthResult(hr, hh, vhr, ld, daily, changes, audit)
+    result = CompactMonthResult(hr, hh, vhr, ld, daily, changes, audit)
+    if corrected:
+        audit["loss_factor_basis"] = CORRECTED
+        audit["load_curve"] = "RRN price >= knot, descending consumption merit, capped at MaxAvail"
+        bdu = ok & a.DISPATCHTYPE.eq("BIDIRECTIONAL")
+        result.bdu_ladders, result.bdu_changes, audit["bdu"] = _bdu_evidence(a, bdu, p, idx, t, counts)
+        # Observed support for the commissioning prior, never a dispatch label.
+        activity = a.loc[gen, ["DUID", "calendar_date"]].copy()
+        activity["peak_offered_mw"] = peak_offered[gen.to_numpy()]
+        activity["native_rows"] = counts[gen.to_numpy()]
+        result.unit_daily_activity = activity.groupby(["DUID", "calendar_date"], as_index=False).agg(
+            peak_offered_mw=("peak_offered_mw", "max"), native_rows=("native_rows", "sum"))
+    return result
 

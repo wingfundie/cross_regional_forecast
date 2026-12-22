@@ -18,6 +18,7 @@ from bidstack.config import (
     UINT16_MAX_MW,
     UINT16_MAX_RAW,
 )
+from bidstack.ingest.dudetail_mlf import CORRECTED, LEGACY, check_loss_factor_basis
 
 PRICE_COLS: tuple[str, ...] = tuple(f"PRICEBAND{i}" for i in range(1, 11))
 BAND_COLS: tuple[str, ...] = tuple(f"BANDAVAIL{i}" for i in range(1, 11))
@@ -95,11 +96,16 @@ def compute_interval_rrn_curves(
     knots: Sequence[int] = RRN_PRICE_KNOTS,
     lf_col: str = "effective_lf",
     include_submitted_diagnostic: bool = False,
+    loss_factor_basis: str = LEGACY,
 ) -> pd.DataFrame:
     """Compute clipped 10-knot RRN cumulative offer curves, O, A, and bulk P50/P75 per 5-min row.
 
     Enforces 0 <= Q(p_1) <= ... <= Q(p_10) <= offered_mw <= maxavail_mw identically.
     """
+    check_loss_factor_basis(loss_factor_basis)
+    if loss_factor_basis == CORRECTED and "DIRECTION" in joined_df:
+        if not joined_df.DIRECTION.eq("GEN").all():
+            raise ValueError("Use compute_interval_load_rrn_curves for consumption offers")
     n = len(joined_df)
     if n == 0:
         cols = ["maxavail_mw", "offered_mw", *KNOT_COLS, "tail_gt_300_mw", "unoffered_mw", "bulk_p50_rrn", "bulk_p75_rrn"]
@@ -110,6 +116,8 @@ def compute_interval_rrn_curves(
     bands_mw = np.clip(bands_mw, 0.0, None)
     maxavail = np.clip(np.nan_to_num(joined_df["MAXAVAIL"].to_numpy(dtype=np.float64, copy=False), nan=0.0), 0.0, None)
     lf = joined_df[lf_col].to_numpy(dtype=np.float64, copy=False)
+    if loss_factor_basis == CORRECTED and not (np.isfinite(lf).all() and np.isfinite(prices_sub).all()):
+        raise ValueError("Nonfinite RRN price or loss factor")
 
     if np.isnan(lf).any() or (lf <= 0.0).any():
         bad_n = int(np.sum(np.isnan(lf) | (lf <= 0.0)))
@@ -167,6 +175,50 @@ def compute_interval_rrn_curves(
             res[f"q_sub_{k}"] = np.clip(np.sum(capped_band_mw * (p_sub_sorted <= float(k)), axis=1), 0.0, offered_mw)
 
     return pd.DataFrame(res, index=joined_df.index)
+
+
+def load_ladder_curves(prices, factors, ladder, volumes, *, knots=RRN_PRICE_KNOTS):
+    """Consumption demand in MW, highest willingness first, including price ties.
+
+    Rows in the result are MaxAvail, offered MW and one row per ascending knot.
+    A willingness curve is nonincreasing and does not imply cleared charging.
+    """
+    if (not np.isfinite(factors).all() or (factors <= 0).any()
+            or not np.isfinite(prices).all() or not np.isfinite(volumes).all()):
+        raise ValueError("Invalid LOAD ladder or effective LF")
+    rrn = prices / factors[:, None]
+    order = np.argsort(-rrn, axis=1, kind="stable")
+    eligible = np.column_stack([(rrn >= price).sum(axis=1) for price in knots])
+    result = np.empty((2 + len(knots), len(ladder)), dtype=np.float64)
+    for start in range(0, len(ladder), 100_000):
+        sl = slice(start, start + 100_000)
+        ids, raw = ladder[sl], volumes[sl]
+        mw = np.take_along_axis(raw[:, 1:], order[ids], axis=1)
+        cumulative = np.zeros((len(ids), 11))
+        np.cumsum(np.maximum(mw, 0), axis=1, out=cumulative[:, 1:])
+        result[0, sl] = np.maximum(raw[:, 0], 0)
+        np.minimum(cumulative, result[0, sl, None], out=cumulative)
+        result[1, sl] = cumulative[:, -1]
+        result[2:, sl] = np.take_along_axis(cumulative, eligible[ids], axis=1).T
+    return result
+
+
+def compute_interval_load_rrn_curves(
+    joined_df: pd.DataFrame, *, knots: Sequence[int] = RRN_PRICE_KNOTS,
+    lf_col: str = "effective_lf",
+) -> pd.DataFrame:
+    """Evaluate LOAD-only bids at the RRN using the attached consumption LF."""
+    if "DIRECTION" in joined_df and not joined_df.DIRECTION.eq("LOAD").all():
+        raise ValueError("Expected LOAD offers only")
+    columns = ["maxavail_mw", "offered_mw", *(knot_col_name(k) for k in knots)]
+    if joined_df.empty:
+        return pd.DataFrame(columns=columns, index=joined_df.index, dtype=float)
+    values = load_ladder_curves(
+        joined_df[list(PRICE_COLS)].to_numpy(float), joined_df[lf_col].to_numpy(float),
+        np.arange(len(joined_df)), joined_df[["MAXAVAIL", *BAND_COLS]].to_numpy(float),
+        knots=knots,
+    )
+    return pd.DataFrame(values.T, columns=columns, index=joined_df.index)
 
 
 def compute_vre_lgc_regimes(
@@ -358,10 +410,12 @@ __all__ = [
     "add_nem_time_columns",
     "apply_tiered_completeness",
     "compute_interval_rrn_curves",
+    "compute_interval_load_rrn_curves",
     "compute_vre_lgc_regimes",
     "evaluate_block_completeness",
     "knot_col_name",
     "ladder_curves",
+    "load_ladder_curves",
     "pack_uint16_mw",
     "project_vre_regimes_to_knots",
     "unpack_uint16_mw",

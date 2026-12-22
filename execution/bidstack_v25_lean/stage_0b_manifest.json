@@ -1,0 +1,3737 @@
+{
+  "created_utc": "2026-12-21T14:09:27+00:00",
+  "frozen": {
+    "file_count": 380,
+    "folds_verified": 16,
+    "freeze_sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da",
+    "inputs_verified": 3,
+    "inventory_sha256": "34ec8f16592c77699ef2aa7c1d71275b5dcb6355300436ecee821ec4817b7d20",
+    "locked_config_lf_sha256": "6b6d3c4ab1d1fd1fdaadb1cdc783c1007a31fda4945a0ff9f281190e72c36440",
+    "reference_sha256": {
+      "lgc_quarterly.csv": "8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b",
+      "offer-archive-inventory.csv": "fec37337cbfca94a4b3554a847f4240a2b2a704222d2c9ae9d542ebac85232ce",
+      "station_roster.csv": "2434fba139495d0a16ca33fdabc8f4fa6c08eea0752181217154dfb49b5a6525",
+      "v2_4_locked.json": "3abd27337f9059837894ca78b1162a8e0f2d985af405ff1a0ea5b73848ba0446"
+    },
+    "unchanged": true
+  },
+  "implementation": "cpython",
+  "inputs": {
+    "bidstack/analytics/decomposition.py": {
+      "bytes": 6760,
+      "sha256": "93cde337d5501e48a528a5f82627b236b83a4eeeb6bd1f9bbd9667206e328b30"
+    },
+    "bidstack/analytics/diurnal_library.py": {
+      "bytes": 4080,
+      "sha256": "9fb6665497dda9e6190cdb84be6128769c9f7eba28372f94e7e7b277512be38b"
+    },
+    "bidstack/contracts/manifest.py": {
+      "bytes": 3744,
+      "sha256": "d8682c5b58c2b9b4e7f4b14e586e9cd286bb39d8ced590073558eb7bd984b6e5"
+    },
+    "bidstack/contracts/roster.py": {
+      "bytes": 27960,
+      "sha256": "aaf24929ed2499f6eb925b7e005bbc8b9fae4def073ce723e38e13aaeb143726"
+    },
+    "bidstack/ingest/stage_a_v25_rebuild.py": {
+      "bytes": 79273,
+      "sha256": "2a9e59cee890fc1449938de7a8c0e98d5a489a975ae07daa7c78a0d9046a1a2e"
+    },
+    "bidstack/layer1/network_envelopes.py": {
+      "bytes": 4336,
+      "sha256": "415d717018541ea168f804652e010c8f5cfc530aed23f65bd63b742628e2a7ef"
+    },
+    "bidstack/layer2/contracts.py": {
+      "bytes": 5315,
+      "sha256": "e09cea69cb88f153e1e7d38e7ffbf7656e0da835ba1761b553bed1218bcdff2e"
+    },
+    "bidstack/pipeline.py": {
+      "bytes": 24507,
+      "sha256": "5a6e3919fa3ae36ad1c499532c6ecc1b41f65ef3f09282f8406d0de0b9272feb"
+    },
+    "configs/bidstack/station_roster.csv": {
+      "bytes": 78475,
+      "sha256": "2434fba139495d0a16ca33fdabc8f4fa6c08eea0752181217154dfb49b5a6525"
+    },
+    "configs/bidstack/v2_4_locked.json": {
+      "bytes": 3391,
+      "sha256": "3abd27337f9059837894ca78b1162a8e0f2d985af405ff1a0ea5b73848ba0446"
+    },
+    "data/bidstack_v1/blocks.parquet": {
+      "bytes": 5678267,
+      "sha256": "30370db982b032ffa988b9aee93062994d12624b561f180c4f813593f14a4ef5"
+    },
+    "data/bidstack_v1/diurnal_library.parquet": {
+      "bytes": 1688050,
+      "sha256": "d579b0b9396a43cfb6203bdcb158ef4b8cdd92ebc9e0aab97c17ed01a36437bd"
+    },
+    "data/congestion_attribution_v1/corridors/supplements/EnergyInStorage-HistoricalData.xls": {
+      "bytes": 221696,
+      "sha256": "1b72823db9395f3a0494ca1c1498fe08fa1fd244604dd0d4a8f08a3228c704cc"
+    },
+    "data/nos_binding_v1/capacity_30min.parquet": {
+      "bytes": 4302279,
+      "sha256": "a349116508fb71d94c142030451fb6094416790e615c6a34d10fd2d1b097143a"
+    },
+    "data/nos_regime_v1/family_leading_30min.parquet": {
+      "bytes": 416598,
+      "sha256": "e298df2a5048a68025298f576eabacb11920781ab71d05af50efad6ed4f13d29"
+    },
+    "data/processed/regional_30min.parquet": {
+      "bytes": 19029100,
+      "sha256": "0ec0dc89330bbc2812b2da13c8efaf5823bf087c08818febc4a6472be86d9610"
+    },
+    "data/valuation_v2/panel/interconnectors.parquet": {
+      "bytes": 116126719,
+      "sha256": "71bf57b1b47fe7848d631471a04e24b3d3c3ab59aa443b7ae287e5fff6152a44"
+    },
+    "execution/bidstack_v1/phase0_sandbox_manifest.json": {
+      "bytes": 25996,
+      "sha256": "90de05e053d5659a619af18ab767dca4f41e36550d5e116aafc40a56427e1d29"
+    },
+    "execution/bidstack_v1/stage_a_freeze.json": {
+      "bytes": 2158,
+      "sha256": "85b424ced3ad0acd4bfd08cd02a865640b6689ffd64a9665e6a9602ca0c1c0fb"
+    },
+    "execution/bidstack_v1/stage_a_ingest_summary.json": {
+      "bytes": 20415,
+      "sha256": "379a243a8092dab9cf9c38cd742e579ecbaf15d4ae65edfa04ee05196a714178"
+    },
+    "local_exports/bidstack_design/_review/evidence/offer-archive-inventory.csv": {
+      "bytes": 97009,
+      "sha256": "fec37337cbfca94a4b3554a847f4240a2b2a704222d2c9ae9d542ebac85232ce"
+    },
+    "reports/congestion_attribution_v1/evidence/context/coal_newc_monthly.csv": {
+      "bytes": 20572,
+      "sha256": "c5888588850da09a29e5f05ed5516d518d0ee7a3f24305c36769f3086879380b"
+    },
+    "reports/congestion_attribution_v1/evidence/context/gas_daily.csv": {
+      "bytes": 1418986,
+      "sha256": "2a98f2677961ff49d1502bbc7d88b5e9a34799efd2e2750eb10640805ba8fdd7"
+    },
+    "reports/congestion_attribution_v1/evidence/context/lgc_quarterly.csv": {
+      "bytes": 5530,
+      "sha256": "8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b"
+    }
+  },
+  "monthly_receipt_policy": "Stage A archive bytes and SHA-256 must match v1. Regional Q3 Parquet SHA-256 must match both its receipt and the v1 sandbox manifest.",
+  "monthly_sources": {
+    "2024_08": {
+      "biddayoffer_d": {
+        "bytes": 1791751,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:01:16 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202408010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:35:39+00:00",
+        "retries": 0,
+        "rows": 14153,
+        "sha256": "9ba0c185c2e20125acd03b749034b04c1e13022b566318f3669ddc552a139a2d",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202408010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 141256223,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:01:17 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202408010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:37:03+00:00",
+        "retries": 0,
+        "rows": 4071544,
+        "sha256": "668fc9d55d3ce8756ac0e22db505cdd475d8035162ec0d353b6fef1699ea38e4",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202408010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 206500,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:01:16 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202408010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:35:37+00:00",
+        "retries": 0,
+        "rows": 13245,
+        "sha256": "b74768fadd89e2641420fbeef62d54913c320d6f7bfb5bb204b8139080e1d81e",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202408010000.zip"
+      }
+    },
+    "2024_09": {
+      "biddayoffer_d": {
+        "bytes": 1754227,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:12:47 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202409010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:41:52+00:00",
+        "retries": 0,
+        "rows": 14107,
+        "sha256": "fb260d160eff03dfbcfa875a0bab5b9a2d0c387b8ccfda4f2b9f70b276183afa",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202409010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 135720007,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:12:51 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202409010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:43:50+00:00",
+        "retries": 0,
+        "rows": 4052049,
+        "sha256": "f6f3d6e3c9b4bcf55e46d007b0de77a106c01ad7eef27d8b7b71757135714c3e",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202409010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 207404,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:12:50 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202409010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:41:50+00:00",
+        "retries": 0,
+        "rows": 13259,
+        "sha256": "135a7f0abb001c96cb3a7a33c289dff16a410372b2351878dcdaa633e01a9d04",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202409010000.zip"
+      }
+    },
+    "2024_10": {
+      "biddayoffer_d": {
+        "bytes": 1836038,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:14:15 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202410010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:44:39+00:00",
+        "retries": 0,
+        "rows": 14449,
+        "sha256": "e2637412ee9ccaeb19be6a132f5475ab203a82283d0a177d28f5b868c9ceee6a",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202410010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 142180612,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:14:15 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202410010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:46:14+00:00",
+        "retries": 0,
+        "rows": 4158816,
+        "sha256": "4f0f34307cd0e9b48f966c42c283b1eab65959e5b83d5545075edf5bc63fb2a2",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202410010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 207843,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:14:16 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202410010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:44:37+00:00",
+        "retries": 0,
+        "rows": 13268,
+        "sha256": "c426d4fda8683dd24738d2ccb49d6642bc88d475b00a9b829160c0adbe84a193",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202410010000.zip"
+      }
+    },
+    "2024_11": {
+      "biddayoffer_d": {
+        "bytes": 1788618,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:18:47 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202411010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:46:59+00:00",
+        "retries": 0,
+        "rows": 13867,
+        "sha256": "8a93fedc836063a5bcba35c09feda5364db17630986734d1f7d6b6708a04edd4",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202411010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 139991939,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:18:45 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202411010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:49:01+00:00",
+        "retries": 0,
+        "rows": 3990216,
+        "sha256": "b09371794fac177deba588cd0a404f5b18f6b8324cc842bd02a7802cd8589455",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202411010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 208230,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:18:47 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202411010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:46:57+00:00",
+        "retries": 0,
+        "rows": 13275,
+        "sha256": "d49aa70484aad7ce0d83cbe8d2f076c5da40edd809ec369efcf62b46644667bd",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202411010000.zip"
+      }
+    },
+    "2024_12": {
+      "biddayoffer_d": {
+        "bytes": 1838914,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:22:27 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202412010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:50:16+00:00",
+        "retries": 0,
+        "rows": 14443,
+        "sha256": "574a021034c7291b197043998e257460566fb7a1cc18926826ded6bf3e933658",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202412010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 145644635,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:22:28 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202412010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:52:36+00:00",
+        "retries": 0,
+        "rows": 4157472,
+        "sha256": "77200ec82973044f34e91d37aed9971513f170c91adefad06f130fc24588602e",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202412010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 208685,
+        "etag": null,
+        "last_modified": "Tue, 19 May 2026 01:22:27 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202412010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:50:14+00:00",
+        "retries": 0,
+        "rows": 13286,
+        "sha256": "0ea20aa0188413ef8f7359d88ccef64a9ce885cbeaa2cbb0aa76d3980fe0a0b8",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202412010000.zip"
+      }
+    },
+    "2025_01": {
+      "biddayoffer_d": {
+        "bytes": 1830470,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:02:40 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202501010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:53:25+00:00",
+        "retries": 0,
+        "rows": 14547,
+        "sha256": "03b6ecbe8581efd63a31461184b6553b1448a07028a5b44437b71b84c3588966",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202501010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 145486352,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:25:42 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202501010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:54:39+00:00",
+        "retries": 0,
+        "rows": 4189056,
+        "sha256": "e3df9b9a9840c6847aa72968787313413f3c9456cde551478025dd84658704b3",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202501010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 208960,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:21:04 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202501010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:53:23+00:00",
+        "retries": 0,
+        "rows": 13294,
+        "sha256": "d38cc1f6b0519b21d4c81c18a29b3052e737a964e2c5f32b6f1db4523426e1bb",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202501010000.zip"
+      }
+    },
+    "2025_02": {
+      "biddayoffer_d": {
+        "bytes": 1689536,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:38:19 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202502010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:55:39+00:00",
+        "retries": 0,
+        "rows": 13226,
+        "sha256": "899c4ffc32908b479df6dc8d22e0516212c8cadeb32a1e9baf7af24c697d2f14",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202502010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 133214662,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:55:07 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202502010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:57:48+00:00",
+        "retries": 0,
+        "rows": 3808608,
+        "sha256": "3f54da9f83fd9d79f17b4a49315567ce8698f2c9705ec84697321e07363d6907",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202502010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 209088,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:38:21 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202502010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:55:36+00:00",
+        "retries": 0,
+        "rows": 13297,
+        "sha256": "9a096aa27a76cb3aee4fda92e95ece5f35ca3438aae55263d1c21e5c2ae7d8cd",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202502010000.zip"
+      }
+    },
+    "2025_03": {
+      "biddayoffer_d": {
+        "bytes": 1870929,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:31:29 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202503010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:59:09+00:00",
+        "retries": 0,
+        "rows": 14757,
+        "sha256": "ca50f1d15ec4d0c7986e75ca4660b1f5e492894f8101d4f756148cbb636f8d4d",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202503010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 147203582,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:46:20 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202503010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:02:11+00:00",
+        "retries": 0,
+        "rows": 4247861,
+        "sha256": "50b66431c8f965ed075a53a3013091bc3009d59f8adf4371920e148e7298abde",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202503010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 209386,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:57:08 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202503010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:59:06+00:00",
+        "retries": 0,
+        "rows": 13304,
+        "sha256": "35dbc3f53cc59097e82323046b2d4b07a5f3a692aa4a322fd6040e8720cfaf7d",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202503010000.zip"
+      }
+    },
+    "2025_04": {
+      "biddayoffer_d": {
+        "bytes": 1810593,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:58:17 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202504010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:04:17+00:00",
+        "retries": 0,
+        "rows": 14457,
+        "sha256": "0977cb1d6b471fed9d9070377b105add0f9c73ebf41d89857eb755f5270e3dbc",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202504010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 142712842,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:54:14 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202504010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:06:56+00:00",
+        "retries": 0,
+        "rows": 4162896,
+        "sha256": "a019c94850454ac54d00392308f86eafb558b01028a213bd0b9f6a13a4bca8b5",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202504010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 259471,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:43:18 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202504010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:04:13+00:00",
+        "retries": 0,
+        "rows": 16715,
+        "sha256": "cb902fa79ac5c6721493e37a563ee8b3a7166322d8ff5d561e248de6e1fc51b3",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202504010000.zip"
+      }
+    },
+    "2025_05": {
+      "biddayoffer_d": {
+        "bytes": 1887490,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:03:26 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202505010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:09:02+00:00",
+        "retries": 0,
+        "rows": 15039,
+        "sha256": "ecdadde94edcef35ee60488429a24f1f463d15501e431d93cde1a3524eaaab46",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202505010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 150164680,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:56:44 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202505010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:12:09+00:00",
+        "retries": 0,
+        "rows": 4330272,
+        "sha256": "9311720a35c2d7b8f949cf425517fd361782c1208cf252a37a1f98fee015379e",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202505010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 259821,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:34:16 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202505010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:08:59+00:00",
+        "retries": 0,
+        "rows": 16722,
+        "sha256": "2c062e1fd1ebfa77ef6165b2e883d97dc53ab718a8e0b2d5aa51400b6d8b0ee0",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202505010000.zip"
+      }
+    },
+    "2025_06": {
+      "biddayoffer_d": {
+        "bytes": 1842385,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:38:28 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202506010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:13:37+00:00",
+        "retries": 0,
+        "rows": 14788,
+        "sha256": "82bc2cc8d0abe81a5eb897c06ab4fb78f53250d50ef4f239a77246171b2bb34d",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202506010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 147619406,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:32:20 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202506010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:15:18+00:00",
+        "retries": 0,
+        "rows": 4256064,
+        "sha256": "6c2141d328f96ec05d7aae78ed145e571cdba8a309c225156a3387c59a7aa229",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202506010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 345121,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:26:30 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202506010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:13:34+00:00",
+        "retries": 0,
+        "rows": 22083,
+        "sha256": "2f8ab7e463e22aa12ebf93f3aaebebd7c33b811746545170159c0d55355e1f0e",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202506010000.zip"
+      }
+    },
+    "2025_07": {
+      "biddayoffer_d": {
+        "bytes": 1927897,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:34:03 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202507010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:16:17+00:00",
+        "retries": 0,
+        "rows": 15516,
+        "sha256": "f625af0c8e95f6286487496ea2f528580e9d39a0c684f11dece65c43b67ca5ab",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202507010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 156489537,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:01:10 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202507010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:18:08+00:00",
+        "retries": 0,
+        "rows": 4467888,
+        "sha256": "9af625df4e660bad6eb672abb397d0ad49ce29bc0ce6d5eef0197bedb42399fd",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202507010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 345299,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:26:50 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202507010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:16:14+00:00",
+        "retries": 0,
+        "rows": 22127,
+        "sha256": "d9a0a1be9bf72cc80e37edcf41934b1e85dd094a59ff071745b098880de47671",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202507010000.zip"
+      }
+    },
+    "2025_08": {
+      "biddayoffer_d": {
+        "bytes": 1954433,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:07:25 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202508010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:19:30+00:00",
+        "retries": 0,
+        "rows": 15604,
+        "sha256": "f51b4c1e75ce716b40a86f256dcff6ae69e8ed7f10d88c21547006c34f65d1cb",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202508010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 156600596,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:03:10 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202508010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:22:03+00:00",
+        "retries": 0,
+        "rows": 4493472,
+        "sha256": "2f62b41f15ece585c65f3aab1229b82ed47814bdd231ab02df07116cccdececf",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202508010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 346191,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:02:23 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202508010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:19:27+00:00",
+        "retries": 0,
+        "rows": 22156,
+        "sha256": "d0c2015ed31a4a0e93229246caa7cbacc3c13b6d53a77ba0535fb3919c7edd1f",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202508010000.zip"
+      }
+    },
+    "2025_09": {
+      "biddayoffer_d": {
+        "bytes": 1912164,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:23:10 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202509010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:23:18+00:00",
+        "retries": 0,
+        "rows": 15342,
+        "sha256": "ddab15419e6a9db309c8b3a715f2f17274dcdd0f04805572a0027661ddaa7620",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202509010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 151643095,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:19:12 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202509010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:26:01+00:00",
+        "retries": 0,
+        "rows": 4415616,
+        "sha256": "67d5fe83478b448c2a8a2352ea68fd565306a1dfbc572c3c2d49b3dfbe85fae3",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202509010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 346484,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:22:58 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202509010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:23:15+00:00",
+        "retries": 0,
+        "rows": 22161,
+        "sha256": "2e3876068fbda2447531c4368d47e754e2970029c7fde349fa5d5e9747efed9c",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202509010000.zip"
+      }
+    },
+    "2025_10": {
+      "biddayoffer_d": {
+        "bytes": 1986628,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:18:50 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202510010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:27:59+00:00",
+        "retries": 0,
+        "rows": 16054,
+        "sha256": "a0f084f2ff43a353175df50c20ad596c11c357d906bded2417e7c9bb04474ad6",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202510010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 158248021,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:18:43 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202510010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:30:24+00:00",
+        "retries": 0,
+        "rows": 4622112,
+        "sha256": "574a02ca4e0e1c7c3c03f43526ab9c332f1ca37116892fb9deb4dd3165fc1093",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202510010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 347669,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:13:07 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202510010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:27:56+00:00",
+        "retries": 0,
+        "rows": 22202,
+        "sha256": "ecad51798651881715feec2ce9c3d9a44685c156c648ab31cdeea9a702d9e1c6",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202510010000.zip"
+      }
+    },
+    "2025_11": {
+      "biddayoffer_d": {
+        "bytes": 2001807,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:50:33 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202511010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:31:51+00:00",
+        "retries": 0,
+        "rows": 15780,
+        "sha256": "e561165c2e2b8f7b1bea7a26bec4c55918b7a9c701b96cccf4891dad1a68d151",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202511010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 159260394,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:34:23 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202511010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:35:19+00:00",
+        "retries": 0,
+        "rows": 4542720,
+        "sha256": "7f430f1b51181512683a6d059c57ca6baae4275f2b1199d38529e741e94e3f43",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202511010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 348776,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:26:36 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202511010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:31:48+00:00",
+        "retries": 0,
+        "rows": 22256,
+        "sha256": "da6406cb7d306d6933c37a6c5d64637e17882b606bca6e3a8643bc2da8e79df1",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202511010000.zip"
+      }
+    },
+    "2025_12": {
+      "biddayoffer_d": {
+        "bytes": 2126562,
+        "etag": null,
+        "last_modified": "Fri, 17 Apr 2026 23:26:51 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202512010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:36:28+00:00",
+        "retries": 0,
+        "rows": 16511,
+        "sha256": "19e0eb6b9b0671f36f2f639310ff2eb37cea203a499b3d6b3bd7c986f0553134",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202512010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 172679568,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:01:21 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202512010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:38:57+00:00",
+        "retries": 0,
+        "rows": 4753968,
+        "sha256": "3f6c56862723c14302e03a2da3834224f03412a326c34136c85f84237624c2d0",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202512010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 350869,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:10:19 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202512010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:36:26+00:00",
+        "retries": 0,
+        "rows": 22325,
+        "sha256": "133c509191604f142c91a699785b62559d076f1c49406dbc29a437071e536848",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202512010000.zip"
+      }
+    },
+    "2026_01": {
+      "biddayoffer_d": {
+        "bytes": 2170911,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:40:54 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202601010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:40:20+00:00",
+        "retries": 0,
+        "rows": 16650,
+        "sha256": "cb23e4b62c541afdf4f7932cbef547433a4e90e124b92d58468f7a6af2f47eaa",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202601010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 174693373,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:54:37 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202601010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:43:12+00:00",
+        "retries": 0,
+        "rows": 4794000,
+        "sha256": "ab7cdd0d36cfe4bc541669cff24f6c494fabdee34f6e8eb3d2a50e23b11cf1f5",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202601010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 351412,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:51:58 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202601010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:40:18+00:00",
+        "retries": 0,
+        "rows": 22340,
+        "sha256": "b89c9e5ebcae7d1b6a94b23eff5fc1434c090cf797edd4798af95abae1df7bf0",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202601010000.zip"
+      }
+    },
+    "2026_02": {
+      "biddayoffer_d": {
+        "bytes": 1984169,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:52:01 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202602010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:44:43+00:00",
+        "retries": 0,
+        "rows": 15263,
+        "sha256": "c2a8f1c6c3fb540144bb4df98d4b6a5c30ea53eab987d0eb1de0b7041d0638bc",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202602010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 157630058,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:54:15 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202602010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:46:59+00:00",
+        "retries": 0,
+        "rows": 4393104,
+        "sha256": "39970ff169774f89cba15fe542908c5aeb6e7d1f7e88d076ec9e13fa57d8a35c",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202602010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 352087,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:52:10 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202602010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:44:41+00:00",
+        "retries": 0,
+        "rows": 22387,
+        "sha256": "ba10a7d7350502f10c41755a56dec5af1939db2e950e80cf67471cfef9bb5bdf",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202602010000.zip"
+      }
+    },
+    "2026_03": {
+      "biddayoffer_d": {
+        "bytes": 2217147,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:57:42 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202603010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:48:09+00:00",
+        "retries": 0,
+        "rows": 17185,
+        "sha256": "22ccdac5eaa3be0b29cd1a09b90b29fde78f304938c32dd05782bd988a57fca7",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202603010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 174236278,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 00:49:28 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202603010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:50:46+00:00",
+        "retries": 0,
+        "rows": 4947840,
+        "sha256": "4a3383907488b82d67788a0fc3a73a7aaae632b58d65a2c2a44835074c22f8f0",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202603010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 352280,
+        "etag": null,
+        "last_modified": "Sat, 18 Apr 2026 01:01:31 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202603010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:48:06+00:00",
+        "retries": 0,
+        "rows": 22394,
+        "sha256": "67117ac045e1182ea70efe5ac37d72c9dbb72ac0e7076b3c2b3608f222118685",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202603010000.zip"
+      }
+    },
+    "2026_04": {
+      "biddayoffer_d": {
+        "bytes": 2158612,
+        "etag": null,
+        "last_modified": "Mon, 18 May 2026 07:27:48 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202604010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:52:06+00:00",
+        "retries": 0,
+        "rows": 16725,
+        "sha256": "7478a27acfde09dc5d53877bb361c63079f945ceacad999b1bcff35be62cf25b",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202604010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 169812282,
+        "etag": null,
+        "last_modified": "Mon, 18 May 2026 07:27:52 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202604010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:54:06+00:00",
+        "retries": 0,
+        "rows": 4816320,
+        "sha256": "43f485a3a141a47493da8fc24917068afbbee5c50f94268ffab1b0a66a4cf591",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202604010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 352538,
+        "etag": null,
+        "last_modified": "Mon, 18 May 2026 07:27:42 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202604010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:52:05+00:00",
+        "retries": 0,
+        "rows": 22405,
+        "sha256": "0ffa95f7e7a6cc763596883573bb694a762020fc33c9549d3d0cec4be4e9dd52",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202604010000.zip"
+      }
+    },
+    "2026_05": {
+      "biddayoffer_d": {
+        "bytes": 2242866,
+        "etag": null,
+        "last_modified": "Tue, 16 Jun 2026 00:30:25 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202605010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:55:33+00:00",
+        "retries": 0,
+        "rows": 17343,
+        "sha256": "6861773c8be5676a6a7cb9c13e3491d6f2d493204ff5280f01e4caf85b1d7a9f",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202605010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 175150288,
+        "etag": null,
+        "last_modified": "Tue, 16 Jun 2026 00:34:30 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202605010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:57:46+00:00",
+        "retries": 0,
+        "rows": 4994304,
+        "sha256": "d61663eae576b1f7e172902709d17d1eb27cd0db9b7c6e6b9bf366f173c91cb0",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202605010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 353259,
+        "etag": null,
+        "last_modified": "Tue, 16 Jun 2026 00:23:20 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202605010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T13:55:30+00:00",
+        "retries": 0,
+        "rows": 22421,
+        "sha256": "2727fe51cdf4da10e74ef0f89ce00e8883185d5dea52a6d7d414d96b30716107",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202605010000.zip"
+      }
+    },
+    "2026_06": {
+      "biddayoffer_d": {
+        "bytes": 2207912,
+        "etag": null,
+        "last_modified": "Tue, 14 Jul 2026 01:54:13 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDDAYOFFER_D#FILE01#202606010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:38:01+00:00",
+        "retries": 0,
+        "rows": 16904,
+        "sha256": "5826f335318a22e6e76940c09d91e55cdef33abdc6527348d0cb2f2834ec1c9a",
+        "table_versions": [
+          [
+            "BID",
+            "BIDDAYOFFER_D",
+            "3"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202606010000.zip"
+      },
+      "bidperoffer_d": {
+        "bytes": 176160197,
+        "etag": null,
+        "last_modified": "Tue, 14 Jul 2026 02:02:59 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#BIDPEROFFER_D#FILE01#202606010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:40:19+00:00",
+        "retries": 0,
+        "rows": 4865856,
+        "sha256": "58ac28c7a951d033011d730516a7b4c99da06f5e59e6aeb2e7b063d551fad6cb",
+        "table_versions": [
+          [
+            "BID",
+            "BIDPEROFFER_D",
+            "4"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202606010000.zip"
+      },
+      "dudetailsummary": {
+        "bytes": 378528,
+        "etag": null,
+        "last_modified": "Tue, 14 Jul 2026 01:59:53 GMT",
+        "members": [
+          {
+            "name": "PUBLIC_ARCHIVE#DUDETAILSUMMARY#FILE01#202606010000.CSV",
+            "uncompressed_bytes": null
+          }
+        ],
+        "range_resumes": 0,
+        "received_utc": "2026-12-21T12:37:59+00:00",
+        "retries": 0,
+        "rows": 23304,
+        "sha256": "f6af1ba508eb473bb95ee0dae0964b9e00d29aa6f8bf549a60f75d597f48c3ae",
+        "table_versions": [
+          [
+            "PARTICIPANT_REGISTRATION",
+            "DUDETAILSUMMARY",
+            "7"
+          ]
+        ],
+        "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202606010000.zip"
+      }
+    },
+    "2026_07": {
+      "biddayoffer_d": {
+        "archived_zip": {
+          "bytes": 2316017,
+          "first": "2026/07/01 00:00:00",
+          "last": "2026/07/31 00:00:00",
+          "output_sha256": "dc02032d4c39a34c418b3fa9764ba74ce010d5bcac6570139291570e4b6fcec4",
+          "partial": false,
+          "rows": 9083,
+          "sha256": "de64293cdd4e952fcac020e07826196d25d0d144c78fd1cf85c5a5f06c8ab6f9",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202607010000.zip"
+        },
+        "bytes": 148939,
+        "path": "data/q3_dispatch_2026/BIDDAYOFFER_D_202607.parquet",
+        "receipt_sha256": "a4e235e5bdcac3e7fcba16b3e24eb22bd8c62181e010a6ecad12bcc6412db688",
+        "rows": 9083,
+        "sha256": "dc02032d4c39a34c418b3fa9764ba74ce010d5bcac6570139291570e4b6fcec4"
+      },
+      "bidperoffer_d": {
+        "archived_zip": {
+          "bytes": 186382682,
+          "first": "2026/07/01 04:05:00",
+          "last": "2026/08/01 04:00:00",
+          "output_sha256": "e7c68b0ae0f93e34aa11080be7858ef61e9462afc31ee30d5af9d0577e243295",
+          "partial": false,
+          "rows": 2615904,
+          "sha256": "28831dab65d59b41d37b4a63a2a96c2b45c08a7856c32b7a502c2e28af386146",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202607010000.zip"
+        },
+        "bytes": 4994007,
+        "path": "data/q3_dispatch_2026/BIDPEROFFER_D_202607.parquet",
+        "receipt_sha256": "8053490e13ed2d5c6457021ac5bfb28587120731dc20b3b725e03e4fa65ce457",
+        "rows": 2615904,
+        "sha256": "e7c68b0ae0f93e34aa11080be7858ef61e9462afc31ee30d5af9d0577e243295"
+      },
+      "dudetailsummary": {
+        "archived_zip": {
+          "bytes": 378300,
+          "first": "1998/10/25 00:00:00",
+          "last": "2026/08/12 00:00:00",
+          "output_sha256": "9f89ebc66a8d7cd8bc172d8db36d64b2500a40c308fedd6e4415c7a7e72aad13",
+          "partial": false,
+          "rows": 11076,
+          "sha256": "c87e888dbae6e65fba3b07aba89c04c1f3e3a17f38e811cfe0b1ee6833139b1e",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202607010000.zip"
+        },
+        "bytes": 61182,
+        "path": "data/q3_dispatch_2026/DUDETAILSUMMARY_202607.parquet",
+        "receipt_sha256": "16bdf4a0963b46aa5a40d9282ec81e6130bd3cdc2a4f37a57eb7eeeebd93532b",
+        "rows": 11076,
+        "sha256": "9f89ebc66a8d7cd8bc172d8db36d64b2500a40c308fedd6e4415c7a7e72aad13"
+      }
+    },
+    "2026_08": {
+      "biddayoffer_d": {
+        "archived_zip": {
+          "bytes": 2334103,
+          "first": "2026/08/01 00:00:00",
+          "last": "2026/08/31 00:00:00",
+          "output_sha256": "e5035fdabe19c068589131da18380f9e1fb7235dda661d8472a89595b83dd287",
+          "partial": false,
+          "rows": 9127,
+          "sha256": "93284fa2153dddca4e838db6d98f17cf0f12252de4794b470021be8e9d9ee0b7",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202608010000.zip"
+        },
+        "bytes": 70057,
+        "path": "data/q3_dispatch_2026/BIDDAYOFFER_D_202608.parquet",
+        "receipt_sha256": "45cdee1a89cd92df202cbb7fc5458c1fd6108d8e696c60e089ba7c65a356e588",
+        "rows": 9127,
+        "sha256": "e5035fdabe19c068589131da18380f9e1fb7235dda661d8472a89595b83dd287"
+      },
+      "bidperoffer_d": {
+        "archived_zip": {
+          "bytes": 184629039,
+          "first": "2026/08/01 04:05:00",
+          "last": "2026/09/01 04:00:00",
+          "output_sha256": "402c0d3a75d9e8468db647515b9bfca88b6dfa83c6e546bfb89ceb45f79373ba",
+          "partial": false,
+          "rows": 2628096,
+          "sha256": "0b92379500dbbb326860a5d56a26d3f1ee39a3f0c1f86d2d52b35b6b01999ebd",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202608010000.zip"
+        },
+        "bytes": 3038413,
+        "path": "data/q3_dispatch_2026/BIDPEROFFER_D_202608.parquet",
+        "receipt_sha256": "0a8cbc223fc988e6bbd1897a4b1af67c391fbef17a1b2465630c2f75905245d3",
+        "rows": 2628096,
+        "sha256": "402c0d3a75d9e8468db647515b9bfca88b6dfa83c6e546bfb89ceb45f79373ba"
+      },
+      "dudetailsummary": {
+        "archived_zip": {
+          "bytes": 379041,
+          "first": "1998/10/25 00:00:00",
+          "last": "2026/09/25 00:00:00",
+          "output_sha256": "b5ea700877ed2eafc399d7d2a2b2262b178927adff8c47ea0eb7d2e861a5d5ed",
+          "partial": false,
+          "rows": 11089,
+          "sha256": "3a8f90acf3977952f19051dfac68a1370229d709cb654754f698c41017c3d63f",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202608010000.zip"
+        },
+        "bytes": 61365,
+        "path": "data/q3_dispatch_2026/DUDETAILSUMMARY_202608.parquet",
+        "receipt_sha256": "673ced0758fb992c57dc8cc51a98d243be02c12a7fe9387ac0d8882f739e4260",
+        "rows": 11089,
+        "sha256": "b5ea700877ed2eafc399d7d2a2b2262b178927adff8c47ea0eb7d2e861a5d5ed"
+      }
+    },
+    "2026_09": {
+      "biddayoffer_d": {
+        "archived_zip": {
+          "bytes": 2320221,
+          "first": "2026/09/01 00:00:00",
+          "last": "2026/09/30 00:00:00",
+          "output_sha256": "274829e3dbd75922657e90b3fc3fb10b2014aa772567799dce41c2b02b7c4f05",
+          "partial": false,
+          "rows": 8850,
+          "sha256": "c91ac0f3aced300cc24621aede33eaac9e05590da48aee23c6e46d230541c01a",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDDAYOFFER_D%23FILE01%23202609010000.zip"
+        },
+        "bytes": 144067,
+        "path": "data/q3_dispatch_2026/BIDDAYOFFER_D_202609.parquet",
+        "receipt_sha256": "05248b2d3b4c3f6d5abf6ea9005b1d3174fc13d7034c8c25d6fbec5cf47a0504",
+        "rows": 8850,
+        "sha256": "274829e3dbd75922657e90b3fc3fb10b2014aa772567799dce41c2b02b7c4f05"
+      },
+      "bidperoffer_d": {
+        "archived_zip": {
+          "bytes": 184438295,
+          "first": "2026/09/01 04:05:00",
+          "last": "2026/10/01 04:00:00",
+          "output_sha256": "c5dcca95701e6af283e3033de74ad25587590b0cd77a6dd3e9c5e7c93c17e778",
+          "partial": false,
+          "rows": 2548800,
+          "sha256": "242d173c0f9b771c714ea30c39b181efe5869c36164b1a4697bc00f62ca47cc2",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23BIDPEROFFER_D%23FILE01%23202609010000.zip"
+        },
+        "bytes": 4969352,
+        "path": "data/q3_dispatch_2026/BIDPEROFFER_D_202609.parquet",
+        "receipt_sha256": "96b4d27fcc474d9e9269db4551dcfb06436efb18bb09f4db917972558d13b812",
+        "rows": 2548800,
+        "sha256": "c5dcca95701e6af283e3033de74ad25587590b0cd77a6dd3e9c5e7c93c17e778"
+      },
+      "dudetailsummary": {
+        "archived_zip": {
+          "bytes": 379434,
+          "first": "1998/10/25 00:00:00",
+          "last": "2026/10/09 00:00:00",
+          "output_sha256": "539c024b80ff413d78b759197d77662bc6f5246d94d5c54deebef66aa080d52d",
+          "partial": false,
+          "rows": 11097,
+          "sha256": "75f2abedad54dc15b7894ef41189ae404f1d22aaac55181767ce57d02cdc2a9b",
+          "source": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202609010000.zip"
+        },
+        "bytes": 61478,
+        "path": "data/q3_dispatch_2026/DUDETAILSUMMARY_202609.parquet",
+        "receipt_sha256": "2bed0f3a1fd51458b69b7b51b0f162e4588d6aaa9b841cd58ee27d15854ade4c",
+        "rows": 11097,
+        "sha256": "539c024b80ff413d78b759197d77662bc6f5246d94d5c54deebef66aa080d52d"
+      }
+    }
+  },
+  "numpy": "2.2.6",
+  "outputs": {
+    "data/bidstack_v25_lean/blocks.parquet": {
+      "bytes": 5395393,
+      "rows": 265340,
+      "sha256": "59fb21ac514d484b6bca42999efad44747317a76333cf86af5066f70d45b867a"
+    },
+    "data/bidstack_v25_lean/diurnal_library.parquet": {
+      "bytes": 1674477,
+      "rows": 76563,
+      "sha256": "f4eb9045e83037b6b01d55415cc4aa0d26c05a78962504aade50337c7aaf4f12"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/bdu_changes/2026_07.parquet": {
+      "bytes": 530434,
+      "rows": 104439,
+      "sha256": "be8a6faa16eec5a979494737fe9b276164be2adc13df1522fe98e2564de59198"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/bdu_changes/2026_08.parquet": {
+      "bytes": 542432,
+      "rows": 104165,
+      "sha256": "164ed26b1a3c747a8e8c8ac5d1017474b7192b23098a7195f3a784856041a2f3"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/bdu_changes/2026_09.parquet": {
+      "bytes": 555510,
+      "rows": 107097,
+      "sha256": "7a10d3a0db89d3beb97916f1e759d3f7fe7f52d1d1051149eceebbcd25467137"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/bdu_ladders/2026_07.parquet": {
+      "bytes": 45985,
+      "rows": 3968,
+      "sha256": "aeef1fee26f3e66c878c2657a9e9c6e168d412baca87172735d4ac064fda7a73"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/bdu_ladders/2026_08.parquet": {
+      "bytes": 43314,
+      "rows": 4054,
+      "sha256": "6c596f298e064e69f51ab72f9714a18e5c9d116046c888759880cef39b24963a"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/bdu_ladders/2026_09.parquet": {
+      "bytes": 51769,
+      "rows": 3894,
+      "sha256": "64b7187fb60aa2a9994786e445efedc7aaabb8e9fef55aee9fd5b5c105e03d9e"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/dudetail/2026_07.parquet": {
+      "bytes": 109250,
+      "rows": 11076,
+      "sha256": "e0b0c532a07001797007b5ce5e2ba49f9d9b8364a09aa1ab51d02a794949c194"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/dudetail/2026_08.parquet": {
+      "bytes": 109578,
+      "rows": 11089,
+      "sha256": "c66c1cfe7d7e865eda0039daa1b93925fbe7d01ba725b34ba0c6f49cef8fc595"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/dudetail/2026_09.parquet": {
+      "bytes": 109508,
+      "rows": 11091,
+      "sha256": "9a8d327fef8b8ffd03bcdb675b123a2c7a6ceb9e2bc3177ef4e455207386472c"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/entity_evening_hh/2026_07.parquet": {
+      "bytes": 148632,
+      "rows": 14508,
+      "sha256": "1c2631c20b10cbf8d7ecba4a43a94859a0ee7aa8fd43d0c03abcb50d746a81a3"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/entity_evening_hh/2026_08.parquet": {
+      "bytes": 146906,
+      "rows": 14508,
+      "sha256": "d4b6ea79d4e23e411a49fa165ebac16131b615243ca9377ed8c996987a7e6067"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/entity_evening_hh/2026_09.parquet": {
+      "bytes": 148806,
+      "rows": 14040,
+      "sha256": "5c12e4b1e91e4d467605ff08e0f530152b9d6233f2c0d66e48c4a408ff7694d8"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/entity_hourly/2026_07.parquet": {
+      "bytes": 257343,
+      "rows": 29016,
+      "sha256": "baf6a8802bb2225d48f3ebfd60ba72ca018c1176ea5920ece36f9794ce0adce2"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/entity_hourly/2026_08.parquet": {
+      "bytes": 252212,
+      "rows": 29016,
+      "sha256": "48f810bf248871c2fcf3f3872b2b218049b6b66f0ea07d4078db75cd5bec3fcd"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/entity_hourly/2026_09.parquet": {
+      "bytes": 251682,
+      "rows": 27924,
+      "sha256": "2561f3c431021e2018eb8ab35f65e9f1ad4677e8bea0a7490ca6c687b1f8c693"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/flagship_10band/2026_07_changes.parquet": {
+      "bytes": 135653,
+      "rows": 26508,
+      "sha256": "a12772432ebe32e0b60c03e3b49d4caf977a4773e7466a07457850c27a37a16e"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/flagship_10band/2026_07_daily.parquet": {
+      "bytes": 14272,
+      "rows": 1464,
+      "sha256": "45b970173cf872999d1eb93209ed9e9661c0cc11dd91663a7f59406b041deec1"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/flagship_10band/2026_08_changes.parquet": {
+      "bytes": 137333,
+      "rows": 26195,
+      "sha256": "9d8e5ce95e7d546134fb11b2fe43cf5fc7bbc89264160e32309ec593e857aac0"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/flagship_10band/2026_08_daily.parquet": {
+      "bytes": 12937,
+      "rows": 1457,
+      "sha256": "aa14aee0a271f309ec1aa3db442530e8e23dade81b603c3d1e407feec303ddca"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/flagship_10band/2026_09_changes.parquet": {
+      "bytes": 121782,
+      "rows": 22417,
+      "sha256": "b3c6fc1af7b911a5e20ee9f1444971d7336ab169d3edeb0a514cfaacb73875e0"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/flagship_10band/2026_09_daily.parquet": {
+      "bytes": 12168,
+      "rows": 1410,
+      "sha256": "d0749418bc74a0644c1fad1236b320a3a56f3174f1b30c8f70eb3951d03402f8"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/load_hourly/2026_07.parquet": {
+      "bytes": 65120,
+      "rows": 1488,
+      "sha256": "d5d74b82c80facd8a3d1aef6b00acd6b696897f4e72a5dc89ccc5a3f4ec822a1"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/load_hourly/2026_08.parquet": {
+      "bytes": 64349,
+      "rows": 1488,
+      "sha256": "a34ce10938808905d62fae66252c35094f05f431ec3ef288a66b5909d6a85e43"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/load_hourly/2026_09.parquet": {
+      "bytes": 63738,
+      "rows": 1432,
+      "sha256": "aa8f721c892691b771e1cfb0bb5eaa8123e5851b5060b6f763a605915ed3c688"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/manifest.json": {
+      "bytes": 21523,
+      "sha256": "e18af33b10ee2f376b7bf12b99ea673b2b4c9ea178512dfbf7aacc1b1ed0fad3"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/meta/2026_07.json": {
+      "bytes": 11205,
+      "sha256": "184d4e50165d398fe83089c1f65e5c9858080977cfa9989249cac17270b9fa2e"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/meta/2026_08.json": {
+      "bytes": 11218,
+      "sha256": "82c8c868f4834a06180e3f99c4945c64c31066b5e14b650942650560f33afd28"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/meta/2026_09.json": {
+      "bytes": 11242,
+      "sha256": "c89e535cae8d5f892c81ee03084631067d15ae43c0623ed2e5521038a36d4aa9"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/unit_daily_activity/2026_07.parquet": {
+      "bytes": 6397,
+      "rows": 7264,
+      "sha256": "6525e665efd72531e117fb94feea289efddc36f9fd85bdee297b25ce5735ce3a"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/unit_daily_activity/2026_08.parquet": {
+      "bytes": 6609,
+      "rows": 7286,
+      "sha256": "c6d9ecafcf8a6484d1ef600d6d7038e6ef0223926d8129cfbc395b30db0c26d0"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/unit_daily_activity/2026_09.parquet": {
+      "bytes": 7354,
+      "rows": 6840,
+      "sha256": "b12de11cbbf9b671a498d8dfda44c2a4d3e3241a33d7bf13911a268dd3e1af04"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/vre_lgc_hourly/2026_07.parquet": {
+      "bytes": 30918,
+      "rows": 2976,
+      "sha256": "5ea57954cf6e5488633c4ff179675b7328d34c277d51acae6487b6ce7322ef72"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/vre_lgc_hourly/2026_08.parquet": {
+      "bytes": 31328,
+      "rows": 2976,
+      "sha256": "ee9abdbb7fa35dc10c64b5dba4d79b16c9eded4f8383f97af8b2fae5fda21dd7"
+    },
+    "data/bidstack_v25_lean/q3_2026_eval/vre_lgc_hourly/2026_09.parquet": {
+      "bytes": 35510,
+      "rows": 2864,
+      "sha256": "cd43b540d72a2efcf75fa08a8d577871aabd32543d72e1580f36eaab663d2f83"
+    },
+    "data/bidstack_v25_lean/stage_0b_event_days.parquet": {
+      "bytes": 105724,
+      "rows": 7145,
+      "sha256": "e8a464ecf1983205dd390ebaf46380fad163efeb31d499ed92abab1ab1dee669"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2024_08.parquet": {
+      "bytes": 188517,
+      "rows": 40091,
+      "sha256": "6d86952ee51509c61c8884d55f7bfd8c2651a1e607d3ca872cda09c905d77bac"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2024_09.parquet": {
+      "bytes": 229180,
+      "rows": 49043,
+      "sha256": "b03a4437ac70f0dcf445733ac8a18f5adafee94fc561ef4c0131a54282f1b82e"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2024_10.parquet": {
+      "bytes": 339538,
+      "rows": 78637,
+      "sha256": "489b28d9f2115935a279bf1898ea936f9ce311f85c89dfbdd81d2bb6e09d4a69"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2024_11.parquet": {
+      "bytes": 375684,
+      "rows": 88543,
+      "sha256": "1b6952ac03c6702403b049ee6f94b0b921a0bdbddb008efd5be8b6d63c79cf2e"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2024_12.parquet": {
+      "bytes": 445622,
+      "rows": 108897,
+      "sha256": "15cd07fec8aea63227de763ca90b3056408d6d8e50752f4641792c890fd0063f"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_01.parquet": {
+      "bytes": 461250,
+      "rows": 114918,
+      "sha256": "404fdcedd7087799de462ae0a315be456d41d7f8bf737dfbe25fe94610ff22ea"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_02.parquet": {
+      "bytes": 484022,
+      "rows": 115425,
+      "sha256": "03ee02106718dd1fadf262abe632b540985316117cbcddbee7a70d5c7b264e4a"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_03.parquet": {
+      "bytes": 466519,
+      "rows": 115415,
+      "sha256": "b441187ef1d956a9caf977be23b4b7d40b892506bc02f748c5538ed69d20aa4e"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_04.parquet": {
+      "bytes": 498670,
+      "rows": 121605,
+      "sha256": "856d694520d65d6d9ec9aa0f7cf9b1c9226dd33672ff3027c6ab6bdb8a7030c9"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_05.parquet": {
+      "bytes": 542525,
+      "rows": 135179,
+      "sha256": "9a2bc5f93ca3491c40c6f190aedc4deabf28bc1591dd9e2980f995e5c302229e"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_06.parquet": {
+      "bytes": 622956,
+      "rows": 142492,
+      "sha256": "b49a7563b178f66c263a6088713a4ee11ee3f4bf53e169ef58d948f0de8bcd6e"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_07.parquet": {
+      "bytes": 670707,
+      "rows": 163680,
+      "sha256": "61a8da66f0a281a65d28c5c37b853dc97fa4130e4128d1b229526a11730148a5"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_08.parquet": {
+      "bytes": 694916,
+      "rows": 168696,
+      "sha256": "378be0c4cb4174bf9e4247f0943c8e2c857a504bf8b9c325ffd88e38fc91996e"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_09.parquet": {
+      "bytes": 675919,
+      "rows": 157032,
+      "sha256": "9ebbf62e9beec12844ccbdbd19342d8558368866fd87047b0bafba5b6e01bd39"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_10.parquet": {
+      "bytes": 734000,
+      "rows": 170057,
+      "sha256": "15f079841bbfc5e29ffa76f30f1a46d9f12b8fa16eb6d7d9410c2726d14bef31"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_11.parquet": {
+      "bytes": 737564,
+      "rows": 182863,
+      "sha256": "f60fcb3f08157ba98db7fc58a047c571fc6f0155f704f4b62555f490a87382b5"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2025_12.parquet": {
+      "bytes": 842641,
+      "rows": 199447,
+      "sha256": "9d41d1e946948dce88892fcdae130af6f0afb34e8c378cb7d9940fa3f6ff4b32"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2026_01.parquet": {
+      "bytes": 830235,
+      "rows": 190803,
+      "sha256": "68db9b6ea751253dea249f99cc87b63c9025181bdcc1bab98c6faed75242aaf3"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2026_02.parquet": {
+      "bytes": 755779,
+      "rows": 168060,
+      "sha256": "5738a5246a6164b5f78f90042560f262906c8790a2545dd59c3909bead306083"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2026_03.parquet": {
+      "bytes": 819461,
+      "rows": 182761,
+      "sha256": "d2720c2126af72a0110d869170da51fb93d13afe9af11060539840f0fbd8c573"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2026_04.parquet": {
+      "bytes": 871826,
+      "rows": 195651,
+      "sha256": "1a44cee4683a50ec8b8537de06140608f56434d107af8b24ae9b3f673c4480a9"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2026_05.parquet": {
+      "bytes": 890836,
+      "rows": 196648,
+      "sha256": "b6368fe1b6c10e52d02cb3038664504622a5177c81efe2eec39f348ac8782880"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_changes/2026_06.parquet": {
+      "bytes": 926444,
+      "rows": 209748,
+      "sha256": "3fcd24724d0497b7eedc53bd7291a470d997c98551d5ad2b8f148baed8571f4e"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2024_08.parquet": {
+      "bytes": 26225,
+      "rows": 1352,
+      "sha256": "67fe61fa67f7002ad56e40970d8d61dd582bbb1b8122fd3d2d5262088457e307"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2024_09.parquet": {
+      "bytes": 36575,
+      "rows": 2430,
+      "sha256": "2acb4ad2a21723818f1cff2fcf0a000dc991bee14a46decd7660eb86ea30369a"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2024_10.parquet": {
+      "bytes": 43370,
+      "rows": 3238,
+      "sha256": "ee8ef09faffcda6f9fbf64113b468298062ee3c01560b92c3e445c99996fca16"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2024_11.parquet": {
+      "bytes": 46310,
+      "rows": 3352,
+      "sha256": "4398ab29101f4e5df649ce9cdefc45e64c3cfe86764fdb3f2c7ef78ac41d961a"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2024_12.parquet": {
+      "bytes": 45322,
+      "rows": 3658,
+      "sha256": "5940a5e8ba8c9ddd9dbb06be0ab90af5722ac67dcfa5a5481616f6c8586bc0db"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_01.parquet": {
+      "bytes": 48997,
+      "rows": 3734,
+      "sha256": "b6f8e149d9b190c19f57a597967c3f390a8589ec7769c51b0df610f7e7660e33"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_02.parquet": {
+      "bytes": 44644,
+      "rows": 3472,
+      "sha256": "1e59b17cfa0b8000bd0d193569cdccbb7333f27cab7d4e1ae00dcec7769c832c"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_03.parquet": {
+      "bytes": 51331,
+      "rows": 3964,
+      "sha256": "2be75289681339c413075761ede6935574af6c5db6e675a2c00eef462670792d"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_04.parquet": {
+      "bytes": 51517,
+      "rows": 4054,
+      "sha256": "711d68ef89fe506b0fbf88f58b7621ced05748420ea02b33827f5c76668335ee"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_05.parquet": {
+      "bytes": 56409,
+      "rows": 4344,
+      "sha256": "b35573859202d0847f406327785178bb9fcc651c4312ce85a4bd3f91375c0814"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_06.parquet": {
+      "bytes": 62575,
+      "rows": 4522,
+      "sha256": "3681810d0a4c89ff25a87d6b16c47877b1252e33583b5e5940fbd564cb279b9d"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_07.parquet": {
+      "bytes": 59742,
+      "rows": 4906,
+      "sha256": "06ab899e9be3d6d08990aa48904a34eaa21968194defcdc0794674780ea1a7a4"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_08.parquet": {
+      "bytes": 61230,
+      "rows": 5042,
+      "sha256": "cb7133ef373ac92ee4e0656b91ccb595da0d882889b472b3056297e82e3ab9be"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_09.parquet": {
+      "bytes": 66885,
+      "rows": 5290,
+      "sha256": "5c50c1a80dd49c526ce208197e2b29048fd001a820bf3bd95f75491befa8f84f"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_10.parquet": {
+      "bytes": 69178,
+      "rows": 5814,
+      "sha256": "7e8ff9ab6afdce5de8874463a98a1a9d62ad6e8fc0fe27de2f42b7b5643ae92f"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_11.parquet": {
+      "bytes": 76267,
+      "rows": 5880,
+      "sha256": "70a274c40cc3a6caa0b2facc5ef1a4dcabbec0ccbecfec2eee475e2a957b5e59"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2025_12.parquet": {
+      "bytes": 70392,
+      "rows": 6216,
+      "sha256": "741b9afeb0167b28356841634e855af6162ffc52100407a53a44dd93be677cfc"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2026_01.parquet": {
+      "bytes": 71088,
+      "rows": 6374,
+      "sha256": "8a6db9abbf22c0b045282db7075efa70e6689dedeca4eb2ce91935135d84d068"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2026_02.parquet": {
+      "bytes": 68060,
+      "rows": 6068,
+      "sha256": "e867900483f35d3c0c039a054d794b479897063e7198bddceb36fbbce6b4ef91"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2026_03.parquet": {
+      "bytes": 75969,
+      "rows": 7146,
+      "sha256": "b3d4040566ecba9b8098a1ea7778f4803233c8922f9f6cb5539bfd627eef84ea"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2026_04.parquet": {
+      "bytes": 74122,
+      "rows": 7080,
+      "sha256": "cefb0e937e3250aa9e46a999b03c508e6464c87364a17cc877af5a694bba806e"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2026_05.parquet": {
+      "bytes": 81497,
+      "rows": 7342,
+      "sha256": "bf585c0b289eda097ffffba57ae06852149d0bb52226b46d4079f9bc74faabe4"
+    },
+    "data/bidstack_v25_lean/stage_a/bdu_ladders/2026_06.parquet": {
+      "bytes": 91973,
+      "rows": 7124,
+      "sha256": "ce533d00eb96779e88bc6d0ef1cc5cef416a42f906139af37af2ff612acf9b7b"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2024_08.parquet": {
+      "bytes": 124803,
+      "rows": 13245,
+      "sha256": "f22f440a1617d579e9457c5fc9d583f44513973ecc95ac74bbf931caa09dbbce"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2024_09.parquet": {
+      "bytes": 124926,
+      "rows": 13259,
+      "sha256": "5a69dfb0df87538e51bcbca6a78a76d577cef6356784587adae0c29557f3c9cc"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2024_10.parquet": {
+      "bytes": 124980,
+      "rows": 13268,
+      "sha256": "a27fa895254616e00e777ecfb0bbc2416488e1f1bc23a149e0405f59d7ca2bb3"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2024_11.parquet": {
+      "bytes": 125313,
+      "rows": 13275,
+      "sha256": "8e7469f30c3b43c7a6f01aff352333fa312382ed608ec3a6e3857588b983f449"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2024_12.parquet": {
+      "bytes": 125625,
+      "rows": 13286,
+      "sha256": "c0184fdbcaa2c13588417a2bd74a2c5ac75b9d6ae183c3e1c048747b4b0c0b16"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_01.parquet": {
+      "bytes": 125831,
+      "rows": 13294,
+      "sha256": "2785938c0d5cbad31a3c60e18c3a55917d8ae71c7344bff4e42f5bda34e6ba48"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_02.parquet": {
+      "bytes": 125981,
+      "rows": 13297,
+      "sha256": "495214300a6f7c3c086bfd388a21539cbb770680759bb32f2ff0685e83b3250c"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_03.parquet": {
+      "bytes": 125882,
+      "rows": 13304,
+      "sha256": "68c60de72cd474d16503668f13a3dcacba19da305ddb2e0be3640479cc4c1b21"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_04.parquet": {
+      "bytes": 149438,
+      "rows": 16715,
+      "sha256": "a53c97df3cb4e13ab559decd9e76dbd891ac195595569950737f628901aa47db"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_05.parquet": {
+      "bytes": 149624,
+      "rows": 16722,
+      "sha256": "870a2f5366efa2bb20ea6449d21de44ca6f80dcaf45ac3e2b847990cfbd047ca"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_06.parquet": {
+      "bytes": 172883,
+      "rows": 22083,
+      "sha256": "e745f97732e002d50cb12b88a36440a4811b4ef31d16b22e7d47c4fbd5b0fc47"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_07.parquet": {
+      "bytes": 173254,
+      "rows": 22127,
+      "sha256": "9f49e8848d536f757f1f92e9265cccce0f13d7bb1534a3b6cec1cd5bfb989067"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_08.parquet": {
+      "bytes": 173627,
+      "rows": 22156,
+      "sha256": "494c2231b8aec75373107090b3088c8d09050103b3aeb72c46ac1e8314cfb9d3"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_09.parquet": {
+      "bytes": 173934,
+      "rows": 22161,
+      "sha256": "a0b97352e1f48f42d1baa281ac1ee56af0a57a413fd91eb4ed1b7820f64557e5"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_10.parquet": {
+      "bytes": 175003,
+      "rows": 22202,
+      "sha256": "010cf434d85b7c42f904f92d0f2ae887ea32013ca10f72fd4d7e26364524ccac"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_11.parquet": {
+      "bytes": 175227,
+      "rows": 22256,
+      "sha256": "81c43aec79628a4ad97b00f1b5a6decb452af44e6fe7d24e0a6ef42effc09110"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2025_12.parquet": {
+      "bytes": 176021,
+      "rows": 22325,
+      "sha256": "86528f38e1194fcb3c5a28713682096922910bef2229e2441264a12a6eef1cff"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2026_01.parquet": {
+      "bytes": 176268,
+      "rows": 22340,
+      "sha256": "a48d431e8fce967033a83889692bd1013517abd9f7d9d4949ad6b7bf96116997"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2026_02.parquet": {
+      "bytes": 176664,
+      "rows": 22387,
+      "sha256": "c2eb559699dd3c661a001192e7e08ebc9cc39f200eda577f9fe0abad531bf3e3"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2026_03.parquet": {
+      "bytes": 176848,
+      "rows": 22394,
+      "sha256": "b04b316bfbd1b53494aaf0fbe2a20f827339ed509e3d751afa38cc2e89714482"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2026_04.parquet": {
+      "bytes": 177001,
+      "rows": 22405,
+      "sha256": "a702bbcd57b0adf6bf0c58a45aaf5dbd99fe6f590c9a16d9c51e37c7ce28b144"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2026_05.parquet": {
+      "bytes": 177411,
+      "rows": 22421,
+      "sha256": "967137c304fe1509ad566e3cc42a7996b0e727adf4b8dfcd277c9eb255df90d5"
+    },
+    "data/bidstack_v25_lean/stage_a/dudetail/2026_06.parquet": {
+      "bytes": 178010,
+      "rows": 22488,
+      "sha256": "e8219c1ac38a20567b7a8514148c622614763f86f460e3d37ae50bc7de2514c8"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2024_08.parquet": {
+      "bytes": 260973,
+      "rows": 27900,
+      "sha256": "9f38dc5006764592c766d7c7bff51899c4a3e005a4af70d3cd0be9657fbcf6f3"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2024_09.parquet": {
+      "bytes": 242531,
+      "rows": 27000,
+      "sha256": "04340b5f1175d709bd585439194a331d79ab19187c203495bd4ad52841f35ed4"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2024_10.parquet": {
+      "bytes": 255349,
+      "rows": 27900,
+      "sha256": "08209a458d7e1bc64228131375c0831e7a71126171e7ff4806f66c212a39ad5e"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2024_11.parquet": {
+      "bytes": 268597,
+      "rows": 27000,
+      "sha256": "686ad590cb4f63e3dcab90d3df434fda6b4ee9c52ce39f612f23d8edae4f1bc5"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2024_12.parquet": {
+      "bytes": 266614,
+      "rows": 27900,
+      "sha256": "e2d5991a0f7f552502ccbd551ee44da2efeed459f732bb2dbc6c2eb35870927a"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_01.parquet": {
+      "bytes": 253100,
+      "rows": 27900,
+      "sha256": "974957485954008c1fff089861b12887f82991c1dbb2a570c3ba5de26feb0840"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_02.parquet": {
+      "bytes": 253497,
+      "rows": 25200,
+      "sha256": "daefad3b2af3ff75462db39785f570565f6b537291500a6a92cd215a4f1c5c72"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_03.parquet": {
+      "bytes": 252502,
+      "rows": 27984,
+      "sha256": "23ea5329c59dab3f644ae2086acfdf8a5b9a61298ea30ffede9b757daf246afa"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_04.parquet": {
+      "bytes": 240263,
+      "rows": 27360,
+      "sha256": "97954342fbc0a25c59312285aad1cafa9485e8f72ef4cede3a4f456cb708d06d"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_05.parquet": {
+      "bytes": 255328,
+      "rows": 28272,
+      "sha256": "4310896da72a2a35c69b33a23dc03fcdc2af7e5c12f718f681c636f8e6ad1664"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_06.parquet": {
+      "bytes": 262927,
+      "rows": 27360,
+      "sha256": "ee12d8edef919550c37938a5ca6c8071850cc00cd85768d86b095563b917192b"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_07.parquet": {
+      "bytes": 261169,
+      "rows": 28272,
+      "sha256": "28e38870d304c35dbf96731a320ccc6064ae455a5fe4757c09326709441be8fb"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_08.parquet": {
+      "bytes": 261516,
+      "rows": 28272,
+      "sha256": "51db361b8d4a2ee197dcb3c0cbafc77317dd2ad133052bff7970e2795b490d84"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_09.parquet": {
+      "bytes": 248980,
+      "rows": 27360,
+      "sha256": "eb5354a45594d43e656cb3ee0463e332e9e45bdbc8403da8b3a802c9c836ca63"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_10.parquet": {
+      "bytes": 254989,
+      "rows": 28272,
+      "sha256": "0b051a03219e9a64cd1c2873b7fe4973efbd6f49ba733dff1190b4d3e56685b3"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_11.parquet": {
+      "bytes": 251636,
+      "rows": 27516,
+      "sha256": "31bb6aeb4f567fd5d52c20e2654f086ade0714b0170bc3aa4f1a456eeb65da06"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2025_12.parquet": {
+      "bytes": 259334,
+      "rows": 28644,
+      "sha256": "b7a94d810980e9c0059c52d0defc76a88a9d395d344a49e20c761a9b34779568"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2026_01.parquet": {
+      "bytes": 260270,
+      "rows": 28644,
+      "sha256": "d681fa06cb6655461bcb3f293950107279f93dde62c179fd037ec7419774f28e"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2026_02.parquet": {
+      "bytes": 244758,
+      "rows": 25872,
+      "sha256": "393e7ebffc72ecac21a279254a9d3758b4a9591c867fbe1234eb86c790097a33"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2026_03.parquet": {
+      "bytes": 246069,
+      "rows": 28644,
+      "sha256": "fe77ac9851b432dc5337cba2486148637ac5cd97665302f133fcf1ec42edee14"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2026_04.parquet": {
+      "bytes": 237327,
+      "rows": 27720,
+      "sha256": "64c4ffdd368dc03873227eeb3cb482e80a762a674dc6bab6442868cf15b96735"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2026_05.parquet": {
+      "bytes": 245481,
+      "rows": 28644,
+      "sha256": "764e83bd6143769eb15a3014795036f1739f1b21ed8e8746894a458a3834842d"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_evening_hh/2026_06.parquet": {
+      "bytes": 243622,
+      "rows": 27720,
+      "sha256": "84007cd9ca456e67efc0281c9512975699dcfa15ecd33f8b6dec9ffffaa2bf0f"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2024_08.parquet": {
+      "bytes": 444077,
+      "rows": 55800,
+      "sha256": "88d0f40915a123923188a9363cdb23a94ac960af8300bea9844d0232b451b441"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2024_09.parquet": {
+      "bytes": 395660,
+      "rows": 53850,
+      "sha256": "aa9586af95f27c481716e05769e49ba9257dad83a902250b5e486bceff83311e"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2024_10.parquet": {
+      "bytes": 422077,
+      "rows": 55800,
+      "sha256": "62bb613764c3a4efb6416760021975b9849fa011c64c4b8bddd8187cabf4fced"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2024_11.parquet": {
+      "bytes": 454299,
+      "rows": 53925,
+      "sha256": "bd9235181ee9d10253d092a317fc991ae616e6e5f57470137cf94ca80054a402"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2024_12.parquet": {
+      "bytes": 448918,
+      "rows": 55800,
+      "sha256": "a486941e137a7b8c26ca80ba4488b4ddcdc98de32187d53dacdb67b7770ac73e"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_01.parquet": {
+      "bytes": 425204,
+      "rows": 55800,
+      "sha256": "8543b61defaf55d84d3bd4a5aec6b8d7248adbbc2bea548acaa455c0f87c8ee4"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_02.parquet": {
+      "bytes": 412395,
+      "rows": 50400,
+      "sha256": "0db802229cd3474cce13eb14ba1fd834d6c2e3124062c285079ccd180168f9bb"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_03.parquet": {
+      "bytes": 427334,
+      "rows": 55972,
+      "sha256": "5b5fa12b5767ec7dd0116ea6feb8d5acc3d13170ad75de28fc42d7e451604509"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_04.parquet": {
+      "bytes": 391348,
+      "rows": 54720,
+      "sha256": "8f4dafb8d5caaef95b18c7ce6c22eb15eec025ac91569e66b38ab45e14a34f99"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_05.parquet": {
+      "bytes": 435495,
+      "rows": 56544,
+      "sha256": "a0c0b42a7dde3517f3950d653b71c5d3f4ad1a54cd0840a767047c958c3de95c"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_06.parquet": {
+      "bytes": 447271,
+      "rows": 54720,
+      "sha256": "c6a9ea95aa127761625e902cce216f747710f792fda53ec969b1e546760d2679"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_07.parquet": {
+      "bytes": 449301,
+      "rows": 56544,
+      "sha256": "c947db9813917fe1d83732c0faa55ecec05a080ea8ceff43d0cb51e600aa0ad5"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_08.parquet": {
+      "bytes": 451849,
+      "rows": 56544,
+      "sha256": "9f69a58d0ce33d63755c943cda52be77ea606a72d93f98eb893812ff7ebd706f"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_09.parquet": {
+      "bytes": 426035,
+      "rows": 54720,
+      "sha256": "064aa80cfd1d83fae29adbe72fcc7ef535bdc5e60f2f345aedd0a515fa0c1cb3"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_10.parquet": {
+      "bytes": 428426,
+      "rows": 56544,
+      "sha256": "f2beeeb0e733506121faef36e585f5b08674d02b89862d060e2abfbc1b4fd2b2"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_11.parquet": {
+      "bytes": 430483,
+      "rows": 55036,
+      "sha256": "ffe5941a8dfc4fe56f185edbb7731956affc429c1061e4fedd6f8c466542ca57"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2025_12.parquet": {
+      "bytes": 442397,
+      "rows": 57288,
+      "sha256": "6413f0320e7f8995bbeaf3f665f792d2c98a95abc46f94494da3256c9421540a"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2026_01.parquet": {
+      "bytes": 432654,
+      "rows": 57288,
+      "sha256": "ee3c829cfe268644de1a8155111e0ed67f7c593058a80d3b6afbba5c0f6f5a22"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2026_02.parquet": {
+      "bytes": 412639,
+      "rows": 51744,
+      "sha256": "b3d952603f4a5c969912eccd422717c08db43583bf57be290b3fd9260d0f2be5"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2026_03.parquet": {
+      "bytes": 434579,
+      "rows": 57288,
+      "sha256": "2f4ee8ee3c4ac23bb8ee95581f671c6c81648926b23b8d23eccc836ec27eb5b0"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2026_04.parquet": {
+      "bytes": 413756,
+      "rows": 55440,
+      "sha256": "2f06f5a9824f37192322c1ae76414d9cf3e1d3ff2a696f9dc8e8d4872661029b"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2026_05.parquet": {
+      "bytes": 433850,
+      "rows": 57288,
+      "sha256": "cbc3e931fefa457d3a451d760e57bbd08096d58b8a934e069b1e86e89a15dabb"
+    },
+    "data/bidstack_v25_lean/stage_a/entity_hourly/2026_06.parquet": {
+      "bytes": 429411,
+      "rows": 55132,
+      "sha256": "09bf98ed1644ad2980a5c68492606867306e40a1f4ae97b607e76f5ce89f3378"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_08_changes.parquet": {
+      "bytes": 245785,
+      "rows": 49270,
+      "sha256": "89bf1863725f4e8d6ef253206724e393bfcaf5a7641438ba2411e736be9fe461"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_08_daily.parquet": {
+      "bytes": 17194,
+      "rows": 3286,
+      "sha256": "ca471d0f0960f160b27841102eb89c4c34fe837981bbdab5857a38c0125ed76d"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_09_changes.parquet": {
+      "bytes": 213008,
+      "rows": 45341,
+      "sha256": "eea9ff3d6ec1c3b0e2da03dab766ae5efc003e4c9bd904af7cbf954cbe1639e9"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_09_daily.parquet": {
+      "bytes": 16579,
+      "rows": 3180,
+      "sha256": "32c5c861c06b303e352bc298f665a8716413812a53e37b95ddc3168a963098be"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_10_changes.parquet": {
+      "bytes": 226257,
+      "rows": 45427,
+      "sha256": "73d824b18b19d471dc9fc2e9933bac7cae3aa2c502b801dceb2f8f133cf93269"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_10_daily.parquet": {
+      "bytes": 16989,
+      "rows": 3286,
+      "sha256": "d5322aae09a2ea4055b4dbbe82f3fcfd2bc996f11c8fe6a20876b24160cae920"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_11_changes.parquet": {
+      "bytes": 233538,
+      "rows": 46372,
+      "sha256": "0d8f2041fedc19ff4135294eb6793fc84ad264da72132d870de106b15b578baa"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_11_daily.parquet": {
+      "bytes": 18130,
+      "rows": 3180,
+      "sha256": "73da8e26bed6e7828bea2f156ed0156334e73219088e83d542fe0bb53ed36967"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_12_changes.parquet": {
+      "bytes": 237219,
+      "rows": 49837,
+      "sha256": "090e8c0367698d4c8d31146163663b076757f61cf56ef8c8df1f1adcedf45bf0"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2024_12_daily.parquet": {
+      "bytes": 17823,
+      "rows": 3286,
+      "sha256": "e46eda3b74c3724da83b797c43e69b5f26b43da11a4d6fcc13aec137723af27e"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_01_changes.parquet": {
+      "bytes": 233493,
+      "rows": 50186,
+      "sha256": "b359670ef11fdc0fb144023666f925b12a3cc7f18d2d8e791fc90d08864e3dfe"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_01_daily.parquet": {
+      "bytes": 17162,
+      "rows": 3286,
+      "sha256": "5a121bdd19e3853d9315a52a503f30b7bc17d106cb5fa26295fee74eac170be0"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_02_changes.parquet": {
+      "bytes": 220910,
+      "rows": 44370,
+      "sha256": "253dfe5ddfc1f9c7e41cc682bec5de090aaa44876e9fcc57523d7574bf47a93b"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_02_daily.parquet": {
+      "bytes": 16216,
+      "rows": 2968,
+      "sha256": "55fa180dd9167065ab7c9493cdb41a82857d4ad77b23f2f1c33a7a4ac0b88327"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_03_changes.parquet": {
+      "bytes": 236001,
+      "rows": 49234,
+      "sha256": "8260d625c0c8525f7fe9b1c0779f4f7162a92f225389403fda4222d21ce12329"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_03_daily.parquet": {
+      "bytes": 16218,
+      "rows": 3302,
+      "sha256": "252870b0cf103a990c387f369a3340b7026043c3fa68de54352d06c15ebdeca9"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_04_changes.parquet": {
+      "bytes": 217144,
+      "rows": 44210,
+      "sha256": "dcba60412473dc27f6fbe92b5e8cd719c3419bc3fd0bee8a38e6914e0ca4a413"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_04_daily.parquet": {
+      "bytes": 16380,
+      "rows": 3240,
+      "sha256": "dc4c9eb30a3c1bbda8b153a3af8d60f3df5cf1756c42f2571211fb1ba53b329b"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_05_changes.parquet": {
+      "bytes": 238799,
+      "rows": 47806,
+      "sha256": "b325e6cd5657e981f8d3367c7fc7dc271e0a57d71dfaacef614a1b506fc71d31"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_05_daily.parquet": {
+      "bytes": 16930,
+      "rows": 3348,
+      "sha256": "061d96de8aef1a4d0c225f87443c78420ea0c0f96ace1db15a2400064f6ae1a2"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_06_changes.parquet": {
+      "bytes": 247204,
+      "rows": 46582,
+      "sha256": "7f9605f49417c3f390ebd7b86b60a5d172c78f2198250541c6e7b17b3033e644"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_06_daily.parquet": {
+      "bytes": 18655,
+      "rows": 3347,
+      "sha256": "1f0cc23e3bcea0e17d21dd7e9b6a70086b1b0c733000c37a0172f643d49d722c"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_07_changes.parquet": {
+      "bytes": 236246,
+      "rows": 47512,
+      "sha256": "15fd3798ef45c8d287cbb0225f5ad486af1f955baf35ae395d2765eddf84ee91"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_07_daily.parquet": {
+      "bytes": 18979,
+      "rows": 3348,
+      "sha256": "aa2cf54d1ad595996d1673e577a4f48380f68377c62f3629279563fb4434ed64"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_08_changes.parquet": {
+      "bytes": 239469,
+      "rows": 47387,
+      "sha256": "254d74e3e703f0508d1dc233dc3f37beadd257273b3e121a37efe804e2827e80"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_08_daily.parquet": {
+      "bytes": 16350,
+      "rows": 3348,
+      "sha256": "7cf5c57aacc47f87233750cfcf0c37aa27d7aa5b60fec05b452b8485ca01479c"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_09_changes.parquet": {
+      "bytes": 197450,
+      "rows": 40080,
+      "sha256": "5962c31137b74a25a9016b1a83fa2efc40536bcaebce1d3c69b7e35475a2466e"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_09_daily.parquet": {
+      "bytes": 16780,
+      "rows": 3240,
+      "sha256": "f4fc5fa98409224b3a846b2aabb101ff2e7184405ebdadcf2eedf708a4001e77"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_10_changes.parquet": {
+      "bytes": 211653,
+      "rows": 44207,
+      "sha256": "9e9ec154ea948e4b799535316a2496c8c7c02d3498b0aefd0c7f1698a44b86a4"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_10_daily.parquet": {
+      "bytes": 16955,
+      "rows": 3348,
+      "sha256": "5d61ef6b1191dbe706cd64881b30e18ee5cb36dfaedda04e0b792ce0e35251e9"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_11_changes.parquet": {
+      "bytes": 212762,
+      "rows": 44487,
+      "sha256": "25af50713791f677f65b4257a112fa1113d206b4dd9d83188a471f36ecff57f8"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_11_daily.parquet": {
+      "bytes": 16822,
+      "rows": 3268,
+      "sha256": "d0c49c0ee8b6c736994b48398f8f2de749830978a80ac38760adff41c91071ca"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_12_changes.parquet": {
+      "bytes": 224156,
+      "rows": 48481,
+      "sha256": "9358195dbc28d7b86c3e57400615cce2a299b9d924d25f4ff1aecbf0fe09df75"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2025_12_daily.parquet": {
+      "bytes": 17563,
+      "rows": 3410,
+      "sha256": "5c2f54ab47c3b5d9126dc7353fe547c5a4174291a510f16fed7eafcde84800c8"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_01_changes.parquet": {
+      "bytes": 238576,
+      "rows": 52980,
+      "sha256": "1f493d36c2ab97de484a75964b0022760f31c467914cce1c27bfe1273c6d28ea"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_01_daily.parquet": {
+      "bytes": 17703,
+      "rows": 3410,
+      "sha256": "f70dc8fa22d522c7bcc2cb7fc6a96ff540c287e09356e424097833acbc9859de"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_02_changes.parquet": {
+      "bytes": 221656,
+      "rows": 48132,
+      "sha256": "a0d644cff816106542781313db9c5075f04f4b6eac07251595fc9e8a9258a68f"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_02_daily.parquet": {
+      "bytes": 16991,
+      "rows": 3080,
+      "sha256": "c3b1cfe47b845774a5d25dd50f9937193af4f79efb442e329485c3b8dc96cd70"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_03_changes.parquet": {
+      "bytes": 236110,
+      "rows": 50409,
+      "sha256": "6bd7294013c07e6db99f5673ed901ef74754fe0e8ff5c90ce882eb2e6fb0caaf"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_03_daily.parquet": {
+      "bytes": 17881,
+      "rows": 3410,
+      "sha256": "72b511aa1d4872edf22d6c5f064fb2b86de0f04becb6ffbd4ebc83963a59870e"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_04_changes.parquet": {
+      "bytes": 203956,
+      "rows": 44981,
+      "sha256": "bb8eb2c9b4c10694fd5aed43eb862dd36019ca6d63d351757ced3ed4c11e3aa1"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_04_daily.parquet": {
+      "bytes": 17698,
+      "rows": 3300,
+      "sha256": "1a36672e8485f5dccdc2128dc21974e00d9bebb9e535c5cf267f95150b52d65f"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_05_changes.parquet": {
+      "bytes": 220116,
+      "rows": 44910,
+      "sha256": "72efde1a179f751d319d2488eadf2f980283b4f95c4833cb751a82316b28733c"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_05_daily.parquet": {
+      "bytes": 18043,
+      "rows": 3410,
+      "sha256": "2101c6fe95c170f35f5870159a35804b808d462e5a36c73d8ed0a0592c418005"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_06_changes.parquet": {
+      "bytes": 228651,
+      "rows": 45629,
+      "sha256": "843ff06a44dd54500a064e59e0f964b9e5b034610d9c0f8c379ea877f6f84286"
+    },
+    "data/bidstack_v25_lean/stage_a/flagship_10band/2026_06_daily.parquet": {
+      "bytes": 19367,
+      "rows": 3299,
+      "sha256": "af3a2460b57e44242d28ef910b7060592af3e570e2ec93f2eb3b2e34b487a2f0"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2024_08.parquet": {
+      "bytes": 92932,
+      "rows": 3720,
+      "sha256": "3af9fb21ce6ee1e52680727a48b102e9be6599610e31fb89ecad440c8434bc7a"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2024_09.parquet": {
+      "bytes": 78926,
+      "rows": 3590,
+      "sha256": "14d54e5d3a12e836f600e92aae2b93fd58a722efbecc5fda7c4ea0f73d3559b3"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2024_10.parquet": {
+      "bytes": 81010,
+      "rows": 3720,
+      "sha256": "ba9c19d7abe4ccf1b56965f99ba92cb3457bbbea5563642e530744a2e52b21dc"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2024_11.parquet": {
+      "bytes": 93653,
+      "rows": 3595,
+      "sha256": "3cb8682f404f2155dc656195ccb7abed44969e1b0c675b24d5e4cb33fd4fd9a0"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2024_12.parquet": {
+      "bytes": 90734,
+      "rows": 3720,
+      "sha256": "080969650fc440cfb28022417c8d3974f22abf6e0b2aca4a207a7ebce33fb827"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_01.parquet": {
+      "bytes": 88352,
+      "rows": 3720,
+      "sha256": "f624e88fc10480b2c143c5bc8993ca720e317a4fa3308130d1bd2fd2590dc29a"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_02.parquet": {
+      "bytes": 88920,
+      "rows": 3360,
+      "sha256": "3dcffc07716345b27e4b0644c031a7ac840f27a1bef90cea067c108aa21335c5"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_03.parquet": {
+      "bytes": 96453,
+      "rows": 3720,
+      "sha256": "3351d30fc937275c333db69fac9628530fa7c7bd26f4020a4583b0dc93fc2e26"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_04.parquet": {
+      "bytes": 95755,
+      "rows": 3600,
+      "sha256": "609d9d04ceff36ecc92dd546413d7df2cbbdc3066af44f89e9ef07c0d263bb17"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_05.parquet": {
+      "bytes": 101760,
+      "rows": 3720,
+      "sha256": "2332a92d020ab2d9662ce55698f7e4720cd85261c6a18011db3e893e90fc08f8"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_06.parquet": {
+      "bytes": 110616,
+      "rows": 3600,
+      "sha256": "8e6fc5cf6a63b351fd6a5725bba93c3468b3136749d80501cb10582256df43a2"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_07.parquet": {
+      "bytes": 109369,
+      "rows": 3720,
+      "sha256": "079a89e50437098f8e8569ca7d0b87213c73d2b28c5196ea1d5b542e4f82b105"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_08.parquet": {
+      "bytes": 108919,
+      "rows": 3720,
+      "sha256": "4d15267081c73adee9957f46919d6bd519879690acb511b452ab6d23ddf0cc51"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_09.parquet": {
+      "bytes": 102331,
+      "rows": 3600,
+      "sha256": "af8bc623d91b24e1669447219c5fecb928a94cd3ed9b3f3c44b5a0a1852b82d3"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_10.parquet": {
+      "bytes": 107634,
+      "rows": 3720,
+      "sha256": "2e40c4fe8be19e9603f02e5d7953ef1b6ecaafa5372f28a524bb0c5f0e23138b"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_11.parquet": {
+      "bytes": 101843,
+      "rows": 3600,
+      "sha256": "a51429ff06086ef7be39572bf18f29d1a2fc1f5d9e2825fef21bbd312a5dc790"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2025_12.parquet": {
+      "bytes": 106982,
+      "rows": 3720,
+      "sha256": "7cea3f9645bcbfab31d93cf21b303fe7361544eaf0d0be13645cd5670cc18f69"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2026_01.parquet": {
+      "bytes": 105780,
+      "rows": 3720,
+      "sha256": "b61970adaff48004f73c9aa80b780e55cf37149844c29cea9d23a3afee5343dc"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2026_02.parquet": {
+      "bytes": 102603,
+      "rows": 3360,
+      "sha256": "0b60343789622440c1f24c7d6422cd9ca217ca2b46f905ff19ef2046ee42f152"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2026_03.parquet": {
+      "bytes": 109033,
+      "rows": 3720,
+      "sha256": "4e05fa2d0245c0d3190bcc21c809bb99c5c4d912d2ad6c6f56274bbd5a892bbd"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2026_04.parquet": {
+      "bytes": 102059,
+      "rows": 3600,
+      "sha256": "99b38545362d28feaeeb3cb2dad6b0de5255c0fb67af0829f00b3042bd05b7e0"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2026_05.parquet": {
+      "bytes": 112179,
+      "rows": 3720,
+      "sha256": "e08f25c33ac1f50dd0d4a57afd0464f43b185dd48ac810ad99ac9b34a2433c18"
+    },
+    "data/bidstack_v25_lean/stage_a/load_hourly/2026_06.parquet": {
+      "bytes": 112094,
+      "rows": 3580,
+      "sha256": "8bd9d53cf5b2c927d50aec44f1bfd4287bc026508ff218215e1567259bdbeb8a"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2024_08.json": {
+      "bytes": 13324,
+      "sha256": "ec2d037c56d77b6803d5ffc07b333342334fb8351295940352fd88edf7b37402"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2024_09.json": {
+      "bytes": 11660,
+      "sha256": "d4f2fc0c88024819c094bd07715df764f9c0f6cd91853927a4b1ca3d455f840f"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2024_10.json": {
+      "bytes": 11419,
+      "sha256": "1863a9c505a17615882564daa57e0965852469312ce58c8c8a50a46078f34407"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2024_11.json": {
+      "bytes": 11397,
+      "sha256": "d3312f801824d200affb1072b5926c3546bdd0a0fd4d9a06beb5eb15c5423ac7"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2024_12.json": {
+      "bytes": 11298,
+      "sha256": "8c8f145eff08c5c1d766ce217386c3d500c551d608d9a22da5ae8e95f7243d65"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_01.json": {
+      "bytes": 11282,
+      "sha256": "c458c74d793f6af8e44b797c4d4d234ce6e5400a0200dd99d41f0bb494db62be"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_02.json": {
+      "bytes": 11318,
+      "sha256": "f7973d445ca49a4f567478c4d7264558cf787bfde9b9eae8622d9cb1bce922b1"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_03.json": {
+      "bytes": 11390,
+      "sha256": "459602924882b775f3ae53f50a7c617b25cb15e0b10a43b158a3124ac174818f"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_04.json": {
+      "bytes": 11360,
+      "sha256": "f176be4abfb8016d9341363db55540e7f0a069774a7739ebd3a9c200bb8bf546"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_05.json": {
+      "bytes": 11399,
+      "sha256": "1cf61be0e6dbbdf01e971679b0403ba0fc0c809d1386541277bd9e0cf6e68c3c"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_06.json": {
+      "bytes": 11539,
+      "sha256": "dd7866824d11c4210aa4a5bf64dff4c6a61565bc0814f6a8b7076cbf1f6579d0"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_07.json": {
+      "bytes": 11574,
+      "sha256": "10175b90f34c3e1f305cbf5900fbbba371d3ce82e262dedf1b35e4d1c2a5a7a3"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_08.json": {
+      "bytes": 11585,
+      "sha256": "7f711f03bd7e68a0a010623e93055e78f493c843a46b194269c97d36aa260c41"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_09.json": {
+      "bytes": 11690,
+      "sha256": "c7e7186f0cc5c56a915155226b715f9d1631cce27c22c42bbc9823230d4d770f"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_10.json": {
+      "bytes": 11749,
+      "sha256": "b89b1877eb46f86b6c1f57c94e4dd4e4b14fe53862e79fe3958e5fc364508a4b"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_11.json": {
+      "bytes": 11803,
+      "sha256": "402966193ed87c96b32deed8c0a3fb72904568df842dad67726420dcdbf4fe72"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2025_12.json": {
+      "bytes": 11822,
+      "sha256": "44115da9eaab2879b81802626e1fe7a6c6ab6cb38f4db0be6ea3ada21409fb4b"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2026_01.json": {
+      "bytes": 11861,
+      "sha256": "7b584a6e634b1abe8b088926ae9de0701dbc5bda305c463c65ffcacf4d7d0869"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2026_02.json": {
+      "bytes": 11956,
+      "sha256": "5c88087d1d54bd43f89bad37478c0d9c9e219df518a7e16bf851fc64d15e16d8"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2026_03.json": {
+      "bytes": 12012,
+      "sha256": "cfc3a37c44c13abd273c9041ab9f679f0b49e99df10f2211bc543d8b865fe8af"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2026_04.json": {
+      "bytes": 12002,
+      "sha256": "88115c3d2e9752bf2a714dd384b711f68e3e58202fc5ae6c3fcbaf31314266b7"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2026_05.json": {
+      "bytes": 12022,
+      "sha256": "84ceb2e71f885fad0d1ec08392b64aaba020a60168212cefff412cb2ef6ae676"
+    },
+    "data/bidstack_v25_lean/stage_a/meta/2026_06.json": {
+      "bytes": 12135,
+      "sha256": "f80d863c2239439258c286b7fc4d1def3dd0ee7dbf9b8ec3dddf042e7cf2a623"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2024_08.parquet": {
+      "bytes": 10309,
+      "rows": 12021,
+      "sha256": "065856c8066c2872d93b2a9cbe338465e287f9de9ffd13e6b904726bd62e0313"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2024_09.parquet": {
+      "bytes": 10318,
+      "rows": 11897,
+      "sha256": "030ed7ea8b0c664d9e8950a9d46a14443d04e06d79377a53d2a298e07fd12f80"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2024_10.parquet": {
+      "bytes": 10306,
+      "rows": 12237,
+      "sha256": "1e9ea6655d605e654cf0bf815443b5e6cb4f6c8d88c9ea74eab57b04b63b891c"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2024_11.parquet": {
+      "bytes": 10614,
+      "rows": 11807,
+      "sha256": "b18da9ae443ef792863f1dee9a1350be2883b44cb7f4d2d18099c2e879d6495a"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2024_12.parquet": {
+      "bytes": 10411,
+      "rows": 12292,
+      "sha256": "00c13f6c6f3b2e869838fe501836ba8fbd84424df9ad58698203d81e5ff8c308"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_01.parquet": {
+      "bytes": 10433,
+      "rows": 12356,
+      "sha256": "7495a1c22b12c0ab6236d8c32ea7d20553825d4272700eef568147f18181a824"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_02.parquet": {
+      "bytes": 10725,
+      "rows": 11223,
+      "sha256": "9b1454ed6b608b3aba457684027f68404c53d92ea84c377e1dbaeac98dc7ed67"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_03.parquet": {
+      "bytes": 10687,
+      "rows": 12447,
+      "sha256": "c1e57952ef75c3896c62f908062bffc3deb0dcb4be57199bc54af590bfec481a"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_04.parquet": {
+      "bytes": 10238,
+      "rows": 12185,
+      "sha256": "1533680dc0b06da11e379b2005572621863af4d10b71afaf24e3da8b2954d50c"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_05.parquet": {
+      "bytes": 10306,
+      "rows": 12641,
+      "sha256": "e62d82b0895a2b5f1293f007d0a40d774a3edb2e800f319d7c90a61c29b9469f"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_06.parquet": {
+      "bytes": 10567,
+      "rows": 12365,
+      "sha256": "13557939b1627405151659f86974402d4f34a65a6f633ee18e15b8b3b727e62d"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_07.parquet": {
+      "bytes": 9955,
+      "rows": 12850,
+      "sha256": "97d7199f4a3a5bbd0ae935198d94fe9e4bb47ca5305ee5950bef143db5484726"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_08.parquet": {
+      "bytes": 10218,
+      "rows": 12885,
+      "sha256": "54e7c1227cbb660df5de22f507d9e40f8436070d82b154ec5a409c382fbc56e2"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_09.parquet": {
+      "bytes": 10638,
+      "rows": 12620,
+      "sha256": "cf1542ddec2ba5d892fcb19040c9c29737d9844cd138e094328f8707485ea3fb"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_10.parquet": {
+      "bytes": 10416,
+      "rows": 13149,
+      "sha256": "81b3ac6c8b78dd5738895b43919c4783b34ca3e156647a1aa61bb866f0b061dc"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_11.parquet": {
+      "bytes": 10542,
+      "rows": 12894,
+      "sha256": "8a2dcf15f2c7d6c07802009243447fd3ab9c6741100e9a454e597733e5716e62"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2025_12.parquet": {
+      "bytes": 10450,
+      "rows": 13421,
+      "sha256": "641c88228bb8565ed1eb9cb6d7c5273f968e4e416ef074051e3fbb36d71db699"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2026_01.parquet": {
+      "bytes": 10492,
+      "rows": 13524,
+      "sha256": "a113234e55eab3a4c48ab3a7013cd04c30844dead8649c5c96e1e227ee6299e1"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2026_02.parquet": {
+      "bytes": 10911,
+      "rows": 12400,
+      "sha256": "9fe4b6ade804427c9661453084a7aa3308c77b578394c556202b3115dadca691"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2026_03.parquet": {
+      "bytes": 10755,
+      "rows": 13844,
+      "sha256": "37c36cfe2e34cccae7e72d7faed3bfa16de44848da8f7c147316134d7d6ccd1a"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2026_04.parquet": {
+      "bytes": 10951,
+      "rows": 13469,
+      "sha256": "f9a65d6ee9cb6929f9eff330e58815374f94957936299051ba60066b7b97bd6d"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2026_05.parquet": {
+      "bytes": 10897,
+      "rows": 13959,
+      "sha256": "2ca972b39aec4d3ca55115f5ce8b9348476179c4eb447e119de6de9ab0d6a5d0"
+    },
+    "data/bidstack_v25_lean/stage_a/unit_daily_activity/2026_06.parquet": {
+      "bytes": 10712,
+      "rows": 13149,
+      "sha256": "4b038960243de41354ac7736236bc9bd693a63ce34f4da5414b1701c9ef89795"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2024_08.parquet": {
+      "bytes": 46201,
+      "rows": 6696,
+      "sha256": "22e253606d848218620691be27836c59f9d3622d08b5b3cc8bb45dc249c7e441"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2024_09.parquet": {
+      "bytes": 50016,
+      "rows": 6462,
+      "sha256": "31e08f2d9a4e9e526f50c0177bd89a689e51ea9ba94868fd64a1408c3999224e"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2024_10.parquet": {
+      "bytes": 53125,
+      "rows": 6696,
+      "sha256": "d1dedc6f91296cb25b9264ccd0a65779ee6c94023d34fc9699b0849520262ab1"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2024_11.parquet": {
+      "bytes": 51903,
+      "rows": 6471,
+      "sha256": "943977d97693f64fea8e592bff1a1ab6a441132f1f013ada5f4123267f249120"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2024_12.parquet": {
+      "bytes": 51847,
+      "rows": 6696,
+      "sha256": "fbc82d50dbc065ae30bbba1a72f86bcba394b54d8205cfd2c6e66d83d7d4483d"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_01.parquet": {
+      "bytes": 48987,
+      "rows": 6696,
+      "sha256": "7cefc85bc36eb138ba32e1bef5787158b945befcfa564c94c09717ce2024f108"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_02.parquet": {
+      "bytes": 46388,
+      "rows": 6048,
+      "sha256": "19859a5fb2518adf1644d1f081b9c44c9cc7b505e1fcce1f0c7be8d7222d3945"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_03.parquet": {
+      "bytes": 48485,
+      "rows": 6696,
+      "sha256": "6a6581394cf0cd26118a4512b6a896a9d15fb93812d276074ba08b445fe0af72"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_04.parquet": {
+      "bytes": 42641,
+      "rows": 6480,
+      "sha256": "b8923d4db9ebb5d120932a5e13dc76b04dbea3b8944ef21357918cd304a3a7a0"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_05.parquet": {
+      "bytes": 44243,
+      "rows": 6696,
+      "sha256": "9ac3d4c1899eb7fb33777e733924c580336a702b27aea6038d54426ba74312ee"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_06.parquet": {
+      "bytes": 42325,
+      "rows": 6480,
+      "sha256": "937348c5cca8209a5346a7e5a3200cefae1771ff8103e158ec3cbde84405a322"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_07.parquet": {
+      "bytes": 49951,
+      "rows": 6696,
+      "sha256": "5243e575b10070a580cd6e692c79c25332ebfeda64a29f4d34c34901bac80094"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_08.parquet": {
+      "bytes": 48125,
+      "rows": 6696,
+      "sha256": "9726157c1b03703061a8c59cdfa9ef88c843e265d8df79d77d846bb0bdc9d7cb"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_09.parquet": {
+      "bytes": 51254,
+      "rows": 6480,
+      "sha256": "dbd7707d3f055132eba13f5ed5bdcc6d7744d10fe45810c2b2d8163037fe82ca"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_10.parquet": {
+      "bytes": 53755,
+      "rows": 6696,
+      "sha256": "153bade84f5f62be005d9ba541cb58fa263c8903f46a7e6e38f459331116faef"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_11.parquet": {
+      "bytes": 57886,
+      "rows": 6480,
+      "sha256": "0898634c58ad0f3ccee6d18720c0d7f74c9d5a346ab0ea0a8f23660b322384ca"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2025_12.parquet": {
+      "bytes": 58050,
+      "rows": 6696,
+      "sha256": "d5a4cd22d2afb82f7de62ab5a5648ce7d41ca25088c8eebf5c342b5a3661d4d9"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2026_01.parquet": {
+      "bytes": 53122,
+      "rows": 6696,
+      "sha256": "cd401c8cd6661a1774f079d0e9ee315ea010a3aa88e4469cba1c810888febeac"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2026_02.parquet": {
+      "bytes": 46776,
+      "rows": 6048,
+      "sha256": "62539120f4026cc32a6ff448a92afe8b4d37882249a12a3c8f6ebb087461f8de"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2026_03.parquet": {
+      "bytes": 49237,
+      "rows": 6696,
+      "sha256": "1b9f810f165e65e9827965cf829281b619c25193c743b8664cc0fac842ebab98"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2026_04.parquet": {
+      "bytes": 50604,
+      "rows": 6480,
+      "sha256": "59b297bc35b4429caa4c46a76ef402b709142e6e86259323a10932c2e32101cb"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2026_05.parquet": {
+      "bytes": 44023,
+      "rows": 6696,
+      "sha256": "6f36bf6446de858c7ca375470a45db25d2de3c9dcaffe21195672c463b435153"
+    },
+    "data/bidstack_v25_lean/stage_a/vre_lgc_hourly/2026_06.parquet": {
+      "bytes": 43478,
+      "rows": 6444,
+      "sha256": "f74e0a0333cb05b40b29b8709a5a67ce4e7a2214f9d8bef02304b4ac917a276e"
+    },
+    "execution/bidstack_v25_lean/source_checks/2024_08.json": {
+      "bytes": 11151,
+      "sha256": "af5caab6fc04543ec66b428d5f17ae35ba1edaeae0a18029dca54b5ecba898ef"
+    },
+    "execution/bidstack_v25_lean/source_checks/2024_09.json": {
+      "bytes": 9222,
+      "sha256": "fbe6c3476df46b6adc9550b8b77cb7527e7ef77a9796c03e4d5c84eb5eaf30dd"
+    },
+    "execution/bidstack_v25_lean/source_checks/2024_10.json": {
+      "bytes": 9246,
+      "sha256": "908f330f85adb3a1ec4bacddd605eb25ac08c8fc64244d3d200b4e36b3c4f1b7"
+    },
+    "execution/bidstack_v25_lean/source_checks/2024_11.json": {
+      "bytes": 9104,
+      "sha256": "f8acebfdaea1abaf44f6b380b4cf74c812d144bca06d38d48bd9b657b0efaa25"
+    },
+    "execution/bidstack_v25_lean/source_checks/2024_12.json": {
+      "bytes": 9124,
+      "sha256": "8f90dae74ba51a74db53156f47d4521099bd357c06eb74b362ad9a01c60960a0"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_01.json": {
+      "bytes": 9108,
+      "sha256": "0819bd0a0c0167b1528b021d557102bc48bdbc37bd5c1583e506f01f092e7cb9"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_02.json": {
+      "bytes": 9144,
+      "sha256": "7c90beb3a521f1624b75c8792b4465ad073bc72072488615365b38a387b27c33"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_03.json": {
+      "bytes": 9182,
+      "sha256": "b0f1b11bb59980c5a7ce4ba1cc74335a595c7c693fe1c8a502c4bb5426ba64eb"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_04.json": {
+      "bytes": 9187,
+      "sha256": "9d19b2662bc4c36751463d0dc9c500434d1f68b585ee924ef7bcfa5d434f54a0"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_05.json": {
+      "bytes": 9224,
+      "sha256": "96f067580831d4dc8f1ed4594c14c1db029457a842bf485c5a27a2e7e8c8903b"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_06.json": {
+      "bytes": 9364,
+      "sha256": "4ecf55c473bb77da1f2171c23e4fc29419d35855c10e4c446cb768fde9b97c01"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_07.json": {
+      "bytes": 9400,
+      "sha256": "fe1371a6c1e05415b937d6f63e37861220d4b2b9224bce4b6ad6b86752a02590"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_08.json": {
+      "bytes": 9410,
+      "sha256": "db81706470cc2eee8ed1910e4bfe80c42acff4112f1815fb2728b8256d144065"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_09.json": {
+      "bytes": 9515,
+      "sha256": "22ecfdc97daedd7daec59b092ca935f82966cdc28e0d5104063226b2035be92a"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_10.json": {
+      "bytes": 9574,
+      "sha256": "ab606699888380d60832b0327532ff9083105037e089de547d7c376f80a7f791"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_11.json": {
+      "bytes": 9628,
+      "sha256": "d56b46018c5448d0c47e5aad3d8d299a171db0747124455d22846ea685fa72dd"
+    },
+    "execution/bidstack_v25_lean/source_checks/2025_12.json": {
+      "bytes": 9647,
+      "sha256": "12d4c8bdf0e99ddf923ca1191d2635ef2851640ed690d6967dbd231b4bfa818c"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_01.json": {
+      "bytes": 9686,
+      "sha256": "0876f39beffe8ca9fc5ca96971ee334351b32db6aa521654c6ed7d96baef9403"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_02.json": {
+      "bytes": 9781,
+      "sha256": "390b3a7a4589a89e91e6eaf78a062904417d4e96d3d1d8b0871cfea26a2bdf27"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_03.json": {
+      "bytes": 9838,
+      "sha256": "d192a30b1536a39014d659318cdc3cf2e1a0f97972513e4b2e6dd57cf8b01232"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_04.json": {
+      "bytes": 9827,
+      "sha256": "1636ac56e12a102f8a8d8565c1599aea36a510fc862cf9cc1538df1eee7254f1"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_05.json": {
+      "bytes": 9847,
+      "sha256": "6b160ce69af7bb3dde3b6bfedd7791dfb93566e043842fce36f8652578972655"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_06.json": {
+      "bytes": 9960,
+      "sha256": "a064dec0c25c881c1171d3b9acb071918d4fe8cf462ef948e988f541a5e363e3"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_07.json": {
+      "bytes": 9034,
+      "sha256": "c82b457fd6efe6226caa0ae1ce59dec4f5b95f93071541356481f1c0be0b2764"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_08.json": {
+      "bytes": 9047,
+      "sha256": "9c4ccf1d84d3f0b313dc981f04dbcca5b82afca8c0833973972e06f4eca50743"
+    },
+    "execution/bidstack_v25_lean/source_checks/2026_09.json": {
+      "bytes": 9071,
+      "sha256": "148a2544af04a33a19bbccdafa72a8c611c01b71a54aaf9da6a78265b2a8055f"
+    },
+    "execution/bidstack_v25_lean/stage_0b_frozen_before.json": {
+      "bytes": 84069,
+      "sha256": "34ec8f16592c77699ef2aa7c1d71275b5dcb6355300436ecee821ec4817b7d20"
+    },
+    "execution/bidstack_v25_lean/target_migration_audit.json": {
+      "bytes": 543900,
+      "sha256": "5b75afe6403477da7e98bb8639ad3644dab486a4c0beac75447c49ac2b461a75"
+    },
+    "execution/bidstack_v25_lean/target_migration_by_region_quarter.csv": {
+      "bytes": 85041,
+      "rows": 1200,
+      "sha256": "c79b64ffd44943f53a08d8387b3740bdb2bec6ac544d042a291c6169a589d7db"
+    }
+  },
+  "packed_mw_columns": [
+    "maxavail_mw",
+    "offered_mw",
+    "q_neg100",
+    "q_neg50",
+    "q_neg15",
+    "q_0",
+    "q_50",
+    "q_75",
+    "q_100",
+    "q_150",
+    "q_300",
+    "q_1000",
+    "tail_gt_300_mw",
+    "unoffered_mw"
+  ],
+  "pandas": "2.2.3",
+  "parser": {
+    "bidstack/__main__.py": "49ee15c7295f7601a3d874f864d0133be401911c74e19637a37d446a9183aa66",
+    "bidstack/config.py": "da638ff3f92e55f65e3a772bfe5971d5df2aa01e6c9febce4911b9f23df1fdd8",
+    "bidstack/contracts/local_mounts.py": "f0845f1cee660d650b58098b5c1183b71a2e25c606f4e758bb2038108581b702",
+    "bidstack/ingest/compact_d.py": "ee751bf53ac2c6452ef4ee87b012335a1a97bcd9866b3f362398800591d12206",
+    "bidstack/ingest/dudetail_mlf.py": "a65a04355052fcadcd883042ef0144111c0b8d9c779ed8e768411c5c5800e98c",
+    "bidstack/ingest/http_stream.py": "5e9b1d181891d8318a40be089be7412c717f5347c8ce2110d254c5275886d3e9",
+    "bidstack/ingest/stage_a_runner.py": "3a659fcdd088dab5485f838e19a76603e0685502b995c98b151b758660787f6f",
+    "bidstack/ingest/transform.py": "fbb7fbbf35df28a172fc99dc783cc8f2798bbf1d876a0993827706d3a5054e04",
+    "configs/bidstack/station_roster.csv": "2434fba139495d0a16ca33fdabc8f4fa6c08eea0752181217154dfb49b5a6525",
+    "monthly_reconstruction": "07cca24256847848bb31a49b85de1ec4e01a49d0e021ed8c431f6faee0c6b8ea",
+    "reports/congestion_attribution_v1/evidence/context/lgc_quarterly.csv": "8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b"
+  },
+  "parser_sha256": {
+    "v1_legacy": "90f956a28ab58f4bab838dfa27b2f727daa17d29211123a3a50a194b7c0bfc02",
+    "v2_corrected": "b7f7adf40e50eead36695a3120dd3f7f1489049886fefe9db143405eab68484d"
+  },
+  "polars": "1.39.0",
+  "protocol": "v25_lean_stage_0b_light",
+  "pyarrow": "21.0.0",
+  "python": "3.11.9",
+  "storage": {
+    "bidstack_v1": 75778286,
+    "bidstack_v25_lean": 55628318,
+    "hard_cap_bytes": 5000000000,
+    "measured_utc": "2026-12-21T14:09:27+00:00",
+    "q3_eval_bytes": 4104017,
+    "raw_zip_files": 0,
+    "reserve_bytes": 450000000,
+    "stage_a_bytes": 44348707,
+    "total_data_bytes": 131406604
+  },
+  "telemetry": {
+    "2024_08": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 1854427136,
+      "peak_rss_bytes": 1682526208,
+      "rss_limit_bytes": 4499996672
+    },
+    "2024_09": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2024_10": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2024_11": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2024_12": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_01": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_02": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_03": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_04": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_05": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_06": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_07": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_08": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_09": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_10": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_11": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2025_12": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2388062208,
+      "peak_rss_bytes": 2192023552,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_01": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2409517056,
+      "peak_rss_bytes": 2231558144,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_02": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2410582016,
+      "peak_rss_bytes": 2231558144,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_03": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2419675136,
+      "peak_rss_bytes": 2263756800,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_04": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2419675136,
+      "peak_rss_bytes": 2263756800,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_05": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2435383296,
+      "peak_rss_bytes": 2263756800,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_06": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2378051584,
+      "peak_rss_bytes": 2028707840,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_07": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2913329152,
+      "peak_rss_bytes": 2544181248,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_08": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2913329152,
+      "peak_rss_bytes": 2544181248,
+      "rss_limit_bytes": 4499996672
+    },
+    "2026_09": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 2913329152,
+      "peak_rss_bytes": 2544181248,
+      "rss_limit_bytes": 4499996672
+    },
+    "analytics": {
+      "job_commit_limit_bytes": 4499996672,
+      "peak_committed_bytes": 1593577472,
+      "peak_rss_bytes": 1449611264,
+      "rss_limit_bytes": 4499996672
+    }
+  }
+}
