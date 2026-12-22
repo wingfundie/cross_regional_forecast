@@ -24,7 +24,7 @@ from bidstack.config import CONFIG_DIR, DATA_DIR, EXECUTION_DIR, NEM_REGIONS, DI
 from bidstack.contracts.local_mounts import load_daily_lgc_series, load_stage_a_offer_inventory
 from bidstack.contracts.manifest import DiskGuard, dir_size_bytes, sha256_file, utc_now_iso, write_json_manifest
 from bidstack.ingest.compact_d import process_compact_d_month
-from bidstack.ingest.dudetail_mlf import normalize_dudetailsummary
+from bidstack.ingest.dudetail_mlf import LEGACY, check_loss_factor_basis, normalize_dudetailsummary
 from bidstack.ingest.http_stream import iter_csv_lines_from_chunks, stream_zip_members_http
 from bidstack.ingest.transform import (
     BAND_COLS, PRICE_COLS, KNOT_COLS, evaluate_block_completeness, unpack_uint16_mw, verify_additive_rollups, verify_monotone_and_ceiling,
@@ -69,7 +69,7 @@ DUD_KEEP_COLS = (
 )
 
 
-def _period_batches(chunks, keep, numeric, filter_col, filter_val):
+def _period_batches(chunks, keep, numeric, filter_col, filter_val, source_info=None):
     """BIDPEROFFER_D has no free-text fields. Split only at full record boundaries."""
     buf = bytearray()
     header = None
@@ -83,6 +83,8 @@ def _period_batches(chunks, keep, numeric, filter_col, filter_val):
                     h = next(csv.reader([line.decode("utf-8")]))
                     header = [x.strip().upper() for x in h]
                     prefix = h[1:4]
+                    if source_info is not None:
+                        source_info.setdefault("table_versions", []).append(prefix)
                     if not set(keep).issubset(header[4:]):
                         raise ValueError(f"Invalid period header {header}")
                 continue
@@ -115,17 +117,19 @@ def _period_batches(chunks, keep, numeric, filter_col, filter_val):
 
 
 def parse_mmsdm_csv_stream(url, *, keep_cols, filter_col=None, filter_val=None,
-                           numeric_cols=(), session=None, as_polars=False):
+                           numeric_cols=(), session=None, as_polars=False, source_info=None):
     """Read MMSDM sections, validating each D prefix against its I record."""
     members, stats = stream_zip_members_http(url, session=session)
     batches = []
-    for name, _, chunks in members:
+    for name, member_size, chunks in members:
         if not name.lower().endswith(".csv"):
             for _ in chunks:
                 pass
             continue
+        if source_info is not None:
+            source_info.setdefault("members", []).append({"name": name, "uncompressed_bytes": member_size})
         if keep_cols == PER_KEEP_COLS and filter_col == "BIDTYPE":
-            batches.extend(_period_batches(chunks, keep_cols, numeric_cols, filter_col, filter_val))
+            batches.extend(_period_batches(chunks, keep_cols, numeric_cols, filter_col, filter_val, source_info))
             continue
         # Daily offers have quoted, sometimes multiline rebid explanations.
         # Use one CSV state machine per member, never one per row.
@@ -137,6 +141,8 @@ def parse_mmsdm_csv_stream(url, *, keep_cols, filter_col=None, filter_val=None,
             if row[0] == "I":
                 header = {c.strip().upper(): i for i, c in enumerate(row) if i >= 4}
                 prefix = row[1:4]
+                if source_info is not None:
+                    source_info.setdefault("table_versions", []).append(prefix)
                 required = set(keep_cols) - {"SECONDARY_TLF", "MINIMUMLOAD", "VERSIONNO", "STARTTYPE", "STATIONID"}
                 if not required.issubset(header) or (filter_col and filter_col not in header):
                     raise ValueError(f"MMSDM I header missing fields {required - header.keys()}")
@@ -164,6 +170,29 @@ def dudetail_url_for_month(listing_url: str, month_ym: str) -> str:
     ym_compact = month_ym.replace("_", "")
     base = listing_url if listing_url.endswith("/") else listing_url + "/"
     return f"{base}PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23{ym_compact}010000.zip"
+
+
+def stream_stage_a_inputs(*, day_url, per_url, dud_url, session, loss_factor_basis=LEGACY,
+                          on_source=None):
+    """Stream a month once, with uncoerced DUDETAIL fields for the paired v2 replay."""
+    check_loss_factor_basis(loss_factor_basis)
+
+    def read(name, url, **options):
+        info = {} if on_source else None
+        frame, stats = parse_mmsdm_csv_stream(url, session=session, source_info=info, **options)
+        if on_source:
+            on_source(name, stats, {**info, "rows": len(frame)})
+        return frame, stats
+
+    factors = ("TRANSMISSIONLOSSFACTOR", "DISTRIBUTIONLOSSFACTOR", "SECONDARY_TLF")
+    raw, dud_stats = read("dudetailsummary", dud_url, keep_cols=DUD_KEEP_COLS,
+                          numeric_cols=factors if loss_factor_basis == LEGACY else ())
+    day, day_stats = read("biddayoffer_d", day_url, keep_cols=DAY_KEEP_COLS,
+                          filter_col="BIDTYPE", filter_val="ENERGY", numeric_cols=("MINIMUMLOAD", *PRICE_COLS))
+    per, per_stats = read("bidperoffer_d", per_url, keep_cols=PER_KEEP_COLS,
+                          filter_col="BIDTYPE", filter_val="ENERGY", numeric_cols=("MAXAVAIL", *BAND_COLS),
+                          as_polars=True)
+    return raw, day, per, (dud_stats, day_stats, per_stats)
 
 
 def ingest_stage_a_month(
@@ -195,31 +224,9 @@ def ingest_stage_a_month(
     sess = session or requests.Session()
     dud_url = dudetail_url_for_month(listing_url, month_ym)
 
-    dud_raw, dud_stats = parse_mmsdm_csv_stream(
-        dud_url,
-        keep_cols=DUD_KEEP_COLS,
-        numeric_cols=("TRANSMISSIONLOSSFACTOR", "DISTRIBUTIONLOSSFACTOR", "SECONDARY_TLF"),
-        session=sess,
-    )
+    dud_raw, day_df, per_df, (dud_stats, day_stats, per_stats) = stream_stage_a_inputs(
+        day_url=day_url, per_url=per_url, dud_url=dud_url, session=sess)
     dud_df = normalize_dudetailsummary(dud_raw)
-
-    day_df, day_stats = parse_mmsdm_csv_stream(
-        day_url,
-        keep_cols=DAY_KEEP_COLS,
-        filter_col="BIDTYPE",
-        filter_val="ENERGY",
-        numeric_cols=("MINIMUMLOAD", *PRICE_COLS),
-        session=sess,
-    )
-
-    per_df, per_stats = parse_mmsdm_csv_stream(
-        per_url,
-        keep_cols=PER_KEEP_COLS,
-        filter_col="BIDTYPE",
-        filter_val="ENERGY",
-        numeric_cols=("MAXAVAIL", *BAND_COLS), as_polars=True,
-        session=sess,
-    )
 
     print(f"{month_ym} received {len(per_df):,} energy rows in {time.perf_counter()-t0:.1f}s", file=sys.stderr, flush=True)
     # Overlap at most two archive reads, serialize the high-memory transforms.
@@ -285,24 +292,26 @@ def ingest_stage_a_month(
 PILOT = ("2024_08", "2026_06")
 
 
-def _verify_written_month(meta):
+def _verify_written_month(meta, *, stage_dir=None, regions=NEM_REGIONS):
     """Recheck the on-disk tables, and locate native gaps independently via run lengths."""
+    stage_dir = STAGE_A_DIR if stage_dir is None else stage_dir
     month = meta["month"]
     audit = meta["audit"]
     start = pd.Timestamp(month.replace("_", "-") + "-01 04:00")
-    n = start.days_in_month * 288
-    coverage = {"expected_intervals": n, "observed_intervals": audit["native_intervals"],
-                "missing_intervals": n - audit["native_intervals"]}
+    n = start.days_in_month * 288 - meta.get("excluded_end_slots", 0)
+    observed = meta.get("target_native_intervals", audit["native_intervals"])
+    coverage = {"expected_intervals": n, "observed_intervals": observed,
+                "missing_intervals": n - observed}
     for name, info in meta["outputs"].items():
-        path = STAGE_A_DIR / name
+        path = stage_dir / name
         if path.stat().st_size != info["bytes"] or sha256_file(path) != info["sha256"]:
             raise ValueError(f"Invalid output digest for {path}")
     for table, time_col, expected, minimum in (
         ("entity_hourly", "hour_start", 12, 11),
         ("entity_evening_hh", "evening_hh_start", 6, 5),
     ):
-        df = pd.read_parquet(STAGE_A_DIR / table / f"{month}.parquet")
-        if df.duplicated(["model_entity", time_col]).any() or set(df.region_id) != set(NEM_REGIONS):
+        df = pd.read_parquet(stage_dir / table / f"{month}.parquet")
+        if df.duplicated(["model_entity", time_col]).any() or set(df.region_id) != set(regions):
             raise ValueError(f"Duplicate entity rows or missing regions for {table} {month}")
         if not df.intervals.between(minimum, expected).all() or not df.partial_flag.eq(df.intervals < expected).all():
             raise ValueError(f"Invalid completeness flags in {table} {month}")
@@ -318,7 +327,7 @@ def _verify_written_month(meta):
         coverage[table] = dict(rows=len(df), partial_rows=int(df.partial_flag.sum()),
                                periods=int(df[time_col].nunique()))
     if _ten_bytes(meta):
-        base = STAGE_A_DIR / "flagship_10band"
+        base = stage_dir / "flagship_10band"
         changes = pd.read_parquet(base / f"{month}_changes.parquet")
         daily = pd.read_parquet(base / f"{month}_daily.parquet")
         # A dated loss factor can change at midnight within one 04:00 trading day.
@@ -336,7 +345,7 @@ def _verify_written_month(meta):
             raise ValueError(f"Overlapping change-encoded offers {month}")
         active = np.cumsum(np.bincount(slots, minlength=n+1) -
                            np.bincount(slots+lengths, minlength=n+1))[:-1]
-        if int(np.count_nonzero(active)) != audit["native_intervals"]:
+        if int(np.count_nonzero(active)) != observed:
             raise ValueError(f"Flagship coverage does not reproduce native coverage {month}")
         coverage["missing_interval_starts_nem"] = [
             str(start + pd.Timedelta(minutes=5 * int(k))) for k in np.flatnonzero(active == 0)]

@@ -1,0 +1,49 @@
+{
+  "presentation_utc": "2026-12-21T14:43:08.850846+00:00",
+  "data_cutoff_nem": "2026-06-30 23:55:00",
+  "command": "python execution/bidstack_v25_lean/stage_0b_readout/render.py",
+  "solver_check": "python execution/bidstack_v25_lean/stage_0b_readout/replay_screen.py",
+  "fresh_receipt": "python execution/bidstack_v25_lean/stage_0b_readout/replay_screen.py --write",
+  "python": "3.11.9",
+  "theme": "1.0",
+  "sha256": {
+    "execution/bidstack_v25_lean/target_migration_audit.json": "5b75afe6403477da7e98bb8639ad3644dab486a4c0beac75447c49ac2b461a75",
+    "execution/bidstack_v25_lean/target_migration_by_region_quarter.csv": "c79b64ffd44943f53a08d8387b3740bdb2bec6ac544d042a291c6169a589d7db",
+    "execution/bidstack_v25_lean/stage_0b_legacy_screen_check.json": "845027857fbe50d13622887dd8af386650fff5b1c8e4ddaac88f74528aced1f6",
+    "execution/bidstack_v25_lean/stage_0b_manifest.json": "10f28e305a3db7b22c45639aaeee9100690c389b4b52fd6d1e7ae6ebeb5754ab",
+    "execution/bidstack_v25_lean/stage_0b_readout/report_theme.py": "035ed645c3510b2d552be6d152eb96c9b026058d8cab129f87e7dd6c2699c815",
+    "execution/bidstack_v25_lean/stage_0b_readout/report.css": "4ef18e341ac874e1ee0cda2e31d0be503d66830f9854536ed26c14bceeb9cc86",
+    "execution/bidstack_v25_lean/stage_0b_readout/replay_screen.py": "56eb59832bce06f09c4cc12729d8bd79f3de587d0bca114fc75b083c07a223c4",
+    "execution/bidstack_v25_lean/stage_0b_readout/render.py": "7a62647ee2905fe7a73812f84e26f8731c1c580b6a42625ebc54a93a868c84c3",
+    "execution/bidstack_v25_lean/target_migration_readout.html": "104ebd49e5788b0116e38df5347ca27b1e91f40fdcf77a192b034e4d874240d1",
+    "execution/bidstack_v25_lean/target_migration_readout.md": "ebe7769451c59524834264a0280c8ba653f771bfcc9e3a4c328119764bc9f142"
+  },
+  "offline_qa": {
+    "1440": {
+      "cells": 6000,
+      "errors": 0,
+      "overflow": 0,
+      "embedded_downloads": {
+        "target_migration_by_region_quarter.csv": "c79b64ffd44943f53a08d8387b3740bdb2bec6ac544d042a291c6169a589d7db",
+        "target_migration_audit.json": "5b75afe6403477da7e98bb8639ad3644dab486a4c0beac75447c49ac2b461a75",
+        "stage_0b_legacy_screen_check.json": "845027857fbe50d13622887dd8af386650fff5b1c8e4ddaac88f74528aced1f6",
+        "stage_0b_manifest.json": "10f28e305a3db7b22c45639aaeee9100690c389b4b52fd6d1e7ae6ebeb5754ab"
+      },
+      "browser": "153.0.8010.12",
+      "errors_in_page": []
+    },
+    "390": {
+      "cells": 6000,
+      "errors": 0,
+      "overflow": 0,
+      "embedded_downloads": {
+        "target_migration_by_region_quarter.csv": "c79b64ffd44943f53a08d8387b3740bdb2bec6ac544d042a291c6169a589d7db",
+        "target_migration_audit.json": "5b75afe6403477da7e98bb8639ad3644dab486a4c0beac75447c49ac2b461a75",
+        "stage_0b_legacy_screen_check.json": "845027857fbe50d13622887dd8af386650fff5b1c8e4ddaac88f74528aced1f6",
+        "stage_0b_manifest.json": "10f28e305a3db7b22c45639aaeee9100690c389b4b52fd6d1e7ae6ebeb5754ab"
+      },
+      "browser": "153.0.8010.12",
+      "errors_in_page": []
+    }
+  }
+}

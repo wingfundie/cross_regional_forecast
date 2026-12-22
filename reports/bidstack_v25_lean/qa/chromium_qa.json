@@ -1,0 +1,750 @@
+{
+  "browser": "Chromium",
+  "version": "153.0.8010.12",
+  "offline": true,
+  "runs": {
+    "desktop": {
+      "viewport": [
+        1366,
+        900
+      ],
+      "layout": {
+        "overflow_px": 0,
+        "width": 1366,
+        "height": 900,
+        "content_height": 25819,
+        "overflowing_elements": [],
+        "outside_viewport": 0,
+        "unresolved_anchors": [],
+        "download_links": 73,
+        "duplicate_ids": [],
+        "plots": 20,
+        "controls": 11,
+        "figures": 6
+      },
+      "captures": [
+        "reports/bidstack_v25_lean/qa/desktop.png",
+        "reports/bidstack_v25_lean/qa/desktop_figure_1.png",
+        "reports/bidstack_v25_lean/qa/desktop_figure_2.png",
+        "reports/bidstack_v25_lean/qa/desktop_figure_3.png",
+        "reports/bidstack_v25_lean/qa/desktop_figure_4.png",
+        "reports/bidstack_v25_lean/qa/desktop_figure_5.png",
+        "reports/bidstack_v25_lean/qa/desktop_figure_6.png"
+      ],
+      "plotly_version": "3.0.1",
+      "navigation": {
+        "toc": [
+          "summary",
+          "migration",
+          "waterfall",
+          "families",
+          "boundary",
+          "risk",
+          "calibration",
+          "scenario",
+          "methods",
+          "evidence"
+        ],
+        "back_to_top": true,
+        "tables_expanded": 0
+      },
+      "filters": [
+        {
+          "figure": 1,
+          "controls": {
+            "Paired sample": [
+              "All 23 months",
+              "Rolling quarters",
+              "FY25Q1 · partial",
+              "FY25Q2",
+              "FY25Q3",
+              "FY25Q4",
+              "FY26Q1",
+              "FY26Q2",
+              "FY26Q3",
+              "FY26Q4"
+            ]
+          },
+          "verified_states": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "combinations": 10,
+          "changes": 10,
+          "plotted_values": 308,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 2,
+          "controls": {
+            "Rolling lead": [
+              "T−90",
+              "T−1"
+            ],
+            "Q3 labels": [
+              "Corrected",
+              "Legacy"
+            ]
+          },
+          "verified_states": [
+            "0/0",
+            "0/1",
+            "1/0",
+            "1/1"
+          ],
+          "combinations": 4,
+          "changes": 6,
+          "plotted_values": 168,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 3,
+          "controls": {
+            "Mode": [
+              "B · Historical drivers",
+              "A · Realised inputs"
+            ],
+            "Lead": [
+              "T−90",
+              "T−1"
+            ],
+            "Region": [
+              "All regions",
+              "NSW1",
+              "QLD1",
+              "VIC1",
+              "SA1",
+              "TAS1"
+            ]
+          },
+          "verified_states": [
+            "0/0/0",
+            "0/0/1",
+            "0/0/2",
+            "0/0/3",
+            "0/0/4",
+            "0/0/5",
+            "0/1/0",
+            "0/1/1",
+            "0/1/2",
+            "0/1/3",
+            "0/1/4",
+            "0/1/5",
+            "1/0/0",
+            "1/0/1",
+            "1/0/2",
+            "1/0/3",
+            "1/0/4",
+            "1/0/5",
+            "1/1/0",
+            "1/1/1",
+            "1/1/2",
+            "1/1/3",
+            "1/1/4",
+            "1/1/5"
+          ],
+          "combinations": 24,
+          "changes": 30,
+          "plotted_values": 1674,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 4,
+          "controls": {
+            "Mode": [
+              "B · Historical drivers",
+              "A · Realised inputs"
+            ],
+            "Lead": [
+              "T−90",
+              "T−1"
+            ]
+          },
+          "verified_states": [
+            "0/0",
+            "0/1",
+            "1/0",
+            "1/1"
+          ],
+          "combinations": 4,
+          "changes": 6,
+          "plotted_values": 189,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 5,
+          "controls": {
+            "Regional T−1 innovation": [
+              "λ = 0.0",
+              "λ = 0.5",
+              "λ = 1.0"
+            ]
+          },
+          "verified_states": [
+            "0",
+            "1",
+            "2"
+          ],
+          "combinations": 3,
+          "changes": 3,
+          "plotted_values": 168,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 6,
+          "controls": {
+            "Region": [
+              "NSW1",
+              "QLD1",
+              "VIC1",
+              "SA1",
+              "TAS1"
+            ],
+            "Attribution": [
+              "Depth in MW",
+              "Tight days"
+            ]
+          },
+          "verified_states": [
+            "0/0",
+            "0/1",
+            "1/0",
+            "1/1",
+            "2/0",
+            "2/1",
+            "3/0",
+            "3/1",
+            "4/0",
+            "4/1"
+          ],
+          "combinations": 10,
+          "changes": 15,
+          "plotted_values": 3056,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        }
+      ],
+      "combinations": 55,
+      "control_changes": 70,
+      "actions": [
+        {
+          "figure": 1,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Pointer, toolbar and legend"
+        },
+        {
+          "figure": 2,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Pointer, toolbar and legend"
+        },
+        {
+          "figure": 3,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Pointer, toolbar and legend"
+        },
+        {
+          "figure": 4,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Pointer, toolbar and legend"
+        },
+        {
+          "figure": 5,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Pointer, toolbar and legend"
+        },
+        {
+          "figure": 6,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Pointer, toolbar and legend"
+        }
+      ],
+      "downloads": {
+        "verified_files": 35,
+        "download_links": 73,
+        "sha256": {
+          "NEM_v25_lean_evidence.zip": "930b03bd6ab3df3b19e4211f51120667a8dfec0cc5a85839f68e3ae61bb39609",
+          "target_migration_audit.json": "5b75afe6403477da7e98bb8639ad3644dab486a4c0beac75447c49ac2b461a75",
+          "target_migration_by_region_quarter.csv": "c79b64ffd44943f53a08d8387b3740bdb2bec6ac544d042a291c6169a589d7db",
+          "v25_lean_campaign_summary.json": "094ee6db1f99bee598d7164d3f242fb3dbba45c9af5ef757fb2eafb7b8dd61a3",
+          "v25_lean_verification.json": "ea1b9df5a3bf3aa23edfe9d3c12a83f321e0a335ecdf690a7b24ce050a14aaad",
+          "bundle_manifest.json": "dc237cbc60eb0d08755221836dc63b9b66431ac5c75c8d4ac3b86596ea138e1a",
+          "promotion_decisions_v25.json": "fa93ec23b583863e293ffc5fa7f91b0302e5e419983bb065fae6c734dff83f1b",
+          "ablation_waterfall.csv": "18228d0e48e3242eda6fd91c1457e054bd33c26cabff20e849cc212c55239e02",
+          "fleet_scaling_ablation.csv": "8f31d39564ccd425d7e901b0231531e0bba686182187523ac7985da1fea291aa",
+          "target_refit_bridge.csv": "a0cb5303c18b207546484a451aed3ae969fc71b2197a9c9f1620420e6684ed5f",
+          "rolling_scores_v25.csv": "263b8a5696600cb6a532dbdccec8d08b238bb9c78772d71fd98b8a2560c9a488",
+          "b1_steps_ablation.csv": "85831989318e31963696ff23ac62822da7fd89b78ce752fd167a1b14fc35d927",
+          "model_family_summary.csv": "8ad97eb46cd85d4a938b27356f180448f73796e6e60ef4a7c2ce5ab6ead1ecc9",
+          "c1_residual_ablation.csv": "478939849440d7453a0935c8cf06a42c0462bef13f7472c6ea512ba6c768ac41",
+          "event_precision_recall.csv": "f133de185615516dcba3e057c7ede3bd0b05d88be30e320e0baa80d757cf55f0",
+          "uncertainty_calibration_summary.csv": "c73acebb9c7ccc6f41588f0cc530930e6ad81463f6672dfcc22bf4d0d431b37c",
+          "uncertainty_by_region.csv": "9fec2770ce93e4d8c8742eb086263e2ebdd0832d1293c947ea9d05576c3afebd",
+          "convergence_pilot.csv": "7f9e826e849a634f1eab55cdcf7915a505feef5127e16105f4179e6535ea56c5",
+          "q3_2026_v25_eval.json": "cfcfe8fb4226f116e4e3f77d89dd89edbe4f63fdec9e0fb001571c30107eda84",
+          "q3_2026_v25_eval.csv": "8c90813db09d9141de962e15bb37efee90d8106c44183854eea6a6e4ad1e58dd",
+          "q3_2026_capacity_share.csv": "604c999db923fac489ab11bc035b48e16d55a7c5646f3bf69120284e603fd686",
+          "forward_2027q1_v25_summary.json": "07ae0200369d91f4e5e2015bbeccdf52aea9491539cd95b0358e7749e2cba5a8",
+          "forward_2027q1_daily_trajectory.csv": "185f4e0e23b011393facc5a9cac80ded7ee618307ba46e96c1159891d76e9720",
+          "forward_2027q1_regional.csv": "5b86e547f9483acba15680f5f674ddcb80e71ffbb8cef796649671ccd466a671",
+          "forward_2027q1_shapley.csv": "e6d9d40639306304a3b798afce1e9a57436582cda2519b63af274d30845fa45b",
+          "forward_2027q1_subsets.csv": "34d87cd3632c0eee8c32a2cd47927d376f0c2a11aba2b386f6a81e05093c0400",
+          "forward_2027q1_levers.csv": "ab4de1b83b07058eae8d09c70dad140c96ea978aa5076c901012cb7bd5e24ede",
+          "rolling_scores.csv": "a3cff4a9ee782ccc516a08a482344311279d7476ea1b1e49912a463530aace7e",
+          "phase4_backtest_summary.json": "8a22b0c1cb0b39bdbe89bee4e261736ca7db2ae886ee88aa3d025280342edddc",
+          "fig1_bdu_target_migration.png": "42642cefc16d225a554f477a9a8cd0fcb8935e44d382a34862b731b3b5b9b3fb",
+          "fig2_gains_waterfall_and_q3.png": "e54a8d701e452f1f7144e772ff28cb8f1c56137293e040eb6597c7afa74c9564",
+          "fig3_model_family_head_to_head.png": "1bc875d44950dce386607366338de190b4c74e6ab444f5ec65761cdbdfd21d74",
+          "fig4_tight_day_boundary_tradeoff.png": "c29ffab2d18d5404054f87d5f5ac15d508479199db700021c8668fe22cf77c6c",
+          "fig5_calibration_coverage_ladder.png": "013680219385dd3d3a2fa6f9c0ae342ad0d4f8d5febbadb64dee4d2379c7e40c",
+          "fig6_2027q1_scenario_shapley.png": "a1052583a0081bf16533a2ff1c68aa2a22db091945aa338c26fa58b008af3883"
+        }
+      },
+      "console_errors": 0,
+      "external_requests": 0,
+      "failed_requests": 0,
+      "document_requests": 1,
+      "warnings": []
+    },
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "overflow_px": 0,
+        "width": 390,
+        "height": 844,
+        "content_height": 44418,
+        "overflowing_elements": [],
+        "outside_viewport": 0,
+        "unresolved_anchors": [],
+        "download_links": 73,
+        "duplicate_ids": [],
+        "plots": 20,
+        "controls": 11,
+        "figures": 6
+      },
+      "captures": [
+        "reports/bidstack_v25_lean/qa/mobile.png",
+        "reports/bidstack_v25_lean/qa/mobile_figure_1.png",
+        "reports/bidstack_v25_lean/qa/mobile_figure_2.png",
+        "reports/bidstack_v25_lean/qa/mobile_figure_3.png",
+        "reports/bidstack_v25_lean/qa/mobile_figure_4.png",
+        "reports/bidstack_v25_lean/qa/mobile_figure_5.png",
+        "reports/bidstack_v25_lean/qa/mobile_figure_6.png"
+      ],
+      "plotly_version": "3.0.1",
+      "navigation": {
+        "toc": [
+          "summary",
+          "migration",
+          "waterfall",
+          "families",
+          "boundary",
+          "risk",
+          "calibration",
+          "scenario",
+          "methods",
+          "evidence"
+        ],
+        "back_to_top": true,
+        "tables_expanded": 10
+      },
+      "filters": [
+        {
+          "figure": 1,
+          "controls": {
+            "Paired sample": [
+              "All 23 months",
+              "Rolling quarters",
+              "FY25Q1 · partial",
+              "FY25Q2",
+              "FY25Q3",
+              "FY25Q4",
+              "FY26Q1",
+              "FY26Q2",
+              "FY26Q3",
+              "FY26Q4"
+            ]
+          },
+          "verified_states": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "combinations": 10,
+          "changes": 10,
+          "plotted_values": 308,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 2,
+          "controls": {
+            "Rolling lead": [
+              "T−90",
+              "T−1"
+            ],
+            "Q3 labels": [
+              "Corrected",
+              "Legacy"
+            ]
+          },
+          "verified_states": [
+            "0/0",
+            "0/1",
+            "1/0",
+            "1/1"
+          ],
+          "combinations": 4,
+          "changes": 6,
+          "plotted_values": 168,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 3,
+          "controls": {
+            "Mode": [
+              "B · Historical drivers",
+              "A · Realised inputs"
+            ],
+            "Lead": [
+              "T−90",
+              "T−1"
+            ],
+            "Region": [
+              "All regions",
+              "NSW1",
+              "QLD1",
+              "VIC1",
+              "SA1",
+              "TAS1"
+            ]
+          },
+          "verified_states": [
+            "0/0/0",
+            "0/0/1",
+            "0/0/2",
+            "0/0/3",
+            "0/0/4",
+            "0/0/5",
+            "0/1/0",
+            "0/1/1",
+            "0/1/2",
+            "0/1/3",
+            "0/1/4",
+            "0/1/5",
+            "1/0/0",
+            "1/0/1",
+            "1/0/2",
+            "1/0/3",
+            "1/0/4",
+            "1/0/5",
+            "1/1/0",
+            "1/1/1",
+            "1/1/2",
+            "1/1/3",
+            "1/1/4",
+            "1/1/5"
+          ],
+          "combinations": 24,
+          "changes": 30,
+          "plotted_values": 1674,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 4,
+          "controls": {
+            "Mode": [
+              "B · Historical drivers",
+              "A · Realised inputs"
+            ],
+            "Lead": [
+              "T−90",
+              "T−1"
+            ]
+          },
+          "verified_states": [
+            "0/0",
+            "0/1",
+            "1/0",
+            "1/1"
+          ],
+          "combinations": 4,
+          "changes": 6,
+          "plotted_values": 189,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 5,
+          "controls": {
+            "Regional T−1 innovation": [
+              "λ = 0.0",
+              "λ = 0.5",
+              "λ = 1.0"
+            ]
+          },
+          "verified_states": [
+            "0",
+            "1",
+            "2"
+          ],
+          "combinations": 3,
+          "changes": 3,
+          "plotted_values": 168,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        },
+        {
+          "figure": 6,
+          "controls": {
+            "Region": [
+              "NSW1",
+              "QLD1",
+              "VIC1",
+              "SA1",
+              "TAS1"
+            ],
+            "Attribution": [
+              "Depth in MW",
+              "Tight days"
+            ]
+          },
+          "verified_states": [
+            "0/0",
+            "0/1",
+            "1/0",
+            "1/1",
+            "2/0",
+            "2/1",
+            "3/0",
+            "3/1",
+            "4/0",
+            "4/1"
+          ],
+          "combinations": 10,
+          "changes": 15,
+          "plotted_values": 3056,
+          "trace_and_label_checks": true,
+          "no_text_clipping": true,
+          "no_label_collisions": true,
+          "no_toolbar_legend_overlap": true
+        }
+      ],
+      "combinations": 55,
+      "control_changes": 70,
+      "actions": [
+        {
+          "figure": 1,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Touchscreen taps, touch drags, toolbar and legend"
+        },
+        {
+          "figure": 2,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Touchscreen taps, touch drags, toolbar and legend"
+        },
+        {
+          "figure": 3,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Touchscreen taps, touch drags, toolbar and legend"
+        },
+        {
+          "figure": 4,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Touchscreen taps, touch drags, toolbar and legend"
+        },
+        {
+          "figure": 5,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Touchscreen taps, touch drags, toolbar and legend"
+        },
+        {
+          "figure": 6,
+          "hover": true,
+          "zoom": true,
+          "pan": true,
+          "reset": true,
+          "legend_hide_and_restore": true,
+          "method": "Touchscreen taps, touch drags, toolbar and legend"
+        }
+      ],
+      "downloads": {
+        "verified_files": 35,
+        "download_links": 73,
+        "sha256": {
+          "NEM_v25_lean_evidence.zip": "930b03bd6ab3df3b19e4211f51120667a8dfec0cc5a85839f68e3ae61bb39609",
+          "target_migration_audit.json": "5b75afe6403477da7e98bb8639ad3644dab486a4c0beac75447c49ac2b461a75",
+          "target_migration_by_region_quarter.csv": "c79b64ffd44943f53a08d8387b3740bdb2bec6ac544d042a291c6169a589d7db",
+          "v25_lean_campaign_summary.json": "094ee6db1f99bee598d7164d3f242fb3dbba45c9af5ef757fb2eafb7b8dd61a3",
+          "v25_lean_verification.json": "ea1b9df5a3bf3aa23edfe9d3c12a83f321e0a335ecdf690a7b24ce050a14aaad",
+          "bundle_manifest.json": "dc237cbc60eb0d08755221836dc63b9b66431ac5c75c8d4ac3b86596ea138e1a",
+          "promotion_decisions_v25.json": "fa93ec23b583863e293ffc5fa7f91b0302e5e419983bb065fae6c734dff83f1b",
+          "ablation_waterfall.csv": "18228d0e48e3242eda6fd91c1457e054bd33c26cabff20e849cc212c55239e02",
+          "fleet_scaling_ablation.csv": "8f31d39564ccd425d7e901b0231531e0bba686182187523ac7985da1fea291aa",
+          "target_refit_bridge.csv": "a0cb5303c18b207546484a451aed3ae969fc71b2197a9c9f1620420e6684ed5f",
+          "rolling_scores_v25.csv": "263b8a5696600cb6a532dbdccec8d08b238bb9c78772d71fd98b8a2560c9a488",
+          "b1_steps_ablation.csv": "85831989318e31963696ff23ac62822da7fd89b78ce752fd167a1b14fc35d927",
+          "model_family_summary.csv": "8ad97eb46cd85d4a938b27356f180448f73796e6e60ef4a7c2ce5ab6ead1ecc9",
+          "c1_residual_ablation.csv": "478939849440d7453a0935c8cf06a42c0462bef13f7472c6ea512ba6c768ac41",
+          "event_precision_recall.csv": "f133de185615516dcba3e057c7ede3bd0b05d88be30e320e0baa80d757cf55f0",
+          "uncertainty_calibration_summary.csv": "c73acebb9c7ccc6f41588f0cc530930e6ad81463f6672dfcc22bf4d0d431b37c",
+          "uncertainty_by_region.csv": "9fec2770ce93e4d8c8742eb086263e2ebdd0832d1293c947ea9d05576c3afebd",
+          "convergence_pilot.csv": "7f9e826e849a634f1eab55cdcf7915a505feef5127e16105f4179e6535ea56c5",
+          "q3_2026_v25_eval.json": "cfcfe8fb4226f116e4e3f77d89dd89edbe4f63fdec9e0fb001571c30107eda84",
+          "q3_2026_v25_eval.csv": "8c90813db09d9141de962e15bb37efee90d8106c44183854eea6a6e4ad1e58dd",
+          "q3_2026_capacity_share.csv": "604c999db923fac489ab11bc035b48e16d55a7c5646f3bf69120284e603fd686",
+          "forward_2027q1_v25_summary.json": "07ae0200369d91f4e5e2015bbeccdf52aea9491539cd95b0358e7749e2cba5a8",
+          "forward_2027q1_daily_trajectory.csv": "185f4e0e23b011393facc5a9cac80ded7ee618307ba46e96c1159891d76e9720",
+          "forward_2027q1_regional.csv": "5b86e547f9483acba15680f5f674ddcb80e71ffbb8cef796649671ccd466a671",
+          "forward_2027q1_shapley.csv": "e6d9d40639306304a3b798afce1e9a57436582cda2519b63af274d30845fa45b",
+          "forward_2027q1_subsets.csv": "34d87cd3632c0eee8c32a2cd47927d376f0c2a11aba2b386f6a81e05093c0400",
+          "forward_2027q1_levers.csv": "ab4de1b83b07058eae8d09c70dad140c96ea978aa5076c901012cb7bd5e24ede",
+          "rolling_scores.csv": "a3cff4a9ee782ccc516a08a482344311279d7476ea1b1e49912a463530aace7e",
+          "phase4_backtest_summary.json": "8a22b0c1cb0b39bdbe89bee4e261736ca7db2ae886ee88aa3d025280342edddc",
+          "fig1_bdu_target_migration.png": "42642cefc16d225a554f477a9a8cd0fcb8935e44d382a34862b731b3b5b9b3fb",
+          "fig2_gains_waterfall_and_q3.png": "e54a8d701e452f1f7144e772ff28cb8f1c56137293e040eb6597c7afa74c9564",
+          "fig3_model_family_head_to_head.png": "1bc875d44950dce386607366338de190b4c74e6ab444f5ec65761cdbdfd21d74",
+          "fig4_tight_day_boundary_tradeoff.png": "c29ffab2d18d5404054f87d5f5ac15d508479199db700021c8668fe22cf77c6c",
+          "fig5_calibration_coverage_ladder.png": "013680219385dd3d3a2fa6f9c0ae342ad0d4f8d5febbadb64dee4d2379c7e40c",
+          "fig6_2027q1_scenario_shapley.png": "a1052583a0081bf16533a2ff1c68aa2a22db091945aa338c26fa58b008af3883"
+        }
+      },
+      "console_errors": 0,
+      "external_requests": 0,
+      "failed_requests": 0,
+      "document_requests": 1,
+      "warnings": []
+    },
+    "executive_visual": {
+      "viewport": [
+        1200,
+        820
+      ],
+      "layout": {
+        "overflow_px": 0,
+        "width": 1200,
+        "height": 820,
+        "content_height": 820,
+        "overflowing_elements": [],
+        "outside_viewport": 0,
+        "unresolved_anchors": [],
+        "download_links": 0,
+        "duplicate_ids": [],
+        "plots": 0,
+        "controls": 0,
+        "figures": 0
+      },
+      "captures": [
+        "reports/bidstack_v25_lean/qa/executive_visual.png"
+      ],
+      "geometry": {
+        "panels": 4,
+        "metrics": 5,
+        "daily_points": [
+          90,
+          90
+        ],
+        "panel_width": 1120,
+        "scripts": 0,
+        "clipped": [],
+        "overlap": [],
+        "footer_bottom": 773.296875
+      },
+      "console_errors": 0,
+      "external_requests": 0,
+      "failed_requests": 0,
+      "document_requests": 1,
+      "warnings": []
+    }
+  }
+}

@@ -23,6 +23,8 @@ svg{display:block;width:100%;height:auto}svg text{font:13px system-ui;fill:var(-
 i{width:12px;height:12px;border-radius:2px;display:inline-block;margin-right:5px}.calendar{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:12px 0}
 .day{border:0;display:grid;place-items:center;aspect-ratio:1;color:#1f4744;background:#d6e7de;font-size:12px;padding:0;border-radius:3px}
 .tight{background:var(--rust);color:white}#verify,#methods,code{overflow-wrap:anywhere}#status{white-space:pre-wrap;color:var(--rust)}
+#schedule{margin:16px 0}.coverage{display:grid;gap:6px;margin:16px 0}.track{height:9px;background:#dae4df;border-radius:4px;overflow:hidden}.track span{display:block;height:100%;background:var(--teal)}
+#rawPack{height:23em;white-space:pre;overflow:auto}#changes{min-width:0}#schedule small,#comparison{overflow-wrap:anywhere}
 [hidden]{display:none!important}.chart{overflow:auto}.chart svg{min-width:470px}.pair .chart svg{min-width:405px}
 @media(max-width:740px){.pair{grid-template-columns:minmax(0,1fr);gap:18px}.panel{padding:12px}nav{gap:10px;font-size:13px}.calendar{grid-template-columns:repeat(10,1fr)}label{max-width:100%}.controls{gap:8px}section{padding:22px 0}}
 </style></head>
@@ -32,38 +34,49 @@ i{width:12px;height:12px;border-radius:2px;display:inline-block;margin-right:5px
 <section id="offers"><div class="eyebrow">01 / Regional supply</div><h2 id="headline"></h2><p id="lead"></p>
 <div class="controls">
 <label>Region<select id="region"></select></label><label>Quarter path<select id="path"><option value="representative">Representative</option><option value="p90">P90 stress</option></select></label>
-<label>Period in NEM time<select id="period"></select></label><label>Risk price<select id="price"></select></label></div>
+<label>Period in NEM time<select id="period"></select></label><label>Risk price<select id="price"></select></label>
+<label>VRE basis<select id="basis"><option value="clip">Resource-limited supply</option><option value="submitted">Submitted offers</option></select></label></div>
 <div class="panel"><h3 id="stackTitle"></h3><div id="stack" class="chart"></div><div id="key" class="legend"></div></div>
-<p><small>Each bar stacks the reporting buckets at one cumulative offer price. The tightest view selects each day’s lowest coupled margin at the chosen price in that region, then averages those half-hours.</small></p>
+<p><small>Each bar stacks the reporting buckets at one cumulative offer price. The tightest view selects each day’s lowest margin at the chosen price in that region, then averages those half-hours.</small></p>
+<details><summary>Quarter averages across all paths</summary>
+<p>Evening depth covers 15:00–21:00. Solar-trough offers and the LGC peg cover 09:00–16:00. All figures are MW in fixed NEM time. A dash indicates missing regime evidence.</p>
+<div class="scroll" id="depthTable"></div></details>
 <details><summary>Reporting bucket detail across all ten RRN knots</summary><div class="scroll" id="bucketTable"></div></details></section>
-<section id="stations"><div class="eyebrow">02 / Dispatchable fleet</div><h2>Inside the 52 flagship stations</h2>
+<section id="stations"><div class="eyebrow">02 / Dispatchable fleet</div><h2 id="stationTitle">Flagship stations</h2>
 <div class="controls"><label>Portfolio<select id="owner"></select></label><label>Fuel<select id="fuel"></select></label><label>Station region<select id="area"></select></label><label>Station<select id="station"></select></label></div>
 <p id="stationText"></p><div class="pair" id="stationPlots"><div class="panel"><h3>Availability and offer depth · MW</h3><div class="chart" id="diurnal"></div><div class="legend" id="dkey"></div></div>
 <div class="panel"><h3>Five diurnal blocks · MW</h3><div class="chart" id="stationStack"></div><div class="legend" id="skey"></div></div></div></section>
 <section id="vre"><div class="eyebrow">03 / Wind and solar</div><h2>Offers around the certificate price</h2><p id="lgc"></p>
 <div id="pools" class="scroll"></div></section>
 <section id="risk"><div class="eyebrow">04 / Evening feasibility</div><h2 id="riskTitle"></h2>
-<p>One tight day means at least one negative margin across 12 half-hours from 15:00 to 21:00. Counts are per quarter. Deficit and spell are the largest observed across paths.</p>
+<p id="screenBasis"></p><p>One tight day means at least one negative margin across 12 half-hours from 15:00 to 21:00. Counts are per quarter. Deficit and spell are the largest observed across paths.</p>
+<p id="dispatch"></p>
 <div class="scroll" id="riskTable"></div><br><div id="calendars" class="pair"></div><p id="dayDetail" aria-live="polite"></p>
-<small>Red marks a tight day. Select any cell for its date, minimum coupled margin and interval end. Both calendars use actual simulated paths.</small></section>
+<small>Red marks a tight day. Select any cell for its date, minimum margin and interval end. Both calendars use actual simulated paths.</small></section>
 <section id="drivers"><div class="eyebrow">05 / Exact 32-subset Shapley attribution</div><h2>What moved the forecast?</h2>
-<div class="controls"><label>Measure<select id="measure"><option value="tight_days">Mean coupled tight days</option><option value="mean_depth_mw">Mean evening depth · MW</option></select></label></div>
+<div class="controls"><label>Measure<select id="measure"><option value="tight_days">Mean tight days</option><option value="mean_depth_mw">Mean evening depth · MW</option></select></label></div>
 <div class="panel"><h3 id="waterTitle"></h3><div id="waterfall" class="chart"></div><p id="efficiency"></p></div>
 <small>Each step shows one driver’s average marginal effect over all orderings. VRE capacity factors and commissioning move with the fleet. All subsets reuse the same weather and outage seeds.</small></section>
-<section id="inputs"><div class="eyebrow">06 / Scenario inputs</div><h2>Six pillars against the reference</h2><p id="source"></p><div id="diff" class="scroll"></div>
+<section id="inputs"><div class="eyebrow">06 / Scenario inputs</div><h2>Changes against the reference</h2><p id="source"></p>
+<div id="schedule" hidden><h3>Dated schedules · fixed NEM time</h3><p>Each window includes the start and excludes the end. Gaps inherit the baseline schedule. The bars cover the delivery quarter.</p>
+<div id="timeline" class="coverage"></div><h3>Signed network limits</h3><p id="edgeBasis"></p><div id="edgeTable" class="scroll"></div>
+<h3>Lever diagnostics</h3><p>MW measures the exposure described in each row. It is distinct from a change in forecast depth.</p><div id="diagnostics" class="scroll"></div></div>
+<div id="diff" class="scroll"></div>
 <div id="editor" hidden><h3>Change assumptions</h3><p>Use JSON maps for exceptions. Outage caps accept DUIDs, stations or model entities. Commissioning accepts VRE pool IDs. Repricing accepts entity, station or portfolio names. Network keys are <span id="links"></span>.</p>
-<form id="scenario"></form><p id="status" role="status"></p></div></section>
+<form id="scenario"><label>Input format<select id="inputFormat"><option value="fields">Edit fields</option><option value="raw">Full v2 JSON with dated schedules</option></select></label>
+<div id="changes"></div><div id="rawEditor" hidden><p>Enter an entire pack. Use +10:00 timestamps or NEM dates. Outages and fleet changes take effect at midnight. Network windows can use half-hours.</p>
+<label>Raw scenario JSON<textarea id="rawPack" spellcheck="false"></textarea></label></div></form><p id="status" role="status"></p></div></section>
 <section id="files"><div class="eyebrow">07 / Evidence</div><h2>Data and reproducibility</h2>
 <div class="controls"><a class="download" download="risk.csv" href="data:text/csv;base64,@@CSV@@">Risk CSV</a>
 <a class="download" id="manifest" download="manifest.json" href="data:application/json;base64,@@MANIFEST@@">Run JSON</a>
 <a class="download" id="data" download="workbook.json" href="data:application/json;base64,@@DATA@@">Chart data JSON</a>
 <a class="download" id="offline" hidden>Offline workbook</a></div>
-<div class="controls" hidden id="exports"><label>Path number<input type="number" min="0" step="1" id="pick"></label>
-<label>Time grid<select id="resolution"><option value="block">5 blocks</option><option value="evening">12 half-hours</option><option value="hour">24 hours</option></select></label>
+<div class="controls" hidden id="exports"><label>Path number<input type="number" required min="0" step="1" id="pick"></label>
+<label>Time grid<select id="resolution"><option value="block">5 blocks</option><option value="hh">48 half-hours</option><option value="evening">12 evening half-hours</option><option value="hour">24 hours</option></select></label>
 <label>Hierarchy<select id="level"><option>entity</option><option>bucket</option><option>region</option></select></label>
 <label>File<select id="format"><option>csv</option><option>parquet</option></select></label><button id="export">Download path</button></div>
 <p id="verify">Checking manifest SHA-256…</p>
-<p>These research scenarios for dispatch-effective offers exclude intraday rebid timing. Empirical dispatch limits are scenario inputs. Coupled margins screen offer depth and omit security constraints and intertemporal dispatch. They do not measure secure physical transfer capacity.</p>
+<p>These research scenarios for dispatch-effective offers exclude intraday rebid timing. AEMO interconnector limits are dispatch-solution outputs. These limits do not measure secure physical transfer capacity.</p>
 <p id="methods"></p><p id="lp"></p><p>Representative selection minimizes distance to the median vector of regional counts, deficits and spells after scaling by standard deviation. Stress selection uses the closest path to the 90th percentile of the average scaled risk.</p>
 </section></main>
 <script>
@@ -72,6 +85,7 @@ const $=id=>document.getElementById(id), val=id=>$(id).value, put=(id,t)=>$(id).
 const raw=id=>Uint8Array.from(atob($(id).getAttribute('href').split(',')[1]),c=>c.charCodeAt(0));
 const parse=id=>JSON.parse(new TextDecoder().decode(raw(id)));
 const M=parse('manifest'), D=parse('data'), A=M.assumption_pack, live=@@LIVE@@, hash='@@HASH@@';
+const selectedCurves=()=>val('basis')==='submitted'?D.submitted_curves:D.curves;
 const fmt=(v,n=1)=>Number(v).toLocaleString('en-AU',{maximumFractionDigits:n});
 const pretty=s=>s.replaceAll('_',' '), colors=['#0c615e','#68af96','#d88e36','#53688c','#a55237','#84a3bb','#ae9950','#733d60','#487742','#8e6972'];
 const opts=(id,items)=>$(id).replaceChildren(...items.map(x=>Array.isArray(x)?new Option(x[1],x[0]):new Option(x,x)));
@@ -106,18 +120,24 @@ const owner=e=>e.portfolio_resolved==='Other'?'Non-Gentailer Gas':e.portfolio_re
 opts('region',M.regions);opts('period',[...blocks,'Tightest half-hour'].map((s,i)=>[i,s]));
 opts('path',[['representative','Representative'],['p90','P90 stress']]);
 opts('price',M.prices.map((p,i)=>[i,'A$'+p+'/MWh']));
-opts('owner',[['','All portfolios'],'AGL','Alinta','Snowy Hydro','EnergyAustralia','Origin','Non-Gentailer Gas']);
-opts('fuel',[['','All fuels'],...['black_coal','brown_coal','hydro','gas'].map(f=>[f,pretty(f)])]);
+const flagship=D.entities.filter(e=>e.cohort_tier==='flagship');
+const owners=new Set(flagship.map(owner)),priority=['AGL','Alinta','Snowy Hydro','EnergyAustralia','Origin','Non-Gentailer Gas'];
+opts('owner',[['','All portfolios'],...priority.filter(o=>owners.has(o)),...[...owners].filter(o=>!priority.includes(o)).sort()]);
+opts('fuel',[['','All fuels'],...[...new Set(flagship.map(e=>e.fuel))].sort().map(f=>[f,pretty(f)])]);
 opts('area',[['','All regions'],...M.regions]);$('period').value='3';
 put('edition','INTERFLOW   /   '+M.quarter+'   /   '+(live?'Local workbench':'Offline workbook'));
-if(M.predictor.startsWith('stage-a:') && A.outages.mt_pasa_mw.ER01===0 && A.weather.temperature_delta_c===3 && A.fuel.lgc_aud_mwh===25)put('comparison','Stress case against the summer reference / Eraring unit ER01 out for the quarter / +3 \u00b0C / LGC A$25');
+put('stationTitle','Inside the '+D.entities.filter(e=>e.cohort_tier==='flagship').length+' flagship stations');
+put('comparison','Pack '+(A.schema_version||A.version)+' · '+D.entities.length+' entities · '+D.links.length+' links · Reference '+D.reference_id.slice(0,12)+' · '+(M.lp_dispatch_enabled?'Legacy LP dispatch enabled':'LP dispatch disabled'));
+put('screenBasis',M.risk_basis+'.');
+put('dispatch',M.lp_dispatch_enabled?'The separate sustained diagnostic uses the legacy storage policy.':'LP dispatch disabled. Regional margins use resource-limited supply minus demand. The calculation excludes transfers and battery energy constraints. No sustained result is available.');
+table('depthTable',['Region','A$300 submitted','A$300 clipped',...M.solar_trough_prices.map(k=>'Solar A$'+k),'LGC peg'],M.regions.map((r,j)=>[r,fmt(M.mean_submitted_depth_mw[M.prices.indexOf(300)][j]),fmt(M.mean_resource_limited_depth_mw[M.prices.indexOf(300)][j]),...M.mean_solar_trough_depth_mw.map(row=>fmt(row[j])),M.mean_lgc_pegged_mw[j]===null?'—':fmt(M.mean_lgc_pegged_mw[j])]));
 put('subtitle',M.n_paths+' paths · '+M.dates.length+' days · Seed '+M.seed+' · Fixed UTC+10 · '+(M.predictor.startsWith('stage-a:') ? 'Stage A / T-'+M.predictor.split(':')[2] : M.predictor));
 function filter(){
  const choices=D.entities.flatMap((e,i)=>e.cohort_tier==='flagship'&&(!val('owner')||owner(e)===val('owner'))&&(!val('area')||e.region_id===val('area'))&&(!val('fuel')||e.fuel===val('fuel'))?[[i,e.station+' · '+e.region_id]]:[]);
  opts('station',choices);station()
 }
 function station(){
- const j=val('station'),k=+val('price'),c=D.curves[val('path')];
+ const j=val('station'),k=+val('price'),c=selectedCurves()[val('path')];
  $('stationPlots').hidden=!j;
  if(!j){put('stationText','No station matches these filters. Try a different region or fuel.');return}
  const e=D.entities[j];
@@ -144,14 +164,15 @@ function waterfall(){
 }
 function refresh(){
  const r=M.regions.indexOf(val('region')),k=+val('price'),p=M.prices[k],b=+val('period'),path=val('path');
- const c=D.curves[path][b===5?5+k:b], buckets=new Map();
+ const c=selectedCurves()[path][b===5?5+k:b], buckets=new Map();
  D.entities.forEach((e,i)=>{if(e.region_id!==M.regions[r])return;
  const rows=buckets.get(e.reporting_bucket)||D.knots.map(()=>0);
  buckets.set(e.reporting_bucket,rows.map((x,j)=>x+c[i][j]))});
  const names=[...buckets.keys()],series=[...buckets.values()],totals=D.knots.map((_,i)=>series.reduce((s,v)=>s+v[i],0));
- put('headline',M.regions[r]+' offers '+fmt(totals[6+k],0)+' MW at A$'+p);
+ put('headline',M.regions[r]+(val('basis')==='submitted'?' offers ':' can supply ')+fmt(totals[6+k],0)+' MW at A$'+p);
  put('lead','Daily average for the '+(blocks[b]||'tightest half-hour').toLowerCase()+' on path '+M.paths[path].path_id+'. '+names.length+' reporting buckets contribute to this region.');
- put('stackTitle','Cumulative offers in MW · RRN price in A$/MWh');
+ put('stackTitle',(val('basis')==='submitted'?'Submitted offers':'Resource-limited supply')+' in MW · RRN price in A$/MWh');
+ table('pools',['Region','Fuel',...D.regimes],D.pools.map(o=>{const weights=b<5?o.shares_by_block[b]:o.shares;return [o.region,o.fuel+(o.active?'':' · no online capacity'),...D.regimes.map((_,i)=>weights?fmt(weights[i]*100,2)+'%':'—')]}));
  chart('stack',series,D.knots,true);legend('key',names.map(s=>pretty(s.slice(5))));
  table('bucketTable',['Bucket',...D.knots],[...names,'Total'].map((s,i)=>[s,...(series[i]||totals).map(x=>fmt(x))]));
  put('riskTitle','Tight days at A$'+p+'/MWh');
@@ -170,37 +191,87 @@ function refresh(){
  }
  $('pick').value=M.paths[path].path_id;station();waterfall()
 }
-put('lgc','Forward LGC assumption of A$'+A.fuel.lgc_aud_mwh+'/MWh. Shares show the five historical or scenario offer regimes. A dash indicates no active pool or no supplied regime estimate.');
-table('pools',['Region','Fuel',...D.regimes],D.pools.map(o=>[o.region,o.fuel+(o.active?'':' · no roster capacity'),...D.regimes.map((_,i)=>o.shares?fmt(o.shares[i]*100,2)+'%':'—')]));
-const fields=[],changes=[],diff=[],labels={weather:'Weather and demand',vre:'Renewables',fuel:'Fuel, FX and certificates',outages:'Outages',network:'Network limits',priors:'Hydro and portfolios'};
-const display=v=>typeof v==='number'?v:JSON.stringify(v);
+put('lgc','LGC base A$'+A.fuel.lgc_aud_mwh+'/MWh'+(A.fuel.lgc_curve?.length?' with dated overrides':'')+'. Shares use submitted MW for the selected block across all paths. The tightest view uses quarter shares. A dash marks unsupported regimes or zero offers.');
+const fields=[],changes=[],diff=[],labels={weather:'Weather and demand',vre:'Renewables',fuel:'Fuel, FX and certificates',outages:'Outages',fleet:'Fleet events',network:'Network limits',priors:'Hydro and portfolios'};
+const display=v=>v===undefined?'—':typeof v==='number'?v:JSON.stringify(v);
 for(const [name,label] of Object.entries(labels)){
+ if(!A[name])continue;
  const details=document.createElement('details'),summary=document.createElement('summary'),grid=document.createElement('div');summary.textContent=label;grid.className='grid';
  for(const [field,value] of Object.entries(A[name])){
- const ref=M.reference[name][field],numeric=typeof value==='number';
+ const ref=M.reference[name]?.[field],numeric=typeof value==='number';
  changes.push(display(ref)!==display(value)?'changed':'');diff.push([label,pretty(field),display(ref),display(value)]);
  if(!live)continue;
  const l=document.createElement('label'),input=document.createElement(numeric?'input':'textarea');
  if(numeric){input.type='number';input.step='any'}input.required=true;input.value=display(value);
  l.append(pretty(field),input);grid.append(l);fields.push([name,field,input,numeric])
  }
- details.append(summary,grid);$('scenario').append(details)
+ details.append(summary,grid);if(live)$('changes').append(details)
 }
-put('source',A.fallback_source+' Changed fields are shaded amber.');table('diff',['Pillar','Field','Frozen reference','Scenario'],diff,changes);
-put('methods','Donor weather and demand are sampled in common multi-day blocks. The fleet is frozen at the final roster cross section. '+(M.predictor==='illustrative-fleet-v1'?'Availability, fuel response and LGC regimes use illustrative priors. Hourly VRE factors use a mean-preserving half-hour split.':M.routes && Object.keys(M.routes).length ? 'Fitted Stage A routes '+Object.entries(M.routes).map(([region,name])=>region+' '+name).join(', ')+'. Incremental tranches use a nested hourly and half-hourly lift. Wind and solar are scaled to path availability. Archive replay has unverified receipts.' : 'External block predictions are held constant inside each block.'));
-put('lp',M.coupled_lp?'The separate storage diagnostic uses 17 steps per day, a two-hour battery at 50% initial charge and a single A$150 discharge tranche. Nonpositive prices are grouped at zero in that diagnostic.':'The separate storage LP was disabled.');
+put('source',A.fallback_source+' Changed fields are shaded amber.');table('diff',['Pillar','Field','Reference','Scenario'],diff,changes);
+if(M.resolved_schedule){
+ $('schedule').hidden=false;
+ const start=Date.parse(M.dates[0]+'T00:00:00+10:00'),span=M.dates.length*86400000;
+ const stamp=v=>Date.parse(v.length===10?v+'T00:00:00+10:00':v.endsWith('+10:00')?v:v+'+10:00');
+ const bar=(name,a,b)=>{
+  const left=Math.max(0,(stamp(a)-start)/span),right=Math.min(1,(stamp(b)-start)/span);
+  const label=document.createElement('small'),track=document.createElement('div'),fill=document.createElement('span');
+  label.textContent=name+' · '+a+' to '+b+' exclusive';
+  track.className='track';fill.style.marginLeft=(left*100)+'%';fill.style.width=Math.max(0,(right-left)*100)+'%';
+  track.append(fill);$('timeline').append(label,track)
+ };
+ const end=new Date(Date.parse(M.dates.at(-1))+86400000).toISOString().slice(0,10);
+ for(const [group,rows] of Object.entries(M.resolved_schedule.windows))for(const row of rows)bar(group+' / '+(row.id||row.region||row.link)+(row.enabled===false?' off':''),row.start_nem,row.end_exclusive_nem);
+ for(const ev of A.fleet.events)bar('fleet / '+(ev.id||ev.entity),ev.commission_date||M.dates[0],ev.retirement_exclusive||end);
+ for(const key of ['fx_curve','coal_curve','lgc_curve']){
+  const rows=[...A.fuel[key]].sort((a,b)=>stamp(a.start_nem)-stamp(b.start_nem));
+  rows.forEach((p,i)=>bar(pretty(key)+' / '+p.value,p.start_nem,p.end_exclusive_nem||rows[i+1]?.start_nem||end))
+ }
+ if(!$('timeline').children.length)put('timeline','No dated changes.');
+ put('edgeBasis',M.lp_dispatch_enabled?'Each range spans the resolved half-hours.':'Each range spans the resolved half-hours. These overrides appear in the network download and do not change local margins.');
+ const schedule=M.resolved_schedule.network;
+ const range=(values,digits=1)=>{const lo=Math.min(...values),hi=Math.max(...values);return lo===hi?fmt(lo,digits):fmt(lo,digits)+' to '+fmt(hi,digits)};
+ table('edgeTable',['Link','Lower MW','Upper MW','Loss %','Forced half-hours'],D.links.map((link,j)=>{
+  const rows=schedule.day_template.flatMap(id=>schedule.templates[id]);
+  return [link,range(rows.map(r=>r[0][j])),range(rows.map(r=>r[1][j])),range(rows.map(r=>100*r[2][j]),3),rows.filter(r=>r[0][j]>0||r[1][j]<0).length]
+ }));
+ table('diagnostics',['Lever','Target','Status','MW','Route','Reason'],M.lever_diagnostics.map(row=>[row.lever,row.target,row.status,fmt(row.affected_mw,2),row.route||'—',row.reason]));
+}
+put('methods','All paths share paired donor weather and demand. '+(A.fleet?'Dated fleet changes overlay the roster. ':'The baseline uses the final roster cross section. ')+(M.predictor==='illustrative-fleet-v1'?'Availability, fuel response and certificate regimes use illustrative priors.':Object.keys(M.routes).length?'Fitted Stage A routes '+Object.entries(M.routes).map(([region,name])=>region+' '+name).join(', ')+'. Archive replay has unverified receipts.':'External block predictions use flat intra-block shapes.')+' The supply view clips submitted VRE bids to each half-hour resource ceiling. Downloads use the selected VRE basis.');
+const policy=M.coupled_lp;
+put('lp',policy?'The separate chronological policy uses '+policy.steps_per_day+' steps per day and a '+policy.duration_hours+'-hour battery proxy. Initial charge is '+fmt(100*policy.initial_soc_fraction)+'%. Discharge uses one A$'+policy.tranche_aud_mwh+'/MWh tranche.':'LP dispatch disabled. No sustained result was computed.');
 if(live){
  ['editor','offline','exports'].forEach(id=>$(id).hidden=false);$('offline').href='/offline?run='+hash;$('pick').max=M.n_paths-1;
+ if(A.schema_version==='2.0')$('level').append(new Option('fuel','fuel'),new Option('network · 48 half-hours','network'));
  put('links',D.links.join(', '));const run=document.createElement('button');run.textContent='Rerun '+M.n_paths+' paths';$('scenario').append(run);
+ $('rawPack').value=JSON.stringify(D.dated_pack,null,2);
+ $('inputFormat').onchange=()=>{
+  const useRaw=val('inputFormat')==='raw';$('rawEditor').hidden=!useRaw;$('changes').hidden=useRaw;
+  for(const [,,input] of fields)input.disabled=useRaw
+ };
+ function scenarioBody(){
+  if(val('inputFormat')==='raw'){
+   if(!val('rawPack').trim())throw Error('Enter the scenario JSON.');
+   return val('rawPack')
+  }
+  const rawFields=new Map();
+  for(const [name,key,input,numeric] of fields){
+   if(!input.value.trim())throw Error('Enter a value for '+name+'.'+key+'.');
+   if(numeric&&!Number.isFinite(input.valueAsNumber))throw Error('Invalid number for '+name+'.'+key+'.');
+   const parts=rawFields.get(name)||[];
+   // Raw maps and lists go to the duplicate-aware server parser unchanged.
+   parts.push(JSON.stringify(key)+':'+(numeric?JSON.stringify(input.valueAsNumber):input.value));rawFields.set(name,parts)
+  }
+  return '{'+Object.entries(A).map(([key,value])=>JSON.stringify(key)+':'+(rawFields.has(key)?'{'+rawFields.get(key).join(',')+'}':JSON.stringify(value))).join(',')+'}'
+ }
  $('scenario').onsubmit=async ev=>{ev.preventDefault();run.disabled=true;put('status','Running paired scenarios…');
- try{const pack=JSON.parse(JSON.stringify(A));for(const [name,key,input,numeric] of fields)pack[name][key]=numeric?Number(input.value):JSON.parse(input.value);
- const response=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pack)});
+ try{
+ const response=await fetch('/run?'+new URLSearchParams({run:hash,reference:D.reference_id}),{method:'POST',headers:{'Content-Type':'application/json'},body:scenarioBody()});
  if(!response.ok)throw Error(await response.text());location.reload()
  }catch(e){put('status',e.message);run.disabled=false}};
- $('export').onclick=()=>{if($('pick').reportValidity())location.href='/export?'+new URLSearchParams({run:hash,path:val('pick'),resolution:val('resolution'),format:val('format'),level:val('level')})}
+ $('export').onclick=()=>{if($('pick').reportValidity())location.href='/export?'+new URLSearchParams({run:hash,path:val('pick'),resolution:val('resolution'),format:val('format'),level:val('level'),vre_supply_mode:val('basis')})}
 }
 for(const id of ['owner','fuel','area'])$(id).onchange=filter;
-for(const id of ['region','price','path','period'])$(id).onchange=refresh;
+for(const id of ['region','price','path','period','basis'])$(id).onchange=refresh;
 $('station').onchange=station;$('measure').onchange=waterfall;filter();refresh();
 (async()=>{try{const digest=await crypto.subtle.digest('SHA-256',raw('manifest'));
  const actual=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');

@@ -1,0 +1,896 @@
+{
+  "artifact_index_sha256": "8c5994a6da8eeb8cdea4eccdd93ddd2ebfa2daf95c713609e521f1b74fb7dce6",
+  "elapsed_seconds": 814.188,
+  "environment": {
+    "arrow_cpu_threads": 2,
+    "arrow_io_threads": 2,
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "executable": "C:\\Users\\HomePC\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+    "os": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "duckdb": "1.5.6",
+      "highspy": "1.13.1",
+      "holidays": "0.76",
+      "joblib": "1.4.2",
+      "lightgbm": "4.6.0",
+      "llvmlite": "0.44.0",
+      "numba": "0.61.2",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "playwright": "1.63.0",
+      "polars": "1.39.0",
+      "psutil": "7.0.0",
+      "pyarrow": "21.0.0",
+      "pydantic": "2.11.3",
+      "pytest": "8.4.1",
+      "pywin32": "310",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.2",
+      "tzdata": "2026.6"
+    },
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "evidence": {
+    "all_scored_rows": 3355,
+    "b1_window_rows": 2520,
+    "boundary_daily_rows": 2208,
+    "boundary_error_mw": 4.547473508864641e-13,
+    "boundary_seal_verified": true,
+    "bundle_digests": [
+      {
+        "lead": 1,
+        "model_id": "v25_lean:6c7cd451fcaa754f2f03ab0241f1562147d7b4f9a1d534aa3185e19e42558ea9:1:26007b51cac32a22",
+        "sha256": "6c7cd451fcaa754f2f03ab0241f1562147d7b4f9a1d534aa3185e19e42558ea9"
+      },
+      {
+        "lead": 90,
+        "model_id": "v25_lean:6de95689499c6311e988a2186c195a72250a12b4c43a1af89032078c27edf8f9:90:26007b51cac32a22",
+        "sha256": "6de95689499c6311e988a2186c195a72250a12b4c43a1af89032078c27edf8f9"
+      }
+    ],
+    "data_hashes": {
+      "data/bidstack_v1/blocks.parquet": "30370db982b032ffa988b9aee93062994d12624b561f180c4f813593f14a4ef5",
+      "data/bidstack_v1/diurnal_library.parquet": "d579b0b9396a43cfb6203bdcb158ef4b8cdd92ebc9e0aab97c17ed01a36437bd",
+      "data/bidstack_v25_lean/blocks.parquet": "59fb21ac514d484b6bca42999efad44747317a76333cf86af5066f70d45b867a",
+      "data/bidstack_v25_lean/diurnal_library.parquet": "f4eb9045e83037b6b01d55415cc4aa0d26c05a78962504aade50337c7aaf4f12",
+      "execution/bidstack_v1/rolling_scores.csv": "a3cff4a9ee782ccc516a08a482344311279d7476ea1b1e49912a463530aace7e",
+      "execution/bidstack_v25_lean/stage_0b_manifest.json": "10f28e305a3db7b22c45639aaeee9100690c389b4b52fd6d1e7ae6ebeb5754ab"
+    },
+    "event_daily_rows": 90090,
+    "event_metrics_recomputed": 990,
+    "event_union_verified": true,
+    "lp_dispatch_enabled": false,
+    "max_abs_csv_attribution_error": 2.842170943040401e-14,
+    "paired_cells": 420,
+    "published_rows": 60,
+    "regional_primary_rows": 1620,
+    "rows_by_basis_mode_lead_region": [
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "NSW1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "QLD1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "SA1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "TAS1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "VIC1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "NSW1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "QLD1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "SA1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "TAS1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "VIC1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "NSW1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "QLD1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "SA1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "TAS1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "VIC1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "NSW1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "QLD1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "SA1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "TAS1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v1_legacy",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "VIC1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "NSW1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "QLD1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "SA1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "TAS1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "A",
+        "model_count": 14,
+        "region": "VIC1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "NSW1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "QLD1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "SA1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "TAS1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "A",
+        "model_count": 13,
+        "region": "VIC1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "NSW1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "QLD1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "SA1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "TAS1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 1,
+        "mode": "B",
+        "model_count": 14,
+        "region": "VIC1",
+        "regional_score_rows": 42,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "NSW1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "QLD1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "SA1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "TAS1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      },
+      {
+        "b4_knots_per_model": 819,
+        "basis": "v2_corrected",
+        "eligible_quarters": 3,
+        "hourly_knots_per_model": 65520,
+        "lead": 90,
+        "mode": "B",
+        "model_count": 13,
+        "region": "VIC1",
+        "regional_score_rows": 39,
+        "unique_days": 273
+      }
+    ],
+    "solver_calls": {
+      "boundary": {
+        "CoupledLP.__init__": 0,
+        "Fleet.dispatch": 0,
+        "Highs.run": 0,
+        "bidstack.layer25.bess_soc.clear_storage": 0,
+        "bidstack.layer25.coupled_lp.CoupledLP": 0,
+        "bidstack.layer3.engine.fast_margin": 0,
+        "highspy.Highs": 0,
+        "scipy.optimize.linprog": 0
+      },
+      "forward": {
+        "CoupledLP.__init__": 0,
+        "Fleet.dispatch": 0,
+        "Highs.run": 0,
+        "bidstack.layer25.bess_soc.clear_storage": 0,
+        "bidstack.layer25.coupled_lp.CoupledLP": 0,
+        "bidstack.layer3.engine.fast_margin": 0,
+        "highspy.Highs": 0,
+        "scipy.optimize.linprog": 0
+      },
+      "results": {
+        "CoupledLP.__init__": 0,
+        "Fleet.dispatch": 0,
+        "Highs.run": 0,
+        "bidstack.layer25.bess_soc.clear_storage": 0,
+        "bidstack.layer25.coupled_lp.CoupledLP": 0,
+        "bidstack.layer3.engine.fast_margin": 0,
+        "highspy.Highs": 0,
+        "scipy.optimize.linprog": 0
+      },
+      "rolling": {
+        "CoupledLP.__init__": 0,
+        "Fleet.dispatch": 0,
+        "Highs.run": 0,
+        "bidstack.layer25.bess_soc.clear_storage": 0,
+        "bidstack.layer25.coupled_lp.CoupledLP": 0,
+        "bidstack.layer3.engine.fast_margin": 0,
+        "highspy.Highs": 0,
+        "scipy.optimize.linprog": 0
+      }
+    },
+    "subset_values": 960,
+    "trajectories": 450,
+    "waterfall_effects": 150
+  },
+  "expected_exception": "Original v1 workbook SHA-256 differs by 209 CRLFs. In-memory LF normalization reproduces the archived digest.",
+  "frozen": {
+    "comparison": "SHA-256, byte size, nanosecond mtime, exact inventory",
+    "file_count": 380,
+    "folds_verified": 16,
+    "freeze_sha256": "8b28f96a1d8bc919bf404f65a6a8f5e870aa69ea3ce0714912170347b7a494da",
+    "inputs_verified": 3,
+    "inventory_sha256": "34ec8f16592c77699ef2aa7c1d71275b5dcb6355300436ecee821ec4817b7d20",
+    "locked_config_lf_sha256": "6b6d3c4ab1d1fd1fdaadb1cdc783c1007a31fda4945a0ff9f281190e72c36440",
+    "locked_configs": 1,
+    "reference_sha256": {
+      "lgc_quarterly.csv": "8b1c79a65395d6303b12254b2d0b7f789c8065e4e9714a299d65778bf695477b",
+      "offer-archive-inventory.csv": "fec37337cbfca94a4b3554a847f4240a2b2a704222d2c9ae9d542ebac85232ce",
+      "station_roster.csv": "2434fba139495d0a16ca33fdabc8f4fa6c08eea0752181217154dfb49b5a6525",
+      "v2_4_locked.json": "3abd27337f9059837894ca78b1162a8e0f2d985af405ff1a0ea5b73848ba0446"
+    },
+    "unchanged": true,
+    "v1_files": 379
+  },
+  "git": {
+    "branch": "codex/nem-forecast-lab",
+    "diff_name_only": {
+      "bidstack/layer25/": "",
+      "nemic/": ""
+    },
+    "head": "de3496d5abb5710969a4d6fe82753d9c9af00823"
+  },
+  "ledger_sha256": "5ff88481254dab651c37b75cc3bc9e509c81a1ea8e3c2dd22ae48201643a93ac",
+  "lp_dispatch_enabled": false,
+  "measured_storage": {
+    "all_bidstack_bytes": 284261527,
+    "broad_bytes": 1550157801,
+    "bytes": {
+      "data/bidstack_v1": 75778286,
+      "data/bidstack_v25_lean": 70278815,
+      "execution": 180321682,
+      "execution/bidstack_v1": 5655961,
+      "execution/bidstack_v25_lean": 102813929,
+      "reports": 1223779018,
+      "reports/bidstack_v1": 16840608,
+      "reports/bidstack_v25_lean": 12893928
+    },
+    "ceiling_bytes": 5000000000,
+    "data_bytes": 146057101,
+    "requested_bytes": 261764958,
+    "stop_before_bytes": 3500000000
+  },
+  "no_new_failures": false,
+  "report_checks": {
+    "browser": {
+      "browser": "Chromium",
+      "runs": [
+        {
+          "checked_links": 6,
+          "document_overflow_px": 0,
+          "download_sha256": "185f4e0e23b011393facc5a9cac80ded7ee618307ba46e96c1159891d76e9720",
+          "errors": [],
+          "external_requests": [],
+          "interactions": "All five regions, both charts, two metrics, dates, links and download",
+          "offline": true,
+          "report": "reports/bidstack_v25_lean/2027_q1_v25_lean_forward_workbench.html",
+          "svg_label_issues": [],
+          "viewport": [
+            1440,
+            1000
+          ]
+        },
+        {
+          "checked_links": 8,
+          "document_overflow_px": 0,
+          "download_sha256": "18228d0e48e3242eda6fd91c1457e054bd33c26cabff20e849cc212c55239e02",
+          "errors": [],
+          "external_requests": [],
+          "interactions": "Navigation, figures and download",
+          "offline": true,
+          "report": "reports/bidstack_v25_lean/v25_lean_campaign_results.html",
+          "svg_label_issues": [],
+          "viewport": [
+            1440,
+            1000
+          ]
+        },
+        {
+          "checked_links": 6,
+          "document_overflow_px": 0,
+          "download_sha256": "185f4e0e23b011393facc5a9cac80ded7ee618307ba46e96c1159891d76e9720",
+          "errors": [],
+          "external_requests": [],
+          "interactions": "All five regions, both charts, two metrics, dates, links and download",
+          "offline": true,
+          "report": "reports/bidstack_v25_lean/2027_q1_v25_lean_forward_workbench.html",
+          "svg_label_issues": [],
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        {
+          "checked_links": 8,
+          "document_overflow_px": 0,
+          "download_sha256": "18228d0e48e3242eda6fd91c1457e054bd33c26cabff20e849cc212c55239e02",
+          "errors": [],
+          "external_requests": [],
+          "interactions": "Navigation, figures and download",
+          "offline": true,
+          "report": "reports/bidstack_v25_lean/v25_lean_campaign_results.html",
+          "svg_label_issues": [],
+          "viewport": [
+            390,
+            844
+          ]
+        }
+      ],
+      "screenshots": {
+        "execution/bidstack_v25_lean/verification/campaign_1440_coverage.png": "5d0d80c8970c772e819e14d018d530186a4ae0a3c321088a5be1c5cf350f6752",
+        "execution/bidstack_v25_lean/verification/campaign_1440_top.png": "53fcd734ef9ec67bae9e4355d461343906b8595694cbb24786fbf49b9de7e4ec",
+        "execution/bidstack_v25_lean/verification/campaign_390_coverage.png": "74575e9b31786fd46d0514685cbda87aad1d6173f4c98fb386146d749a7129f4",
+        "execution/bidstack_v25_lean/verification/campaign_390_top.png": "9ea16e345bac66e5a4c8c2404bd2e81036bf14ddfbc193e56ffab5516ed8028e",
+        "execution/bidstack_v25_lean/verification/forward_1440_daily.png": "231b37030cf6d4deabde53040c5db37ad19e4292f7ea2ac2468a38011ed49611",
+        "execution/bidstack_v25_lean/verification/forward_1440_top.png": "0c59a3ebf62e0139172fbe28344083e68f781f072e8d6151112ea4b83ae0bbef",
+        "execution/bidstack_v25_lean/verification/forward_1440_waterfall.png": "207576033424ce05d430a5fbe2b47ad94ad9a169c5cd42addbfb418db7ca5a03",
+        "execution/bidstack_v25_lean/verification/forward_390_daily.png": "46116250805088510f7d406c8e3df340e35b52102d78c8f77e608a44cad0ebe3",
+        "execution/bidstack_v25_lean/verification/forward_390_top.png": "8bf1d0931a1d6ab33c358b8dc22d7fc1c9a7d5076ec9401c39b85e17c625e00e",
+        "execution/bidstack_v25_lean/verification/forward_390_waterfall.png": "4277973ce213c94b0259401a465b251982c84471b25d8ae0a8c8d7ac23fa176a"
+      },
+      "version": "153.0.8010.12"
+    },
+    "markdown_links": 22,
+    "outputs": {
+      "reports/bidstack_v25_lean/2027_q1_v25_lean_forward_workbench.html": "056443faef32808d41bcfd172da8668d35d49dc26a6ca841eb2bea906827a7a7",
+      "reports/bidstack_v25_lean/WAVE_3_RESULTS.md": "d18ad63026635368fa7ad099496121ca4a4ef4cfe2ef70101ee2d0f0ad8e98ca",
+      "reports/bidstack_v25_lean/v25_lean_campaign_results.html": "305e63daf2540e259dd3169ed3c36b7e7d90e045472f15f19304340dbd26b2bf"
+    },
+    "static": {
+      "reports/bidstack_v25_lean/2027_q1_v25_lean_forward_workbench.html": {
+        "download_count": 10,
+        "embedded_sha256": {
+          "forward_2027q1_daily_trajectory.csv": "185f4e0e23b011393facc5a9cac80ded7ee618307ba46e96c1159891d76e9720",
+          "forward_2027q1_levers.csv": "ab4de1b83b07058eae8d09c70dad140c96ea978aa5076c901012cb7bd5e24ede",
+          "forward_2027q1_reference_pack.json": "8b6a3f9e653a55a5c85ce1f80e062b80bc9830b8bbdae64e7be6144c1d23a366",
+          "forward_2027q1_regional.csv": "5b86e547f9483acba15680f5f674ddcb80e71ffbb8cef796649671ccd466a671",
+          "forward_2027q1_shapley.csv": "e6d9d40639306304a3b798afce1e9a57436582cda2519b63af274d30845fa45b",
+          "forward_2027q1_stress_pack.json": "8597741deb8f9fa51c4ffb28850b067383fda0acd8b98dd9662ab52549cf0b88",
+          "forward_2027q1_subsets.csv": "34d87cd3632c0eee8c32a2cd47927d376f0c2a11aba2b386f6a81e05093c0400",
+          "forward_2027q1_v25_summary.json": "07ae0200369d91f4e5e2015bbeccdf52aea9491539cd95b0358e7749e2cba5a8",
+          "reference_manifest.json": "b49e13e77c7bb556101d78768b5da9cf4f5c23498750d69a436357e225b95ba4",
+          "stress_manifest.json": "44f5611bc14d400494add7cc81020e4a26671df6602cf41b4c21b196d2273b18"
+        },
+        "external_assets": [],
+        "ids": 18,
+        "internal_links": 6,
+        "sha256": "056443faef32808d41bcfd172da8668d35d49dc26a6ca841eb2bea906827a7a7"
+      },
+      "reports/bidstack_v25_lean/v25_lean_campaign_results.html": {
+        "download_count": 22,
+        "embedded_sha256": {
+          "ablation_waterfall.csv": "18228d0e48e3242eda6fd91c1457e054bd33c26cabff20e849cc212c55239e02",
+          "b1_steps_ablation.csv": "85831989318e31963696ff23ac62822da7fd89b78ce752fd167a1b14fc35d927",
+          "bundle_manifest.json": "dc237cbc60eb0d08755221836dc63b9b66431ac5c75c8d4ac3b86596ea138e1a",
+          "c1_residual_ablation.csv": "478939849440d7453a0935c8cf06a42c0462bef13f7472c6ea512ba6c768ac41",
+          "convergence_pilot.csv": "7f9e826e849a634f1eab55cdcf7915a505feef5127e16105f4179e6535ea56c5",
+          "decisions.tsv": "95d57f16eb1b64c7f7c3ad9939e1e50e7b4a3195d11dabd4021c79c33694e0b8",
+          "dependencies.json": "075dda560c7d138e8ebb43c25f42db38d438c4a3ce548e6cc319d4a91bc9f3a9",
+          "event_daily.parquet": "fad33058d5c5151f5490db8558184bb17e16ea886e26784b600118e968be7100",
+          "event_precision_recall.csv": "f133de185615516dcba3e057c7ede3bd0b05d88be30e320e0baa80d757cf55f0",
+          "event_reliability.csv": "e0e3193b857d40156a219718f8a89b7d4309b7352e0c6c60df047e0371c29fb1",
+          "fleet_scaling_ablation.csv": "8f31d39564ccd425d7e901b0231531e0bba686182187523ac7985da1fea291aa",
+          "fold_manifest.json": "193b0db386cac0a0c0f7ef35eebae31eeb8068f2d3a7db7d6ce9824c498e481c",
+          "forward_2027q1_regional.csv": "5b86e547f9483acba15680f5f674ddcb80e71ffbb8cef796649671ccd466a671",
+          "model_family_by_region.csv": "e1d8bc2a2107abd48f46fc15f8d3ea32713642417d2bd4fd5fd5fb15fb12712a",
+          "model_family_summary.csv": "8ad97eb46cd85d4a938b27356f180448f73796e6e60ef4a7c2ce5ab6ead1ecc9",
+          "promotion_decisions_v25.json": "fa93ec23b583863e293ffc5fa7f91b0302e5e419983bb065fae6c734dff83f1b",
+          "protocol.json": "f421dd98d2b5a14493185e05fbe3ab3169f33ad03de8f9b58e4584d4b0192c4d",
+          "q3_2026_capacity_share.csv": "604c999db923fac489ab11bc035b48e16d55a7c5646f3bf69120284e603fd686",
+          "q3_2026_v25_eval.json": "cfcfe8fb4226f116e4e3f77d89dd89edbe4f63fdec9e0fb001571c30107eda84",
+          "target_refit_bridge.csv": "a0cb5303c18b207546484a451aed3ae969fc71b2197a9c9f1620420e6684ed5f",
+          "uncertainty_by_region.csv": "9fec2770ce93e4d8c8742eb086263e2ebdd0832d1293c947ea9d05576c3afebd",
+          "uncertainty_calibration_summary.csv": "c73acebb9c7ccc6f41588f0cc530930e6ad81463f6672dfcc22bf4d0d431b37c"
+        },
+        "external_assets": [],
+        "ids": 8,
+        "internal_links": 8,
+        "sha256": "305e63daf2540e259dd3169ed3c36b7e7d90e045472f15f19304340dbd26b2bf"
+      }
+    }
+  },
+  "script_sha256": "6fb7857b06315cb9bddab0ddc3452c88c24a2a1d858c1399c431d02c552ce472",
+  "solver_policy": "All rolling, selection, boundary, scenario and Shapley runs guard LP and dispatch calls. Separate regression suites exercise the repository's legacy LP code in isolated pytest subprocesses.",
+  "test_isolation": "No assertion, test selection or source edits. Temporary directories, cache and logs are confined to execution/bidstack_v25_lean. Frozen inputs are read-only.",
+  "test_results": {
+    "bidstack": {
+      "artifacts": {
+        "execution/bidstack_v25_lean/verification/bidstack.log": "07a59d9f0aa702bb928b8d90ce5dc5ee4cce0c077a6821d9acffebaefabca3c7",
+        "execution/bidstack_v25_lean/verification/bidstack.xml": "5cdb912facd51c99d3ebdfa32721631d9453bc3302f782561bc620e3b84b6208"
+      },
+      "baseline_test_verification_sha256": "6bb49d63155b4896b8435de3f278d3033c7d0bacc092bc740654e0c3022cbfed",
+      "command": "python -m pytest -q tests/bidstack",
+      "errors": 0,
+      "failed_cases": [
+        {
+          "kind": "failure",
+          "reason": "AssertionError: assert '5e39c958c492...28a7f8f6e48fb' == 'b3fd1a04f7b8...483f98c3ab00b'\n  \n  - b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b\n  + 5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+          "test": "tests.bidstack.test_end_to_end_integration::test_offline_workbook"
+        }
+      ],
+      "failures": 1,
+      "guard_verified": true,
+      "harness_sha256": "7f571ed2d9c6e24c97e87afac359261ef3a609bc0f3efe19f8fdb04e1d0447de",
+      "known_crlf_failure_only": true,
+      "no_new_failures": true,
+      "passed": 206,
+      "peak_broad_bytes_observed": 1570656056,
+      "pytest_addopts": "-p no:cacheprovider --basetemp=execution/bidstack_v25_lean/ud62ce6pb/p --junitxml=execution/bidstack_v25_lean/verification/bidstack.xml --tb=short",
+      "returncode": 1,
+      "runtime_seconds": 198.89,
+      "skipped": 0,
+      "summary": "1 failed, 206 passed in 198.89s (0:03:18)",
+      "temporary_bytes": 24503473,
+      "test_options": "Standard assertion and test collection. Bytecode and pytest cache writes disabled.",
+      "tests": 207,
+      "wall_seconds": 209.141,
+      "warnings": 0,
+      "xml_seconds": 198.884
+    },
+    "repository": {
+      "artifacts": {
+        "execution/bidstack_v25_lean/verification/repository.log": "f8867cc4a72312e75836c01ebe557b1332286310cb853adf7f9089d1cefb73e8",
+        "execution/bidstack_v25_lean/verification/repository.xml": "80fd013a9523ceaf57e44357de257462aaa0d9fa176b2bca170f5a0c65378f7e"
+      },
+      "baseline_test_verification_sha256": "6bb49d63155b4896b8435de3f278d3033c7d0bacc092bc740654e0c3022cbfed",
+      "command": "python -m pytest -q",
+      "errors": 3,
+      "failed_cases": [
+        {
+          "kind": "failure",
+          "reason": "AssertionError: assert '5e39c958c492...28a7f8f6e48fb' == 'b3fd1a04f7b8...483f98c3ab00b'\n  \n  - b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b\n  + 5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+          "test": "tests.bidstack.test_end_to_end_integration::test_offline_workbook"
+        },
+        {
+          "kind": "error",
+          "reason": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\HomePC\\\\Documents\\\\ChatGPT\\\\IC FLOW FORECASTING\\\\execution\\\\bidstack_v25_lean\\\\u9kog1pk1\\\\p\\\\test_completed_artifact_invali0\\\\execution\\\\test\\\\methodology\\\\versions\\\\5cd87a3c5c038accd282d373b4ea614dfc8cf385f097ce626ea6501f78695623.md.23aaf0eb94974f7cbe035683cb014e6d.tmp'\"",
+          "test": "tests.test_fundamentals_v3::test_completed_artifact_invalidated_and_dependents_reopened"
+        },
+        {
+          "kind": "error",
+          "reason": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\HomePC\\\\Documents\\\\ChatGPT\\\\IC FLOW FORECASTING\\\\execution\\\\bidstack_v25_lean\\\\u9kog1pk1\\\\p\\\\test_claim_exclusive_and_compl0\\\\execution\\\\test\\\\methodology\\\\versions\\\\5cd87a3c5c038accd282d373b4ea614dfc8cf385f097ce626ea6501f78695623.md.712dbeac94a44c85b4060f54d6833169.tmp'\"",
+          "test": "tests.test_fundamentals_v3::test_claim_exclusive_and_completion_requires_artifact"
+        },
+        {
+          "kind": "error",
+          "reason": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\HomePC\\\\Documents\\\\ChatGPT\\\\IC FLOW FORECASTING\\\\execution\\\\bidstack_v25_lean\\\\u9kog1pk1\\\\p\\\\test_portable_research_fit_and0\\\\execution\\\\test\\\\methodology\\\\versions\\\\5cd87a3c5c038accd282d373b4ea614dfc8cf385f097ce626ea6501f78695623.md.7ac61abd69e647a99dc92ba89542da84.tmp'\"",
+          "test": "tests.test_fundamentals_v3::test_portable_research_fit_and_reload"
+        }
+      ],
+      "failures": 1,
+      "guard_verified": true,
+      "harness_sha256": "7f571ed2d9c6e24c97e87afac359261ef3a609bc0f3efe19f8fdb04e1d0447de",
+      "known_crlf_failure_only": false,
+      "no_new_failures": false,
+      "passed": 857,
+      "peak_broad_bytes_observed": 1644592543,
+      "pytest_addopts": "-p no:cacheprovider --basetemp=execution/bidstack_v25_lean/u9kog1pk1/p --junitxml=execution/bidstack_v25_lean/verification/repository.xml --tb=short",
+      "returncode": 1,
+      "runtime_seconds": 553.26,
+      "skipped": 0,
+      "summary": "1 failed, 857 passed, 12 warnings, 3 errors in 553.26s (0:09:13)",
+      "temporary_bytes": 106475309,
+      "test_options": "Standard assertion and test collection. Bytecode and pytest cache writes disabled.",
+      "tests": 861,
+      "wall_seconds": 564.266,
+      "warnings": 12,
+      "xml_seconds": 553.228
+    }
+  },
+  "unchanged_archive": true,
+  "verification_guard_calls": {
+    "CoupledLP.__init__": 0,
+    "Fleet.dispatch": 0,
+    "Highs.run": 0,
+    "bidstack.layer25.bess_soc.clear_storage": 0,
+    "bidstack.layer25.coupled_lp.CoupledLP": 0,
+    "bidstack.layer3.engine.fast_margin": 0,
+    "highspy.Highs": 0,
+    "scipy.optimize.linprog": 0
+  },
+  "verified_at_utc": "2026-12-21T21:57:42+00:00",
+  "workbook_diagnostic": {
+    "baseline_sha256": "34ec8f16592c77699ef2aa7c1d71275b5dcb6355300436ecee821ec4817b7d20",
+    "crlf_count": 209,
+    "normalized_in_memory_sha256": "b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b",
+    "path": "reports/bidstack_v1/2027_q1_forward_bidstack_workbench.html",
+    "published_sha256": "b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b",
+    "raw_sha256": "5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+    "written": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "checkout": {
+    "branch": "codex/nem-forecast-lab",
+    "diff_name_only": {
+      "bidstack/layer25/": "",
+      "nemic/": ""
+    },
+    "head": "a39da2581e56a66a8a0b0a8b4509c87acb44bb3f"
+  },
+  "inventory": {
+    "execution/bidstack_v25_lean/verification/windows_lock_diagnostic/bidstack.json": "f623bcf9ec928b540eb4ace9bf5d13aea8c22afc02e9bc95313dfe1ab867e331",
+    "execution/bidstack_v25_lean/verification/windows_lock_diagnostic/bidstack.log": "2e20e0235bd518657b703d25cbe48fc24f8432e27a01699527cb41ae8be56db8",
+    "execution/bidstack_v25_lean/verification/windows_lock_diagnostic/bidstack.xml": "2ed51c65647df800399159228ce2071aec5e4764348f775d17d1f13b18b62aff",
+    "execution/bidstack_v25_lean/verification/windows_lock_diagnostic/campaign_status.json": "8fd5a5432510387e2981689ad4f941a569a9444b63b2ba690d475382979d7b07",
+    "execution/bidstack_v25_lean/verification/windows_lock_diagnostic/report_checks.json": "2f854b2f37519892abe613e52b9c5d58066760c121d679cb35f0d1a6aaa4907a",
+    "execution/bidstack_v25_lean/verification/windows_lock_diagnostic/report_manifest.json": "3622cc6ed0de4c7da396a2e33d3a3b08ca3c93d444da181d72595ec1fc150e7b",
+    "execution/bidstack_v25_lean/verification/windows_lock_diagnostic/repository.log": "350d301db3f56028ae206d2ebf445843b44cb8c894305d3c05543aef4434a823"
+  },
+  "partial_cases": 857,
+  "pytest_completed": false,
+  "reason": "Win32 sharing violation during concurrent storage scan of the ephemeral pytest current directory. The partial log is excluded from test totals."
+}

@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+from numba import njit
 from bidstack.config import DIURNAL_BLOCKS
 from .contracts import (
     BlockStackForecast,
@@ -63,7 +64,7 @@ def ipf_lift(tranche_means, availability, profiles=None, *, tol=1e-9, max_iter=2
             return lam @ cap[i] + np.log(sums) @ target[i], cap[i] - mw.sum(1), mw
 
         res = minimize(
-            lambda l: evaluate(l)[:2],
+            lambda multipliers: evaluate(multipliers)[:2],
             np.zeros(len(base)),
             jac=True,
             bounds=[(0, 100)] * len(base),
@@ -195,3 +196,157 @@ def lift_blocks_to_hours_and_evening_hh(
             ),
         ),
     )
+
+
+# v25 dense lift. Availability and tranche profiles are separate: the former
+# fixes each row's budget, the latter only distributes a fixed column total.
+@njit(cache=True)
+def _project_capped(parent, profile, cap, out):
+    """Bounded proportional allocation, with exact residual transportation.
+
+    Project columns onto target means, scale overfull slots, then distribute
+    each column's deficit over the remaining row budgets in one pass. There
+    is no forbidden cell inside a positive tranche in this lift.
+    """
+    n = len(cap)
+    deficit = np.empty(11)
+    slack = np.empty(n)
+    for j in range(11):
+        target = n * (parent[j] - (parent[j - 1] if j else 0.0))
+        weight = 0.0
+        for i in range(n):
+            weight += profile[i, j] if cap[i] else 0.0
+        for i in range(n):
+            if weight > 0.0:
+                out[i, j] = target * profile[i, j] / weight if cap[i] else 0.0
+            else:
+                out[i, j] = target / n
+        deficit[j] = target
+    for i in range(n):
+        total = 0.0
+        for j in range(11):
+            total += out[i, j]
+        factor = cap[i] / total if total > cap[i] else 1.0
+        for j in range(11):
+            out[i, j] *= factor
+            deficit[j] -= out[i, j]
+        slack[i] = max(cap[i] - total, 0.0)
+    free = slack.sum()
+    for i in range(n):
+        share = slack[i] / free if free > 0.0 else 0.0
+        cumulative = 0.0
+        for j in range(11):
+            cumulative += out[i, j] + share * max(0.0, deficit[j])
+            out[i, j] = min(cap[i], cumulative)
+        out[i, 11] = cap[i]
+
+
+@njit(cache=True)
+def _nested_capped(blocks, profiles, groups, caps, edges):
+    days, _, entities, _ = blocks.shape
+    out = np.empty((days, 48, entities, 12))
+    hours = np.empty((24, 12))
+    hour_caps = np.empty(24)
+    for d in range(days):
+        for e in range(entities):
+            profile = profiles[groups[d], e]
+            for i in range(24):
+                hour_caps[i] = (caps[d, 2 * i, e] + caps[d, 2 * i + 1, e]) / 2
+            for b in range(5):
+                i, j = edges[b], edges[b + 1]
+                _project_capped(blocks[d, b, e], profile[i:j], hour_caps[i:j], hours[i:j])
+            for i in range(24):
+                if hour_caps[i] == caps[d, 2 * i, e] == caps[d, 2 * i + 1, e] and not 15 <= i < 21:
+                    out[d, 2 * i, e] = hours[i]
+                    out[d, 2 * i + 1, e] = hours[i]
+                    continue
+                if 15 <= i < 21:
+                    j = 24 + 2 * (i - 15)
+                    pair = profile[j : j + 2]
+                else:
+                    pair = np.repeat(profile[i], 2).reshape(11, 2).T
+                _project_capped(
+                    hours[i], pair, caps[d, 2 * i : 2 * i + 2, e], out[d, 2 * i : 2 * i + 2, e]
+                )
+    return out
+
+
+def cap_aware_lift(
+    blocks, profiles, groups, *, capacity_profiles=None, slot_caps=None, physical_mw=None
+):
+    """Return [day,48,entity,12] with nested hour and block conservation.
+
+    Supply [type,entity,36] fitted availability shapes or absolute [day,48,entity]
+    scenario ceilings. Both child caps are resolved before projecting the hour.
+    Outside the HH scan there is only hourly history. Use equal children there.
+    The optional [day,5,entity] physical limit shrinks the fitted variation
+    toward its block mean, preserving the mean without exceeding nameplate.
+    """
+    from bidstack.layer3.trained import SLOT_INDEX, check_curves
+
+    z = check_curves(blocks)
+    p, g = np.asarray(profiles, float), np.asarray(groups)
+    if (
+        z.ndim != 4
+        or z.shape[1] != 5
+        or not z.size
+        or p.ndim != 4
+        or p.shape[1:] != (z.shape[2], 36, 11)
+        or g.shape != (len(z),)
+        or g.dtype.kind not in "iu"
+        or (g < 0).any()
+        or (g >= len(p)).any()
+        or not np.isfinite(p).all()
+        or (p < 0).any()
+    ):
+        raise ValueError("invalid block, profile or group dimensions")
+    if slot_caps is not None and capacity_profiles is not None:
+        raise ValueError("choose a single availability basis")
+    limit = None
+    if physical_mw is not None:
+        limit = np.broadcast_to(np.asarray(physical_mw, float), z.shape[:-1])
+        if not np.isfinite(limit).all() or (limit < z[..., 11]).any():
+            raise ValueError("infeasible physical capacity")
+    if slot_caps is None:
+        a = (
+            np.ones(p.shape[:-1])
+            if capacity_profiles is None
+            else np.asarray(capacity_profiles, float)
+        )
+        if a.shape != p.shape[:-1] or not np.isfinite(a).all() or (a < 0).any():
+            raise ValueError("invalid availability profiles")
+        caps = a[g][:, :, SLOT_INDEX].transpose(0, 2, 1)
+        for b, (_, start, stop, _) in enumerate(DIURNAL_BLOCKS):
+            part = caps[:, 2 * start : 2 * stop]
+            mean = part.mean(1, keepdims=True)
+            # An unobserved shape has no information about within-block timing.
+            part[:] = np.divide(part, mean, out=np.ones_like(part), where=mean > 0)
+            part *= z[:, b : b + 1, :, 11]
+            if limit is not None:
+                parent = z[:, b : b + 1, :, 11]
+                high = limit[:, b : b + 1]
+                excess = part.max(1, keepdims=True) - parent
+                ratio = np.divide(high - parent, excess, out=np.ones_like(excess), where=excess > 0)
+                part[:] = np.minimum(high, parent + (part - parent) * np.minimum(ratio, 1))
+    else:
+        caps = np.asarray(slot_caps, float)
+        if (
+            caps.shape != (len(z), 48, z.shape[2])
+            or not np.isfinite(caps).all()
+            or (caps < 0).any()
+        ):
+            raise ValueError("invalid half-hour capacities")
+    edges = np.array([0] + [b for _, _, b, _ in DIURNAL_BLOCKS])
+    if limit is not None and any(
+        (caps[:, 2 * i : 2 * j] > limit[:, b : b + 1]).any()
+        for b, (i, j) in enumerate(zip(edges, edges[1:]))
+    ):
+        raise ValueError("half-hour ceilings exceed physical capacity")
+    means = np.stack([caps[:, 2 * i : 2 * j].mean(1) for i, j in zip(edges, edges[1:])], 1)
+    if (means + 1e-9 < z[..., 10]).any() or not np.allclose(means, z[..., 11], atol=1e-9, rtol=0):
+        raise ValueError("infeasible block totals or inconsistent half-hour ceilings")
+    slots = check_curves(_nested_capped(z, p, g, caps, edges))
+    for b, i, j in zip(range(5), edges, edges[1:]):
+        if not np.allclose(slots[:, 2 * i : 2 * j].mean(1), z[:, b], atol=1e-8, rtol=0):
+            raise ArithmeticError("nested slot lift lost block MW")
+    return slots

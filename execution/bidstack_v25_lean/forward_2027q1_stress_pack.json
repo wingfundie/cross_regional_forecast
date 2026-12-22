@@ -1,0 +1,86 @@
+{
+  "fallback_source": "Illustrative seasonal scenario only. Neutral weather and CF adjustments, indicative fuel and outage priors. Empty maps inherit dated fleet and empirical envelopes.",
+  "fleet": {
+    "events": []
+  },
+  "fuel": {
+    "aud_usd": 0.65,
+    "coal_curve": [],
+    "coal_usd_t": 110.0,
+    "fx_curve": [],
+    "gas_aud_gj": 12.0,
+    "gas_by_region_aud_gj": {
+      "NSW1": 20.0,
+      "QLD1": 18.0,
+      "SA1": 20.0,
+      "VIC1": 20.0
+    },
+    "lgc_aud_mwh": 25.0,
+    "lgc_curve": [],
+    "mlf_factor": 1.0
+  },
+  "network": {
+    "lower_mw": {},
+    "upper_mw": {},
+    "windows": []
+  },
+  "outages": {
+    "forced_outage_rate": 0.04,
+    "mt_pasa_mw": {},
+    "windows": [
+      {
+        "end_exclusive_nem": "2027-02-22",
+        "id": "ER01",
+        "remaining_mw": 0.0,
+        "scope": "duid",
+        "start_nem": "2027-02-01"
+      }
+    ]
+  },
+  "priors": {
+    "corporate_repricing_aud_mwh": {},
+    "hydro_storage_fraction": 0.5
+  },
+  "quarter": "2027Q1",
+  "schema_version": "2.0",
+  "vre": {
+    "commissioning_mw": {},
+    "solar_cf_factor": 1.0,
+    "wind_cf_factor": 1.0
+  },
+  "weather": {
+    "btm_battery_net_discharge_delta_mw": 0.0,
+    "btm_pv_delta_mw": 0.0,
+    "demand_factor": 1.0,
+    "temperature_delta_c": 0.0,
+    "windows": [
+      {
+        "btm_battery_net_discharge_delta_mw": 0.0,
+        "btm_pv_delta_mw": 0.0,
+        "demand_factor": 1.0,
+        "end_exclusive_nem": "2027-02-22",
+        "region": "NSW1",
+        "start_nem": "2027-02-01",
+        "temperature_delta_c": 3.0
+      },
+      {
+        "btm_battery_net_discharge_delta_mw": 0.0,
+        "btm_pv_delta_mw": 0.0,
+        "demand_factor": 1.0,
+        "end_exclusive_nem": "2027-02-22",
+        "region": "QLD1",
+        "start_nem": "2027-02-01",
+        "temperature_delta_c": 3.0
+      },
+      {
+        "btm_battery_net_discharge_delta_mw": 0.0,
+        "btm_pv_delta_mw": 0.0,
+        "demand_factor": 1.0,
+        "end_exclusive_nem": "2027-02-22",
+        "region": "SA1",
+        "start_nem": "2027-02-01",
+        "temperature_delta_c": 3.0
+      }
+    ]
+  }
+}

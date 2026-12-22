@@ -1,0 +1,15 @@
+scenario,affected_mw,days,end_exclusive_nem,lever,reason,scope,start_nem,status,target,route,slots
+stress,720.0,21.0,2027-02-22,outages.windows,Mean reduction in planned MW on covered days,duid,2027-02-01,applied,ER01,,
+stress,2871.759296324196,90.0,,fuel.gas_by_region_aud_gj,Unchanged quote or insensitive route (including B1 thermal),,,ineffective,NSW1,B1_v25,
+stress,8697.464023244847,90.0,,fuel.lgc_curve,Quote consumed by the eligible model route,,,applied,NSW1,B1_v25,
+stress,2848.2867846578897,90.0,,fuel.gas_by_region_aud_gj,Unchanged quote or insensitive route (including B1 thermal),,,ineffective,QLD1,B1_v25,
+stress,7806.013158588946,90.0,,fuel.lgc_curve,Quote consumed by the eligible model route,,,applied,QLD1,B1_v25,
+stress,2253.1926654911767,90.0,,fuel.gas_by_region_aud_gj,Unchanged quote or insensitive route (including B1 thermal),,,ineffective,VIC1,B1_v25,
+stress,7198.74412445059,90.0,,fuel.lgc_curve,Quote consumed by the eligible model route,,,applied,VIC1,B1_v25,
+stress,2443.162952162891,90.0,,fuel.gas_by_region_aud_gj,Unchanged quote or insensitive route (including B1 thermal),,,ineffective,SA1,B1_v25,
+stress,3318.299954107277,90.0,,fuel.lgc_curve,Quote consumed by the eligible model route,,,applied,SA1,B1_v25,
+stress,405.4171728809654,90.0,,fuel.lgc_curve,Quote consumed by the eligible model route,,,applied,TAS1,B1_v25,
+stress,353.55615510419204,,,fuel.gas_by_region_aud_gj,No TAS1 quote supplied. Scalar gas is a scenario proxy.,,,unsupported,TAS1,,
+stress,7793.455023244386,,2027-02-22,weather.windows,Mean requirement exposed before coupling,,2027-02-01,applied,NSW1,,1008.0
+stress,7134.617656880796,,2027-02-22,weather.windows,Mean requirement exposed before coupling,,2027-02-01,applied,QLD1,,1008.0
+stress,1330.198177402834,,2027-02-22,weather.windows,Mean requirement exposed before coupling,,2027-02-01,applied,SA1,,1008.0

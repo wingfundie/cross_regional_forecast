@@ -2,20 +2,23 @@
 
 from math import comb
 import numpy as np
+from bidstack.contracts.assumptions import AssumptionPackV2, as_v2
 
 from .engine import (
     Draws,
     Fleet,
     ScenarioInputs,
+    _dispatch_setting,
     as_pack,
     encode,
+    fuel_inputs,
     resolve_predictor,
     BaselineFleetPredictor,
 )
 
 PILLARS = {
     "fuel_lgc": ("fuel",),
-    "outages_fleet": ("outages", "vre"),
+    "outages_fleet": ("outages", "vre", "fleet"),
     "weather_demand": ("weather",),
     "nos_limits": ("network",),
     "hydro_portfolio_priors": ("priors",),
@@ -33,7 +36,7 @@ def _attribute(values):
             if not s & bit
         )
     error = float(np.max(abs(sum(contributions.values()) - delta)))
-    if not np.isfinite(error) or error >= 1e-6:
+    if not np.isfinite(error) or error >= 1e-9:
         raise ArithmeticError("Shapley contributions failed efficiency check")
     return dict(
         reference=values[0].tolist(),
@@ -45,25 +48,38 @@ def _attribute(values):
     )
 
 
-def exact_shapley(reference, scenario, *, seed, n_paths=200, predictor=None):
+def exact_shapley(
+    reference,
+    scenario,
+    *,
+    seed,
+    n_paths=200,
+    predictor=None,
+    include_lp_dispatch: bool = False,
+):
     """Rows index $100/$150/$300, columns follow canonical NEM region order.
 
     Commissioning and VRE capacity factors travel with fleet assumptions.
     Cache common inputs and identical coalitions, without subsampling days or paths.
+    False attributes local Q_screen minus demand. True matches the legacy
+    coupled instantaneous screen. Attribution never runs a storage policy.
     """
-    predictor = resolve_predictor(predictor)
     ref, case = as_pack(reference), as_pack(scenario)
     if ref.quarter != case.quarter:
         raise ValueError("paired forecasts must cover the same quarter")
-    draws = Draws(ref, n_paths, seed)
+    if isinstance(ref, AssumptionPackV2) or isinstance(case, AssumptionPackV2):
+        ref, case = as_v2(ref), as_v2(case)
+    for pack in (ref, case):
+        _dispatch_setting(pack, include_lp_dispatch)
+    predictor = resolve_predictor(predictor)
+    shared = Draws(ref, n_paths, seed)
     values = np.empty((32, 2, 3, 5))
     seen = {}
     for fleet in (0, 2):
-        pack = (
-            ref.model_copy(update={"vre": case.vre, "outages": case.outages})
-            if fleet
-            else ref
-        )
+        pack = case if fleet else ref
+        draws = shared
+        if fleet and getattr(ref, "fleet", None) != getattr(case, "fleet", None):
+            draws = shared.with_fleet(case)
         available = None
         for weather in (0, 4):
             inputs = None
@@ -78,6 +94,7 @@ def exact_shapley(reference, scenario, *, seed, n_paths=200, predictor=None):
                                 for i, fields in enumerate(PILLARS.values())
                                 if mask & (1 << i)
                                 for key in fields
+                                if hasattr(case, key)
                             }
                         )
                         key = encode(hybrid.model_dump())
@@ -88,11 +105,17 @@ def exact_shapley(reference, scenario, *, seed, n_paths=200, predictor=None):
                             available = draws.availability(pack)
                         if inputs is None:
                             inputs = ScenarioInputs(draws, hybrid, available)
-                        if (
-                            model is None
-                            or type(predictor) is not BaselineFleetPredictor
+                        inputs.fuel = fuel_inputs(hybrid, draws.days)
+                        if model is None or (
+                            type(predictor) is not BaselineFleetPredictor
+                            and model.trained is None
                         ):
-                            model = Fleet(inputs, hybrid, predictor)
+                            model = Fleet(
+                                inputs,
+                                hybrid,
+                                predictor,
+                                include_lp_dispatch=include_lp_dispatch,
+                            )
                             supply = model.evening_supply()
                             depth = supply.mean(axis=(1, 2)).mean(axis=0)
                         values[mask, 0] = depth
@@ -101,6 +124,8 @@ def exact_shapley(reference, scenario, *, seed, n_paths=200, predictor=None):
     return dict(
         seed=seed,
         n_paths=n_paths,
+        lp_dispatch_enabled=include_lp_dispatch,
+        margin_mode="coupled" if include_lp_dispatch else "algebraic",
         subset_count=len(values),
         pillars=list(PILLARS),
         mean_depth_mw=_attribute(values[:, 0]),

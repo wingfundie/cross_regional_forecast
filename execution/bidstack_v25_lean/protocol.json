@@ -1,0 +1,156 @@
+{
+  "alarm": 0.5,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 0,
+  "boundary": {
+    "decomposition": "Path-mean error by entity. Zero capacity uses share zero and separate entry/exit totals.",
+    "design": "Same five seed-472 v1 donor days per delivery, v1 short routes vs final sealed v25 short routes, supported dated capacity. Daily B4 only.",
+    "origin": "2026-07-01",
+    "scope": "NSW1 and QLD1 only. Previously inspected calendar Q3, permanently excluded."
+  },
+  "estimands": {
+    "boundary": "15–16 h HH MAE at 0/100/300",
+    "evening": "16–21 h hourly MAE at 0/100/300",
+    "mse": "Median of path-level B4 block offers at 0/100/300, squared against block labels",
+    "peg": "09–16 h submitted VRE peg MW",
+    "solar": "09–16 h hourly MAE at -50/-15/0",
+    "tightest": "Actual minimum across 12 HH, equal day weight, mean over all ties within 1e-9 MW"
+  },
+  "forward": {
+    "attribution": "Exact 32 subsets on resource-limited evening depth and algebraic tight days",
+    "end_exclusive_nem": "2027-02-22",
+    "gas": {
+      "NSW1": 20,
+      "QLD1": 18,
+      "SA1": 20,
+      "VIC1": 20
+    },
+    "heat_c": 3,
+    "heat_regions": [
+      "NSW1",
+      "QLD1",
+      "SA1"
+    ],
+    "intensity": 0,
+    "lead": 90,
+    "lgc": 25,
+    "outage": "ER01 0 MW",
+    "paths": 200,
+    "quarter": "2027Q1",
+    "start_nem": "2027-02-01"
+  },
+  "forward_seed": 42,
+  "hard_cap_bytes": 5000000000,
+  "historical_confirmation": false,
+  "include_lp_dispatch": false,
+  "knots": [
+    -100,
+    -50,
+    -15,
+    0,
+    50,
+    75,
+    100,
+    150,
+    300,
+    1000
+  ],
+  "laws": {
+    "coherent": 50,
+    "conditional": 1,
+    "daily": 5,
+    "enumerated": 35,
+    "pilot": "FY26Q4 T-90, deterministic B1 stale daily and dated coherent B1_v25. Nested prefixes 5/50/200/400."
+  },
+  "leads": [
+    90,
+    1
+  ],
+  "margin": "Regional available Q300 less demand, 15:00–21:00 NEM. No transfers, SOC, Raise or LP.",
+  "mode_A": "One conditional point path with observed demand, resource budgets, fuel and block ceilings.",
+  "mode_B": "Retrospective delivery-date fleet and archived coherent demand, availability and VRE draws. Receipts unverified.",
+  "name": "v25_lean_paired_stage_a_r1",
+  "oof": {
+    "calibration": "Marginal only. Same origin, model, law, intensity and path count. 1 MW floor, at least 30 days.",
+    "centres": [
+      "B1_v25",
+      "C1_structural",
+      "B2_hybrid",
+      "B2_hybrid_B3"
+    ],
+    "event_recalibration": "Withheld. Fixed threshold and raw probability only.",
+    "intensities": [
+      0,
+      0.5,
+      1
+    ],
+    "residual": "opt-in 60-day OOF, diagnostic only"
+  },
+  "origins": "Inclusive training start 2024-08-01, strictly before quarter start minus lead. No FY26Q1.",
+  "paired_controls": "Same driver schedule and capacity evidence across bases. Rescore v1 estimates on v2 outcomes before refitting.",
+  "primary": "Matched Mode B, dated coherent 50, intensity zero. Equal quarter mean L=(evening+tightest)/2.",
+  "projection": {
+    "b3_blend": 1.0,
+    "exact_ten_band": false,
+    "repricing": "tiered",
+    "sigma_lgc": 3.0
+  },
+  "quarters": [
+    "FY26Q2",
+    "FY26Q3",
+    "FY26Q4"
+  ],
+  "regions": [
+    "NSW1",
+    "QLD1",
+    "VIC1",
+    "SA1",
+    "TAS1"
+  ],
+  "research_only": true,
+  "routes": [
+    "B1_legacy",
+    "B1_cumulative_median",
+    "B1_seasonal_mean",
+    "B1_trailing_90d",
+    "B1_hurdle",
+    "B1_joint",
+    "B1_v25",
+    "B1_legacy_cap",
+    "C1_parent",
+    "C1_fuel",
+    "C1_structural",
+    "C1_residual",
+    "B2_hybrid",
+    "B2_hybrid_B3"
+  ],
+  "scaling": "Five daily draws with fleet_scaling_ablation and coherent 50 on identical B1_legacy keys. A unchanged.",
+  "seed": 472,
+  "selection": {
+    "baseline": "B1_legacy",
+    "competitors": [
+      "C1_structural",
+      "B2_hybrid",
+      "B2_hybrid_B3"
+    ],
+    "confirmation": "One-sided quarter sign test including ties as nonwins, Holm by target basis. No live promotion.",
+    "diagnostic_controls": "All ablations including C1_residual are reported separately.",
+    "incumbent": "B1_v25",
+    "primary_challenger": "C1_structural",
+    "rules": "Both controls, all promote_v25 guards, pooled and lead-specific coverage, no event bypass. Min L then declared order. Default B1_v25 is an unqualified research fallback."
+  },
+  "split": "180 initial days, then 60 selection, 45 calibration, 30 alerts with lead embargoes. No borrowing.",
+  "storage_stop_bytes": 3500000000,
+  "strict_receipts": false,
+  "tiers": [
+    "v2_corrected",
+    "v1_legacy"
+  ],
+  "tree_seed": 17,
+  "units": "RRN MW, UTC+10, half-hour starts internally. Calendar dates are NEM delivery dates.",
+  "windows": [
+    "15:00-16:00",
+    "16:00-21:00",
+    "15:00-21:00"
+  ]
+}

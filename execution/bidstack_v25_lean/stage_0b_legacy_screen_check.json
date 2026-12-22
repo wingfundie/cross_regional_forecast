@@ -1,0 +1,273 @@
+{
+  "checked_utc": "2026-12-21T14:23:19+00:00",
+  "flips": [
+    {
+      "corrected_min_mw": -1.034816267259231,
+      "day": "2026-01-18",
+      "duids": [
+        {
+          "delta_mw": -33.666666666666664,
+          "duid": "MANNUMB1",
+          "knot_crossings": [
+            {
+              "band": 7,
+              "corrected_rrn": 305.0046243962594,
+              "legacy_rrn": 288.3232951233728,
+              "submitted_aud_per_mwh": 296.8
+            }
+          ],
+          "region": "SA1"
+        },
+        {
+          "delta_mw": -30.833333333333336,
+          "duid": "TEMPB1",
+          "knot_crossings": [
+            {
+              "band": 7,
+              "corrected_rrn": 300.75081168831167,
+              "legacy_rrn": 292.15454366252715,
+              "submitted_aud_per_mwh": 296.42
+            }
+          ],
+          "region": "SA1"
+        }
+      ],
+      "legacy_min_mw": 0.0,
+      "minimum_start_nem": "2026-01-18 18:30:00",
+      "protocol": "legacy_t_minus_1",
+      "region": "SA1",
+      "stack_delta_mw": {
+        "NSW1": 0.0,
+        "QLD1": 0.0,
+        "SA1": -64.5,
+        "TAS1": 0.0,
+        "VIC1": 0.0
+      }
+    },
+    {
+      "corrected_min_mw": -39.122938668880025,
+      "day": "2025-02-02",
+      "duids": [
+        {
+          "delta_mw": -200.0,
+          "duid": "RANGEB1",
+          "knot_crossings": [
+            {
+              "band": 8,
+              "corrected_rrn": 301.029263370333,
+              "legacy_rrn": 299.6685082872928,
+              "submitted_aud_per_mwh": 298.32
+            }
+          ],
+          "region": "VIC1"
+        }
+      ],
+      "legacy_min_mw": 0.0,
+      "minimum_start_nem": "2025-02-02 17:00:00",
+      "protocol": "retrospective_full_calendar",
+      "region": "VIC1",
+      "stack_delta_mw": {
+        "NSW1": 0.0,
+        "QLD1": 0.0,
+        "SA1": 0.0,
+        "TAS1": 0.0,
+        "VIC1": -200.0
+      }
+    },
+    {
+      "corrected_min_mw": -12.257770209072248,
+      "day": "2025-12-18",
+      "duids": [
+        {
+          "delta_mw": -70.0,
+          "duid": "MANNUMB1",
+          "knot_crossings": [
+            {
+              "band": 8,
+              "corrected_rrn": 305.0046243962594,
+              "legacy_rrn": 288.3232951233728,
+              "submitted_aud_per_mwh": 296.8
+            }
+          ],
+          "region": "SA1"
+        },
+        {
+          "delta_mw": -24.666666666666668,
+          "duid": "TEMPB1",
+          "knot_crossings": [
+            {
+              "band": 7,
+              "corrected_rrn": 300.75081168831167,
+              "legacy_rrn": 292.15454366252715,
+              "submitted_aud_per_mwh": 296.42
+            }
+          ],
+          "region": "SA1"
+        }
+      ],
+      "legacy_min_mw": 0.0,
+      "minimum_start_nem": "2025-12-18 19:00:00",
+      "protocol": "retrospective_full_calendar",
+      "region": "SA1",
+      "stack_delta_mw": {
+        "NSW1": 0.0,
+        "QLD1": 0.0,
+        "SA1": -94.5,
+        "TAS1": 0.0,
+        "VIC1": 0.0
+      }
+    },
+    {
+      "corrected_min_mw": -35.66064163064681,
+      "day": "2026-01-08",
+      "duids": [
+        {
+          "delta_mw": -16.166666666666668,
+          "duid": "MANNUMB1",
+          "knot_crossings": [
+            {
+              "band": 8,
+              "corrected_rrn": 305.0046243962594,
+              "legacy_rrn": 288.3232951233728,
+              "submitted_aud_per_mwh": 296.8
+            }
+          ],
+          "region": "SA1"
+        },
+        {
+          "delta_mw": -52.0,
+          "duid": "TEMPB1",
+          "knot_crossings": [
+            {
+              "band": 7,
+              "corrected_rrn": 300.75081168831167,
+              "legacy_rrn": 292.15454366252715,
+              "submitted_aud_per_mwh": 296.42
+            }
+          ],
+          "region": "SA1"
+        }
+      ],
+      "legacy_min_mw": 0.0,
+      "minimum_start_nem": "2026-01-08 18:00:00",
+      "protocol": "retrospective_full_calendar",
+      "region": "SA1",
+      "stack_delta_mw": {
+        "NSW1": 0.0,
+        "QLD1": 0.0,
+        "SA1": -68.0,
+        "TAS1": 0.0,
+        "VIC1": 0.0
+      }
+    },
+    {
+      "corrected_min_mw": -3.5507045568669184,
+      "day": "2026-02-21",
+      "duids": [
+        {
+          "delta_mw": -30.833333333333336,
+          "duid": "TEMPB1",
+          "knot_crossings": [
+            {
+              "band": 7,
+              "corrected_rrn": 300.75081168831167,
+              "legacy_rrn": 292.15454366252715,
+              "submitted_aud_per_mwh": 296.42
+            }
+          ],
+          "region": "SA1"
+        }
+      ],
+      "legacy_min_mw": 0.0,
+      "minimum_start_nem": "2026-02-21 15:30:00",
+      "protocol": "retrospective_full_calendar",
+      "region": "SA1",
+      "stack_delta_mw": {
+        "NSW1": 0.0,
+        "QLD1": 0.0,
+        "SA1": -31.0,
+        "TAS1": 0.0,
+        "VIC1": 0.0
+      }
+    },
+    {
+      "corrected_min_mw": -0.11023919127786996,
+      "day": "2026-04-14",
+      "duids": [
+        {
+          "delta_mw": -66.33333333333333,
+          "duid": "MANNUMB1",
+          "knot_crossings": [
+            {
+              "band": 7,
+              "corrected_rrn": 305.0046243962594,
+              "legacy_rrn": 288.3232951233728,
+              "submitted_aud_per_mwh": 296.8
+            }
+          ],
+          "region": "SA1"
+        },
+        {
+          "delta_mw": -37.0,
+          "duid": "TEMPB1",
+          "knot_crossings": [
+            {
+              "band": 7,
+              "corrected_rrn": 300.75081168831167,
+              "legacy_rrn": 292.15454366252715,
+              "submitted_aud_per_mwh": 296.42
+            }
+          ],
+          "region": "SA1"
+        }
+      ],
+      "legacy_min_mw": 0.0,
+      "minimum_start_nem": "2026-04-14 17:00:00",
+      "protocol": "retrospective_full_calendar",
+      "region": "SA1",
+      "stack_delta_mw": {
+        "NSW1": 0.0,
+        "QLD1": 0.0,
+        "SA1": -103.5,
+        "TAS1": 0.0,
+        "VIC1": 0.0
+      }
+    }
+  ],
+  "git_blob": "e5c719b2895050f50d6ebd895cf16df9fe3a9c1d:bidstack/layer25/fast_margin.py",
+  "method": "In-memory pinned v1 solver on simultaneous five-region Q300 inputs, independent of the installed solver. Strict negative minimum after abs(margin)<1e-7 zero snap. DUID changes are unrounded five-minute MW averaged over the observed slot. Packed regional totals round each basis separately.",
+  "protocols": {
+    "legacy_t_minus_1": {
+      "distinct_calibrations": 4,
+      "min_value_error_mw": 0.0,
+      "mismatched_event_labels": 0,
+      "mismatched_min_slot": 0,
+      "mismatched_ties": 0,
+      "region_days": 1825
+    },
+    "legacy_t_minus_90": {
+      "distinct_calibrations": 4,
+      "min_value_error_mw": 0.0,
+      "mismatched_event_labels": 0,
+      "mismatched_min_slot": 0,
+      "mismatched_ties": 0,
+      "region_days": 1825
+    },
+    "retrospective_full_calendar": {
+      "distinct_calibrations": 1,
+      "min_value_error_mw": 0.0,
+      "mismatched_event_labels": 0,
+      "mismatched_min_slot": 0,
+      "mismatched_ties": 0,
+      "region_days": 3495
+    }
+  },
+  "resources": {
+    "job_commit_limit_bytes": 4499996672,
+    "peak_committed_bytes": 1041866752,
+    "peak_rss_bytes": 919187456,
+    "rss_limit_bytes": 4499996672
+  },
+  "solver_sha256": "415c51d66becc85ff204a1191b2ea625f0a9922986a46b2cc0a095340bd094bf",
+  "verified_manifest_sha256": "10f28e305a3db7b22c45639aaeee9100690c389b4b52fd6d1e7ae6ebeb5754ab"
+}

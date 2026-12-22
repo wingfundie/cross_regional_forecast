@@ -110,3 +110,12 @@ reports/pd_washouts/20261205_20261211/evidence/*
 
 # Local browser captures from the valuation study.
 reports/interregional_valuation_research_v3/qa/
+
+# Local caches, lockfiles, junit XMLs, parquet dumps, and per-fold dumps for bidstack v25 lean.
+execution/bidstack_v25_lean/folds/
+execution/bidstack_v25_lean/numba_cache/
+execution/bidstack_v25_lean/forward_cache/
+execution/bidstack_v25_lean/failures/
+execution/bidstack_v25_lean/*.lock
+execution/bidstack_v25_lean/*.xml
+execution/bidstack_v25_lean/*.parquet

@@ -1,5 +1,7 @@
 """Joint daily donor selection across the entire modelled fleet."""
 
+from dataclasses import dataclass
+from hashlib import blake2b
 import numpy as np
 import pandas as pd
 from scipy.spatial.distance import cdist
@@ -7,6 +9,140 @@ from bidstack.config import RRN_PRICE_KNOTS
 from .benchmarks import B1SeasonalModel, forecast, vre_weights, lookup, W, VALUES
 from .contracts import BlockStackForecast
 from .structural import fuel_shift, reprice
+
+
+@dataclass(frozen=True)
+class DonorDiagnostics:
+    unique_dates: int
+    max_share: float
+    hhi: float
+    n_eff: float
+    fallback_count: int
+    path_days: int
+    mean_neighbour_support: float
+
+
+def donor_diagnostics(log):
+    """Concentration over selected path-days, distinct from local neighbour ESS."""
+    freq = log.donor_date.value_counts(normalize=True)
+    hhi = float(freq @ freq)
+    return DonorDiagnostics(
+        len(freq),
+        float(freq.max()) if len(freq) else 0.0,
+        hhi,
+        1 / hhi if hhi else 0.0,
+        int(log.donor_date.isna().sum()),
+        len(log),
+        float(log.neighbour_support.fillna(0).mean()),
+    )
+
+
+def grouped_distances(train, test, groups):
+    """RMS of group RMS distances, standardized on eligible training dates.
+
+    Columns identify distinct signals within a group, e.g. all 25 regional
+    net-load cells, versus three daily fuel quotes. Exact duplicates of a
+    daily quote in the source are collapsed before calling this function.
+    """
+    delta = None
+    for columns in groups:
+        a, b = train[columns].to_numpy(float), test[columns].to_numpy(float)
+        scale = a.std(0)
+        scale[scale < 1e-10] = 1.0
+        d2 = cdist(b / scale, a / scale, "sqeuclidean") / len(columns)
+        delta = d2 if delta is None else delta + d2
+    if delta is None:
+        raise ValueError("no matching features")
+    return np.sqrt(delta / len(groups))
+
+
+def _daily_features(rows, keys, features):
+    parts = {}
+    for name in features:
+        dims = {
+            "coal_aud_t": [],
+            "lgc_aud_mwh": [],
+            "gas_aud_gj": ["region_id"],
+        }.get(name, ["region_id", "block_id"])
+        values = rows.groupby([*keys, *dims], observed=True)[name].mean()
+        matrix = values.unstack(dims) if dims else values.to_frame(name)
+        matrix.columns = [name + ":" + str(c) for c in matrix.columns]
+        parts[name] = matrix
+    return parts
+
+
+class SharedDayMatcher:
+    """One keyed draw per (path, delivery day), independent of batch ordering."""
+
+    def __init__(self, history):
+        self.features = [c for c in FEATURES if c in history and history[c].notna().any()]
+        self.train = _daily_features(history, ["calendar_date"], self.features)
+        self.day_type = history.groupby("calendar_date", observed=True).day_type.first()
+
+    def match(self, x, *, seed, k=5, max_distance=3.0, include_neighbours=False):
+        keys = ["path_id", "calendar_date"]
+        test_days = x.groupby(keys, observed=True).day_type.first()
+        logs = test_days.reset_index()
+        logs["donor_date"] = pd.NaT
+        logs["distance"] = np.nan
+        logs["neighbour_support"] = 0.0
+        if include_neighbours:
+            for pos in range(k):
+                logs[f"neighbour_{pos}"] = pd.NaT
+                logs[f"weight_{pos}"] = 0.0
+        names = [c for c in self.features if c in x and x[c].notna().any()]
+        parts = _daily_features(x, keys, names)
+        train, test, groups, prices = [], [], [], []
+        for name in names:
+            # Keep all regional loads. Count each of the three daily quotes
+            # once. Repricing still uses the actual regional scenario quotes.
+            a = self.train[name]
+            b = parts[name].reindex(test_days.index)
+            cols = list(a.columns.intersection(b.columns))
+            if not cols:
+                continue
+            if name == "gas_aud_gj":
+                # Historical hub proxy is national. Retain regional quote
+                # deviations as one daily gas dimension for matching only.
+                a, b = a[cols].mean(axis=1).to_frame(name), b[cols].mean(axis=1).to_frame(name)
+                cols = [name]
+            if name in ("gas_aud_gj", "coal_aud_t", "lgc_aud_mwh"):
+                prices.extend(cols)
+            else:
+                groups.append(cols)
+            train.append(a[cols])
+            test.append(b[cols])
+        if prices:
+            groups.append(prices)
+        if not groups:
+            return logs
+        a = pd.concat(train, axis=1).dropna().sort_index()
+        b = pd.concat(test, axis=1)
+        if a.empty:
+            return logs
+        klass = self.day_type.reindex(a.index).to_numpy()
+        for i in range(0, len(b), 256):
+            distances = grouped_distances(a, b.iloc[i : i + 256], groups)
+            for j, d in enumerate(distances, i):
+                match = np.flatnonzero((klass == test_days.iloc[j]) & (d <= max_distance))
+                if not len(match):
+                    continue
+                near = match[np.argsort(d[match], kind="stable")[:k]]
+                mass = np.exp(-0.5 * d[near] ** 2)
+                prob = mass / mass.sum()
+                if include_neighbours:
+                    for pos, index in enumerate(near):
+                        logs.at[j, f"neighbour_{pos}"] = a.index[index]
+                        logs.at[j, f"weight_{pos}"] = prob[pos]
+                path, day = test_days.index[j]
+                key = f"v25:bid:{seed}:{path}:{day.date()}".encode()
+                u = int.from_bytes(blake2b(key, digest_size=8).digest(), "big") / 2**64
+                pick = near[min(np.searchsorted(prob.cumsum(), u), len(near) - 1)]
+                logs.at[j, "donor_date"] = a.index[pick]
+                logs.at[j, "distance"] = d[pick]
+                logs.at[j, "neighbour_support"] = 1 / (prob @ prob)
+        return logs
+
 
 FEATURES = [
     "net_load_mw",

@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "execution/bidstack_v25_lean/verification/repository.log": "f8867cc4a72312e75836c01ebe557b1332286310cb853adf7f9089d1cefb73e8",
+    "execution/bidstack_v25_lean/verification/repository.xml": "80fd013a9523ceaf57e44357de257462aaa0d9fa176b2bca170f5a0c65378f7e"
+  },
+  "baseline_test_verification_sha256": "6bb49d63155b4896b8435de3f278d3033c7d0bacc092bc740654e0c3022cbfed",
+  "command": "python -m pytest -q",
+  "errors": 3,
+  "failed_cases": [
+    {
+      "kind": "failure",
+      "reason": "AssertionError: assert '5e39c958c492...28a7f8f6e48fb' == 'b3fd1a04f7b8...483f98c3ab00b'\n  \n  - b3fd1a04f7b8855b887838b722d9f88add0719fcb78071cf471483f98c3ab00b\n  + 5e39c958c4923b40bad369016ba20e9b1f961d5b178efb1cb7028a7f8f6e48fb",
+      "test": "tests.bidstack.test_end_to_end_integration::test_offline_workbook"
+    },
+    {
+      "kind": "error",
+      "reason": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\HomePC\\\\Documents\\\\ChatGPT\\\\IC FLOW FORECASTING\\\\execution\\\\bidstack_v25_lean\\\\u9kog1pk1\\\\p\\\\test_completed_artifact_invali0\\\\execution\\\\test\\\\methodology\\\\versions\\\\5cd87a3c5c038accd282d373b4ea614dfc8cf385f097ce626ea6501f78695623.md.23aaf0eb94974f7cbe035683cb014e6d.tmp'\"",
+      "test": "tests.test_fundamentals_v3::test_completed_artifact_invalidated_and_dependents_reopened"
+    },
+    {
+      "kind": "error",
+      "reason": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\HomePC\\\\Documents\\\\ChatGPT\\\\IC FLOW FORECASTING\\\\execution\\\\bidstack_v25_lean\\\\u9kog1pk1\\\\p\\\\test_claim_exclusive_and_compl0\\\\execution\\\\test\\\\methodology\\\\versions\\\\5cd87a3c5c038accd282d373b4ea614dfc8cf385f097ce626ea6501f78695623.md.712dbeac94a44c85b4060f54d6833169.tmp'\"",
+      "test": "tests.test_fundamentals_v3::test_claim_exclusive_and_completion_requires_artifact"
+    },
+    {
+      "kind": "error",
+      "reason": "failed on setup with \"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\HomePC\\\\Documents\\\\ChatGPT\\\\IC FLOW FORECASTING\\\\execution\\\\bidstack_v25_lean\\\\u9kog1pk1\\\\p\\\\test_portable_research_fit_and0\\\\execution\\\\test\\\\methodology\\\\versions\\\\5cd87a3c5c038accd282d373b4ea614dfc8cf385f097ce626ea6501f78695623.md.7ac61abd69e647a99dc92ba89542da84.tmp'\"",
+      "test": "tests.test_fundamentals_v3::test_portable_research_fit_and_reload"
+    }
+  ],
+  "failures": 1,
+  "guard_verified": true,
+  "harness_sha256": "7f571ed2d9c6e24c97e87afac359261ef3a609bc0f3efe19f8fdb04e1d0447de",
+  "known_crlf_failure_only": false,
+  "no_new_failures": false,
+  "passed": 857,
+  "peak_broad_bytes_observed": 1644592543,
+  "pytest_addopts": "-p no:cacheprovider --basetemp=execution/bidstack_v25_lean/u9kog1pk1/p --junitxml=execution/bidstack_v25_lean/verification/repository.xml --tb=short",
+  "returncode": 1,
+  "runtime_seconds": 553.26,
+  "skipped": 0,
+  "summary": "1 failed, 857 passed, 12 warnings, 3 errors in 553.26s (0:09:13)",
+  "temporary_bytes": 106475309,
+  "test_options": "Standard assertion and test collection. Bytecode and pytest cache writes disabled.",
+  "tests": 861,
+  "wall_seconds": 564.266,
+  "warnings": 12,
+  "xml_seconds": 553.228
+}

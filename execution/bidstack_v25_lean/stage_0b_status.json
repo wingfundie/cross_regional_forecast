@@ -1,0 +1,12 @@
+{
+  "manifest_sha256": "10f28e305a3db7b22c45639aaeee9100690c389b4b52fd6d1e7ae6ebeb5754ab",
+  "months": 26,
+  "resources": {
+    "job_commit_limit_bytes": 4499996672,
+    "peak_committed_bytes": 253468672,
+    "peak_rss_bytes": 205717504,
+    "rss_limit_bytes": 4499996672
+  },
+  "state": "verified",
+  "timestamp": "2026-12-21T15:20:30+00:00"
+}

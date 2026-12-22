@@ -153,3 +153,89 @@ class C1HierarchicalHybridModel(C1Stage1StructuralModel):
                 complexity_cap=self.complexity_cap
             ),
         )
+
+
+class OOFResidual:
+    """Opt-in legacy-sized GBDT ablation on origin-safe structural anchors.
+
+    This is a refit of the bounded v1 correction, never the frozen v1 model.
+    Unknown categories receive the structural forecast. Fit vocabulary from
+    the first inner training population, independently for each outer fold.
+    """
+
+    keys = ["block_id", "region_id", "fuel", "model_entity", "portfolio_resolved"]
+    numeric = [
+        "net_load_mw",
+        "gas_aud_gj",
+        "coal_aud_t",
+        "lgc_aud_mwh",
+        "storage_minus_psl",
+        "maxavail_mw",
+    ]
+
+    def _features(self, x, weights):
+        numeric = x.reindex(columns=self.numeric).astype(float)
+        numeric["weekday"] = x.calendar_date.dt.weekday
+        numeric["month"] = x.calendar_date.dt.month
+        codes = np.column_stack(
+            [pd.Categorical(x[c], categories=self.codes[c]).codes for c in self.keys]
+        )
+        return np.column_stack([codes, numeric, normalize(weights)]), (codes >= 0).all(1)
+
+    def fit(self, history, actual, oof, *, outer_origin):
+        from lightgbm import LGBMRegressor
+        from .benchmarks import prepare
+        from .error_blocks import KEY, validate_oof
+        from .v25_lean import eligible_history
+
+        validate_oof(oof, outer_origin)
+        if not oof.model.eq("C1_structural").all():
+            raise ValueError("residual needs structural OOF anchors")
+        fit = prepare(eligible_history(history, pd.to_datetime(oof.inner_origin).min()))
+        self.codes = {c: list(fit[c].dropna().unique()) for c in self.keys}
+        a = prepare(actual)
+        b = oof.set_index(KEY, verify_integrity=True)
+        if a.duplicated(KEY).any() or len(a) != len(b):
+            raise ValueError("unmatched residual population")
+        b = b.reindex(pd.MultiIndex.from_frame(a[KEY])).reset_index(drop=True)
+        if (
+            not np.allclose(a.maxavail_mw, b.maxavail_mw, rtol=0, atol=1e-9)
+            or fit.calendar_date.nunique() < 180
+            or a.calendar_date.nunique() < 60
+        ):
+            raise ValueError("insufficient or mismatched OOF history")
+        anchor = incremental_mw(b)
+        X, known = self._features(a, anchor)
+        flag = known & a.cohort_tier.eq("flagship").to_numpy() & (a.offered_mw > 0).to_numpy()
+        if not flag.any():
+            raise ValueError("no supported flagship residuals")
+        y = (log_ratio(incremental_mw(a)) - log_ratio(anchor)).clip(-1, 1)
+        self.trees = []
+        for target in y[flag].T:
+            tree = LGBMRegressor(
+                n_estimators=60,
+                learning_rate=0.04,
+                num_leaves=15,
+                max_depth=4,
+                reg_alpha=0.3,
+                reg_lambda=15,
+                min_child_samples=30,
+                n_jobs=1,
+                random_state=17,
+                verbosity=-1,
+            )
+            self.trees.append(
+                tree.fit(X[flag], target, categorical_feature=list(range(len(self.keys))))
+            )
+        self.train_end = a.calendar_date.max()
+        return self
+
+    def apply(self, x, shares):
+        X, known = self._features(x, shares)
+        use = known & x.cohort_tier.eq("flagship").to_numpy()
+        if use.any():
+            delta = np.column_stack(
+                [m.booster_.predict(X[use], num_threads=1) for m in self.trees]
+            ).clip(-1, 1)
+            shares[use] = normalize(shares[use] * np.exp(delta)) * shares[use].sum(1, keepdims=True)
+        return shares

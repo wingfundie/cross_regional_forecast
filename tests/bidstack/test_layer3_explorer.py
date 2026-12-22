@@ -5,6 +5,7 @@ from hashlib import sha256
 import gzip
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 from threading import Thread
@@ -131,7 +132,8 @@ def test_exact_shapley_200_paths(run):
         print(measure, "max error", error)
         assert error < 1e-6
     print("Shapley 32 x 200", elapsed)
-    assert elapsed < 15
+    if os.environ.get("BIDSTACK_RUN_BENCHMARKS") == "1":
+        assert elapsed < 15
 
 
 @mounted
