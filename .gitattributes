@@ -78,3 +78,10 @@ tests/test_battery_rebids.py -text whitespace=cr-at-eol
 reports/battery_rebids_v1/** -text whitespace=cr-at-eol
 reports/battery_rebids_v1/index.html -diff
 outputs/battery-rebids-20261221-090734/*.xlsx -text -diff
+
+# Battery PD add-backs: keep package/config/tests LF and published report manifest hashes byte-identical.
+battery_pd_addbacks/** text eol=lf
+configs/battery_pd_addbacks*.json text eol=lf
+tests/test_battery_pd_addbacks*.py text eol=lf
+reports/battery_pd_addbacks_v1/** -text whitespace=cr-at-eol
+reports/battery_pd_addbacks_v1/index.html -diff

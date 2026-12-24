@@ -1,0 +1,7 @@
+"""Entry point for ``python -m battery_pd_addbacks``."""
+import sys
+
+from .cli import main
+
+if __name__ == "__main__":  # worker processes import this module again and must not start a second run
+    sys.exit(main())
