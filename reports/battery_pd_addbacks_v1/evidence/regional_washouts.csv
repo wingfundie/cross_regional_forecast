@@ -1,0 +1,5 @@
+region,pd_slots,pd_evenings,washout_slots,washout_evenings,spike_slots,spike_evenings,clean_washout_evenings
+NSW1,504,20,480,20,24,1,19
+QLD1,510,24,510,24,0,0,24
+VIC1,366,21,353,21,13,2,19
+SA1,666,32,638,31,28,3,29

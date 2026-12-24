@@ -1,0 +1,298 @@
+{
+  "version": "battery-pd-addbacks-1.0",
+  "status": "validated",
+  "built_utc": "2026-12-24T04:21:48+00:00",
+  "offline_self_contained": true,
+  "window": {
+    "first": "2026-11-01",
+    "as_of": "2026-12-20",
+    "days": 50,
+    "label_from": "2026-09-22",
+    "label_to": "2026-12-20"
+  },
+  "reproducibility": {
+    "config_sha256": "1d160219dc158b73cbaac98559d99a0c4e5d45c77ded7c4ed4ebffa76c0ec11f",
+    "code_sha256": "bc66ec69202870c207b32ceb279440a00030e9294a1409156f5dcda07b346303",
+    "effective_config": {
+      "version": "battery-pd-addbacks-1.0",
+      "horizon_days": 50,
+      "label_days": 90,
+      "rules": {
+        "fcas_share": 0.35,
+        "late_release": 0.25,
+        "early_supply": 0.7,
+        "higher_offers": 0.4,
+        "min_days": 21,
+        "min_intervals": 300,
+        "promote_open_share": 0.5,
+        "min_observed_slots": 20,
+        "near_threshold": 0.03,
+        "persistence_days": 28,
+        "max_unresolved_share": 0.005,
+        "screen_warmup_days": 28
+      },
+      "default_assumption": {
+        "low": "S1",
+        "central": "S5",
+        "high": "S2",
+        "tier": "Default bracket",
+        "owner_note": "",
+        "basis": "No unit-specific evidence recorded.",
+        "is_default": true
+      },
+      "assumptions": {
+        "BLUEGB1": {
+          "low": "S1",
+          "central": "S5",
+          "high": "S2",
+          "tier": "Hybrid / Peer Mix",
+          "owner_note": "X-Elio (Bluegrass Hybrid)",
+          "basis": "Solar-battery hybrid with no peer battery in the register.",
+          "is_default": false
+        },
+        "CABESSA1": {
+          "low": "S1",
+          "central": "S1",
+          "high": "S5",
+          "tier": "Commercial Structure",
+          "owner_note": "Equis Australia (Calala BESS A1)",
+          "basis": "Backed by a long-term offtake.",
+          "is_default": false
+        },
+        "CABESSA2": {
+          "low": "S5",
+          "central": "S2",
+          "high": "S2",
+          "tier": "Commercial Structure",
+          "owner_note": "Equis Australia (Calala BESS A2)",
+          "basis": "Merchant block using algorithmic bidding.",
+          "is_default": false
+        },
+        "ERB02": {
+          "low": "S1",
+          "central": "S1",
+          "high": "S1",
+          "tier": "Observed + Sister",
+          "owner_note": "Origin Energy (Eraring Stage 2)",
+          "basis": "Shares a site and operator with ERB01, the behavioural reference.",
+          "is_default": false
+        },
+        "MUGGALB1": {
+          "low": "S1",
+          "central": "S1",
+          "high": "S5",
+          "tier": "Observed Partial",
+          "owner_note": "LGI Mugga Lane Renewable Hybrid 1",
+          "basis": "Test volume was offered before the bid gate.",
+          "is_default": false
+        },
+        "MUGGALB2": {
+          "low": "S1",
+          "central": "S1",
+          "high": "S5",
+          "tier": "Observed Partial",
+          "owner_note": "LGI Mugga Lane Renewable Hybrid 2",
+          "basis": "Test volume was offered before the bid gate.",
+          "is_default": false
+        },
+        "MVSES1": {
+          "low": "S1",
+          "central": "S5",
+          "high": "S2",
+          "tier": "Hybrid / Peer Mix",
+          "owner_note": "Maryvale Solar and Energy Storage",
+          "basis": "Solar-battery hybrid with no sister battery in the register.",
+          "is_default": false
+        },
+        "PLBESS1": {
+          "low": "S1",
+          "central": "S5",
+          "high": "S2",
+          "tier": "Observed + Commercial Structure",
+          "owner_note": "Valent Energy (Pine Lodge BESS)",
+          "basis": "Merchant wholesale asset.",
+          "is_default": false
+        },
+        "QPSFB2": {
+          "low": "S1",
+          "central": "S5",
+          "high": "S2",
+          "tier": "Observed Partial",
+          "owner_note": "Quorn Park Solar Hybrid",
+          "basis": "Small solar hybrid that sets availability close to dispatch.",
+          "is_default": false
+        },
+        "SMFBESS1": {
+          "low": "S1",
+          "central": "S5",
+          "high": "S5",
+          "tier": "Observed Partial",
+          "owner_note": "CIP / Canadian Solar (Summerfield BESS 1)",
+          "basis": "Commissioning volume firmed before the final 30 minutes.",
+          "is_default": false
+        },
+        "SMFBESS2": {
+          "low": "S1",
+          "central": "S5",
+          "high": "S5",
+          "tier": "Observed Partial",
+          "owner_note": "CIP / Canadian Solar (Summerfield BESS 2)",
+          "basis": "Commissioning volume firmed before the final 30 minutes.",
+          "is_default": false
+        },
+        "STABESS1": {
+          "low": "S3",
+          "central": "S5",
+          "high": "S2",
+          "tier": "Sister Utility Portfolio",
+          "owner_note": "Stanwell Corporation (Stanwell BESS)",
+          "basis": "Four-hour utility asset; TARBESS1 is the reference for the low case.",
+          "is_default": false
+        },
+        "TB3B1": {
+          "low": "S3",
+          "central": "S5",
+          "high": "S2",
+          "tier": "Sister Site",
+          "owner_note": "Vena Energy (Tailem Bend 3 BESS)",
+          "basis": "Adjacent unit TB2B1 is the reference for the central case.",
+          "is_default": false
+        },
+        "WEBESS1": {
+          "low": "S1",
+          "central": "S5",
+          "high": "S2",
+          "tier": "Commercial Structure",
+          "owner_note": "AMPYR Australia (Bulabul / Wellington)",
+          "basis": "Capacity is split between a virtual offtake, a swap and optimiser-led trading.",
+          "is_default": false
+        },
+        "WOOLES1": {
+          "low": "S5",
+          "central": "S2",
+          "high": "S2",
+          "tier": "Observed Partial",
+          "owner_note": "Lightsource bp (Woolooga BESS)",
+          "basis": "Commissioning volume arrived mostly inside the final 30 minutes.",
+          "is_default": false
+        },
+        "WOORB1": {
+          "low": "S1",
+          "central": "S1",
+          "high": "S5",
+          "tier": "Observed + Commercial Structure",
+          "owner_note": "EnergyAustralia / Banpu JV (Wooreen BESS)",
+          "basis": "Four-hour gentailer hedge backed by the Capacity Investment Scheme.",
+          "is_default": false
+        }
+      }
+    },
+    "history_window": {
+      "warmup_first": "2026-06-03",
+      "statistics_first": "2026-07-01",
+      "label_from": "2026-09-22",
+      "label_to": "2026-12-20",
+      "horizon_first": "2026-11-01",
+      "horizon_as_of": "2026-12-20"
+    }
+  },
+  "audit": {
+    "measured_unit_intervals": 177000,
+    "max_applied_diff_mw": 0.0,
+    "max_t30_diff_mw": 0.0,
+    "availability_mismatches": 0,
+    "missing_at_gate": 0,
+    "carried_intervals": 0,
+    "unresolved_intervals": 0,
+    "masked_label_days": 90,
+    "unmasked_label_days": 0,
+    "label_reference": "75/75",
+    "unregistered_units": [],
+    "default_assumptions": [],
+    "unused_assumptions": [],
+    "availability_checked": 210480,
+    "availability_unresolved": 3180,
+    "statistics_first": "2026-07-01",
+    "warmup_first": "2026-06-03"
+  },
+  "lint": {
+    "passed": true,
+    "words": 2943,
+    "errors": [],
+    "warnings": []
+  },
+  "files": {
+    "charts/archetypes_and_price_tiers.png": {
+      "bytes": 132270,
+      "sha256": "3f4047b301a8f695d0b5825812004ec4a7dc8f0f5c48a297ed65ecfe019d23a7"
+    },
+    "charts/commissioning_scenario_impact.png": {
+      "bytes": 185320,
+      "sha256": "66b3e522f4ebd2b294308d633086facead861e956eddf476d2c07f0bfff28838"
+    },
+    "charts/half_hour_evening_profiles.png": {
+      "bytes": 92780,
+      "sha256": "26417459ad2fe1fc2cfe173aa715cdaab915551b333839c8fd792335fa74bb99"
+    },
+    "charts/regime_washout_vs_spike.png": {
+      "bytes": 199113,
+      "sha256": "0382a4e17d66edd3d1110ffe53acc6bbbcfabcd51077e05cedc37929e7c047f2"
+    },
+    "charts/regional_horizon_grid.png": {
+      "bytes": 139103,
+      "sha256": "6318ac46da000e4feb20c5074695eb3d3dea9dc7b32c37c90fec1ef02d14516d"
+    },
+    "charts/remaining_addback_curves.png": {
+      "bytes": 205130,
+      "sha256": "5176a8222d7cbe9e77d86ea11b605b9001a9693bd3461ed9f261dd34bf0009e5"
+    },
+    "evidence/archetype_horizon_curves.csv": {
+      "bytes": 1743,
+      "sha256": "78861907dd9c596aa590ccbee16d4a2afb8da4b140cdcad9dd75e4ea6ba7b89e"
+    },
+    "evidence/battery_horizon_register.csv": {
+      "bytes": 23713,
+      "sha256": "7213d414f66a4a9f2adb92278755067a219f3363c45264cb1d89308726ad6295"
+    },
+    "evidence/battery_unit_curves.csv": {
+      "bytes": 70033,
+      "sha256": "c0e5c40799e194f8d5fae6bd0323bc560bce54c5a8b33695abe81e2ecd7ef539"
+    },
+    "evidence/commissioning_s0_assumptions.csv": {
+      "bytes": 4603,
+      "sha256": "74782cc8a0f7082d1eab3c773e534bad1938cc6c695695447d02b0fea2ea12bd"
+    },
+    "evidence/fleet_summary.csv": {
+      "bytes": 244,
+      "sha256": "618e208b38039009ccc99a5822545234373d43104f18586efda26b6d29549041"
+    },
+    "evidence/forward_pd_addbacks.csv": {
+      "bytes": 231331,
+      "sha256": "2d63ed127d876cd836620dd4966f6e7b4947ed3443ca305c9697aa2d5be7734b"
+    },
+    "evidence/input_sources.csv": {
+      "bytes": 50792,
+      "sha256": "f5dc15dba56ac8e0f4abb24ca70a406f5b3f9c6bbe7a4b290c915b9c5ec5c4ca"
+    },
+    "evidence/regional_half_hour_addbacks.csv": {
+      "bytes": 11163,
+      "sha256": "c75e6b1c5b98f9f7194b7c88765f98d42bee82616aea39599eddf4840c696251"
+    },
+    "evidence/regional_strategy_horizons.csv": {
+      "bytes": 2498,
+      "sha256": "8461365aa4de884f7e59907dbdd68b611eddeae85a558270f7b4be26a6c8c0c5"
+    },
+    "evidence/regional_washouts.csv": {
+      "bytes": 215,
+      "sha256": "05b2ac86220a7e4db0c51fdd9195702516b172294db7a941d7ba7e5b91361112"
+    },
+    "index.html": {
+      "bytes": 2278218,
+      "sha256": "cfd653bc25201884efe41c3a63b2ec0f7bb57c26e96d86224bb89a78b06936e0"
+    },
+    "REPORT.md": {
+      "bytes": 31287,
+      "sha256": "dfffd1cc57edb27c560be98595c0a305266c7a66053b44b8a442c90f1db0cac2"
+    }
+  }
+}

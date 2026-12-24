@@ -1,0 +1,38 @@
+{
+  "version": "battery-pd-addbacks-1.0",
+  "paths": {
+    "data": "data/battery_pd_addbacks",
+    "legacy": "data/battery_rebids_v1",
+    "labels": "reports/battery_rebids_v1/duid_groups.csv",
+    "report": "reports/battery_pd_addbacks_v1"
+  },
+  "horizon_days": 50,
+  "label_days": 90,
+  "workers": 3,
+  "rules": {
+    "fcas_share": 0.35, "late_release": 0.25, "early_supply": 0.70, "higher_offers": 0.40,
+    "min_days": 21, "min_intervals": 300,
+    "promote_open_share": 0.50, "min_observed_slots": 20,
+    "near_threshold": 0.03, "persistence_days": 28, "max_unresolved_share": 0.005,
+    "screen_warmup_days": 28
+  },
+  "default_assumption": {"low": "S1", "central": "S5", "high": "S2", "tier": "Default bracket", "owner_note": "", "basis": "No unit-specific evidence recorded."},
+  "assumptions": {
+    "ERB02": {"low": "S1", "central": "S1", "high": "S1", "tier": "Observed + Sister", "owner_note": "Origin Energy (Eraring Stage 2)", "basis": "Shares a site and operator with ERB01, the behavioural reference."},
+    "WEBESS1": {"low": "S1", "central": "S5", "high": "S2", "tier": "Commercial Structure", "owner_note": "AMPYR Australia (Bulabul / Wellington)", "basis": "Capacity is split between a virtual offtake, a swap and optimiser-led trading."},
+    "MVSES1": {"low": "S1", "central": "S5", "high": "S2", "tier": "Hybrid / Peer Mix", "owner_note": "Maryvale Solar and Energy Storage", "basis": "Solar-battery hybrid with no sister battery in the register."},
+    "CABESSA2": {"low": "S5", "central": "S2", "high": "S2", "tier": "Commercial Structure", "owner_note": "Equis Australia (Calala BESS A2)", "basis": "Merchant block using algorithmic bidding."},
+    "CABESSA1": {"low": "S1", "central": "S1", "high": "S5", "tier": "Commercial Structure", "owner_note": "Equis Australia (Calala BESS A1)", "basis": "Backed by a long-term offtake."},
+    "QPSFB2": {"low": "S1", "central": "S5", "high": "S2", "tier": "Observed Partial", "owner_note": "Quorn Park Solar Hybrid", "basis": "Small solar hybrid that sets availability close to dispatch."},
+    "MUGGALB1": {"low": "S1", "central": "S1", "high": "S5", "tier": "Observed Partial", "owner_note": "LGI Mugga Lane Renewable Hybrid 1", "basis": "Test volume was offered before the bid gate."},
+    "MUGGALB2": {"low": "S1", "central": "S1", "high": "S5", "tier": "Observed Partial", "owner_note": "LGI Mugga Lane Renewable Hybrid 2", "basis": "Test volume was offered before the bid gate."},
+    "STABESS1": {"low": "S3", "central": "S5", "high": "S2", "tier": "Sister Utility Portfolio", "owner_note": "Stanwell Corporation (Stanwell BESS)", "basis": "Four-hour utility asset; TARBESS1 is the reference for the low case."},
+    "WOOLES1": {"low": "S5", "central": "S2", "high": "S2", "tier": "Observed Partial", "owner_note": "Lightsource bp (Woolooga BESS)", "basis": "Commissioning volume arrived mostly inside the final 30 minutes."},
+    "BLUEGB1": {"low": "S1", "central": "S5", "high": "S2", "tier": "Hybrid / Peer Mix", "owner_note": "X-Elio (Bluegrass Hybrid)", "basis": "Solar-battery hybrid with no peer battery in the register."},
+    "TB3B1": {"low": "S3", "central": "S5", "high": "S2", "tier": "Sister Site", "owner_note": "Vena Energy (Tailem Bend 3 BESS)", "basis": "Adjacent unit TB2B1 is the reference for the central case."},
+    "SMFBESS1": {"low": "S1", "central": "S5", "high": "S5", "tier": "Observed Partial", "owner_note": "CIP / Canadian Solar (Summerfield BESS 1)", "basis": "Commissioning volume firmed before the final 30 minutes."},
+    "SMFBESS2": {"low": "S1", "central": "S5", "high": "S5", "tier": "Observed Partial", "owner_note": "CIP / Canadian Solar (Summerfield BESS 2)", "basis": "Commissioning volume firmed before the final 30 minutes."},
+    "WOORB1": {"low": "S1", "central": "S1", "high": "S5", "tier": "Observed + Commercial Structure", "owner_note": "EnergyAustralia / Banpu JV (Wooreen BESS)", "basis": "Four-hour gentailer hedge backed by the Capacity Investment Scheme."},
+    "PLBESS1": {"low": "S1", "central": "S5", "high": "S2", "tier": "Observed + Commercial Structure", "owner_note": "Valent Energy (Pine Lodge BESS)", "basis": "Merchant wholesale asset."}
+  }
+}
