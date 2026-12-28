@@ -1,4 +1,6 @@
 """Versioned recipes. Forecast fundamentals never overwrite observed state."""
+from functools import lru_cache
+
 import numpy as np
 import pandas as pd
 
@@ -6,7 +8,15 @@ from .contracts import CONNECTORS, connector
 from .inputs import asof
 
 
-def build(manifest, origin, delivery, name, inputs, history=None, context=None):
+def regional_selector(inputs):
+    """Keep only the latest selection, local to one immutable input snapshot."""
+    @lru_cache(maxsize=1)
+    def select(origin, max_age_hours):
+        return asof(inputs, origin, max_age_hours)
+    return select
+
+
+def build(manifest, origin, delivery, name, inputs, history=None, context=None, *, _select=None):
     origin, delivery = pd.Timestamp(origin), pd.Timestamp(delivery)
     if origin.tzinfo is None or delivery.tzinfo is None:
         raise ValueError("Origin and delivery must be timezone aware")
@@ -46,7 +56,8 @@ def build(manifest, origin, delivery, name, inputs, history=None, context=None):
     if manifest["recipe"] == "regional-v1":
         if inputs.empty:
             raise ValueError("Regional recipe requires forecast inputs")
-        selected = asof(inputs, origin, manifest.get("max_age_hours", 48))
+        age = manifest.get("max_age_hours", 48)
+        selected = asof(inputs, origin, age) if _select is None else _select(origin, age)
         used_inputs = []
         for side, region in zip(("source", "sink"), CONNECTORS[connector(name)][1:]):
             for variable in ("demand", "wind", "solar", "temperature"):
@@ -109,7 +120,9 @@ def build(manifest, origin, delivery, name, inputs, history=None, context=None):
 def training_table(manifest, requests, inputs, history=None, context=None):
     """Requests have origin, delivery, connector and actual; features built as-of each origin."""
     rows = []
+    select = regional_selector(inputs)
     for row in requests.to_dict("records"):
-        features = build(manifest, row["origin"], row["delivery"], row["connector"], inputs, history, context=context)
+        features = build(manifest, row["origin"], row["delivery"], row["connector"], inputs,
+                         history, context=context, _select=select)
         rows.append({**features.iloc[0].to_dict(), **{k: row[k] for k in ("origin", "delivery", "connector", "actual")}})
     return pd.DataFrame(rows)
