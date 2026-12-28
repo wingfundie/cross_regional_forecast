@@ -42,8 +42,8 @@ def _paths(loss):
     return np.array([p[1:] for p in sorted(paths)], np.int32)
 
 
-@njit(parallel=True)
-def _augment(supply, requirement, iso, m, lo, hi, loss, paths, flows):
+@njit(parallel=True, cache=True)
+def _augment(supply, requirement, iso, m, lo, hi, loss, paths, flows, edges):
     for t in prange(len(m)):
         for k in range(3):
             r = m[t, k]
@@ -53,7 +53,7 @@ def _augment(supply, requirement, iso, m, lo, hi, loss, paths, flows):
                 r[i] = v
             f = flows[t, k]
             for j in range(len(loss)):
-                a, b = EDGES[j]
+                a, b = edges[j]
                 v = max(lo[t, j], min(hi[t, j], 0.0))
                 f[j] = v
                 r[a] -= v + max(-v, 0.0) * loss[j]
@@ -124,7 +124,8 @@ def fast_margin(supply, requirement, lower, upper, loss):
     validate_links(lo, hi, loss)
     coupled = np.empty_like(iso)
     flow = np.empty((len(iso), 3, len(loss)))
-    _augment(supply, requirement, iso, coupled, lo, hi, loss, _paths(tuple(loss)), flow)
+    # Imported topology can change independently of this module's JIT cache.
+    _augment(supply, requirement, iso, coupled, lo, hi, loss, _paths(tuple(loss)), flow, EDGES)
     if not np.isfinite(iso).all():
         raise ValueError("invalid MW")
     return Margins(iso, coupled, flow)
