@@ -9,7 +9,7 @@ from .contracts import CONNECTORS, MAX_FORECAST_DAYS, QCOLS, TARGETS, connector,
 from .features import build
 
 
-def predict(manifest, folder, features, delivery, bundle=None):
+def predict(manifest, folder, features, delivery, bundle=None, *, controller=None):
     if bundle is None:
         bundle = joblib.load(safe_path(folder, "model.joblib"))
     if manifest["adapter"] == "legacy-vni":
@@ -22,8 +22,10 @@ def predict(manifest, folder, features, delivery, bundle=None):
         from nemic.fundamentals.packaging import predict as predict_fundamentals
         return predict_fundamentals(bundle, features)
     elif manifest["adapter"] == "sklearn":
-        from threadpoolctl import threadpool_limits
-        with threadpool_limits(limits=1):
+        if controller is None:
+            from threadpoolctl import ThreadpoolController
+            controller = ThreadpoolController()
+        with controller.limit(limits=1):
             point = np.asarray(bundle["estimator"].predict(features), dtype=float)
         adjustments = np.asarray(bundle["adjustments"])
     else:
@@ -49,6 +51,7 @@ def forecast(registry, policy, inputs, *, origin, connectors, days=1, targets=TA
         raise ValueError("Unknown limit target")
     rows = []
     loaded, bundles = {}, {}
+    controllers = {}
     for name in dict.fromkeys(connector(c) for c in connectors):
         for target in dict.fromkeys(targets):
             for lead in range(1, int(days) * 48 + 1):
@@ -92,7 +95,13 @@ def forecast(registry, policy, inputs, *, origin, connectors, days=1, targets=TA
                         if not preview:
                             if key not in bundles:
                                 bundles[key] = joblib.load(safe_path(folder, "model.joblib"))
-                            point, quantiles = predict(m, folder, f, delivery, bundles[key])
+                                if m["adapter"] == "sklearn":
+                                    # Discover native libraries after deserialization, once
+                                    # per loaded model. Limits still apply only to predict.
+                                    from threadpoolctl import ThreadpoolController
+                                    controllers[key] = ThreadpoolController()
+                            point, quantiles = predict(m, folder, f, delivery, bundles[key],
+                                                       controller=controllers.get(key))
                             row.update(forecast_mw=float(point[0]), **dict(zip(QCOLS, quantiles[0])))
                         break
                     except (ValueError, KeyError, FileNotFoundError) as exc:
