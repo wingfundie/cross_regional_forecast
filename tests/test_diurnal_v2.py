@@ -170,6 +170,8 @@ def test_nos_late_actual_end_cannot_rewrite_earlier_exposure(tmp_path,monkeypatc
     from nemic.experiments import nos_analysis as module
     from nemic.experiments.core import load_config
     c=load_config('configs/experiments/vni_diurnal_nos_v2.json');c['_run']=tmp_path/'campaign'
+    # Only this two-origin tmp_path fixture uses the smaller disk reserve.
+    c['limits']['min_free_bytes']=100_000_000
     c['leads']=[1];c['end']='2026-03-02'
     root=c['_run'];folder=root/'nos/weeks/test';folder.mkdir(parents=True)
     (folder/'manifest.json').write_text('{}')
