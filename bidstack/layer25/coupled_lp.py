@@ -35,7 +35,7 @@ def _unpack(x, n):
     )
 
 
-@njit(parallel=True)
+@njit(parallel=True, cache=True)
 def _batch(tab0, basic0, state0, rc0, upper, rhs, x, fail, nlinks, storage=None):
     """Bounded dual simplex. Basic columns are zero in state, lower +1, upper -1.
 
