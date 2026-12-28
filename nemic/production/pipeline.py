@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from .contracts import CONNECTORS, MAX_FORECAST_DAYS, QCOLS, TARGETS, connector, safe_path, write_json
-from .features import build
+from .features import build, regional_selector
 
 
 def predict(manifest, folder, features, delivery, bundle=None):
@@ -48,6 +48,7 @@ def forecast(registry, policy, inputs, *, origin, connectors, days=1, targets=TA
     if not set(targets) <= set(TARGETS):
         raise ValueError("Unknown limit target")
     rows = []
+    select = regional_selector(inputs)
     loaded, bundles = {}, {}
     for name in dict.fromkeys(connector(c) for c in connectors):
         for target in dict.fromkeys(targets):
@@ -83,7 +84,7 @@ def forecast(registry, policy, inputs, *, origin, connectors, days=1, targets=TA
                             if m["recipe"] == "legacy-vni-v1" and not np.isfinite(f.to_numpy()).all():
                                 raise ValueError("Non-finite prepared features")
                         else:
-                            f = build(m, origin, delivery, name, inputs, history, context=context)
+                            f = build(m, origin, delivery, name, inputs, history, context=context, _select=select)
                             row["input_lineage"] = json.dumps(f.attrs.get("input_lineage", []), default=str, sort_keys=True)
                         row.update(model=key, recipe=m["recipe"], eligibility=m["status"],
                                    calibration_version=m.get("calibration_version", "bundle-v1"),
