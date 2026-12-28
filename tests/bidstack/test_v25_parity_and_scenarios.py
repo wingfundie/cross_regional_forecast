@@ -953,6 +953,14 @@ def test_lean_run_and_replay_match_native_entity_totals(
 
 def test_shapley_all_coalitions_with_dated_event_and_network(synthetic, monkeypatch):
     monkeypatch.setattr(engine, "fast_margin", _forbidden)
+    screens = []
+    original_screen = Fleet.screen
+
+    def record_screen(model, pack, *args, **kwargs):
+        screens.append(pack.network.model_dump_json())
+        return original_screen(model, pack, *args, **kwargs)
+
+    monkeypatch.setattr(Fleet, "screen", record_screen)
     draws = []
 
     def record_draws(*args):
@@ -980,6 +988,9 @@ def test_shapley_all_coalitions_with_dated_event_and_network(synthetic, monkeypa
         include_lp_dispatch=False,
     )
     assert len(draws) == 1 and draws[0].seed == 42
+    # Three changed non-network pillars, two networks, identical priors.
+    assert len(screens) == 8
+    assert p.network.model_dump_json() in draws[0]._network_schedules
     assert not result["lp_dispatch_enabled"] and result["margin_mode"] == "algebraic"
     assert len(result["pillars"]) == 5 and result["subset_count"] == 32
     for metric in ("mean_depth_mw", "tight_days"):
