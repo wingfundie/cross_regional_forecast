@@ -46,6 +46,34 @@ def test_route_status_horizons_and_negative_limits(tmp_path):
     assert hourly(research).interval_basis.str.contains("separate hourly").all()
 
 
+def test_native_thread_discovery_is_per_loaded_model(tmp_path, monkeypatch):
+    import threadpoolctl
+
+    registry, _, policy = setup_registry(tmp_path)
+    controllers = []
+    original = threadpoolctl.ThreadpoolController
+
+    class CountingController(original):
+        def __init__(self):
+            super().__init__()
+            controllers.append(self)
+
+        def limit(self, *, limits):
+            calls.append(limits)
+            return super().limit(limits=limits)
+
+    calls = []
+    monkeypatch.setattr(threadpoolctl, "ThreadpoolController", CountingController)
+    kwargs = dict(origin="2026-01-01T00:00:00+10:00", connectors=["VNI"], targets=["export"], mode="research")
+    forecast(registry, policy, pd.DataFrame(), preview=True, **kwargs)
+    assert not controllers
+    for expected in (1, 2):
+        rows = forecast(registry, policy, pd.DataFrame(), **kwargs)
+        assert len(controllers) == expected
+        assert calls == [1] * (48 * expected)
+        assert rows.forecast_mw.eq(-20).all()
+
+
 def test_registry_immutable_hash_and_portable(tmp_path):
     r, key, policy = setup_registry(tmp_path)
     with pytest.raises(ValueError, match="already registered"):
