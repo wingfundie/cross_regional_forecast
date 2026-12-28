@@ -77,6 +77,14 @@ def test_storage_guard_and_safe_cleanup(tmp_path):
     s.scratch_delete(scratch);assert not scratch.exists()
 
 
+def test_store_enforces_configured_free_disk_reserve(tmp_path):
+    c=load_config();c['_run']=tmp_path/'campaign'
+    c['limits']['min_free_bytes']=10**30
+    with pytest.raises(RuntimeError, match='Free-disk reserve'):
+        with Store(c).reserve(1024):
+            pytest.fail('An impossible disk reserve was accepted')
+
+
 def test_cache_invalidates_configuration_and_content(tmp_path):
     c=load_config();c['_run']=tmp_path/'campaign';c['limits']['min_free_bytes']=0
     s=Store(c);path=s.json(s.root/'result.json',{'a':1});fp=fingerprint({'model':'ridge'})

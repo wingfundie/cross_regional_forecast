@@ -37,6 +37,7 @@ IC FLOW FORECASTING is a NEM interconnector research and forecasting lab. `READM
 - Research deliverables should contain substantive prose, charts, data tables, methods, limitations, source/provenance notes and downloadable evidence. Produce Markdown plus self-contained offline HTML when the task asks for a readable report.
 - Validate report manifests and hashes, offline dependencies, links/anchors and representative desktop/mobile layouts. State plainly when visual browser verification was not possible.
 - Run `python -m pytest -q` for repository changes, plus the workflow-specific checks in the relevant execution guide. Use narrower tests during development, then the full suite before declaring an end-to-end campaign complete.
+- For interrupted checks, verify the existing process and log before restarting. See [compute-efficient verification](docs/COMPUTE_CHECKS.md) for focused retries, thread limits and the full-suite handoff.
 
 ## Git and publication
 
