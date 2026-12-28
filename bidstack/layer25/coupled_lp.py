@@ -15,6 +15,9 @@ from bidstack.layer1.network_envelopes import EDGES, validate_links
 PRICES = (*RRN_PRICE_KNOTS, 2000)
 FLEX = (58.333333333, 75.0, 91.666666667)
 FLOW = 55 + 5 * len(FLEX)
+# Multiple of the 256-row basis reset in _batch. Keep a short tail with
+# the preceding block so the kernel never switches to its small-job width.
+_BLOCK_ROWS = 16_384
 
 
 class Dispatch(NamedTuple):
@@ -227,11 +230,31 @@ class CoupledLP:
             np.broadcast_to(np.asarray(a, float), (t, self.n)) for a in (lower, upper)
         ]
         validate_links(lo, hi, self.loss)
+        flex = np.broadcast_to(flex, (t, 5))
+        x = np.empty((t, len(self.cost)))
+        fail = np.zeros(t, dtype=bool)
+        # Storage paths carry state across steps. Only independent dispatch
+        # rows can be split without changing the path index and fallback.
+        begin = 0
+        while begin < t:
+            end = begin + _BLOCK_ROWS
+            if _storage is not None or t - end < 2048:
+                end = t
+            rows = slice(begin, end)
+            self._clear_block(
+                supply[rows], demand[rows], lo[rows], hi[rows], flex[rows],
+                x[rows], fail[rows], batch, _storage,
+            )
+            begin = end
+        self.last_fallbacks = int(fail.sum())
+        result = _unpack(x, self.n)
+        return (result, fail) if _storage is not None else result
+
+    def _clear_block(self, supply, demand, lo, hi, flex, x, fail, batch, storage):
+        t = len(demand)
         cap = np.empty((t, len(self.cost)))
         cap[:, :55] = supply.reshape(t, 55)
-        cap[:, 55:FLOW].reshape(t, 5, len(FLEX))[:] = np.broadcast_to(flex, (t, 5))[
-            :, :, None
-        ] / len(FLEX)
+        cap[:, 55:FLOW].reshape(t, 5, len(FLEX))[:] = flex[:, :, None] / len(FLEX)
         # Mandatory signed flow is a lower-bound shift. Opposite arc is disabled.
         arc = slice(FLOW, FLOW + 2 * self.n)
         fixed = np.column_stack([np.maximum(lo, 0.0), np.maximum(-hi, 0.0)])
@@ -242,18 +265,12 @@ class CoupledLP:
         if not np.isfinite(cap).all() or cap.min() < 0 or not np.isfinite(demand).all():
             raise ValueError("invalid MW")
         rhs = np.ascontiguousarray(demand - fixed @ self.A[:, arc].T)
-        x = np.empty_like(cap)
-        fail = np.zeros(t, dtype=bool)
         if batch:
-            _batch(*self.initial, cap, rhs, x, fail, self.n, _storage)
+            _batch(*self.initial, cap, rhs, x, fail, self.n, storage)
         else:
             fail[:] = True
-        self.last_fallbacks = int(fail.sum())
-        if _storage is not None:
-            # A failed time step invalidates all later steps in its path.
-            x[:, arc] += fixed
-            return _unpack(x, self.n), fail
-        for i in np.flatnonzero(fail):
-            x[i] = self._solve(cap[i], rhs[i])
+        if storage is None:
+            for i in np.flatnonzero(fail):
+                x[i] = self._solve(cap[i], rhs[i])
+        # For storage, the caller replays the entire path on any failed step.
         x[:, arc] += fixed
-        return _unpack(x, self.n)
