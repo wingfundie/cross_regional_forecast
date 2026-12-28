@@ -31,9 +31,9 @@ def months() -> list[pd.Timestamp]:
 def extract_all(path) -> dict[str, pd.DataFrame]:
     """Every I/D table record in an MMSDM archive, keyed by '<PACKAGE>_<TABLE>' short name."""
     buckets, schemas = {}, {}
-    for content in ingest.members(path):
-        text = content.decode('utf-8-sig', errors='replace')
-        for row in csv.reader(io.StringIO(text)):
+    for content in ingest.csv_streams(path):
+        text = io.TextIOWrapper(content, encoding='utf-8-sig', errors='replace', newline='\n')
+        for row in csv.reader(text):
             if len(row) < 5 or row[0] not in ('I', 'D'):
                 continue
             key = (row[1], row[2], row[3])
@@ -45,7 +45,7 @@ def extract_all(path) -> dict[str, pd.DataFrame]:
     for key, rows in buckets.items():
         cols = schemas[key]
         n = len(cols)
-        df = pd.DataFrame([r[:n] + [''] * max(0, n - len(r)) for r in rows], columns=cols)
+        df = pd.DataFrame([r if len(r) == n else r[:n] + [''] * max(0, n - len(r)) for r in rows], columns=cols)
         out.setdefault(f'{key[0]}_{key[1]}', []).append(df)
     return {k: pd.concat(v, ignore_index=True) for k, v in out.items()}
 
