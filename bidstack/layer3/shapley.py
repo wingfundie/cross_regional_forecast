@@ -86,6 +86,7 @@ def exact_shapley(
             for fuel in (0, 1):
                 for priors in (0, 16):
                     model = None
+                    local_counts = None
                     for network in (0, 8):
                         mask = fleet | weather | fuel | priors | network
                         hybrid = ref.model_copy(
@@ -118,8 +119,19 @@ def exact_shapley(
                             )
                             supply = model.evening_supply()
                             depth = supply.mean(axis=(1, 2)).mean(axis=0)
+                            local_counts = None
                         values[mask, 0] = depth
-                        values[mask, 1] = model.screen(hybrid, supply, counts_only=True)
+                        # Only reuse counts while the exact same model, supply and
+                        # requirement are in scope. Custom predictors may refit
+                        # for the second network, and coupled screens use limits.
+                        if local_counts is None:
+                            counts = model.screen(hybrid, supply, counts_only=True)
+                            if not include_lp_dispatch:
+                                local_counts = counts
+                        else:
+                            draws.slot_limits(hybrid)  # Still validate inherited bounds.
+                            counts = local_counts
+                        values[mask, 1] = counts
                         seen[key] = mask
     return dict(
         seed=seed,
