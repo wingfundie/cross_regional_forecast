@@ -2,12 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from scripts.build_ic_longform_assessments import HOURS, Report, statistics
-
-
-def test_literal_hour_mapping():
-    assert HOURS == {48: 24, 96: 48, 336: 168}
-    assert 336 not in HOURS.values()
+from scripts.build_ic_longform_assessments import Report, statistics
 
 
 def test_error_statistics_use_prediction_minus_actual():

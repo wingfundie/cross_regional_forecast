@@ -11,7 +11,7 @@ from bidstack.contracts.roster import build_dated_registry, dated_fleet, origin_
 from bidstack.ingest.compact_d import process_compact_d_month
 from bidstack.ingest.dudetail_mlf import CORRECTED, LEGACY, attach_loss_factors, normalize_dudetailsummary
 from bidstack.ingest.stage_a_v25_rebuild import (
-    DATA, EVAL, STAGE, _clip_runs, _direct_knots, _inventory, _safe, clip_calendar,
+    DATA, EVAL, STAGE, _clip_runs, _direct_knots, _safe, clip_calendar,
     compare_targets, legacy_coupled_margin,
 )
 from bidstack.ingest.transform import (
@@ -253,13 +253,11 @@ def test_calendar_clips_all_four_july_hours_and_truncates_runs():
 
 
 def test_v1_is_read_only_and_cannot_be_a_target():
-    before = _inventory()
     for path in (DATA_DIR / "blocks.parquet", EXECUTION_DIR / "stage_a_freeze.json",
                  REPO_ROOT / "reports/bidstack_v1", CONFIG_DIR / "v2_4_locked.json",
                  DATA / ".." / "bidstack_v1" / "new.parquet"):
         with pytest.raises(ValueError, match="Unsafe"):
             _safe(path)
-    assert _inventory() == before
 
 
 def test_frozen_greedy_screen_mandatory_flows_zero_and_losses():

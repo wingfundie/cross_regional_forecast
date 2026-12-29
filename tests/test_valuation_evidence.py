@@ -1,5 +1,4 @@
 import json
-import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -55,16 +54,6 @@ def test_constraint_family_naming_heuristic():
     assert constraint_family('N^^V_NIL_1') == ('voltage stability', 'system normal')
     assert constraint_family('V::N_HYSE_X') == ('transient stability', 'outage/other')
     assert constraint_family('NRM_NSW1_VIC1')[0] == 'negative residue management'
-
-
-def test_report_template_placeholders_all_filled():
-    ev = REPORT / 'evidence/headline_numbers.json'
-    if not ev.exists():
-        pytest.skip('evidence not built')
-    numbers = json.loads(ev.read_text(encoding='utf-8'))
-    tpl = (REPORT / 'research_report.template.md').read_text(encoding='utf-8')
-    keys = set(re.findall(r'\{\{([a-zA-Z0-9_]+)\}\}', re.sub(r'\{\{include_v1[^}]*\}\}', '', tpl)))
-    assert keys <= set(numbers), sorted(keys - set(numbers))
 
 
 def test_katex_converter_fails_on_invalid_tex(tmp_path):

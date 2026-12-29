@@ -112,12 +112,15 @@ def test_manifest_replay_and_guard(run, tmp_path):
 
 
 @mounted
-def test_exact_shapley_200_paths(run):
+def test_exact_shapley(run):
     # As in Layer 2.5, benchmark warm solvers. Include sampling and 32 full-quarter cases.
+    # The identity holds path by path, so 200 paths are needed only for the timing bound.
+    timed = os.environ.get("BIDSTACK_RUN_BENCHMARKS") == "1"
+    n = 200 if timed else 8
     p, q = load_pack(), scenario()
     start = perf_counter()
     result = exact_shapley(
-        p, q, seed=42, n_paths=200, predictor=BaselineFleetPredictor()
+        p, q, seed=42, n_paths=n, predictor=BaselineFleetPredictor()
     )
     elapsed = perf_counter() - start
     assert result["subset_count"] == 32
@@ -131,8 +134,8 @@ def test_exact_shapley_200_paths(run):
         ).max()
         print(measure, "max error", error)
         assert error < 1e-6
-    print("Shapley 32 x 200", elapsed)
-    if os.environ.get("BIDSTACK_RUN_BENCHMARKS") == "1":
+    print("Shapley 32 x", n, elapsed)
+    if timed:
         assert elapsed < 15
 
 

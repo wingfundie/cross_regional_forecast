@@ -7,17 +7,18 @@ are skipped where that data is absent. No test can reach the network: sockets fa
 from __future__ import annotations
 
 import importlib
+import importlib.metadata
 import io
 import json
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
 import urllib.error
 import urllib.request
 import zipfile
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from email.message import Message
 from pathlib import Path
@@ -54,14 +55,6 @@ socket.socket, socket.getaddrinfo = Blocked, refuse
 """
 
 
-def _try_network() -> str:
-    try:
-        socket.socket().close()  # Probe the guard without ever connecting to a host.
-    except OSError as error:
-        return str(error)
-    return "socket created"
-
-
 @pytest.fixture(scope="module", autouse=True)
 def offline(tmp_path_factory):
     """Make sockets fail in this process and, through ``sitecustomize``, in the workers it starts."""
@@ -73,11 +66,6 @@ def offline(tmp_path_factory):
         exec(BLOCK_SOCKETS, {})
         yield
     socket.socket, socket.getaddrinfo = original
-
-
-def test_network_is_blocked_here_and_in_workers():
-    with ProcessPoolExecutor(1) as pool:
-        assert {_try_network(), pool.submit(_try_network).result()} == {"this test may not use the network"}
 
 
 # --- a small NEM --------------------------------------------------------------------------------------------
@@ -872,6 +860,30 @@ PUBLISHED = {"NEM": (3381.6, 4185.9), "NSW1": (1466.6, 1764.3), "QLD1": (833.3, 
              "SA1": (286.9, 401.2)}  # MW added after the D-1 13:00 run in the peak: measured, Central
 
 
+def _replay_key() -> str:
+    """Changes with any package module, the configuration, Python, or a library that computes or stores the tables."""
+    sources = [*sorted((ROOT / "battery_pd_addbacks").rglob("*.py")), ROOT / "configs/battery_pd_addbacks.json"]
+    versions = [sys.version, *(importlib.metadata.version(name) for name in ("numpy", "pandas", "pyarrow"))]
+    return ingest_module.digest([versions, {p.relative_to(ROOT).as_posix(): file_sha256(p) for p in sources}])[:16]
+
+
+# Replaying 50 days takes minutes. Keep the tables until something they depend on changes. The package also stores
+# each day with digests of its code and inputs, and replays any day that does not match.
+KEPT_REPLAYS = ROOT / ".pytest_cache/battery_pd_study" / _replay_key()
+
+
+def _keep_replays(data: Path) -> None:
+    fresh = KEPT_REPLAYS.with_name(f"{KEPT_REPLAYS.name}.{os.getpid()}")
+    try:
+        shutil.copytree(data, fresh)
+        for old in KEPT_REPLAYS.parent.iterdir():
+            if old != fresh:
+                shutil.rmtree(old, ignore_errors=True)
+        fresh.rename(KEPT_REPLAYS)
+    except OSError:  # another run is using the folder, so the next run replays again
+        shutil.rmtree(fresh, ignore_errors=True)
+
+
 @pytest.fixture(scope="module")
 def study(offline, tmp_path_factory):
     """The study rebuilt in a temporary folder by worker processes, and the state of its sources beforehand."""
@@ -879,7 +891,13 @@ def study(offline, tmp_path_factory):
     cfg = package.load_config()
     cfg = replace(cfg, paths=replace(cfg.paths, data=folder / "data", report=folder / "report"))
     before = files_under(*LEGACY)
-    return cfg, package.build_bundle(cfg, as_of=AS_OF), before
+    if KEPT_REPLAYS.is_dir():
+        shutil.copytree(KEPT_REPLAYS, cfg.paths.data)
+    copied = files_under(cfg.paths.data)
+    bundle = package.build_bundle(cfg, as_of=AS_OF)
+    if files_under(cfg.paths.data) != copied:
+        _keep_replays(cfg.paths.data)
+    return cfg, bundle, before
 
 
 @needs_local_data

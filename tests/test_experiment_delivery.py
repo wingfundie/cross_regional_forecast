@@ -9,7 +9,8 @@ from nemic.experiments.reports import table
 
 def config(tmp_path):
     c=load_config();c['_run']=tmp_path/'campaign'
-    c['limits']['free_reserve_bytes']=0
+    # Retain a small reserve for this isolated synthetic store.
+    c['limits']['min_free_bytes']=100_000_000
     return c
 
 

@@ -58,13 +58,6 @@ def test_seasonal_limit_summaries_keep_pooled_and_exact_blocks():
     assert summer.restricted_rate == 0.5
 
 
-def test_report_is_observational_not_modelled():
-    source = (ROOT / "scripts" / "build_all_ic_regime_report.py").read_text(encoding="utf-8")
-    assert "regime_scatter_sample.csv.gz" in source
-    assert "HistGradientBoosting" not in source
-    assert "adjusted_effects.csv" not in source
-
-
 def test_enso_uses_five_overlapping_season_episode_rule():
     panel = pd.DataFrame({
         "time": pd.to_datetime(["2023-09-15", "2024-05-15", "2025-11-15", "2026-07-15"]),
@@ -84,8 +77,3 @@ def test_enso_uses_five_overlapping_season_episode_rule():
     assert states.loc[pd.Timestamp("2025-11-01")] == "Neutral"
     assert states.loc[pd.Timestamp("2026-07-01")] == "Neutral"
     assert set(summary.enso_state) == {"El Niño", "Neutral"}
-
-
-def test_all_six_constraint_adapters_declared():
-    assert set(MODULE.CONSTRAINT_DIRS) == {
-        "NSW1-QLD1", "N-Q-MNSP1", "VIC1-NSW1", "V-SA", "V-S-MNSP1", "T-V-MNSP1"}

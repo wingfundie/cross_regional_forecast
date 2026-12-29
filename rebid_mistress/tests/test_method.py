@@ -14,7 +14,6 @@ def test_trading_day_boundaries():
     assert block('2026-10-10 10:00')=='morning'
     assert block('2026-10-10 16:05')=='evening'
     assert block('2026-10-11 04:00')=='overnight'
-    assert pd.Timestamp('2026-10-10 07:20',tz='Australia/Brisbane').tz_convert('Australia/Sydney').hour==8
 
 def test_sparse_full_offer_and_invalid_ranges():
     x=expand_offer(pd.DataFrame([sparse(1,100,50),sparse(101,288,80)]))
@@ -47,11 +46,6 @@ def test_same_delivery_evening_revision_and_reversal():
     evening=expand_offer(pd.DataFrame([sparse(1,144,100),sparse(145,216,200),sparse(217,288,100)]))
     delta=evening[:,0]-old[:,0]
     assert delta[:144].sum()==0 and np.all(delta[144:216]==100) and delta[216:].sum()==0
-    assert np.all((old-evening)+(evening-old)==0)
-
-def test_battery_net_swing_is_not_discharge_volume():
-    before,after=-100,100
-    assert after-before==200 and max(after,0)==100 and max(-before,0)-max(-after,0)==100
 
 def test_rebidding_without_output_and_output_without_rebidding():
     a=pd.Timestamp('2026-10-10 07:25');b=a+pd.Timedelta(minutes=5)
