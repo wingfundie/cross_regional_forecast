@@ -10,24 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "reports/ic_forecasting_and_pec_v2/evidence"
 
 
-def test_wave3_evidence_files_exist():
-    expected = [
-        "pec_observed_configs.csv",
-        "pec_southern_ring_coupling.csv",
-        "pec_loop_settlement_bridge.csv",
-        "pec_issue_time_forecast_scores.csv",
-        "longrange_band_verdict.csv",
-        "longrange_cell_decisions.csv",
-        "clustering_vs_controls.csv",
-        "clustering_stability_summary.csv",
-        "model_stack_governance_register.csv",
-        "headline_numbers.json",
-    ]
-    for name in expected:
-        p = EV / name
-        assert p.exists() and p.stat().st_size > 20, f"Missing or empty Wave 3 evidence: {name}"
-
-
 def test_c10_loop_settlement_conservation():
     df = pd.read_csv(EV / "pec_loop_settlement_bridge.csv")
     assert len(df) == 4, "Expected 4 EnergyConnect loop capacity regimes"

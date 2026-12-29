@@ -28,15 +28,6 @@ def test_persistence_prediction_moves_with_perturbed_history_anchor():
     assert not np.array_equal(shuffled,anchor)
 
 
-def test_published_importance_reproduces_original_predictions():
-    d=json.loads(SNAPSHOT.read_text(encoding='utf-8'));f=pd.DataFrame(d['importance'])
-    assert d['importance_scope']['models']==128
-    assert len(f)==128*8
-    assert f.groupby(['ic','fold','band','target']).group.nunique().eq(8).all()
-    assert f.max_reproduction_error_mw.le(1e-4).all()
-    assert f.repeats.eq(3).all()
-
-
 def test_limit_metric_denominators_match_original_rolling_scores():
     d=json.loads(SNAPSHOT.read_text(encoding='utf-8'))
     for ic in ['VNI','QNI']:

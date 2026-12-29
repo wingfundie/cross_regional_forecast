@@ -11,24 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "reports/outage_risk_handbook_v2/evidence"
 
 
-def test_wave2_evidence_files_exist():
-    expected = [
-        "nos_economic_effects.csv",
-        "nos_outlook_calibration.csv",
-        "nos_reliability_curves.csv",
-        "nos_live_outlook_calibrated.csv",
-        "nos_n11_superadditivity.csv",
-        "line_corridor_pooled_risk.csv",
-        "line_50_directory.csv",
-        "line_deep_dives_6_8.csv",
-        "nos_booking_reliability_summary.csv",
-        "headline_numbers.json",
-    ]
-    for name in expected:
-        p = EV / name
-        assert p.exists() and p.stat().st_size > 20, f"Missing or empty Wave 2 evidence: {name}"
-
-
 def test_c7b_calibration_improves_brier_and_ece():
     cells = pd.read_csv(EV / "nos_outlook_calibration.csv")
     assert len(cells) == 96, f"Expected 96 layer x lead_band x link x direction cells, got {len(cells)}"

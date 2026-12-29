@@ -63,10 +63,10 @@ class ResearchIntegrity(unittest.TestCase):
         self.assertTrue((saved>0).all().all())
 
     def test_scenario_rejects_invalid_grid(self):
-        data=template();
-        with self.assertRaisesRegex(ValueError,'336'):run_scenario('2026-08-24',data.iloc[:-1],d=Design())
+        data=template(d=self.d)
+        with self.assertRaisesRegex(ValueError,'336'):run_scenario('2026-08-24',data.iloc[:-1],d=self.d)
 
     def test_scenario_rejects_future_origin_without_history(self):
-        with self.assertRaisesRegex(ValueError,'observed network history'):run_scenario('2026-09-11',template(),d=Design())
+        with self.assertRaisesRegex(ValueError,'observed network history'):run_scenario('2026-09-11',template(d=self.d),d=self.d)
 
 if __name__=='__main__':unittest.main()

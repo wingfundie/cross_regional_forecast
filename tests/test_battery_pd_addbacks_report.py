@@ -10,7 +10,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from dataclasses import replace
 from pathlib import Path
 
@@ -336,12 +335,9 @@ def test_all_measured_keeps_six_charts(tmp_path):
 def test_reference_20_december(tmp_path):
     """Read the optional audit snapshot as data only. Never import or run a temporary helper script."""
     date = "2026-12-20"
-    if base := os.getenv("BATTERY_PD_REFERENCE_BUNDLES"):
-        folder = Path(base) / date
-    else:
-        folder = next(Path(tempfile.gettempdir()).glob(f"claude/*/*/scratchpad/ref/bundles/{date}"), None)
-        if folder is None:
-            pytest.skip("optional 20 December reference bundle unavailable")
+    if not (base := os.getenv("BATTERY_PD_REFERENCE_BUNDLES")):
+        pytest.skip("optional 20 December reference bundle unavailable")
+    folder = Path(base) / date
     window = json.loads((folder / "window.json").read_text(encoding="utf-8"))
     window["days"] = tuple(window["days"])
     audit = json.loads((folder / "audit.json").read_text(encoding="utf-8"))

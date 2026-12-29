@@ -58,8 +58,8 @@ def workload(n=200 * 90 * 17):
     return supply, demand, lo, hi, flex, loss
 
 
-def benchmark(direct=False):
-    s, d, lo, hi, flex, loss = workload()
+def benchmark(direct=False, n=200 * 90 * 17):
+    s, d, lo, hi, flex, loss = workload(n)
     solver = CoupledLP(loss)
     knots = s.cumsum(axis=2)[:, :, 6:9].transpose(0, 2, 1).copy()
     fast_margin(knots[:3], d[:3], lo[:3], hi[:3], loss)
@@ -351,13 +351,16 @@ def test_storage():
 
 
 def test_speed():
-    measured = benchmark()
+    # The full 306,000-interval workload matters only for the opt-in timing bound.
+    timed = os.environ.get("BIDSTACK_RUN_BENCHMARKS") == "1"
+    n = 200 * 90 * 17 if timed else 20_000
+    measured = benchmark(n=n)
     print(measured)
-    assert measured["intervals"] == 200 * 90 * 17
+    assert measured["intervals"] == n
     assert measured["highs_rows"] == 0
     assert measured["max_nodal_error_mw"] < 1e-6
     assert measured["max_loss_error_mw"] < 1e-6
-    if os.environ.get("BIDSTACK_RUN_BENCHMARKS") == "1":
+    if timed:
         assert measured["fast_seconds"] < 0.5 and measured["lp_seconds"] < 10
 
 

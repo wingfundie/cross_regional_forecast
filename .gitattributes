@@ -68,6 +68,15 @@ reports/bidstack_design/** text eol=lf
 scripts/build_bidstack_design.py text eol=lf
 scripts/bidstack_design.css text eol=lf
 
+# Recorded SHA-256 digests cover these exact bytes. Without a rule, autocrlf rewrites
+# them on Windows checkouts and the hash tests fail.
+reports/bidstack_v1/** -text whitespace=cr-at-eol
+reports/weather_precip_flex/** -text whitespace=cr-at-eol
+reports/congestion_attribution_v1/evidence/context/*.csv text eol=lf
+# These digests were recorded from CRLF files, so check them out as CRLF everywhere.
+execution/bidstack_v1/analytics/*.csv text eol=crlf
+execution/bidstack_v1/stage_a_ingest_summary.json text eol=crlf
+
 # Preserve exact bytes for the overnight study's SHA-256 report manifest.
 reports/q4_2026_overnight/** -text whitespace=cr-at-eol
 reports/q4_2026_overnight/index.html -diff
